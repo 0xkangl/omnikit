@@ -7,13 +7,7 @@ const ogLocales: Record<string, string> = {
   en: "en_US",
   "zh-hans": "zh_CN",
   "zh-hant": "zh_TW",
-  ja: "ja_JP",
   ko: "ko_KR",
-  es: "es_ES",
-  "pt-br": "pt_BR",
-  fr: "fr_FR",
-  de: "de_DE",
-  ru: "ru_RU",
 };
 
 export function pageMeta(

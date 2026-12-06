@@ -24,7 +24,7 @@ for (const mode of ["dry-run", "submit", "empty", "unavailable"]) {
         appendFileSync("calls", JSON.stringify({ url: String(url), ...init }) + "\\n");
         if (String(url) === "${site}/sitemap.xml") {
           return new Response(${JSON.stringify(mode === "empty" ? "<urlset/>" :
-            '<urlset><url><loc>' + site + '/json</loc><xhtml:link href="' + site + '/de/json"/></url></urlset>')},
+            '<urlset><url><loc>' + site + '/json</loc><xhtml:link href="' + site + '/ko/json"/></url></urlset>')},
             { status: ${mode === "unavailable" ? 503 : 200} });
         }
         if (String(url) === "${endpoints[0]}") throw new Error("offline");

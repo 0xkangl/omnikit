@@ -10,7 +10,7 @@ from urllib.parse import urljoin, urlsplit
 
 DIST = Path(sys.argv[1] if len(sys.argv) > 1 else "dist")
 SITE = os.getenv("SITE_URL", "https://omnikit.run").rstrip("/")
-LANGUAGES = "en zh-hans zh-hant ja ko es pt-br fr de ru".split()
+LANGUAGES = "en zh-hans zh-hant ko".split()
 INVENTORY = Path(__file__).with_name("fixtures").joinpath("page-slugs.txt").read_text().split()
 SLUGS = ["", "tnc/terms", "tnc/privacy", *INVENTORY]
 VOID = set("area base br col embed hr img input link meta param source track wbr".split())
@@ -79,6 +79,8 @@ def check_page(lang, urls):
 
 
 def check():
+    locale_dirs = {path.name for path in (DIST / "locales").iterdir() if path.is_dir()}
+    assert locale_dirs == set(LANGUAGES), locale_dirs
     entries = {}
     for item in ET.parse(DIST / "sitemap.xml").getroot().findall("{*}url"):
         loc = item.findtext("{*}loc").rstrip("/")
@@ -97,6 +99,7 @@ def check():
                 labels = json.loads((DIST / "locales" / lang / "common.json").read_text())
                 assert labels["encode"] in body and labels["decode"] in body, urls[lang]
     assert "404" in (DIST / "404.html").read_text()
+    assert len(list(DIST.rglob("*.html"))) == len(entries) + 1, "unexpected HTML pages"
     assert SITE + "/sitemap.xml" in (DIST / "robots.txt").read_text()
     llms = (DIST / "llms.txt").read_text()
     for slug in INVENTORY:

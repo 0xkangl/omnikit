@@ -18,7 +18,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-it("switches language while keeping the current tool, query and fragment", async () => {
+it("offers the supported languages and keeps the current tool, query and fragment when switching", async () => {
   vi.stubGlobal("ResizeObserver", class {
     observe() {}
     unobserve() {}
@@ -27,6 +27,10 @@ it("switches language while keeping the current tool, query and fragment", async
   window.history.replaceState(null, "", "/cron?expr=123#builder");
   render(<LanguageSwitcher />);
   fireEvent.click(screen.getByRole("button", { name: "language" }));
-  fireEvent.click(await screen.findByText("日本語"));
-  expect(replace).toHaveBeenCalledWith("/cron?expr=123#builder", { locale: "ja" });
+  const options = await screen.findAllByRole("menuitem");
+  expect(new Set(options.map((option) => option.textContent))).toEqual(
+    new Set(["English", "简体中文", "繁體中文", "한국어"]),
+  );
+  fireEvent.click(screen.getByRole("menuitem", { name: "한국어" }));
+  expect(replace).toHaveBeenCalledWith("/cron?expr=123#builder", { locale: "ko" });
 });
