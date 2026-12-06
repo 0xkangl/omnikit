@@ -1,0 +1,55 @@
+{
+  "title": "Politique de confidentialité",
+  "metaDescription": "Comment OmniKit traite les données saisies, les requêtes HTTP et l’historique enregistré dans votre navigateur.",
+  "lastUpdated": "Dernière mise à jour : 23 avril 2026",
+  "privacyStatementTitle": "Déclaration de confidentialité",
+  "privacyStatementP1": "La présente Politique de confidentialité décrit la façon dont OmniKit (« nous », « notre ») collecte, utilise et partage les informations lorsque vous visitez notre site web (le « Site »). Nous nous engageons à protéger votre vie privée et à faire preuve de transparence concernant nos pratiques de données.",
+  "privacyStatementP2": "En utilisant le Site, vous acceptez les pratiques en matière de données décrites dans la présente politique.",
+  "infoCollectTitle": "Informations que nous collectons",
+  "infoCollectP1": "Lorsque vous consultez le site, les données de fonctionnement suivantes peuvent être traitées.",
+  "infoCollectList1": [
+    "Cloudflare Pages héberge le site et traite les requêtes nécessaires à sa mise à disposition."
+  ],
+  "infoCollectP2": "Le formatage, l’encodage et le calcul des empreintes s’effectuent dans votre navigateur. Le client HTTP envoie les requêtes à l’adresse que vous indiquez. L’aperçu Markdown ne charge les images externes que si vous activez cette option.",
+  "infoUseTitle": "Comment nous utilisons vos informations",
+  "infoUseP1": "Nous utilisons les informations collectées aux fins suivantes :",
+  "infoUseList1": [
+    "Fournir le site et assurer son fonctionnement et sa sécurité."
+  ],
+  "infoUseP2": "Nous ne vendons pas vos informations personnelles à des tiers.",
+  "cookiesTitle": "Cookies et technologies de suivi",
+  "cookiesP1": "Le Site utilise des cookies et des technologies similaires aux fins suivantes :",
+  "cookiesList1": [
+    "La préférence de langue peut être enregistrée dans un cookie.",
+    "Le stockage du navigateur peut conserver vos préférences et des données des outils, comme l’historique du client HTTP."
+  ],
+  "cookiesP2": "Vous pouvez gérer vos préférences de cookies via les paramètres de votre navigateur. La désactivation de certains cookies peut affecter votre expérience sur le Site. Pour plus d'informations sur les cookies, visitez www.allaboutcookies.org.",
+  "hostingTitle": "Hébergement et traitement des requêtes",
+  "hostingP1": "Cloudflare Pages héberge le site et traite les requêtes nécessaires à sa mise à disposition.",
+  "thirdPartyTitle": "Services tiers",
+  "thirdPartyP1": "Le client HTTP envoie les requêtes à l’adresse que vous indiquez.",
+  "thirdPartyP2": "L’aperçu Markdown ne charge les images externes que si vous activez cette option.",
+  "dataSecurityTitle": "Sécurité des données",
+  "dataSecurityP1": "Par défaut, les requêtes restent dans la session de cet onglet. Enregistrer une entrée conserve tous ses paramètres dans ce navigateur, y compris les éventuels identifiants.",
+  "dataSecurityP2": "Nous mettons en œuvre des mesures de sécurité raisonnables pour protéger le Site et son infrastructure. Cependant, aucune méthode de transmission ou de stockage électronique n'est sûre à 100 % et nous ne pouvons pas garantir une sécurité absolue.",
+  "yourRightsTitle": "Vos droits",
+  "yourRightsP1": "Selon votre lieu de résidence, vous pouvez bénéficier de certains droits concernant vos informations personnelles :",
+  "yourRightsList1": [
+    "Accès : vous avez le droit de demander l'accès aux informations personnelles que nous détenons sur vous.",
+    "Rectification : vous avez le droit de demander la correction d'informations personnelles inexactes ou incomplètes.",
+    "Suppression : vous avez le droit de demander la suppression de vos informations personnelles, sous réserve de certaines exceptions légales.",
+    "Limitation : Selon la législation applicable, vous pouvez avoir le droit de vous opposer à certains traitements ou d’en demander la limitation.",
+    "Portabilité des données : dans certaines juridictions, vous avez le droit de recevoir vos informations personnelles dans un format structuré et lisible par machine."
+  ],
+  "yourRightsP2": "Pour exercer l'un de ces droits, veuillez nous contacter. Nous répondrons à votre demande conformément aux lois applicables.",
+  "dataRetentionTitle": "Conservation des données",
+  "dataRetentionP1": "À réception d’une réponse, la configuration de la requête et le statut de la réponse restent dans la session de l’onglet. Dans l’historique, vous pouvez enregistrer certaines entrées dans le navigateur, y compris leurs éventuels identifiants, ou effacer l’historique.",
+  "childrenTitle": "Confidentialité des enfants",
+  "childrenP1": "Le Site ne s'adresse pas aux enfants de moins de 13 ans. Nous ne collectons pas sciemment d'informations personnelles auprès d'enfants de moins de 13 ans. Si vous pensez que nous avons collecté par inadvertance des informations auprès d'un enfant de moins de 13 ans, veuillez nous contacter et nous prendrons des mesures pour supprimer ces informations rapidement.",
+  "changesTitle": "Modifications de la présente politique",
+  "changesP1": "Nous pouvons mettre à jour la présente Politique de confidentialité de temps à autre pour refléter les changements dans nos pratiques, la technologie ou les exigences légales. Nous publierons la politique mise à jour sur cette page avec une date de « Dernière mise à jour » révisée. Votre utilisation continue du Site après tout changement constitue une acceptation de la politique mise à jour.",
+  "linksTitle": "Liens vers d'autres sites",
+  "linksP1": "Le Site peut contenir des liens vers des sites web ou services tiers. Nous ne sommes pas responsables des pratiques de confidentialité ou du contenu de ces sites externes. Nous vous encourageons à consulter les politiques de confidentialité de tout site tiers que vous visitez.",
+  "contactTitle": "Nous contacter",
+  "contactP1": "Si vous avez des questions ou des préoccupations concernant la présente Politique de confidentialité ou nos pratiques de données, veuillez nous contacter."
+}

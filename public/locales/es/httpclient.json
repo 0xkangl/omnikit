@@ -1,0 +1,124 @@
+{
+  "url": {
+    "placeholder": "https://api.example.com/users"
+  },
+  "send": "Enviar",
+  "sending": "Enviando...",
+  "tabs": {
+    "params": "Parámetros",
+    "headers": "Cabeceras",
+    "body": "Cuerpo",
+    "auth": "Autenticación"
+  },
+  "bodyType": {
+    "none": "ninguno",
+    "json": "JSON",
+    "form-data": "Form-Data",
+    "urlencoded": "x-www-form-urlencoded",
+    "raw": "Raw"
+  },
+  "authType": {
+    "none": "ninguno",
+    "bearer": "Bearer Token",
+    "basic": "Autenticación Basic"
+  },
+  "bearerToken": {
+    "placeholder": "Introduce el token Bearer"
+  },
+  "basicAuth": {
+    "usernamePlaceholder": "Usuario",
+    "passwordPlaceholder": "Contraseña"
+  },
+  "kv": {
+    "keyPlaceholder": "Clave",
+    "valuePlaceholder": "Valor"
+  },
+  "bodyPlaceholder": "Introduce el cuerpo de la petición...",
+  "response": {
+    "downloadOriginal": "Descargar original",
+    "saveText": "Guardar como texto",
+    "emptyState": "Introduce una URL y haz clic en Enviar para empezar",
+    "tabs": {
+      "body": "Cuerpo",
+      "headers": "Cabeceras",
+      "cookies": "Cookies",
+      "timing": "Tiempos",
+      "redirects": "Redirecciones"
+    },
+    "download": "Descarga",
+    "copyBody": "Copiar cuerpo",
+    "pretty": "Formateado",
+    "raw": "Raw",
+    "largeResponseWarning": "La respuesta supera 1MB. Se muestran solo los primeros 100KB.",
+    "noHeaders": "Sin cabeceras de respuesta",
+    "noCookies": "No hay cookies accesibles",
+    "cookieNote": "En las solicitudes directas, los scripts del navegador no pueden leer la cabecera Set-Cookie.",
+    "timingNote": "Los tiempos detallados (TTFB, descarga) solo están disponibles cuando el servidor devuelve la cabecera Timing-Allow-Origin.",
+    "ttfb": "TTFB",
+    "total": "Total",
+    "redirectOccurred": "Ocurrió una redirección",
+    "noRedirect": "Sin redirecciones",
+    "finalUrl": "URL final",
+    "redirectNote": "El fetch del navegador no expone las URLs de redirección intermedias. Solo se muestra el destino final.",
+    "binaryPreview": "Respuesta binaria — vista previa hex (primeros 4KB)"
+  },
+  "error": {
+    "cors": "La política CORS bloqueó esta solicitud. La API de destino no permite solicitudes de origen cruzado desde navegadores.",
+    "timeout": "La solicitud superó el tiempo de espera de {timeout}s.",
+    "generic": "Error en la solicitud"
+  },
+  "history": {
+    "title": "Historial",
+    "clear": "Borrar historial",
+    "empty": "Sin historial",
+    "saveEntry": "Guardar {method} {url} en este navegador",
+    "save": "Guardar en este navegador",
+    "removeSaved": "Eliminar la copia guardada",
+    "storageNote": "De forma predeterminada, las solicitudes se conservan durante la sesión de esta pestaña. Al guardar una entrada, su configuración completa, incluidas las credenciales, permanece en este navegador.",
+    "legacyNote": "Una versión anterior guardaba las solicitudes automáticamente. Esas entradas podrían contener credenciales.",
+    "clearLegacy": "Eliminar historial antiguo",
+    "storageError": "No se pudo actualizar el historial en el almacenamiento del navegador.",
+    "ago": {
+      "seconds": "hace {count}s",
+      "minutes": "hace {count}min",
+      "hours": "hace {count}h",
+      "days": "hace {count}d"
+    }
+  },
+  "descriptions": {
+    "text": "Envía solicitudes HTTP y prueba APIs REST directamente en tu navegador. Soporta todos los métodos comunes con cabeceras, cuerpo y autenticación. Busca códigos de estado en la referencia de [Códigos HTTP](/httpstatus), o codifica parámetros de consulta con el [Codificador de URL](/urlencoder).",
+    "features": {
+      "title": "Características",
+      "methods": "Todos los métodos HTTP estándar: GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS",
+      "auth": "Autenticación: Bearer Token, Basic Auth",
+      "body": "Formatos de cuerpo: JSON, Form-Data, x-www-form-urlencoded, texto Raw",
+      "response": "Inspección de respuesta: cuerpo formateado, cabeceras, cookies, tiempos, info de redirección",
+      "history": "Historial de sesión con restauración en un clic y guardado por solicitud"
+    },
+    "cors": {
+      "title": "CORS",
+      "text": "Las solicitudes directas están sujetas a la política de seguridad de contenido (CSP) del sitio y a las reglas CORS del servidor de destino."
+    },
+    "aeoDefinition": "HTTP Client es una herramienta gratuita online para enviar solicitudes HTTP y probar APIs REST directamente en tu navegador. El cliente HTTP envía las solicitudes a la dirección que indiques.",
+    "faq1Q": "¿Qué es la herramienta HTTP Client?",
+    "faq1A": "Un cliente HTTP basado en navegador para probar APIs. Envía peticiones GET, POST, PUT, PATCH, DELETE, HEAD y OPTIONS con headers personalizados, parámetros de consulta y cuerpos de petición.",
+    "faq2Q": "¿Puedo usar autenticación?",
+    "faq2A": "Sí. Soporta Basic Auth, tokens Bearer, claves API (header y query) y headers de autenticación personalizados. El cliente HTTP envía las solicitudes a la dirección que indiques.",
+    "faq3Q": "¿Soporta historial de peticiones?",
+    "faq3A": "Al recibir una respuesta, la configuración de la solicitud y el estado de la respuesta se conservan durante la sesión de la pestaña. En el historial puedes guardar entradas concretas en el navegador, incluidas las credenciales que contengan, o eliminarlas.",
+    "whatIsTitle": "¿Qué es el Cliente HTTP?",
+    "whatIs": "Un cliente HTTP basado en navegador para probar APIs REST. Envía solicitudes GET, POST, PUT, PATCH, DELETE, HEAD y OPTIONS con cabeceras, cuerpo y autenticación personalizados — todo desde tu navegador.",
+    "stepsTitle": "Cómo enviar una solicitud HTTP",
+    "step1Title": "Introduce una URL",
+    "step1Text": "Escribe o pega la URL del endpoint de la API. Selecciona un método HTTP (GET, POST, PUT, etc.).",
+    "step2Title": "Configura la solicitud",
+    "step2Text": "Añade parámetros de consulta, cabeceras, cuerpo de la solicitud (JSON, form-data o raw) y autenticación según sea necesario.",
+    "step3Title": "Envía e inspecciona",
+    "step3Text": "Haz clic en Enviar. Ve el cuerpo de la respuesta, cabeceras, cookies, tiempos e información de redirección en el panel de respuesta.",
+    "useCasesTitle": "Casos de uso comunes",
+    "useCasesDesc1": "Desarrollo de APIs",
+    "useCasesP1": "Prueba endpoints de APIs REST durante el desarrollo sin instalar herramientas de escritorio como Postman o curl.",
+    "useCasesDesc2": "Depuración",
+    "useCasesP2": "Inspecciona cabeceras de respuesta, códigos de estado y tiempos para diagnosticar problemas de API."
+  }
+}

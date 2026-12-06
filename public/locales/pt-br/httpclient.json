@@ -1,0 +1,124 @@
+{
+  "url": {
+    "placeholder": "https://api.example.com/users"
+  },
+  "send": "Enviar",
+  "sending": "Enviando...",
+  "tabs": {
+    "params": "Parâmetros",
+    "headers": "Cabeçalhos",
+    "body": "Corpo",
+    "auth": "Autenticação"
+  },
+  "bodyType": {
+    "none": "nenhum",
+    "json": "JSON",
+    "form-data": "Form-Data",
+    "urlencoded": "x-www-form-urlencoded",
+    "raw": "Raw"
+  },
+  "authType": {
+    "none": "nenhum",
+    "bearer": "Bearer Token",
+    "basic": "Autenticação Basic"
+  },
+  "bearerToken": {
+    "placeholder": "Insira o token Bearer"
+  },
+  "basicAuth": {
+    "usernamePlaceholder": "Usuário",
+    "passwordPlaceholder": "Senha"
+  },
+  "kv": {
+    "keyPlaceholder": "Chave",
+    "valuePlaceholder": "Valor"
+  },
+  "bodyPlaceholder": "Insira o corpo da requisição...",
+  "response": {
+    "downloadOriginal": "Baixar original",
+    "saveText": "Salvar como texto",
+    "emptyState": "Insira uma URL e clique em Enviar para começar",
+    "tabs": {
+      "body": "Corpo",
+      "headers": "Cabeçalhos",
+      "cookies": "Cookies",
+      "timing": "Tempos",
+      "redirects": "Redirecionamentos"
+    },
+    "download": "Download",
+    "copyBody": "Copiar corpo",
+    "pretty": "Formatado",
+    "raw": "Raw",
+    "largeResponseWarning": "A resposta excede 1MB. Exibindo apenas os primeiros 100KB.",
+    "noHeaders": "Sem cabeçalhos de resposta",
+    "noCookies": "Nenhum cookie acessível",
+    "cookieNote": "Nas requisições diretas, os scripts do navegador não podem ler o cabeçalho Set-Cookie.",
+    "timingNote": "Tempos detalhados (TTFB, download) só estão disponíveis quando o servidor retorna o cabeçalho Timing-Allow-Origin.",
+    "ttfb": "TTFB",
+    "total": "Total",
+    "redirectOccurred": "Ocorreu um redirecionamento",
+    "noRedirect": "Sem redirecionamentos",
+    "finalUrl": "URL final",
+    "redirectNote": "O fetch do navegador não expõe URLs de redirecionamento intermediárias. Apenas o destino final é exibido.",
+    "binaryPreview": "Resposta binária — pré-visualização hex (primeiros 4KB)"
+  },
+  "error": {
+    "cors": "A política CORS bloqueou esta requisição. A API de destino não permite requisições de origem cruzada de navegadores.",
+    "timeout": "A requisição excedeu o tempo limite de {timeout}s.",
+    "generic": "Falha na requisição"
+  },
+  "history": {
+    "title": "Histórico",
+    "clear": "Limpar histórico",
+    "empty": "Sem histórico",
+    "saveEntry": "Salvar {method} {url} neste navegador",
+    "save": "Salvar neste navegador",
+    "removeSaved": "Remover cópia salva",
+    "storageNote": "Por padrão, as requisições ficam na sessão desta aba. Ao salvar um registro, todas as configurações dele, incluindo eventuais credenciais, permanecem neste navegador.",
+    "legacyNote": "Uma versão anterior salvava as requisições automaticamente. Esses registros antigos podem conter credenciais.",
+    "clearLegacy": "Excluir histórico antigo",
+    "storageError": "Não foi possível atualizar o histórico no armazenamento do navegador.",
+    "ago": {
+      "seconds": "{count}s atrás",
+      "minutes": "{count}min atrás",
+      "hours": "{count}h atrás",
+      "days": "{count}d atrás"
+    }
+  },
+  "descriptions": {
+    "faq1Q": "O que é a ferramenta HTTP Client?",
+    "faq1A": "Um cliente HTTP baseado em navegador para testar APIs. Envie requisições GET, POST, PUT, PATCH, DELETE, HEAD e OPTIONS com headers personalizados, parâmetros de consulta e corpos de requisição.",
+    "faq2Q": "Posso usar autenticação?",
+    "faq2A": "Sim. Suporta Basic Auth, tokens Bearer, chaves de API (header e query) e headers de autenticação personalizados. O cliente HTTP envia as requisições para o endereço informado.",
+    "faq3Q": "Suporta histórico de requisições?",
+    "faq3A": "Ao receber uma resposta, a configuração da requisição e o status da resposta ficam na sessão da aba. No histórico, você pode salvar registros individuais no navegador, incluindo as credenciais que eles contêm, ou limpar o histórico.",
+    "text": "Envie requisições HTTP e teste APIs REST diretamente no seu navegador. Suporta todos os métodos comuns com cabeçalhos, corpo e autenticação. Consulte códigos de status na referência de [Status HTTP](/httpstatus), ou codifique parâmetros de consulta com o [Codificador de URL](/urlencoder).",
+    "features": {
+      "title": "Funcionalidades",
+      "methods": "Todos os métodos HTTP padrão: GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS",
+      "auth": "Autenticação: Bearer Token, Basic Auth",
+      "body": "Formatos de corpo da requisição: JSON, Form-Data, x-www-form-urlencoded, Texto raw",
+      "response": "Inspeção da resposta: corpo formatado, cabeçalhos, cookies, tempos, info de redirecionamento",
+      "history": "Histórico da sessão com restauração em um clique e opção de salvar cada requisição"
+    },
+    "cors": {
+      "title": "CORS",
+      "text": "As requisições diretas estão sujeitas à política de segurança de conteúdo (CSP) do site e às regras de CORS do servidor de destino."
+    },
+    "aeoDefinition": "O HTTP Client é uma ferramenta online gratuita para enviar requisições HTTP e testar APIs REST diretamente no seu navegador. O cliente HTTP envia as requisições para o endereço informado.",
+    "whatIsTitle": "O que é o HTTP Client?",
+    "whatIs": "Um cliente HTTP baseado em navegador para testar APIs REST. Envie requisições GET, POST, PUT, PATCH, DELETE, HEAD e OPTIONS com cabeçalhos personalizados, corpo e autenticação — tudo do seu navegador.",
+    "stepsTitle": "Como enviar uma requisição HTTP",
+    "step1Title": "Insira uma URL",
+    "step1Text": "Digite ou cole a URL do endpoint da API. Selecione um método HTTP (GET, POST, PUT, etc.).",
+    "step2Title": "Configure a requisição",
+    "step2Text": "Adicione parâmetros de consulta, cabeçalhos, corpo da requisição (JSON, form-data ou raw) e autenticação conforme necessário.",
+    "step3Title": "Envie e inspecione",
+    "step3Text": "Clique em Enviar. Visualize o corpo da resposta, cabeçalhos, cookies, tempos e informações de redirecionamento no painel de resposta.",
+    "useCasesTitle": "Casos de uso comuns",
+    "useCasesDesc1": "Desenvolvimento de APIs",
+    "useCasesP1": "Teste endpoints de APIs REST durante o desenvolvimento sem instalar ferramentas desktop como Postman ou curl.",
+    "useCasesDesc2": "Depuração",
+    "useCasesP2": "Inspecione cabeçalhos de resposta, códigos de status e tempos para diagnosticar problemas de API."
+  }
+}

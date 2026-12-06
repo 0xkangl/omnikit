@@ -1,0 +1,66 @@
+{
+  "textA": "Text A",
+  "textB": "Text B",
+  "textAPlaceholder": "Text A hier einfügen oder eingeben, oder Datei ablegen",
+  "textBPlaceholder": "Text B hier einfügen oder eingeben, oder Datei ablegen",
+  "uploadFile": "Datei hochladen",
+  "formatJson": "JSON formatieren",
+  "formatJsonInvalid": "Kein gültiges JSON: {message}",
+  "tooLarge": "Datei ist zu groß für den Vergleich",
+  "binaryRejected": "Binärdateien werden nicht unterstützt",
+  "swap": "Texte tauschen",
+  "copyDiff": "Diff kopieren",
+  "compare": "Vergleichen",
+  "view": {
+    "label": "Ansicht",
+    "sideBySide": "Nebeneinander",
+    "inline": "Inline"
+  },
+  "layout": {
+    "label": "Layout",
+    "horizontal": "Horizontal",
+    "vertical": "Vertikal"
+  },
+  "options": {
+    "label": "Optionen",
+    "ignoreWhitespace": "Leerzeichen ignorieren",
+    "ignoreCase": "Groß-/Kleinschreibung ignorieren"
+  },
+  "fold": {
+    "hiddenLines": "{count} unveränderte Zeilen",
+    "expand": "Aufklappen",
+    "collapse": "Zusammenklappen",
+    "ariaExpand": "{count} ausgeblendete Zeilen anzeigen",
+    "ariaCollapse": "{count} Zeilen ausblenden"
+  },
+  "noChanges": "Keine Unterschiede gefunden",
+  "computing": "Diff wird berechnet...",
+  "manualHint": "Große Eingabe. Auto-Vergleich deaktiviert. Klicken Sie auf Vergleichen, wenn bereit.",
+  "workerFailed": "Diff fehlgeschlagen, bitte versuchen Sie es erneut",
+  "descriptions": {
+    "whatIsTitle": "Was ist ein Diff?",
+    "aeoDefinition": "Text-Diff ist ein kostenloses Online-Tool zum Vergleichen von zwei Texten mit Zeilen- und Worthpräzision. Neben- oder Inline-Ansicht mit hervorgehobenen Änderungen. Läuft vollständig in Ihrem Browser — es werden keine Daten an einen Server gesendet.",
+    "whatIsP1": "Ein Diff ist ein strukturierter Vergleich zwischen zwei Texten, der zeigt, was hinzugefügt, was entfernt und was beibehalten wurde. Entwickler nutzen es täglich, um Codeänderungen zu überprüfen, Konfigurationsabweichungen zu analysieren und [JSON](/json)- oder [CSV](/csv)-Dateien zu vergleichen.",
+    "whatIsP2": "Dieses Tool führt den Vergleich vollständig in Ihrem Browser mit der jsdiff-Bibliothek durch. Nichts, was Sie einfügen oder hochladen, wird an einen Server gesendet.",
+    "useCasesP1": "Vergleich von zwei Konfigurationsdateien ([JSON](/json), [YAML](/yaml), .env), um Abweichungen zwischen Umgebungen zu erkennen.",
+    "useCasesP2": "Überprüfung einer Codeänderung vor dem Committen, besonders wenn Sie außerhalb eines Editors arbeiten.",
+    "useCasesP3": "Abgleich von zwei Versionen eines Dokuments, Logs oder Abfrageergebnisses Seite an Seite.",
+    "limitationsP1": "Das Tool vergleicht nur Text. Binärdateien werden erkannt und abgelehnt, um ein sinnvolles Ergebnis zu gewährleisten.",
+    "limitationsP2": "Größere Eingaben (über ~50KB kombiniert) werden in einem Hintergrund-Web-Worker verarbeitet; die Seite bleibt reaktionsfähig, aber der Diff selbst dauert bei sehr großen Eingaben proportional länger. Über 512KB pro Seite wird der Diff nicht mehr automatisch ausgeführt und muss manuell ausgelöst werden.",
+    "limitationsP3": "Unterschiede in Zeilenenden (CRLF vs. LF) und nachgestellten Leerzeichen werden normalisiert. Sie erscheinen nie als Änderungen.",
+    "faq1Q": "Gibt es eine Dateigrößenbeschränkung?",
+    "faq1A": "Die Diff-Berechnung läuft vollständig in Ihrem Browser über einen Web Worker. Es gibt kein hartes Größenlimit; Texte bis zu einigen MB werden flüssig verglichen. Die Leistung hängt von Ihrem Gerät ab.",
+    "faq2Q": "Kann ich Leerzeichen- oder Groß-/Kleinschreibungsunterschiede ignorieren?",
+    "faq2A": "Ja. Verwenden Sie das Optionsmenü, um „Leerzeichen ignorieren\" und „Groß-/Kleinschreibung ignorieren\" umzuschalten. Diese Einstellungen filtern oberflächliche Änderungen heraus, damit Sie sich auf die wesentlichen Unterschiede konzentrieren können.",
+    "faq3Q": "Welchen Algorithmus verwendet der Diff?",
+    "faq3A": "Das Tool verwendet den Myers-Diff-Algorithmus über die jsdiff-Bibliothek. Zunächst wird ein zeilenbasierter Diff berechnet, dann ein zweiter wortbasierter Durchlauf für benachbarte geänderte Zeilen durchgeführt, um zu zeigen, welche Wörter hinzugefügt oder entfernt wurden.",
+    "step1Desc": "Geben Sie Ihren Originaltext in Text A und die geänderte Version in Text B ein. Sie können auch Dateien direkt auf ein Eingabefeld ziehen.",
+    "step1Title": "Texte einfügen oder hochladen",
+    "step2Desc": "Wechseln Sie zwischen nebeneinander (zeigt beide Texte mit ausgerichteten Änderungen) und inline (zeigt Ergänzungen und Löschungen in einem einzigen Strom).",
+    "step2Title": "Ansicht wählen",
+    "step3Desc": "Hinzugefügte Zeilen erscheinen in Grün, entfernte in Rot. Wortebene-Hervorhebungen in geänderten Zeilen zeigen genau, welche Wörter sich unterscheiden — dieselbe Konvention wie bei GitHub-Pull-Requests.",
+    "step3Title": "Hervorgehobene Änderungen prüfen",
+    "stepsTitle": "Zwei Texte vergleichen",
+    "useCasesTitle": "Gängige Anwendungsfälle"
+  }
+}

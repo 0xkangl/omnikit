@@ -1,0 +1,169 @@
+{
+  "mode": {
+    "label": "Mode",
+    "standard": "Standard (5 fields)",
+    "spring": "Spring (6 fields)",
+    "quartz": "Quartz (7 fields)"
+  },
+  "tab": {
+    "generate": "Generate",
+    "parse": "Parse"
+  },
+  "parse": {
+    "placeholder": "e.g. */5 * * * *"
+  },
+  "timezone": {
+    "local": "Local",
+    "utc": "UTC"
+  },
+  "field": {
+    "second": "Second",
+    "minute": "Minute",
+    "hour": "Hour",
+    "dayOfMonth": "Day",
+    "month": "Month",
+    "dayOfWeek": "Weekday",
+    "year": "Year"
+  },
+  "fieldType": {
+    "any": "Any",
+    "noSpecific": "No specific",
+    "specific": "Specific",
+    "range": "Range",
+    "step": "Step",
+    "list": "List",
+    "lastDay": "Last day",
+    "weekday": "Nearest weekday",
+    "nthDayOfWeek": "Nth weekday",
+    "lastDayOffset": "Days before last"
+  },
+  "monthShort": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+  ],
+  "weekdayLong": [
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday"
+  ],
+  "presets": {
+    "everyMinute": "Every minute",
+    "every5Minutes": "Every 5 minutes",
+    "every15Minutes": "Every 15 minutes",
+    "everyHour": "Every hour",
+    "every2Hours": "Every 2 hours",
+    "everyDay": "Every day at 00:00",
+    "everyMondayMorning": "Every Monday at 09:00",
+    "weekdays9am": "Weekdays at 09:00",
+    "firstOfMonth": "First day of month",
+    "lastOfMonth": "Last day of month",
+    "everyQuarter": "Every quarter (Jan/Apr/Jul/Oct 1st)"
+  },
+  "describe": {
+    "everyMinute": "Every minute",
+    "everyHour": "Every hour",
+    "everyHourAt": "Every hour at {time}",
+    "everySecond": "Every second",
+    "atTime": "At {time}",
+    "everyN": "Every {n} minutes",
+    "lastDow": "the last {weekday} of the month",
+    "onDays": "on {days}",
+    "throughDays": "{from} through {to}",
+    "lastDayOfMonth": "the last day of the month",
+    "nthWeekday": "the {ordinal} {weekday} of the month",
+    "nearestWeekdayTo": "the nearest weekday to day {day}",
+    "lastWeekdayOfMonth": "the last weekday of the month",
+    "lastDayMinusN": "{n} days before the last day of the month"
+  },
+  "ordinal": {
+    "1": "first",
+    "2": "second",
+    "3": "third",
+    "4": "fourth",
+    "5": "fifth"
+  },
+  "output": {
+    "description": "Description",
+    "nextExecutions": "Next 5 executions",
+    "header": {
+      "num": "#",
+      "dateTime": "Date & Time",
+      "relative": "Relative"
+    },
+    "relative": {
+      "in": "in {value}",
+      "now": "now",
+      "past": "past"
+    }
+  },
+  "warn": {
+    "neverTriggers": "This expression will never trigger",
+    "searchWindowExhausted": "Only {found} of {requested} executions found in the next 4 years",
+    "secondDropped": "Second field was dropped (was: {value})",
+    "yearDropped": "Year field was dropped (was: {value})",
+    "specialDroppedFromMode": "Special character {token} is not supported in {mode} mode and was removed",
+    "bothDayFieldsSet": "Both day-of-month and day-of-week are set — expression fires when EITHER matches",
+    "springBothDayFieldsSet": "Spring runs when both day fields match. For example, {example} runs at 09:00 on Friday the 13th. If a saved schedule relied on either field matching, use separate schedules for the day of the month and the day of the week. Both schedules can run on dates that match both fields.",
+    "orSemanticsLost": "Quartz cannot represent OR semantics across day fields — keeping day-of-week, setting day-of-month to '?'"
+  },
+  "errors": {
+    "wrongFieldCount": "Expected {expected} fields for {mode} mode, got {got}",
+    "outOfRange": "{field} must be {min}-{max}, got {value}",
+    "invalidSyntax": "Unexpected character '{char}' in {field} field",
+    "invalidStep": "Step value must be positive, got {value}",
+    "rangeReversed": "Range start ({from}) is greater than end ({to}) in {field}",
+    "specialNotAllowed": "'{token}' is not allowed in {field} field for {mode} mode",
+    "quartzNeedsQuestionMark": "Quartz mode requires either day-of-month or day-of-week to be '?'",
+    "quartzBothQuestionMarks": "Day-of-month and day-of-week cannot both be '?'",
+    "macroRebootUnsupported": "@reboot is not supported (browser cannot detect system boot)",
+    "unknownMacro": "Unknown macro '{macro}'",
+    "unknownAlias": "Unknown name '{name}' in {field} field",
+    "weekdayOnNonDom": "'W' is only allowed in day-of-month field",
+    "nthOnNonDow": "'#' is only allowed in day-of-week field"
+  },
+  "descriptions": {
+    "whatIsTitle": "What is a Cron Expression?",
+    "aeoDefinition": "Cron Expression Generator is a free online tool for building and decoding Cron expressions. Supports Standard, Spring, and Quartz modes with human-readable explanations and next-run preview. No data leaves your browser.",
+    "whatIs": "Cron is a time-based job scheduler in Unix-like operating systems. A Cron expression is a string of five or six fields that defines when a job should run. This tool supports Standard, Spring, and Quartz dialects. Pair it with the [Unix Timestamp](/unixtime) converter for time calculations.",
+    "stepsTitle": "How to Build a Cron Expression",
+    "step1Title": "Choose a mode",
+    "step1Text": "Select Standard (5 fields), Spring (6 fields with seconds), or Quartz (7 fields with year).",
+    "step2Title": "Configure each field",
+    "step2Text": "Use the field editors to set minute, hour, day, month, and weekday values. Or pick a preset like \"Every 5 minutes\".",
+    "step3Title": "Review next runs",
+    "step3Text": "The tool shows the next 5 execution times and a human-readable description of your expression.",
+    "dstTitle": "Daylight Saving Time",
+    "dst": "When the active timezone observes DST, schedules within the spring-forward gap fire at the next valid time, and schedules within the fall-back overlap fire at the first occurrence. Switch to UTC to avoid DST entirely.",
+    "faq1Q": "What Cron dialects are supported?",
+    "faq1A": "Three: Standard (5-field), Spring (6-field with seconds), and Quartz (7-field with seconds and year). The tool auto-detects the dialect and shows next run times.",
+    "faq2Q": "How accurate are the next-run predictions?",
+    "faq2A": "Predictions are computed client-side and match standard cron behavior. The tool shows the next 5 scheduled execution times for your expression.",
+    "faq3Q": "What happens during daylight saving time changes?",
+    "faq3A": "Schedules within the spring-forward gap fire at the next valid time. Schedules within the fall-back overlap fire at the first occurrence. Switch to UTC to avoid DST entirely."
+  },
+  "editor": {
+    "title": "Edit field",
+    "preview": "Preview",
+    "specificValue": "Value",
+    "rangeFrom": "From",
+    "rangeTo": "To",
+    "stepStart": "Start",
+    "stepInterval": "Interval",
+    "specialKind": "Kind"
+  },
+  "presetSection": "Quick presets"
+}

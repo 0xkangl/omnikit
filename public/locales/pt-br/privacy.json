@@ -1,0 +1,55 @@
+{
+  "title": "Política de Privacidade",
+  "metaDescription": "Como o OmniKit trata os dados inseridos nas ferramentas, as requisições HTTP e o histórico salvo no navegador.",
+  "lastUpdated": "Última atualização: 23 de abril de 2026",
+  "privacyStatementTitle": "Declaração de privacidade",
+  "privacyStatementP1": "Esta Política de Privacidade descreve como o OmniKit (\"nós\", \"nos\" ou \"nosso\") coleta, usa e compartilha informações quando você visita nosso site (o \"Site\"). Estamos comprometidos em proteger sua privacidade e ser transparentes sobre nossas práticas de dados.",
+  "privacyStatementP2": "Ao usar o Site, você concorda com as práticas de dados descritas nesta política.",
+  "infoCollectTitle": "Informações que coletamos",
+  "infoCollectP1": "Ao acessar o site, os dados operacionais abaixo podem ser tratados.",
+  "infoCollectList1": [
+    "A Cloudflare Pages hospeda o site e processa as solicitações necessárias para disponibilizá-lo."
+  ],
+  "infoCollectP2": "A formatação, a codificação e o cálculo de hashes são feitos no navegador. O cliente HTTP envia as requisições para o endereço informado. A prévia de Markdown só carrega imagens externas se você ativar essa opção.",
+  "infoUseTitle": "Como usamos suas informações",
+  "infoUseP1": "Usamos as informações que coletamos para os seguintes fins:",
+  "infoUseList1": [
+    "Disponibilizar o site e manter seu funcionamento e sua segurança."
+  ],
+  "infoUseP2": "Não vendemos suas informações pessoais para terceiros.",
+  "cookiesTitle": "Cookies e tecnologias de rastreamento",
+  "cookiesP1": "O Site usa cookies e tecnologias semelhantes para os seguintes fins:",
+  "cookiesList1": [
+    "A preferência de idioma pode ser armazenada em um cookie.",
+    "O armazenamento do navegador pode manter preferências e dados das ferramentas, como o histórico do cliente HTTP."
+  ],
+  "cookiesP2": "Você pode gerenciar suas preferências de cookies nas configurações do seu navegador. Desabilitar certos cookies pode afetar sua experiência no Site. Para mais informações sobre cookies, visite www.allaboutcookies.org.",
+  "hostingTitle": "Hospedagem e processamento de solicitações",
+  "hostingP1": "A Cloudflare Pages hospeda o site e processa as solicitações necessárias para disponibilizá-lo.",
+  "thirdPartyTitle": "Serviços de terceiros",
+  "thirdPartyP1": "O cliente HTTP envia as requisições para o endereço informado.",
+  "thirdPartyP2": "A prévia de Markdown só carrega imagens externas se você ativar essa opção.",
+  "dataSecurityTitle": "Segurança de dados",
+  "dataSecurityP1": "Por padrão, as requisições ficam na sessão desta aba. Ao salvar um registro, todas as configurações dele, incluindo eventuais credenciais, permanecem neste navegador.",
+  "dataSecurityP2": "Implementamos medidas de segurança razoáveis para proteger o Site e sua infraestrutura. Porém, nenhum método de transmissão ou armazenamento eletrônico é 100% seguro, e não podemos garantir segurança absoluta.",
+  "yourRightsTitle": "Seus direitos",
+  "yourRightsP1": "Dependendo da sua localização, você pode ter certos direitos sobre suas informações pessoais:",
+  "yourRightsList1": [
+    "Acesso: Você tem o direito de solicitar acesso às informações pessoais que mantemos sobre você.",
+    "Correção: Você tem o direito de solicitar a correção de informações pessoais imprecisas ou incompletas.",
+    "Exclusão: Você tem o direito de solicitar a exclusão de suas informações pessoais, sujeito a certas exceções legais.",
+    "Restrição: Conforme a legislação aplicável, você pode ter o direito de se opor a certos tratamentos de dados ou de solicitar sua limitação.",
+    "Portabilidade de dados: Em algumas jurisdições, você tem o direito de receber suas informações pessoais em formato estruturado e legível por máquina."
+  ],
+  "yourRightsP2": "Para exercer qualquer um desses direitos, entre em contato conosco. Responderemos à sua solicitação de acordo com as leis aplicáveis.",
+  "dataRetentionTitle": "Retenção de dados",
+  "dataRetentionP1": "Ao receber uma resposta, a configuração da requisição e o status da resposta ficam na sessão da aba. No histórico, você pode salvar registros individuais no navegador, incluindo as credenciais que eles contêm, ou limpar o histórico.",
+  "childrenTitle": "Privacidade de crianças",
+  "childrenP1": "O Site não é direcionado a crianças menores de 13 anos. Não coletamos intencionalmente informações pessoais de menores de 13 anos. Se você acredita que coletamos informações de uma criança menor de 13 anos, entre em contato conosco e tomaremos medidas para excluir essas informações prontamente.",
+  "changesTitle": "Alterações nesta política",
+  "changesP1": "Podemos atualizar esta Política de Privacidade periodicamente para refletir mudanças em nossas práticas, tecnologia ou requisitos legais. Publicaremos a política atualizada nesta página com uma data de \"Última atualização\" revisada. Seu uso continuado do Site após quaisquer alterações constitui aceitação da política atualizada.",
+  "linksTitle": "Links para outros sites",
+  "linksP1": "O Site pode conter links para sites ou serviços de terceiros. Não somos responsáveis pelas práticas de privacidade ou conteúdo desses sites externos. Recomendamos que você revise as políticas de privacidade de qualquer site de terceiros que visite.",
+  "contactTitle": "Entre em contato",
+  "contactP1": "Se você tiver dúvidas ou preocupações sobre esta Política de Privacidade ou nossas práticas de dados, entre em contato conosco."
+}

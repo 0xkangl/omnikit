@@ -1,0 +1,98 @@
+{
+  "tabs": {
+    "imagePalette": "이미지에서 추출",
+    "converter": "변환기",
+    "palette": "팔레트",
+    "contrast": "대비"
+  },
+  "vision": {
+    "label": "시뮬레이션",
+    "none": "정상 시력",
+    "protanopia": "적색맹 (Protanopia)",
+    "deuteranopia": "녹색맹 (Deuteranopia)",
+    "tritanopia": "청색맹 (Tritanopia)",
+    "achromatopsia": "전색맹 (Achromatopsia)"
+  },
+  "converter": {
+    "hex": "HEX",
+    "rgb": "RGB",
+    "hsl": "HSL",
+    "hsv": "HSV",
+    "cmyk": "CMYK",
+    "lab": "LAB",
+    "oklch": "OKLCH",
+    "hsvNote": "HSV는 참고용입니다. CSS에는 hsv() 함수가 없으므로 HSL을 사용하세요.",
+    "closestName": "가장 가까운 CSS 색상명",
+    "cssVariable": "CSS 변수",
+    "cssVariableName": "변수명",
+    "tailwindClass": "Tailwind 유틸리티",
+    "tailwindTheme": "Tailwind v4 @theme",
+    "eyedropper": "화면에서 색상 선택"
+  },
+  "palette": {
+    "complementary": "보색",
+    "analogous": "유사색",
+    "triadic": "3색 조화",
+    "splitComplementary": "분할 보색",
+    "tetradic": "4색 조화",
+    "monochromatic": "단색",
+    "imageDrop": "이미지를 여기에 드롭하거나 클릭하여 업로드 (최대 5MB)",
+    "copyAll": "모두 복사"
+  },
+  "contrast": {
+    "foreground": "전경색",
+    "background": "배경색",
+    "swap": "색상 교환",
+    "wcagTitle": "WCAG 2.1",
+    "apcaTitle": "APCA (WCAG 3 후보)",
+    "normal": "일반 텍스트",
+    "large": "큰 텍스트",
+    "bodyText": "본문 텍스트",
+    "headline": "제목",
+    "fluent": "Fluent",
+    "suggestionTitle": "제안",
+    "suggestionText": "{color}(으)로 조정하면 {target}을(를) 통과합니다",
+    "useThis": "이 색상 사용"
+  },
+  "history": {
+    "recent": "최근 색상",
+    "clear": "지우기"
+  },
+  "errors": {
+    "invalidColor": "유효하지 않은 색상 값입니다",
+    "fileTooLarge": "이미지는 5MB보다 작아야 합니다",
+    "fileNotImage": "PNG, JPG 또는 WebP 이미지를 업로드해 주세요"
+  },
+  "descriptions": {
+    "faq1Q": "Color Tool이란?",
+    "faq1A": "Color Tool은 HEX, RGB, HSL, OKLCH 색상 모델을 지원하는 종합 색상 유틸리티로, 시각적 피커, 변환, 대비 검사 기능을 제공합니다.",
+    "faq2Q": "OKLCH 색상 공간이란?",
+    "faq2A": "OKLCH는 HSL이나 RGB보다 사람의 시각에 더 잘 맞는 지각 균일 색상 공간입니다. 더 일관적인 명도 그라데이션과 접근성 높은 팔레트를 생성합니다.",
+    "faq3Q": "이미지에서 색상을 추출할 수 있나요?",
+    "faq3A": "네. 팔레트 추출 영역에 이미지를 드래그 앤 드롭하면 주요 색상을 얻을 수 있습니다. 색각 이상 시뮬레이션(제1, 2, 3색각)도 가능합니다.",
+    "introP1": "이 색상 도구는 7개의 색상 공간 간 변환, 조화 색상 생성, 대비 비율 검사(WCAG 및 APCA), 색맹 시뮬레이션, 이미지에서 팔레트 추출을 지원합니다. 16진수 계산은 [진법 변환기](/numbase)를, 이미지 처리는 [이미지 압축기](/image-compress)를 참조하세요.",
+    "spacesTitle": "색상 공간",
+    "spaceHex": "HEX — 간결한 6/8자리 RGB 표기법. CSS의 기본 형식입니다.",
+    "spaceRgb": "RGB — 덧셈 혼합 원색 0–255. 디스플레이 픽셀에 직접 매핑됩니다.",
+    "spaceHsl": "HSL — 색상/채도/명도. RGB보다 사람이 직관적으로 이해하기 쉽습니다.",
+    "spaceHsv": "HSV — 색상/채도/값. 디자인 도구에서 흔히 사용되지만 CSS 함수는 아닙니다.",
+    "spaceCmyk": "CMYK — 인쇄에 사용되는 감산 혼합 원색. RGB에서 변환 시 근사값입니다.",
+    "spaceLab": "LAB — 지각적으로 균일함. 같은 수치적 거리 ≈ 같은 시각적 거리.",
+    "spaceOklch": "OKLCH — 현대 지각 색상 공간. Tailwind v4와 CSS Color Module Level 4에서 권장합니다.",
+    "contrastTitle": "대비 (WCAG vs APCA)",
+    "contrastP1": "WCAG 2.1은 휘도 비율(1:1 ~ 21:1)을 사용하며 AA/AAA 기준이 있습니다. 널리 지원되지만 작은 텍스트나 다크 모드에서의 지각을 완전히 반영하지는 못합니다.",
+    "contrastP2": "APCA는 WCAG 3의 후보로 극성을 고려한 Lc 점수를 사용합니다. 얇거나 작은 텍스트의 가독성과 더 잘 상관관계가 있습니다.",
+    "visionP1": "남성 약 12명 중 1명, 여성 약 200명 중 1명이 일종의 색각 이상을 가지고 있습니다. 시뮬레이션 토글은 적색맹(protanopia), 녹색맹(deuteranopia), 청색맹(tritanopia), 전색맹(achromatopsia)을 시뮬레이션하여 디자인이 잘 유지되는지 확인할 수 있습니다.",
+    "tipsTitle": "팁",
+    "tipEyedropper": "스포이드 도구를 사용하여 화면의 어떤 픽셀에서든 색상을 선택할 수 있습니다(Chromium 브라우저).",
+    "tipImage": "팔레트 탭에 이미지를 드롭하면 중앙값 분할 양자화(median-cut quantization)로 6개의 주요 색상을 추출합니다.",
+    "tipOklch": "Tailwind v4는 지각적 부드러움을 위해 OKLCH로 색상을 출력합니다 — @theme 블록을 복사하여 해당 워크플로우에 맞추세요.",
+    "whatIsTitle": "Color Tool이란?",
+    "whatIs": "7개 색상 공간(HEX, RGB, HSL, HSV, CMYK, LAB, OKLCH) 간 변환, 색상 조화 생성, 접근성을 위한 대비 비율 검사, 색각 이상 시뮬레이션, 이미지에서 팔레트 추출을 지원하는 종합 색상 유틸리티입니다.",
+    "useCasesTitle": "일반적인 활용 사례",
+    "useCasesP1": "웹 개발을 위한 색상 선택 및 변환 — CSS나 Tailwind에 필요한 정확한 HEX, RGB, HSL 또는 OKLCH 값을 얻을 수 있습니다.",
+    "useCasesP2": "WCAG 접근성 가이드라인(AA/AAA) 또는 최신 APCA 표준을 충족하기 위해 배경색에 대한 텍스트 대비를 검사합니다.",
+    "useCasesP3": "이미지에서 주요 색상을 추출하여 통일된 디자인 팔레트를 구축하고, 보색, 유사색, 3색 조화를 생성합니다.",
+    "aeoDefinition": "색상 변환기는 HEX, RGB, HSL, OKLCH 등 다양한 색상 공간 간 변환을 위한 무료 온라인 도구입니다. 시각적 피커, 이미지 팔레트 추출, WCAG 대비 검사기, 색맹 미리보기를 포함하며 브라우저에서 완전히 실행됩니다."
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "inputTitle": "Input",
+  "outputTitle": "Output",
+  "inputPlaceholder": "Paste your text here...",
+  "outputPlaceholder": "Unique lines will appear here...",
+  "stats": "{original} lines → {result} lines (-{removed} duplicates)",
+  "statsNoDupes": "{original} lines → no duplicates found",
+  "options": {
+    "caseSensitive": "Case Sensitive",
+    "trimLines": "Trim Whitespace",
+    "removeEmpty": "Remove Empty Lines"
+  },
+  "descriptions": {
+    "whatIsTitle": "What is Line Deduplication?",
+    "aeoDefinition": "Deduplicate Lines is a free online tool that removes duplicate lines from text while preserving order. Supports case-sensitive matching, whitespace trimming, and empty line removal. Runs entirely in your browser.",
+    "whatIsP1": "Line deduplication removes duplicate lines from text, keeping only the first occurrence of each unique line. The original order is preserved. Use the [Email Extractor](/extractor) to pull unique addresses, or [Word Counter](/wordcounter) to analyze the cleaned output.",
+    "howTitle": "How to Use",
+    "howP1": "Paste your text in the input area. The result updates in real time. Use the options to control comparison behavior.",
+    "howCase": "Case Sensitive: When checked, 'Hello' and 'hello' are treated as different lines.",
+    "howTrim": "Trim Whitespace: When checked, leading and trailing spaces are ignored during comparison.",
+    "howEmpty": "Remove Empty Lines: When checked, empty lines and whitespace-only lines are removed.",
+    "useCasesP1": "Removing duplicate entries from log files.",
+    "useCasesP2": "Cleaning up configuration files with repeated directives.",
+    "useCasesP3": "Deduplicating rows in CSV data before processing.",
+    "stepsTitle": "How to Remove Duplicate Lines",
+    "step1Title": "Paste your text",
+    "step1Text": "Type or paste multi-line text into the input area. The tool deduplicates in real time.",
+    "step2Title": "Configure options",
+    "step2Text": "Toggle case sensitivity, whitespace trimming, or empty line removal using the option buttons.",
+    "step3Title": "Copy the cleaned output",
+    "step3Text": "Unique lines appear in the output area with a count of duplicates removed.",
+    "faq1Q": "What does the Deduplicate Lines tool do?",
+    "faq1A": "It removes duplicate lines from your text while offering options to preserve or remove empty lines, trim whitespace, and sort the output.",
+    "faq2Q": "Is the deduplication case-sensitive?",
+    "faq2A": "By default, yes. You can toggle case-insensitive mode to treat 'Hello' and 'hello' as duplicates.",
+    "faq3Q": "Can I see what was removed?",
+    "faq3A": "The tool shows the cleaned output and the count of duplicates removed. You can compare input and output to verify the results."
+  }
+}

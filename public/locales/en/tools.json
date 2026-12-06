@@ -1,0 +1,277 @@
+{
+  "relatedTools": "Related Tools",
+  "password": {
+    "title": "Secure Password Generator & Strength Checker",
+    "shortTitle": "Password Generator",
+    "description": "Generate cryptographically secure passwords with customizable length and characters, and check strength instantly with real-time analysis. Free, 100% in-browser."
+  },
+  "ascii": {
+    "title": "ASCII Table - Complete Character Reference",
+    "shortTitle": "ASCII Table",
+    "description": "Complete ASCII character table with decimal, hex, octal, and HTML codes for all 128 characters. Interactive reference with instant search and filtering."
+  },
+  "htmlcode": {
+    "title": "HTML Entity Encoder & Decoder",
+    "shortTitle": "HTML Code",
+    "description": "Encode and decode HTML special characters and entities in your browser. Full reference table with named, decimal, and hex entity codes — searchable and free to use."
+  },
+  "httpstatus": {
+    "title": "HTTP Status Code Reference - Complete Guide",
+    "shortTitle": "HTTP Status",
+    "description": "Complete HTTP status code reference with descriptions, RFC references, and usage guides. Covers all IANA-registered codes plus common unofficial codes."
+  },
+  "base64": {
+    "title": "Base64 Encoder & Decoder",
+    "shortTitle": "Base64 Encode/Decode",
+    "description": "Encode and decode Base64 strings with real-time bidirectional conversion, configurable charset, and Basic Authentication header support. No data leaves your browser."
+  },
+  "hashing": {
+    "title": "Hash Generator - MD5, SHA-256, SHA-512",
+    "shortTitle": "Text Hashing",
+    "description": "Generate MD5, SHA-1, SHA-224, SHA-256, SHA-384, SHA-512, SHA3, Keccak, and RIPEMD-160 hashes with HMAC support. Free online hash calculator, 100% in your browser."
+  },
+  "checksum": {
+    "title": "File Checksum Calculator - MD5, SHA-256",
+    "shortTitle": "File Checksum",
+    "description": "Calculate MD5, SHA-1, SHA-224, SHA-256, SHA-384, SHA-512, SHA3, and RIPEMD-160 checksums for any file with no size limit — fast, free, and 100% in your browser."
+  },
+  "cipher": {
+    "title": "Text Encrypt & Decrypt - AES, DES, RC4",
+    "shortTitle": "Text Encrypt/Decrypt",
+    "description": "Encrypt and decrypt text using AES, DES, Triple DES, Rabbit, RC4, and RC4Drop with configurable block modes. Free online tool — text never leaves your browser."
+  },
+  "storageunit": {
+    "title": "Storage Unit Converter - Bytes to TB",
+    "shortTitle": "Storage Unit Conversion",
+    "description": "Convert between bytes, KB, MB, GB, TB, PB and more with instant results. Supports both SI (decimal) and IEC (binary) standards — ideal for capacity planning."
+  },
+  "cssunit": {
+    "title": "CSS Unit Converter - px to rem, em, vw, vh",
+    "shortTitle": "CSS Unit Converter",
+    "description": "Convert between CSS units (px, rem, em, vw, vh) with customizable base values. Batch convert CSS code blocks or check the reference table — free and in-browser."
+  },
+  "uuid": {
+    "title": "UUID Generator - v4, v7 Random UUID",
+    "shortTitle": "UUID Generator",
+    "description": "Generate v1/v3/v4/v5/v7 UUIDs conforming to RFC 4122/9562. Supports bulk generation and multiple output formats. Free, 100% local — no tracking, no data sent."
+  },
+  "urlencoder": {
+    "title": "URL Encoder & Decoder",
+    "shortTitle": "URL Encoder/Decoder",
+    "description": "Encode and decode URLs with Component, Whole URL, and Form modes, plus a reserved-character reference table. Free URL encoder/decoder, 100% in your browser."
+  },
+  "yaml": {
+    "title": "YAML Converter - JSON to YAML & YAML to JSON",
+    "shortTitle": "JSON / YAML Converter",
+    "description": "Convert between JSON and YAML formats with full YAML 1.2 support: multi-document YAML, anchors, and aliases. Ideal for Kubernetes and CI/CD configs — free."
+  },
+  "diff": {
+    "title": "Diff Checker - Compare Text Online",
+    "shortTitle": "Text Diff",
+    "description": "Compare two texts with line and word-level precision. Side-by-side or inline view with collapsible unchanged regions. Free diff checker, 100% in your browser."
+  },
+  "folder-diff": {
+    "title": "Folder Diff - Compare Two Folders Online",
+    "shortTitle": "Folder Diff",
+    "description": "Compare two local folders and see which files were added, removed, or modified — with line-level diffs for changed text files. 100% in your browser, no upload."
+  },
+  "markdown": {
+    "title": "Markdown Editor with Live Preview",
+    "shortTitle": "Markdown Editor",
+    "description": "Write and preview Markdown with GitHub Flavored Markdown support, syntax highlighting, Mermaid diagrams, and PDF/PNG export. Free editor, 100% in your browser."
+  },
+  "json": {
+    "title": "JSON Formatter & Validator",
+    "shortTitle": "JSON Format / Compress",
+    "description": "Format, compress, and validate JSON online. Pretty-print with configurable indentation, minify to a single line, or parse JSON5. Your data never leaves the browser."
+  },
+  "sqlformat": {
+    "title": "SQL Formatter - Format & Minify SQL Online",
+    "shortTitle": "SQL Formatter",
+    "description": "Format and minify SQL queries with syntax highlighting. Supports MySQL, PostgreSQL, Oracle, SQL Server and more. Free SQL beautifier, 100% in your browser."
+  },
+  "jsonts": {
+    "title": "JSON to TypeScript - Generate Interfaces & Types from JSON",
+    "shortTitle": "JSON / TypeScript",
+    "description": "Convert JSON or JSON5 to TypeScript interfaces and types. Supports nested objects, union types, and array merging. Free generator, 100% in your browser."
+  },
+  "dbviewer": {
+    "title": "SQLite Viewer - Browse & Query .db Files",
+    "shortTitle": "DB Viewer",
+    "description": "Open SQLite databases: browse schema, run read-only SQL with autocomplete, paginate large result sets, and export to CSV or JSON. Files never leave your device."
+  },
+  "jwt": {
+    "title": "JWT Debugger - Encode, Decode & Verify",
+    "shortTitle": "JWT",
+    "description": "Encode, decode, and verify JSON Web Tokens (JWT) with HS256, RS256, ES256, PS256 and more algorithms. Free online JWT debugger — tokens never leave your browser."
+  },
+  "unixtime": {
+    "title": "Unix Timestamp Converter - Seconds & Milliseconds",
+    "shortTitle": "Unix Timestamp",
+    "description": "Convert between Unix timestamps and readable dates with a live clock. Supports seconds and milliseconds, showing Local and UTC side-by-side. 100% in your browser."
+  },
+  "cron": {
+    "shortTitle": "Cron",
+    "title": "Cron Expression Generator & Explainer",
+    "description": "Build and decode Cron expressions for Standard, Spring, and Quartz schedulers. See human-readable explanations and preview the next 5 execution times."
+  },
+  "qrcode": {
+    "title": "QR Code Generator - Text, URL, WiFi",
+    "shortTitle": "QR Code Generator",
+    "description": "Generate styled QR codes for text, URLs, WiFi, vCard, email, and SMS with custom colors, logos, and dot styles. Export as SVG or PNG — free, 100% in your browser."
+  },
+  "textcase": {
+    "title": "Text Case Converter - camelCase, snake_case, kebab-case",
+    "shortTitle": "Text Case Converter",
+    "description": "Convert text between camelCase, PascalCase, snake_case, kebab-case, dot.case, Title Case and more — instantly and in bulk. Free tool, 100% in your browser."
+  },
+  "deduplines": {
+    "title": "Remove Duplicate Lines - Deduplicate Text Online",
+    "shortTitle": "Deduplicate Lines",
+    "description": "Remove duplicate lines from text with options for case sensitivity, whitespace trimming, and empty line removal. Free deduplication tool, 100% in your browser."
+  },
+  "color": {
+    "title": "Color Converter & Picker - HEX, RGB, HSL, OKLCH",
+    "shortTitle": "Color Converter",
+    "description": "Convert HEX, RGB, HSL, HSV, CMYK, LAB, OKLCH. Visual picker with eyedropper, palette generator, image color extraction, WCAG + APCA contrast, and color-blindness preview."
+  },
+  "regex": {
+    "title": "Regex Tester & Live Regex Editor",
+    "shortTitle": "Regex Tester",
+    "description": "Test regular expressions in real-time with match highlighting, capture group inspection, and replacement preview. Built-in preset library and token-level explanation."
+  },
+  "csv-md": {
+    "title": "CSV ↔ Markdown Table Converter",
+    "shortTitle": "CSV / Markdown Table",
+    "description": "Convert between CSV and Markdown Table formats with real-time bidirectional conversion. Adjust column alignment, delimiters, and layout — free, 100% in your browser."
+  },
+  "csv": {
+    "title": "CSV Converter - JSON to CSV Online",
+    "shortTitle": "JSON / CSV Converter",
+    "description": "Convert between JSON and CSV formats with support for nested objects and custom delimiters, plus a tabular data preview. Free online converter, 100% in your browser."
+  },
+  "numbase": {
+    "title": "Number Base Converter - Binary, Octal, Hex, Decimal",
+    "shortTitle": "Number Base Converter",
+    "description": "Convert numbers between binary, octal, decimal, and hexadecimal with real-time sync. Supports 8/16/32/64-bit two's complement and a visual bit editor."
+  },
+  "image-resize": {
+    "title": "Image Resizer - Resize Images Online",
+    "shortTitle": "Image Resizer",
+    "description": "Resize images by percentage or custom dimensions for social posts, web assets, and email. Supports PNG, JPG, WebP input. All processing runs in your browser."
+  },
+  "image-compress": {
+    "title": "Image Compressor - Compress PNG, JPG, WebP",
+    "shortTitle": "Image Compressor",
+    "description": "Compress images with adjustable quality and a drag-to-compare preview. Supports PNG, JPG, and WebP. Free online compressor — images never leave your browser."
+  },
+  "image-convert": {
+    "title": "Image Format Converter - PNG, JPG, WebP",
+    "shortTitle": "Image Converter",
+    "description": "Convert images between PNG, JPG, and WebP formats in seconds. Free online image converter — all processing runs locally in your browser, no upload required."
+  },
+  "image-crop": {
+    "title": "Image Cropper - Crop Images Online",
+    "shortTitle": "Image Cropper",
+    "description": "Crop images with free selection, preset aspect ratios, or exact pixel dimensions. Supports PNG, JPG, and WebP. Free online cropper — images never leave your browser."
+  },
+  "image-rotate": {
+    "title": "Image Rotator - Rotate & Flip Images Online",
+    "shortTitle": "Image Rotate",
+    "description": "Rotate images by 90°, 180°, or 270° and flip them horizontally or vertically. Supports PNG, JPG, and WebP. Free online rotate tool — images never leave your browser."
+  },
+  "extractor": {
+    "title": "Email & URL Extractor - Extract Emails, URLs, Phone Numbers Online",
+    "shortTitle": "Email / URL / Phone Extractor",
+    "description": "Extract emails, URLs, and phone numbers from any text instantly, with deduplicated results and CSV, JSON, or TXT export. Free online extractor, 100% in your browser."
+  },
+  "wordcounter": {
+    "title": "Word Counter - Character Count, Reading Time, Keyword Density",
+    "shortTitle": "Word Counter",
+    "description": "Count words, characters, sentences, and paragraphs, estimate reading and speaking time, and analyze keyword frequency and density for SEO. 100% in your browser."
+  },
+  "tokencounter": {
+    "title": "Token Counter - OpenAI GPT Token Count & BPE Visualization",
+    "shortTitle": "Token Counter",
+    "description": "Count OpenAI GPT tokens (o200k_base) with real-time BPE tokenization visualization. Supports GPT-4o, GPT-4.1, o1, o3, o4-mini, and GPT-5. Free, 100% in your browser."
+  },
+  "sshkey": {
+    "title": "SSH Key Generator - Generate RSA & Ed25519 Key Pairs Online",
+    "shortTitle": "SSH Key Generator",
+    "description": "Generate SSH key pairs (RSA, Ed25519) in your browser with passphrase encryption, fingerprint display, and public key inspection. Keys never leave your device."
+  },
+  "httpclient": {
+    "title": "HTTP Client - Online REST API Tester",
+    "shortTitle": "HTTP Client",
+    "description": "Send HTTP requests and test REST APIs directly in your browser. Supports GET, POST, PUT, DELETE with custom headers, request body, and authentication."
+  },
+  "wallet": {
+    "title": "HD Wallet Generator - BIP39 Mnemonic & Multi-Chain Address Derivation",
+    "shortTitle": "HD Wallet",
+    "description": "Generate BIP39 mnemonic phrases and derive cryptocurrency addresses for EVM, Bitcoin, Solana, Tron, and Cosmos chains. Free online HD wallet tool — 100% client-side."
+  },
+  "bip39": {
+    "title": "BIP39 Word List - Complete Mnemonic Word Reference",
+    "shortTitle": "BIP39 Word List",
+    "description": "BIP39 mnemonic word list reference with all 2048 words in the standard English list, searchable by index or substring. Free lookup tool, 100% in your browser."
+  },
+  "subnet": {
+    "title": "IP Subnet Calculator - IPv4/IPv6 CIDR & VLSM",
+    "shortTitle": "Subnet Calculator",
+    "description": "IPv4/IPv6 CIDR calculator with subnet splitter and VLSM allocator. Compute network address, broadcast, host range, and subnet mask — 100% client-side."
+  },
+  "recipe": {
+    "title": "Recipe - Data Recipe Builder",
+    "shortTitle": "Recipe",
+    "description": "Chain multiple operations into a reusable recipe, composing text and image processing steps CyberChef-style. Free workflow tool — all data stays in your browser."
+  },
+  "batch": {
+    "shortTitle": "Batch Processor",
+    "title": "Batch Processor - Bulk Operation Tool | OmniKit",
+    "description": "Apply a single operation to multiple inputs at once: batch encode, hash, compress, and convert files and text. Free batch processor, 100% in your browser."
+  },
+  "pdf-merge": {
+    "title": "PDF Merger - Combine Multiple PDFs into One",
+    "shortTitle": "PDF Merger",
+    "description": "Merge multiple PDF files into a single document with drag-and-drop reordering, thumbnail preview, and instant download. Free — PDFs never leave your browser."
+  },
+  "pdf-split": {
+    "title": "PDF Split - Split PDF into Pages or Ranges",
+    "shortTitle": "PDF Split",
+    "description": "Split a PDF into separate pages, custom ranges, or hand-picked selections with thumbnail preview and ZIP download. Free tool — PDFs never leave your browser."
+  },
+  "pdf-compress": {
+    "title": "PDF Compressor - Reduce PDF File Size Online",
+    "shortTitle": "PDF Compressor",
+    "description": "Compress PDF files with adjustable quality to reduce file size while maintaining readability. Free online PDF compressor — files never leave your browser, no signup."
+  },
+  "image-watermark": {
+    "title": "Image Watermark - Add Text or Logo Watermark",
+    "shortTitle": "Image Watermark",
+    "description": "Add text or logo watermarks to images. Customize position, opacity, rotation, and tiling. Supports PNG, JPG, WebP. All processing runs in your browser."
+  },
+  "pdf-watermark": {
+    "title": "PDF Watermark - Add Text & Image Watermarks to PDF",
+    "shortTitle": "PDF Watermark",
+    "description": "Add text or image watermarks to PDF files, customizing font, color, opacity, rotation, and tiling. Free online tool — PDFs never leave your browser, no signup."
+  },
+  "image-to-pdf": {
+    "title": "Images to PDF - Convert Images to PDF Online",
+    "shortTitle": "Images to PDF",
+    "description": "Convert JPG, PNG, WebP, and GIF images into a single PDF with multiple layout modes, page sizes, and margins. Free converter — images never leave your browser."
+  },
+  "pdf-to-image": {
+    "title": "PDF to Image - Convert PDF Pages to PNG, JPG, WebP",
+    "shortTitle": "PDF to Image",
+    "description": "Convert PDF pages to PNG, JPG, or WebP images with DPI control. Select pages, adjust quality, download individually or as ZIP. All processing runs in your browser."
+  },
+  "categories": {
+    "text": "Text Processing",
+    "encoding": "Encoding & Conversion",
+    "security": "Security & Crypto",
+    "generators": "Generators",
+    "visual": "Visual & Media",
+    "reference": "Reference & Lookup",
+    "workflows": "Workflows"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "conversion": "Conversión de {unit}",
+  "decimal": "Decimal",
+  "binary": "Binario",
+  "bit": "Bit",
+  "measurement": "Medida",
+  "conversionCol": "Conversión",
+  "commonConversionTable": "Tabla de conversiones comunes",
+  "descriptions": {
+    "whatIsTitle": "¿Qué es el Conversor de Unidades de Almacenamiento?",
+    "whatIsP1": "El Conversor de Unidades de Almacenamiento permite convertir instantáneamente entre unidades de almacenamiento digital — bytes, KB, MB, GB, TB, PB — soportando los estándares decimal (SI) y binario (IEC). Consulta también el [conversor de base numérica](/numbase) para conversiones binario/hex, o el [Checksum de archivos](/checksum) para verificar tamaños de archivo.",
+    "whatIsP2": "Ya sea que compares tamaños de archivo, provisiones espacio en disco o comprendas límites de transferencia de datos, esta herramienta te ofrece conversiones precisas de un vistazo.",
+    "faq1Q": "¿Por qué hay dos estándares de conversión?",
+    "faq1A": "El decimal (SI) usa potencias de 1000 y es usado por los fabricantes de almacenamiento. El binario (IEC) usa potencias de 1024 y es lo que los sistemas operativos típicamente reportan.",
+    "faq2Q": "¿Cuál es la diferencia entre KB y KiB?",
+    "faq2A": "KB (kilobyte) = 1000 bytes. KiB (kibibyte) = 1024 bytes. El IEC introdujo KiB/MiB/GiB para desambiguar, pero KB/MB/GB todavía se usan comúnmente para ambos.",
+    "aeoDefinition": "El Conversor de unidades de almacenamiento es una herramienta gratuita online para convertir entre bytes, KB, MB, GB, TB y PB. Soporta los estándares SI (decimal) e IEC (binario). Se ejecuta completamente en tu navegador.",
+    "stepsTitle": "Cómo convertir unidades de almacenamiento",
+    "step1Title": "Introduce un valor",
+    "step1Text": "Escribe un número en cualquier campo de unidad de almacenamiento. La herramienta convierte a todas las demás unidades en tiempo real.",
+    "step2Title": "Elige decimal o binario",
+    "step2Text": "Alterna entre los estándares SI (1K = 1000 bytes) e IEC (1K = 1024 bytes) usando el interruptor de medida.",
+    "step3Title": "Lee la tabla de conversión",
+    "step3Text": "Todos los valores equivalentes se muestran a la vez. La tabla de conversiones comunes debajo muestra valores de referencia.",
+    "faq3Q": "¿Por qué mi disco duro muestra menos espacio del anunciado?",
+    "faq3A": "Los fabricantes usan unidades decimales (SI) — 1 TB = 1.000.000.000.000 bytes. Tu sistema operativo usa binario — 1 TiB = 1.099.511.627.776 bytes. Un disco de \"1 TB\" se muestra como aproximadamente 931 GiB en tu SO."
+  }
+}

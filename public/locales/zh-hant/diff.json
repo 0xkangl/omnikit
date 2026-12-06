@@ -1,0 +1,66 @@
+{
+  "textA": "文字 A",
+  "textB": "文字 B",
+  "textAPlaceholder": "在此輸入文字 A，或拖入檔案",
+  "textBPlaceholder": "在此輸入文字 B，或拖入檔案",
+  "uploadFile": "上傳檔案",
+  "formatJson": "格式化 JSON",
+  "formatJsonInvalid": "不是有效的 JSON：{message}",
+  "tooLarge": "檔案過大，無法比較",
+  "binaryRejected": "不支援二進位檔案",
+  "swap": "文本交換",
+  "copyDiff": "複製差異",
+  "compare": "比較",
+  "view": {
+    "label": "檢視",
+    "sideBySide": "並排檢視",
+    "inline": "行內檢視"
+  },
+  "layout": {
+    "label": "佈局",
+    "horizontal": "水平",
+    "vertical": "垂直"
+  },
+  "options": {
+    "label": "選項",
+    "ignoreWhitespace": "忽略空白字元",
+    "ignoreCase": "忽略大小寫"
+  },
+  "fold": {
+    "hiddenLines": "{count} 行未變動",
+    "expand": "展開",
+    "collapse": "收合",
+    "ariaExpand": "展開 {count} 行未顯示內容",
+    "ariaCollapse": "收合 {count} 行"
+  },
+  "noChanges": "未發現差異",
+  "computing": "正在計算差異...",
+  "manualHint": "輸入較大 —— 已停用自動比較。就緒後點擊「比較」。",
+  "workerFailed": "差異計算失敗，請重試",
+  "descriptions": {
+    "whatIsTitle": "什麼是 diff？",
+    "aeoDefinition": "文字差異比對是一款免費的線上工具，用於比較兩段文字的行級和詞級差異。支援並排或行內檢視，高亮顯示變更內容。所有處理完全在瀏覽器中執行——不會將任何資料傳送到伺服器。",
+    "whatIsP1": "diff 是兩段文字之間的結構化比對，會標示出哪些內容被新增、哪些被刪除、哪些保持不變。開發者每天都用它來審查程式碼變更、排查環境設定漂移、比對兩個版本的 [JSON](/json) 或 [CSV](/csv) 文件。",
+    "whatIsP2": "本工具完全在瀏覽器中使用 jsdiff 函式庫進行比較。你貼上或上傳的內容不會送到任何伺服器。",
+    "useCasesP1": "比較兩份設定檔（[JSON](/json)、[YAML](/yaml)、.env），快速找出環境之間的漂移。",
+    "useCasesP2": "在提交前回顧一次程式碼變更，特別是在編輯器之外貼上程式碼時。",
+    "useCasesP3": "並排比對文件、日誌或查詢結果的兩個版本。",
+    "stepsTitle": "如何比較兩段文字",
+    "step1Title": "貼上或上傳文字",
+    "step1Desc": "在「文字 A」中輸入原始文字，在「文字 B」中輸入修改後的版本。也可以直接拖放檔案到任一輸入區。",
+    "step2Title": "選擇檢視方式",
+    "step2Desc": "在並排檢視（顯示兩段文字並對齊變更）和行內檢視（在單一流中顯示新增和刪除）之間切換。",
+    "step3Title": "檢視高亮的變更",
+    "step3Desc": "新增的行以綠色顯示，刪除的行以紅色顯示。變更行中的詞級高亮精確標示哪些詞語不同——這與 GitHub Pull Request 使用的一致。",
+    "faq1Q": "有檔案大小限制嗎？",
+    "faq1A": "差異計算完全在瀏覽器中透過 Web Worker 執行。沒有硬性大小限制；數 MB 以內的文字都能流暢比對，效能取決於你的裝置。",
+    "faq2Q": "可以忽略空白或大小寫差異嗎？",
+    "faq2A": "可以。使用「選項」選單切換「忽略空白」和「忽略大小寫」。這些設定過濾掉表面差異，讓你專注於有意義的變更。",
+    "faq3Q": "diff 使用什麼演算法？",
+    "faq3A": "工具透過 jsdiff 函式庫使用 Myers diff 演算法。先計算行級差異，再對相鄰的變更行執行詞級二次比對，精確標示哪些詞語被新增或刪除。",
+    "useCasesTitle": "常見使用場景",
+    "limitationsP1": "此工具僅比較純文字。二進位檔案會被偵測並拒絕，以確保結果有意義。",
+    "limitationsP2": "較大的輸入（兩側合計約 50KB 以上）會在背景 Web Worker 中執行；頁面保持回應，但對於非常大的輸入，比對本身會花費更長時間。每側超過 512KB 後不再自動計算，需手動觸發。",
+    "limitationsP3": "行尾符號（CRLF 與 LF）和行末空白的差異會被標準化 — 它們永遠不會顯示為變更。"
+  }
+}

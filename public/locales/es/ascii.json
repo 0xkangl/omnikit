@@ -1,0 +1,36 @@
+{
+  "printableCharacters": "Caracteres imprimibles",
+  "controlCodeCharts": "Tabla de códigos de control",
+  "tableHeaders": {
+    "decimal": "Decimal",
+    "binary": "Binario",
+    "oct": "Oct",
+    "hex": "Hex",
+    "abbr": "Abrev",
+    "desc": "Desc",
+    "html": "HTML",
+    "glyph": "Glifo"
+  },
+  "tip": "💡 Pasa el cursor sobre cualquier fila para ver los detalles. Usa la barra de búsqueda para encontrar caracteres rápidamente por decimal, hex o glifo.",
+  "searchPlaceholder": "Buscar por decimal, hex o carácter...",
+  "descriptions": {
+    "text": "ASCII significa American Standard Code for Information Interchange. Las computadoras solo pueden entender números, por lo que un código ASCII es la representación numérica de un carácter como 'a' o '@' o una acción de algún tipo. ASCII se desarrolló hace mucho tiempo y ahora los caracteres no imprimibles rara vez se usan para su propósito original. A continuación se muestra la tabla de caracteres ASCII, que incluye descripciones de los primeros 32 caracteres no imprimibles. ASCII fue diseñado originalmente para su uso con teletipos, por lo que las descripciones son algo oscuras. Si alguien dice que quiere tu CV en formato ASCII, significa que quieren texto sin formato, sin negritas ni subrayados, el formato original que cualquier computadora puede entender. Esto suele ser para importar el archivo fácilmente a sus propias aplicaciones. El Bloc de notas crea texto ASCII, o en MS Word puedes guardar un archivo como 'solo texto'.",
+    "whatIsTitle": "¿Qué es la Tabla ASCII?",
+    "aeoDefinition": "La Tabla ASCII es una referencia gratuita online de caracteres ASCII con códigos hexadecimales, octales, decimales y HTML. Incluye búsqueda, filtrado y herramientas de conversión. Se ejecuta completamente en tu navegador.",
+    "whatIsP1": "ASCII (American Standard Code for Information Interchange) es un estándar de codificación de caracteres que asigna valores numéricos a letras, dígitos, signos de puntuación y códigos de control. Abarca 128 caracteres, del 0 al 127. Consulta las [Entidades HTML](/htmlcode) para caracteres web-safe, o el [Conversor de base numérica](/numbase) para conversiones hex/binarias.",
+    "whatIsP2": "Esta herramienta ofrece una tabla de referencia ASCII interactiva y completa, con búsqueda, conversión entre caracteres y códigos, y secciones organizadas para caracteres imprimibles y códigos de control.",
+    "faq1Q": "¿Qué caracteres de control están incluidos?",
+    "faq1A": "Los 33 códigos de control (0-31 y 127) incluyendo NUL, TAB, LF, CR, ESC y DEL, con descripciones de sus funciones originales de teletipo.",
+    "faq2Q": "¿En qué se diferencia ASCII de Unicode?",
+    "faq2A": "ASCII cubre 128 caracteres para el inglés. Unicode lo amplía a más de 140.000 caracteres que cubren prácticamente todos los sistemas de escritura. ASCII es un subconjunto de Unicode (los primeros 128 puntos de código coinciden).",
+    "stepsTitle": "Cómo usar la tabla ASCII",
+    "step1Title": "Busca un carácter",
+    "step1Text": "Escribe un carácter, número decimal o valor hexadecimal en la barra de búsqueda. La tabla se filtra en tiempo real.",
+    "step2Title": "Navega por categoría",
+    "step2Text": "Cambia entre las pestañas de Caracteres imprimibles y Tabla de códigos de control para explorar diferentes rangos ASCII.",
+    "step3Title": "Consulta conversiones",
+    "step3Text": "Cada fila muestra decimal, binario, octal, hexadecimal, código HTML y glifo. Pasa el cursor para ver los detalles.",
+    "faq3Q": "¿Cuál es la diferencia entre ASCII y UTF-8?",
+    "faq3A": "ASCII es una codificación de 7 bits (0-127). UTF-8 es una codificación de longitud variable compatible con ASCII: los primeros 128 puntos de código son idénticos. UTF-8 se extiende para cubrir todos los caracteres Unicode."
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "url": {
+    "placeholder": "https://api.example.com/users"
+  },
+  "send": "Envoyer",
+  "sending": "Envoi en cours...",
+  "tabs": {
+    "params": "Paramètres",
+    "headers": "En-têtes",
+    "body": "Corps",
+    "auth": "Authentification"
+  },
+  "bodyType": {
+    "none": "aucun",
+    "json": "JSON",
+    "form-data": "Form-Data",
+    "urlencoded": "x-www-form-urlencoded",
+    "raw": "Brut"
+  },
+  "authType": {
+    "none": "aucune",
+    "bearer": "Bearer Token",
+    "basic": "Authentification Basic"
+  },
+  "bearerToken": {
+    "placeholder": "Entrez le token Bearer"
+  },
+  "basicAuth": {
+    "usernamePlaceholder": "Nom d'utilisateur",
+    "passwordPlaceholder": "Mot de passe"
+  },
+  "kv": {
+    "keyPlaceholder": "Clé",
+    "valuePlaceholder": "Valeur"
+  },
+  "bodyPlaceholder": "Entrez le corps de la requête...",
+  "response": {
+    "downloadOriginal": "Télécharger l’original",
+    "saveText": "Enregistrer en texte",
+    "emptyState": "Entrez une URL et cliquez sur Envoyer pour commencer",
+    "tabs": {
+      "body": "Corps",
+      "headers": "En-têtes",
+      "cookies": "Cookies",
+      "timing": "Chronométrage",
+      "redirects": "Redirections"
+    },
+    "download": "Téléchargement",
+    "copyBody": "Copier le corps",
+    "pretty": "Formaté",
+    "raw": "Brut",
+    "largeResponseWarning": "La réponse dépasse 1 Mo. Seuls les premiers 100 Ko sont affichés.",
+    "noHeaders": "Aucun en-tête de réponse",
+    "noCookies": "Aucun cookie accessible",
+    "cookieNote": "Pour les requêtes directes, les scripts du navigateur ne peuvent pas lire l’en-tête Set-Cookie.",
+    "timingNote": "Le chronométrage détaillé (TTFB, téléchargement) n'est disponible que lorsque le serveur renvoie l'en-tête Timing-Allow-Origin.",
+    "ttfb": "TTFB",
+    "total": "Total",
+    "redirectOccurred": "Une redirection a eu lieu",
+    "noRedirect": "Aucune redirection",
+    "finalUrl": "URL finale",
+    "redirectNote": "Le fetch du navigateur n'expose pas les URLs de redirection intermédiaires. Seule la destination finale est affichée.",
+    "binaryPreview": "Réponse binaire — aperçu hex (4 premiers Ko)"
+  },
+  "error": {
+    "cors": "La politique CORS a bloqué cette requête. L'API cible n'autorise pas les requêtes cross-origin depuis les navigateurs.",
+    "timeout": "La requête a expiré après {timeout}s.",
+    "generic": "Échec de la requête"
+  },
+  "history": {
+    "title": "Historique",
+    "clear": "Effacer l'historique",
+    "empty": "Aucun historique",
+    "saveEntry": "Conserver {method} {url} dans ce navigateur",
+    "save": "Conserver dans ce navigateur",
+    "removeSaved": "Supprimer la copie enregistrée",
+    "storageNote": "Par défaut, les requêtes restent dans la session de cet onglet. Enregistrer une entrée conserve tous ses paramètres dans ce navigateur, y compris les éventuels identifiants.",
+    "legacyNote": "Une version précédente enregistrait automatiquement les requêtes. Ces anciennes entrées peuvent contenir des identifiants.",
+    "clearLegacy": "Supprimer l’ancien historique",
+    "storageError": "Impossible de mettre à jour l’historique dans le stockage du navigateur.",
+    "ago": {
+      "seconds": "il y a {count}s",
+      "minutes": "il y a {count}min",
+      "hours": "il y a {count}h",
+      "days": "il y a {count}j"
+    }
+  },
+  "descriptions": {
+    "faq1Q": "Qu'est-ce que l'outil HTTP Client ?",
+    "faq1A": "Un client HTTP basé sur le navigateur pour tester des APIs. Envoyez des requêtes GET, POST, PUT, PATCH, DELETE, HEAD et OPTIONS avec des en-têtes personnalisés, paramètres de requête et corps de requête.",
+    "faq2Q": "Puis-je utiliser l'authentification ?",
+    "faq2A": "Oui. Prend en charge Basic Auth, les tokens Bearer, les clés API (en-tête et requête) et les en-têtes d'authentification personnalisés. Le client HTTP envoie les requêtes à l’adresse que vous indiquez.",
+    "faq3Q": "Prend-il en charge l'historique des requêtes ?",
+    "faq3A": "À réception d’une réponse, la configuration de la requête et le statut de la réponse restent dans la session de l’onglet. Dans l’historique, vous pouvez enregistrer certaines entrées dans le navigateur, y compris leurs éventuels identifiants, ou effacer l’historique.",
+    "text": "Envoyez des requêtes HTTP et testez des APIs REST directement dans votre navigateur. Prend en charge toutes les méthodes courantes avec en-têtes, corps et authentification. Consultez les codes de statut dans la référence [Codes de statut HTTP](/httpstatus) ou encodez les paramètres de requête avec l'[Encodeur d'URL](/urlencoder).",
+    "features": {
+      "title": "Fonctionnalités",
+      "methods": "Toutes les méthodes HTTP standards : GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS",
+      "auth": "Authentification : Bearer Token, Authentification Basic",
+      "body": "Formats de corps de requête : JSON, Form-Data, x-www-form-urlencoded, Texte brut",
+      "response": "Inspection de la réponse : corps formaté, en-têtes, cookies, chronométrage, infos de redirection",
+      "history": "Historique de session avec restauration en un clic et enregistrement par requête"
+    },
+    "cors": {
+      "title": "CORS",
+      "text": "Les requêtes directes sont soumises à la politique de sécurité du contenu (CSP) du site et aux règles CORS du serveur cible."
+    },
+    "aeoDefinition": "Le Client HTTP est un outil gratuit en ligne pour envoyer des requêtes HTTP et tester des APIs REST dans votre navigateur. Le client HTTP envoie les requêtes à l’adresse que vous indiquez.",
+    "stepsTitle": "Comment envoyer une requête HTTP",
+    "step1Title": "Entrez une URL",
+    "step1Text": "Saisissez ou collez l'URL du point d'accès API. Sélectionnez une méthode HTTP (GET, POST, PUT, etc.).",
+    "step2Title": "Configurer la requête",
+    "step2Text": "Ajoutez des paramètres de requête, des en-têtes, un corps de requête (JSON, form-data ou brut) et une authentification si nécessaire.",
+    "step3Title": "Envoyer et inspecter",
+    "step3Text": "Cliquez sur Envoyer. Consultez le corps de la réponse, les en-têtes, les cookies, le chronométrage et les infos de redirection dans le panneau de réponse.",
+    "useCasesDesc1": "Développement d'API",
+    "useCasesP1": "Testez les points d'accès d'API REST pendant le développement sans installer d'outils bureautiques comme Postman ou curl.",
+    "useCasesDesc2": "Débogage",
+    "useCasesP2": "Inspectez les en-têtes de réponse, les codes de statut et le chronométrage pour diagnostiquer les problèmes d'API.",
+    "useCasesTitle": "Cas d'utilisation courants",
+    "whatIs": "Un client HTTP basé sur le navigateur pour tester des APIs REST. Envoyez des requêtes GET, POST, PUT, PATCH, DELETE, HEAD et OPTIONS avec des en-têtes personnalisés, un corps et une authentification — tout depuis votre navigateur.",
+    "whatIsTitle": "Qu'est-ce que le Client HTTP ?"
+  }
+}

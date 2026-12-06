@@ -1,0 +1,73 @@
+{
+  "viewWordList": "전체 BIP39 단어 목록 보기 →",
+  "mnemonicLabel": "니모닉 구문",
+  "mnemonicPlaceholder": "BIP39 니모닉 구문을 입력하세요 (12/15/18/21/24 단어)",
+  "generate": "생성",
+  "wordCount12": "12 단어",
+  "wordCount24": "24 단어",
+  "passphraseToggle": "암호 구문 (BIP39)",
+  "passphrasePlaceholder": "선택적 암호 구문 (25번째 단어)",
+  "validation": {
+    "invalidLength": "니모닉 길이가 유효하지 않습니다 (12, 15, 18, 21 또는 24 단어여야 함)",
+    "invalidWords": "다음 위치에 유효하지 않은 단어가 있습니다: {positions}",
+    "invalidChecksum": "체크섬이 유효하지 않습니다"
+  },
+  "pathEditor": {
+    "label": "파생 경로",
+    "purpose": "용도",
+    "coinType": "코인 유형",
+    "account": "계정",
+    "change": "체인지",
+    "addressCount": "주소 수",
+    "allHardenedWarning": "ed25519 체인은 모든 경로 세그먼트가 강화 파생이어야 합니다"
+  },
+  "chainSelection": {
+    "label": "체인 선택",
+    "groupSecp256k1": "secp256k1",
+    "groupEd25519": "ed25519"
+  },
+  "results": {
+    "index": "#",
+    "address": "주소",
+    "publicKey": "공개키",
+    "privateKey": "개인키",
+    "show": "표시",
+    "hide": "숨기기",
+    "copy": "복사",
+    "pathUsed": "사용 경로",
+    "expand": "펼치기",
+    "collapse": "접기",
+    "noMnemonic": "니모닉을 입력하거나 생성하여 주소를 파생하세요"
+  },
+  "descriptions": {
+    "aeoDefinition": "HD 지갑 생성기는 BIP39 니모닉 구문을 생성하고 여러 블록체인에서 암호화폐 주소를 파생하는 무료 온라인 도구입니다. EVM, Bitcoin, Solana, Tron, Cosmos 체인을 지원합니다. 모든 계산은 브라우저에서 수행되며 어떤 서버에도 데이터를 전송하지 않습니다.",
+    "whatIsTitle": "HD 지갑이란?",
+    "whatIs": "HD(계층적 결정론적) 지갑은 트리 구조를 사용하여 단일 마스터 시드에서 모든 개인키를 생성합니다. 즉, 하나의 니모닉 구문만 백업하면 모든 파생 경로의 모든 주소를 복구할 수 있습니다.",
+    "bip39Title": "BIP39 니모닉",
+    "bip39": "BIP39는 무작위 시드를 사람이 읽을 수 있는 단어 목록(12 또는 24단어)으로 표현하는 방법을 정의합니다. 니모닉 구문은 지갑의 백업입니다. 안전하게 보관하고 절대 공유하지 마세요.",
+    "bip32Title": "BIP32 HD 키 파생",
+    "bip32": "BIP32는 마스터 시드에서 키페어 트리를 파생하는 방법을 규정합니다. 트리의 각 노드는 m/44'/60'/0'/0/0과 같은 파생 경로로 주소 지정됩니다.",
+    "bip44Title": "BIP44 다중 계정",
+    "bip44": "BIP44는 표준 경로 구조를 정의합니다: m / purpose' / coin_type' / account' / change / address_index. 각 블록체인에는 등록된 coin_type이 있습니다 (예: Ethereum은 60, Bitcoin은 0).",
+    "securityTitle": "보안 주의사항",
+    "security": "이 도구는 교육 및 개발 목적으로만 사용하세요. 브라우저에서 생성된 니모닉을 실제 자산에 사용하지 마세요. 프로덕션 환경에서는 하드웨어 지갑을 사용하세요.",
+    "faq1Q": "BIP39 암호 구문이란 무엇인가요?",
+    "faq1A": "BIP39 암호 구문은 '25번째 단어'라고도 불리며, 니모닉에 추가 보안을 제공하는 선택 사항입니다. 같은 니모닉이라도 다른 암호 구문을 사용하면 완전히 다른 지갑이 생성됩니다. 암호 구문을 사용한 경우 지갑 복구에 필요합니다.",
+    "faq2Q": "왜 Solana 경로는 모든 세그먼트가 강화 파생이어야 하나요?",
+    "faq2A": "Solana는 SLIP-0010을 통해 ed25519 곡선을 사용하며, 이 표준은 강화 파생만 지원합니다. ed25519 키로는 비강화 파생이 불가능하므로 모든 경로 세그먼트에 '(강화) 접미사가 포함되어야 합니다.",
+    "faq3Q": "Bitcoin Legacy, SegWit, Taproot 주소의 차이점은 무엇인가요?",
+    "faq3A": "Legacy(P2PKH, 1로 시작)는 원래 형식입니다. SegWit(P2WPKH, bc1q로 시작)는 Bech32 인코딩을 사용하여 수수료가 낮습니다. Taproot(P2TR, bc1p로 시작)는 최신 형식으로 향상된 프라이버시와 스마트 컨트랙트 기능을 제공합니다.",
+    "stepsTitle": "HD 지갑 생성 방법",
+    "step1Title": "니모닉 생성 또는 입력",
+    "step1Text": "생성을 클릭하여 새로운 12 또는 24단어 BIP39 니모닉을 만들거나, 기존 니모닉을 붙여넣으세요.",
+    "step2Title": "체인 및 경로 선택",
+    "step2Text": "주소를 파생할 블록체인을 선택하세요. 필요시 파생 경로를 맞춤 설정할 수 있습니다.",
+    "step3Title": "파생된 주소 확인",
+    "step3Text": "각 파생 주소 인덱스에 대해 주소, 공개키, 개인키가 표시됩니다.",
+    "useCasesTitle": "일반적인 활용 사례",
+    "useCasesDesc1": "개발 및 테스트",
+    "useCasesP1": "실제 자금을 노출하지 않고 스마트 컨트랙트 개발을 위한 테스트 지갑을 생성합니다.",
+    "useCasesDesc2": "HD 지갑 이해",
+    "useCasesP2": "다양한 경로와 체인을 실험하며 BIP32/BIP39/BIP44 키 파생의 작동 방식을 학습합니다."
+  }
+}

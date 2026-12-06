@@ -1,0 +1,330 @@
+{
+  "relatedTools": "相關工具",
+  "password": {
+    "title": "密碼產生器 & 強度檢測 - 安全密碼線上工具",
+    "shortTitle": "密碼產生器",
+    "description": "產生加密安全的隨機密碼，可自訂長度與字元組合，並透過即時分析立即檢測密碼強度。適合建立帳號、管理伺服器與保護個人資料等各種情境。免費線上密碼產生器，100% 在瀏覽器本機執行，密碼不會傳送到任何伺服器，無需註冊即可安心使用，是開發者與一般使用者的實用工具，電腦與手機開啟網頁即可立即操作，安全又快速。",
+    "searchTerms": "mimachanshengqi mcscq mimaqiangdu mimajiance anquan"
+  },
+  "ascii": {
+    "title": "ASCII 碼表 - 完整字元參照",
+    "shortTitle": "ASCII 對照表",
+    "description": "完整的 ASCII 字元對照表，涵蓋全部 128 個字元，提供十進位、十六進位、八進位與 HTML 實體代碼，支援即時搜尋與篩選的互動式參照表。是程式設計、除錯與資料傳輸處理的必備參考。免費線上工具，完全在瀏覽器執行，無需安裝任何軟體即可快速查詢，是開發者查表的實用好幫手，涵蓋控制字元與可列印字元。",
+    "searchTerms": "asciiduizhaobiao asciidzb zifu"
+  },
+  "htmlcode": {
+    "title": "HTML 實體編碼/解碼器",
+    "shortTitle": "HTML 特殊字元代碼",
+    "description": "在瀏覽器中編碼與解碼 HTML 特殊字元與實體，附完整參照表，涵蓋命名、十進位與十六進位實體代碼，支援即時搜尋快速查詢。適合網頁開發、範本撰寫與跳脫字元除錯等日常工作。免費線上 HTML 實體轉換工具，100% 瀏覽器端處理，資料不會上傳到任何伺服器，無需註冊即可使用，開啟網頁即可查詢，安全又快速。",
+    "searchTerms": "htmlteshuziyuandaima htmltzydm shiti bianma"
+  },
+  "httpstatus": {
+    "title": "HTTP 狀態碼參考 - 完整指南",
+    "shortTitle": "HTTP 狀態碼",
+    "description": "完整的 HTTP 狀態碼參考，提供詳細描述、RFC 引用與使用指南，涵蓋所有 IANA 註冊的官方狀態碼以及常見的非官方代碼，支援分類瀏覽與即時搜尋。適合 API 開發、後端除錯與網路問題排查時快速查閱。免費線上查詢工具，100% 在瀏覽器中執行，無需註冊即可隨時使用，開發者必備參考，快速省時又方便。",
+    "searchTerms": "httpzhuangtaima httpztm"
+  },
+  "base64": {
+    "title": "Base64 編碼/解碼",
+    "shortTitle": "Base64 編碼/解碼",
+    "description": "即時雙向編碼與解碼 Base64 字串，可設定字元集，並支援產生 Basic Authentication 標頭。適合處理 API 憑證、資料傳輸與除錯編碼問題等開發情境。免費線上 Base64 工具，100% 在瀏覽器本機處理，資料不會離開你的瀏覽器，也不會上傳到任何伺服器，無需註冊即可立即使用。",
+    "searchTerms": "bianmajiema bmjm"
+  },
+  "hashing": {
+    "title": "雜湊產生器 - MD5, SHA-256, SHA-512",
+    "shortTitle": "文字雜湊",
+    "description": "產生 MD5、SHA-1、SHA-224、SHA-256、SHA-384、SHA-512、SHA3、Keccak 與 RIPEMD-160 雜湊值，並支援 HMAC 金鑰雜湊。適合驗證資料完整性、產生簽章與除錯等情境。免費線上雜湊計算器，100% 在瀏覽器中執行，文字不會上傳到任何伺服器，無需註冊即可使用。",
+    "searchTerms": "wenzizahui wzzh sanlie"
+  },
+  "checksum": {
+    "title": "檔案校驗碼計算器 - MD5, SHA-256",
+    "shortTitle": "檔案校驗碼",
+    "description": "為任意檔案計算 MD5、SHA-1、SHA-224、SHA-256、SHA-384、SHA-512、SHA3 與 RIPEMD-160 校驗和，無檔案大小限制，速度快又可靠。適合驗證下載檔案完整性與比對發佈版本。免費線上校驗工具，100% 在瀏覽器本機處理，檔案不會上傳到任何伺服器，無需註冊即可使用。",
+    "searchTerms": "danganjiaoyanma djym jisuan"
+  },
+  "cipher": {
+    "title": "文字加密/解密 - AES, DES, RC4",
+    "shortTitle": "文字加密/解密",
+    "description": "使用 AES、DES、Triple DES、Rabbit、RC4 與 RC4Drop 演算法加密與解密文字，可自行設定區塊模式等參數。適合學習密碼學、測試加密流程與保護敏感文字內容。免費線上加解密工具，100% 在瀏覽器本機執行，文字不會離開你的瀏覽器，也不會上傳到任何伺服器，無需註冊即可使用，快速。",
+    "searchTerms": "wenzijiamijiemi wzjmjm"
+  },
+  "storageunit": {
+    "title": "儲存單位轉換器 - 位元組到 TB",
+    "shortTitle": "儲存單位轉換",
+    "description": "在位元組、KB、MB、GB、TB、PB 等儲存單位之間即時換算，同時支援 SI（十進位）與 IEC（二進位）兩種標準，換算結果一目瞭然。適合容量規劃、硬碟採購評估與雲端儲存費用估算等情境。免費線上儲存單位轉換工具，100% 在瀏覽器中執行，無需註冊即可使用，是開發者與系統管理員的實用幫手，快速又方便。",
+    "searchTerms": "chucundanweizhuanhuan cdwzh zijie"
+  },
+  "uuid": {
+    "title": "UUID 產生器 - v4, v7 隨機 UUID",
+    "shortTitle": "UUID 產生器",
+    "description": "產生符合 RFC 4122/9562 標準的 v1/v3/v4/v5/v7 UUID，支援批次大量產生與多種輸出格式，一鍵複製方便貼入程式碼。適合資料庫主鍵、分散式系統識別碼與測試資料等用途。免費線上 UUID 產生器，100% 在瀏覽器本機執行，不追蹤、不傳送任何資料到伺服器，無需註冊即可使用，快速。",
+    "searchTerms": "uuidchanshengqi uuidcsq suiji"
+  },
+  "urlencoder": {
+    "title": "URL 編碼/解碼",
+    "shortTitle": "URL 編解碼",
+    "description": "編碼與解碼 URL，提供元件編碼、完整 URL 編碼與表單編碼三種模式，並附保留字元參照表方便查閱。適合處理查詢字串、API 參數與多語言網址等開發情境。免費線上 URL 編碼解碼工具，100% 在瀏覽器本機處理，資料不會上傳到任何伺服器，無需註冊即可立即使用，開發者日常必備，開啟網頁即可立即操作。",
+    "searchTerms": "urlbianmajiema urlbmjm"
+  },
+  "yaml": {
+    "title": "YAML 轉換器 - JSON 轉 YAML & YAML 轉 JSON",
+    "shortTitle": "JSON / YAML 轉換",
+    "description": "在 JSON 與 YAML 格式之間雙向轉換，支援完整 YAML 1.2 規範，可處理多文件 YAML、錨點與別名。免費線上轉換工具，適合編輯 Kubernetes、Docker Compose 與 CI/CD 設定檔，100% 瀏覽器端處理，資料不會上傳到任何伺服器，無需安裝開啟即用，安全可靠，完全免費。",
+    "searchTerms": "yamlzhuanhuanqi ylzhq jsonzhuanyaml yamlzhuanjson"
+  },
+  "diff": {
+    "title": "文字對比工具 - 線上 Diff 比較",
+    "shortTitle": "文字差異",
+    "description": "以行級與字詞級精度比較兩段文字或程式碼，支援並排與行內兩種檢視模式，並可摺疊未變更區域，讓差異一目瞭然。適合程式碼審查、文件版本比對與設定檔除錯等情境。免費線上文字比對工具，100% 在瀏覽器本機處理，內容不會上傳到任何伺服器，無需註冊即可使用，安全又快速，電腦與手機開啟網頁即可操作，是開發者的日常好幫手。",
+    "searchTerms": "wenzichayi wzcy duibi bijiao"
+  },
+  "folder-diff": {
+    "title": "資料夾比對工具 - 線上比較兩個目錄",
+    "shortTitle": "資料夾比對",
+    "description": "比對兩個本機資料夾，逐檔列出哪些被新增、刪除或修改，並對變更的文字檔案提供行級差異。免費線上資料夾比對工具，100% 在瀏覽器本機執行，檔案不會上傳到任何伺服器，無需安裝軟體，也無需註冊帳號，開啟瀏覽器即可開始比對。開發、備份校驗與版本比對的得力助手。",
+    "searchTerms": "ziliaojiabidui zljbd mulu"
+  },
+  "markdown": {
+    "title": "Markdown 編輯器 - 即時預覽",
+    "shortTitle": "Markdown 編輯器",
+    "description": "撰寫並即時預覽 Markdown，完整支援 GitHub Flavored Markdown、語法高亮與 Mermaid 圖表，並可匯出為 PDF 或 PNG 檔案。適合撰寫 README、技術文件與部落格草稿等情境。免費線上 Markdown 編輯器，100% 在瀏覽器本機處理，文件內容不會上傳到任何伺服器，無需註冊即可使用。",
+    "searchTerms": "markdownbianjiqi markdownbjq yulan"
+  },
+  "json": {
+    "title": "JSON 格式化工具 - 線上驗證/美化/壓縮",
+    "shortTitle": "JSON 格式化",
+    "description": "線上格式化、壓縮與驗證 JSON，可自訂縮排美化輸出、壓縮為單行，也支援 JSON5 寬鬆語法解析，錯誤位置即時提示。適合 API 除錯、設定檔整理與資料檢查等日常開發工作。免費線上 JSON 工具，100% 在瀏覽器本機處理，資料不會離開你的瀏覽器，無需註冊即可使用，安全又快速，開啟網頁即可立即操作。",
+    "searchTerms": "jsongeshihua jsgsh yanzheng yasuo"
+  },
+  "sqlformat": {
+    "title": "SQL 格式化工具 - 線上格式化和壓縮 SQL",
+    "shortTitle": "SQL 格式化",
+    "description": "格式化與壓縮 SQL 查詢，內建語法高亮，支援 MySQL、PostgreSQL、Oracle、SQL Server 等多種方言。將複雜查詢排版得更清晰易讀，也可壓縮為單行以便嵌入程式碼。免費線上 SQL 美化工具，所有處理完全在瀏覽器本機完成，查詢內容不會上傳到任何伺服器，無需安裝、無需註冊，開啟即用。",
+    "searchTerms": "sqlgeshihua sqlgsh yasuo geshi"
+  },
+  "jsonts": {
+    "title": "JSON 轉 TypeScript - 產生介面與型別定義",
+    "shortTitle": "JSON 轉 TypeScript",
+    "description": "將 JSON 或 JSON5 轉換為 TypeScript 介面與型別定義，支援巢狀物件、聯合型別與陣列合併，貼上資料即可取得可直接使用的型別程式碼。適合串接 API 回應與整理既有資料結構等情境。免費線上型別產生器，100% 在瀏覽器本機處理，資料不會上傳到任何伺服器，無需註冊即可使用，安全又快速。",
+    "searchTerms": "jsonzhuantypescript jsonzts leixing jiekou"
+  },
+  "dbviewer": {
+    "title": "SQLite 資料庫檢視器 - 瀏覽和查詢 .db 檔案",
+    "shortTitle": "資料庫檢視器",
+    "description": "在瀏覽器中直接開啟 SQLite 資料庫檔案，瀏覽資料表結構、執行唯讀 SQL 查詢（含自動補全），分頁載入大型結果集並匯出 CSV/JSON。免費線上 SQLite 檢視器，無需安裝任何軟體，資料庫檔案完全在本機處理，不會上傳到任何伺服器，適合快速檢查資料內容與除錯，安全又快速，無需註冊，完全免費使用。",
+    "searchTerms": "ziliaokujianshiqi zlkjsq chaxun"
+  },
+  "jwt": {
+    "title": "JWT 除錯器 - 編碼、解碼與驗證",
+    "shortTitle": "JWT",
+    "description": "編碼、解碼與驗證 JSON Web Token（JWT），支援 HS256、RS256、ES256、PS256 等 256/384/512 系列演算法，即時檢視標頭與內容宣告。適合 API 認證除錯與權杖問題排查。免費線上 JWT 除錯工具，100% 在瀏覽器本機處理，權杖不會離開你的瀏覽器，無需註冊即可使用。",
+    "searchTerms": "jwtchucuoqi jwtccq yanzheng jiema"
+  },
+  "unixtime": {
+    "title": "Unix 時間戳轉換 - 秒與毫秒",
+    "shortTitle": "Unix 時間戳",
+    "description": "在 Unix 時間戳與可讀日期時間之間雙向轉換，支援秒與毫秒兩種精度，本地時間與 UTC 並列顯示，並附即時時鐘方便取得目前時間戳。適合日誌分析、排程除錯與跨時區開發等情境。免費線上時間戳轉換工具，100% 在瀏覽器本機處理，資料不會上傳到任何伺服器，無需註冊即可使用，開啟網頁即可立即操作，安全又快速。",
+    "searchTerms": "unixshijianchuo unixsjc zhuanhuan"
+  },
+  "cron": {
+    "shortTitle": "Cron 表示式",
+    "title": "Cron 表示式產生與解析",
+    "description": "為 Standard、Spring 與 Quartz 三種排程器建構與解析 Cron 表示式，提供人類可讀的中文解釋，並預覽未來 5 次執行時間，避免排程設定出錯。適合設定定時任務、備份排程與 CI/CD 工作流程。免費線上 Cron 工具，100% 在瀏覽器中執行，無需註冊即可使用，是後端與維運工程師的實用幫手。",
+    "searchTerms": "cronbiaodashi cronbdsh dingshi"
+  },
+  "qrcode": {
+    "title": "QR Code 產生器 - 文字/URL/WiFi/名片",
+    "shortTitle": "QR Code 產生器",
+    "description": "為文字、URL、WiFi、vCard、電子郵件與簡訊產生帶樣式的 QR Code，可自訂顏色、嵌入 Logo 與調整點樣式，並匯出為 SVG 或 PNG 檔案。適合製作活動海報、名片與商品標籤等用途。免費線上 QR Code 產生器，100% 在瀏覽器本機處理，內容不會上傳到任何伺服器，無需註冊即可使用。",
+    "searchTerms": "qrcodechanshengqi qrcodecsq mingpian"
+  },
+  "textcase": {
+    "title": "文字大小寫轉換 - camelCase、snake_case、kebab-case",
+    "shortTitle": "文字大小寫轉換",
+    "description": "在 camelCase、PascalCase、snake_case、kebab-case、dot.case、Title Case 等多種命名格式之間即時互轉，支援多行批次處理，一鍵複製結果。適合重構變數命名與整理資料欄位等情境。免費線上命名轉換工具，100% 在瀏覽器本機處理，文字不會上傳到任何伺服器，無需註冊即可使用。",
+    "searchTerms": "wenzidaxiaoxiezhuanhuan wzdxxzh"
+  },
+  "deduplines": {
+    "title": "文字行去重 - 線上去除重複行",
+    "shortTitle": "行去重",
+    "description": "移除文字中的重複行，可選擇是否區分大小寫、去除前後空白與移除空行，貼上內容即可立即取得去重結果並一鍵複製。適合整理清單、日誌去重與資料清洗等日常工作。免費線上去重工具，100% 在瀏覽器本機處理，文字不會離開你的瀏覽器，也不會上傳到任何伺服器，無需註冊即可使用，電腦與手機開啟網頁即可操作，安全又快速。",
+    "searchTerms": "quchonghang qrch quchong chongfu wenben"
+  },
+  "color": {
+    "title": "顏色轉換與選色器 - HEX, RGB, HSL, OKLCH",
+    "shortTitle": "顏色轉換",
+    "description": "在 HEX、RGB、HSL、HSV、CMYK、LAB、OKLCH 色彩格式之間互轉，提供視覺化選色器、螢幕滴管、調色板產生、圖片取色、WCAG 與 APCA 對比檢查以及色覺模擬預覽。適合 UI 設計與無障礙檢測等情境。免費線上色彩工具，100% 在瀏覽器本機處理，圖片不會上傳到伺服器，無需註冊即可使用。",
+    "searchTerms": "yansezhuanhuan yszh quse peise"
+  },
+  "regex": {
+    "title": "正規表示式線上測試工具 - 即時匹配高亮",
+    "shortTitle": "正規測試器",
+    "description": "即時測試正規表示式，提供匹配結果高亮、捕獲群組檢視與取代預覽，內建常用預設模式庫，並支援逐一 Token 的語法解析說明。適合驗證輸入格式、擷取文字與學習正規表示式等情境。免費線上 Regex 測試工具，100% 在瀏覽器本機處理，文字不會上傳到任何伺服器，無需註冊即可使用，開啟網頁即可操作，安全又快速。",
+    "searchTerms": "zhengzeceshiqi zzcsq pipei biaodashi"
+  },
+  "csv-md": {
+    "title": "CSV ↔ Markdown 表格轉換器",
+    "shortTitle": "CSV / Markdown 表格",
+    "description": "在 CSV 與 Markdown 表格格式之間即時雙向轉換，可調整欄位對齊方式、分隔符號與版面配置，方便撰寫文件、README 與技術部落格。免費線上轉換工具，貼上資料即可立即取得結果，100% 瀏覽器端處理，資料不會離開你的裝置，無需註冊或安裝任何軟體，安全可靠，適合開發者與文件撰寫者的日常使用。",
+    "searchTerms": "csvzhuanmarkdown csvzmd markdownbiaoge biaogezhuanhuan"
+  },
+  "csv": {
+    "title": "CSV 轉換器 - JSON 轉 CSV 線上工具",
+    "shortTitle": "JSON / CSV 轉換",
+    "description": "在 JSON 與 CSV 格式之間雙向轉換，支援巢狀物件攤平與自訂分隔符號，並提供表格化資料預覽，轉換結果一目瞭然。適合匯入匯出資料、整理報表與 API 資料處理等情境。免費線上轉換工具，100% 在瀏覽器本機處理，資料不會離開你的瀏覽器，也不會上傳到任何伺服器，無需註冊即可使用，開啟網頁即可立即操作。",
+    "searchTerms": "csvzhuanhuanqi csvzhq jsonzhuancsv csvzhuanjson"
+  },
+  "numbase": {
+    "title": "進位轉換器 - 二進位、八進位、十六進位、十進位",
+    "shortTitle": "進位轉換",
+    "description": "在二進位、八進位、十進位、十六進位之間即時同步轉換數字，支援 8/16/32/64 位元二進位補數與視覺化位元編輯器。免費線上進位轉換工具，適合嵌入式開發、演算法除錯與位元運算學習，所有計算完全在瀏覽器本機執行，不會將任何資料傳送到伺服器，無需註冊即可免費使用，適合工程師與資訊科系學生日常查詢換算。",
+    "searchTerms": "jinweizhuanhuan jwzh erjinwei"
+  },
+  "image-resize": {
+    "title": "圖片縮放 - 線上調整圖片尺寸",
+    "shortTitle": "圖片縮放",
+    "description": "按百分比或自訂寬高尺寸縮放圖片，支援 PNG、JPG、WebP 輸入，即時預覽輸出結果。免費線上圖片縮放工具，適合準備社群貼文、網頁素材與電子郵件附件等各種尺寸需求，所有處理完全在瀏覽器本機完成，圖片不會上傳到任何伺服器，無需註冊或安裝即可免費使用，電腦與手機開啟網頁即可操作，安全又快速，方便又省時。",
+    "searchTerms": "tupiansuofang tpsf suofang chicun daxiao"
+  },
+  "image-compress": {
+    "title": "圖片壓縮 - 壓縮 PNG、JPG、WebP",
+    "shortTitle": "圖片壓縮",
+    "description": "壓縮圖片並自由調整品質，提供拖曳滑桿的前後對比預覽，支援 PNG、JPG 與 WebP 格式，在縮小檔案的同時保留畫質。適合網站最佳化、加快載入速度與節省儲存空間等需求。免費線上圖片壓縮工具，100% 在瀏覽器本機處理，圖片不會離開你的瀏覽器，無需註冊或安裝任何軟體即可使用，開啟網頁即可操作，安全又快速。",
+    "searchTerms": "tupianyasuo tpyz yasuo webp zhiliang"
+  },
+  "image-convert": {
+    "title": "圖片格式轉換 - PNG、JPG、WebP",
+    "shortTitle": "圖片格式轉換",
+    "description": "在 PNG、JPG 與 WebP 格式之間快速轉換圖片，幾秒鐘即可完成，操作簡單直覺，轉換後立即下載。適合網頁最佳化、社群發文與相容性調整等各種日常需求。免費線上圖片轉檔工具，所有處理完全在瀏覽器本機執行，圖片不會上傳到任何伺服器，無需註冊或安裝任何軟體即可使用，安全又快速，電腦與手機開啟網頁皆可操作。",
+    "searchTerms": "tupiangeshi tpgs geshi webp png jpg"
+  },
+  "image-crop": {
+    "title": "圖片裁剪 - 線上裁剪圖片",
+    "shortTitle": "圖片裁剪",
+    "description": "裁剪圖片，支援自由選取、預設長寬比例或精確像素尺寸三種方式，並支援 PNG、JPG 與 WebP 格式，即時預覽裁切結果。適合製作大頭貼、社群封面與網頁素材等各種用途。免費線上圖片裁剪工具，所有處理完全在瀏覽器本機完成，圖片不會離開你的瀏覽器，無需註冊或安裝任何軟體即可使用，開啟網頁即可操作，安全又快速。",
+    "searchTerms": "tupiancaijian tpccj caijian xuanqu qiege"
+  },
+  "image-rotate": {
+    "title": "圖片旋轉 - 線上旋轉和翻轉圖片",
+    "shortTitle": "圖片旋轉",
+    "description": "將圖片旋轉 90°、180° 或 270°，並可水平或垂直翻轉，支援 PNG、JPG 與 WebP 格式，即時預覽結果並立即下載。適合修正拍攝方向、調整掃描文件與整理相片等日常需求。免費線上圖片旋轉工具，所有處理完全在瀏覽器本機完成，圖片不會上傳到任何伺服器，無需註冊或安裝任何軟體即可使用，安全快速。",
+    "searchTerms": "tupianxuanzhuan tpxz 90du 180du fanzhuan"
+  },
+  "extractor": {
+    "title": "信箱 / URL / 電話提取器 — 線上提取信箱、網址、電話號碼",
+    "shortTitle": "信箱 / URL / 電話提取",
+    "description": "從任意文字中即時擷取電子郵件、URL 與電話號碼，結果自動去除重複，並可匯出為 CSV、JSON 或 TXT 檔案。適合整理名單、清洗資料與分析日誌等日常工作。免費線上擷取工具，100% 在瀏覽器本機處理，文字不會離開你的瀏覽器，也不會上傳到任何伺服器，無需註冊即可立即使用，開啟網頁即可操作，安全又快速。",
+    "searchTerms": "youxiangtiqu yxtq url dianhua"
+  },
+  "wordcounter": {
+    "title": "字數統計 - 字元計數、閱讀時間、關鍵詞密度",
+    "shortTitle": "字數統計",
+    "description": "統計字數、字元數、句子與段落數量，估算閱讀與朗讀時間，並分析關鍵字頻率與密度，協助 SEO 內容最佳化。適合撰寫文章、社群貼文與論文字數檢查等情境。免費線上字數統計工具，100% 在瀏覽器本機處理，文字不會離開你的瀏覽器，也不會上傳到任何伺服器，無需註冊即可使用，電腦與手機開啟網頁即可操作，安全又快速。",
+    "searchTerms": "zishutongji zstj guanjianci yuedushijian guanjianmidu"
+  },
+  "tokencounter": {
+    "title": "Token 計數器 - OpenAI GPT Token 計數與 BPE 視覺化",
+    "shortTitle": "Token 計數器",
+    "description": "使用 o200k_base 編碼即時計算 OpenAI GPT Token 數量，並以 BPE 分詞逐段視覺化呈現。支援 GPT-4o、GPT-4.1、o1、o3、o4-mini、GPT-5 等模型，協助估算 API 費用與控制提示長度。免費線上工具，100% 瀏覽器端處理，文字不會上傳到伺服器，無需註冊即可使用。",
+    "searchTerms": "tokenjishuqi tjsq BPE fenci"
+  },
+  "sshkey": {
+    "title": "SSH 金鑰產生器 - 線上產生 RSA 和 Ed25519 金鑰對",
+    "shortTitle": "SSH 金鑰產生",
+    "description": "在瀏覽器中產生 SSH 金鑰對（RSA、Ed25519），支援密碼短語加密、指紋顯示與公鑰檢視，產生後即可直接下載使用。適合設定伺服器登入、Git 部署金鑰與 CI/CD 自動化等情境。免費線上 SSH 金鑰產生器，100% 在瀏覽器本機執行，金鑰不會離開你的裝置，無需註冊即可安心使用，安全又快速。",
+    "searchTerms": "sshjinyaoshengchengqi sshjyscq jinyao gongyao"
+  },
+  "httpclient": {
+    "title": "HTTP 用戶端 - 線上 REST API 測試工具",
+    "shortTitle": "HTTP 用戶端",
+    "description": "直接在瀏覽器中傳送 HTTP 請求並測試 REST API，支援 GET、POST、PUT、DELETE 方法，可自訂請求標頭、請求主體與認證方式，回應內容即時呈現。適合 API 開發、介接除錯與快速驗證端點等情境。免費線上 HTTP 用戶端，100% 在瀏覽器中執行，無需安裝任何軟體，無需註冊即可使用。",
+    "searchTerms": "httpkehuduan hkt rest api"
+  },
+  "wallet": {
+    "title": "HD 錢包產生器 - BIP39 助記詞 & 多鏈地址衍生",
+    "shortTitle": "HD 錢包",
+    "description": "產生 BIP39 助記詞，並為 EVM、Bitcoin、Solana、Tron 與 Cosmos 等多條鏈衍生加密貨幣地址，支援自訂衍生路徑檢視。適合開發測試、學習 HD 錢包原理與離線產生地址等情境。免費線上 HD 錢包工具，100% 在瀏覽器本機執行，助記詞與金鑰不會離開你的裝置，無需註冊即可使用。",
+    "searchTerms": "hdaqianbaoshengchengqi hdqbzhujici paisheng"
+  },
+  "bip39": {
+    "title": "BIP39 單字表 - 完整助記詞參考",
+    "shortTitle": "BIP39 單字表",
+    "description": "完整的 BIP39 助記詞單字表參考，收錄標準英文清單全部 2048 個單字，可依索引編號或子字串即時搜尋，快速定位所需單字。適合核對助記詞拼寫、開發錢包功能與學習 BIP39 標準等情境。免費線上查詢工具，100% 在瀏覽器中執行，查詢內容不會上傳到任何伺服器，無需註冊即可使用，開啟網頁即可立即操作。",
+    "searchTerms": "bip39danzibiao bip39dzb zhujici cibiao"
+  },
+  "cssunit": {
+    "title": "CSS 單位轉換器 - px 轉 rem、em、vw、vh",
+    "shortTitle": "CSS 單位轉換",
+    "description": "在 CSS 單位（px、rem、em、vw、vh）之間互相換算，支援自訂基準字級等數值，可批次轉換整段 CSS 程式碼，也提供常用對照表快速查閱。適合響應式網頁排版與舊專案單位遷移等情境。免費線上 CSS 單位轉換工具，100% 在瀏覽器中執行，程式碼不會上傳到任何伺服器，無需註冊即可使用，安全快速。",
+    "searchTerms": "cssdanweizhuanhuanqi csdwzhq rem em xiangying"
+  },
+  "subnet": {
+    "title": "IP 子網路計算器 - IPv4/IPv6 CIDR 與 VLSM",
+    "shortTitle": "子網路計算器",
+    "description": "IPv4/IPv6 CIDR 子網路計算器，支援子網路劃分與 VLSM 位址分配，可計算網路位址、廣播位址、主機範圍與子網路遮罩等完整資訊。適合網路規劃、防火牆設定與考試練習等情境。免費線上子網路工具，100% 在瀏覽器本機執行，資料不會上傳到任何伺服器，無需註冊即可使用，網管必備，開啟網頁即可操作。",
+    "searchTerms": "ziwangjisuanqi zwjsq ziwang CIDR"
+  },
+  "recipe": {
+    "title": "Recipe - 資料配方建構工具",
+    "shortTitle": "Recipe 配方",
+    "description": "將多個操作串聯成可重複使用的配方，以 CyberChef 風格自由組合文字與圖片處理步驟，建構專屬的資料處理流程並隨時再次執行。適合批次轉換、編碼鏈處理與日常自動化等情境。免費線上工作流程工具，所有資料 100% 在瀏覽器本機處理，不會上傳到任何伺服器，無需註冊即可使用，開啟網頁即可操作，安全又快速。",
+    "searchTerms": "recipe peifang chuli buzhou liushui"
+  },
+  "batch": {
+    "shortTitle": "批次處理器",
+    "title": "批次處理器 - 批次操作工具 | OmniKit",
+    "description": "將單一操作同時套用到多個輸入，批次編碼、雜湊、壓縮與轉換檔案及文字，一次處理大量資料，省去逐一操作的時間。適合批量產生雜湊、整理檔案與大量文字轉換等情境。免費線上批次處理工具，100% 在瀏覽器本機執行，檔案與文字不會上傳到任何伺服器，無需註冊即可立即使用，電腦與手機開啟網頁即可立即操作，安全又快速。",
+    "searchTerms": "picichuliqi pccq pici hash bianma yasuo"
+  },
+  "pdf-merge": {
+    "title": "PDF 合併工具 - 線上合併多個 PDF 檔案",
+    "shortTitle": "PDF 合併",
+    "description": "將多個 PDF 檔案合併為單一文件，支援拖曳調整順序、縮圖預覽與合併後立即下載，操作簡單直覺，幾秒鐘即可完成。適合整理報告、合併掃描文件與彙整合約等日常需求。免費線上 PDF 合併工具，所有處理完全在瀏覽器本機完成，PDF 不會離開你的瀏覽器，無需註冊或安裝任何軟體即可使用，開啟網頁即可操作，安全又快速。",
+    "searchTerms": "pdfhebing pdfhb hebing pdf wenjian"
+  },
+  "pdf-split": {
+    "title": "PDF 拆分工具 - 線上拆分 PDF 頁面或範圍",
+    "shortTitle": "PDF 拆分",
+    "description": "將 PDF 拆分為單獨頁面、自訂頁面範圍或手動挑選的頁面組合，提供縮圖預覽方便確認，並可打包為 ZIP 一次下載。適合擷取合約章節、拆分掃描文件與整理報告等需求。免費線上 PDF 分割工具，所有處理完全在瀏覽器本機完成，PDF 不會離開你的瀏覽器，無需註冊或安裝任何軟體即可使用，開啟網頁即可立即操作。",
+    "searchTerms": "pdfchaifen pdfcf chafen fenye"
+  },
+  "pdf-compress": {
+    "title": "PDF 壓縮 - 線上減小 PDF 檔案大小",
+    "shortTitle": "PDF 壓縮",
+    "description": "壓縮 PDF 檔案並自由調整品質，在縮小檔案大小的同時維持內容可讀性，壓縮後立即下載，操作簡單快速。適合電子郵件附件瘦身、上傳系統的檔案大小限制與節省儲存空間等需求。免費線上 PDF 壓縮工具，檔案完全在瀏覽器本機處理，不會上傳到任何伺服器，無需註冊或安裝任何軟體即可使用，開啟網頁即可操作，安全又快速。",
+    "searchTerms": "pdfyasuoqi pdfysq yasuo wendang tuxiang"
+  },
+  "image-watermark": {
+    "title": "圖片浮水印 - 新增文字或 Logo 浮水印",
+    "shortTitle": "圖片浮水印",
+    "description": "為圖片新增文字或 Logo 浮水印，可自訂位置、透明度、旋轉角度與拼貼模式，支援 PNG、JPG、WebP 格式，即時預覽效果。免費線上圖片浮水印工具，適合保護作品版權與標註品牌識別，所有處理完全在瀏覽器本機完成，圖片不會上傳到任何伺服器，無需註冊或安裝即可免費使用，個人創作與商業用途皆可放心使用。",
+    "searchTerms": "tupianfushuiyin tpfyy fushuiyin yinji banquan"
+  },
+  "pdf-watermark": {
+    "title": "PDF 浮水印 - 為 PDF 添加文字與圖片浮水印",
+    "shortTitle": "PDF 浮水印",
+    "searchTerms": "pdffuyin pdfsy fuyin yinji banquan",
+    "description": "為 PDF 檔案加入文字或圖片浮水印，可自訂字型、顏色、透明度、旋轉角度與平鋪方式，即時預覽套用效果並立即下載。適合標註機密文件、保護合約與品牌識別等各種情境。免費線上 PDF 浮水印工具，檔案完全在瀏覽器本機處理，PDF 不會離開你的瀏覽器，無需註冊或安裝任何軟體即可使用，開啟網頁即可操作，安全又快速。"
+  },
+  "image-to-pdf": {
+    "title": "圖片轉 PDF - 線上將多張圖片合併為 PDF",
+    "shortTitle": "圖片轉 PDF",
+    "description": "將 JPG、PNG、WebP 與 GIF 圖片轉換為單一 PDF 檔案，提供多種版面配置模式、頁面尺寸與邊距設定，轉換後立即下載。適合彙整掃描文件、製作相簿與提交作業等各種需求。免費線上轉換工具，所有處理完全在瀏覽器本機完成，圖片不會離開你的瀏覽器，無需註冊或安裝任何軟體即可使用，開啟網頁即可立即操作。",
+    "searchTerms": "tupianzhuanpdf tpzpdf pdf hebing tupian"
+  },
+  "pdf-to-image": {
+    "title": "PDF 轉圖片 - 將 PDF 頁面轉換為 PNG、JPG、WebP",
+    "shortTitle": "PDF 轉圖片",
+    "description": "將 PDF 頁面轉換為 PNG、JPG 或 WebP 圖片，支援 DPI 解析度調整、頁面選擇與品質設定，可單獨下載或打包為 ZIP 一次取得。適合製作簡報截圖、社群分享與文件預覽圖等需求。免費線上轉換工具，所有處理完全在瀏覽器本機完成，PDF 不會上傳到任何伺服器，無需註冊即可使用，開啟網頁即可操作。",
+    "searchTerms": "pdftupian pftp zhuanhuan tupian daochu"
+  },
+  "categories": {
+    "text": "文字處理",
+    "encoding": "編碼轉換",
+    "security": "安全加密",
+    "generators": "產生器",
+    "visual": "視覺媒體",
+    "reference": "參考速查",
+    "workflows": "工作流"
+  }
+}

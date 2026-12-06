@@ -1,0 +1,98 @@
+{
+  "tabs": {
+    "imagePalette": "Aus Bild extrahieren",
+    "converter": "Konverter",
+    "palette": "Palette",
+    "contrast": "Kontrast"
+  },
+  "vision": {
+    "label": "Sehschwäche",
+    "none": "Normales Sehen",
+    "protanopia": "Protanopie (rot-blind)",
+    "deuteranopia": "Deuteranopie (grün-blind)",
+    "tritanopia": "Tritanopie (blau-blind)",
+    "achromatopsia": "Achromatopsie (keine Farben)"
+  },
+  "converter": {
+    "hex": "HEX",
+    "rgb": "RGB",
+    "hsl": "HSL",
+    "hsv": "HSV",
+    "cmyk": "CMYK",
+    "lab": "LAB",
+    "oklch": "OKLCH",
+    "hsvNote": "HSV dient nur als Referenz. CSS hat keine hsv()-Funktion, verwenden Sie HSL.",
+    "closestName": "Nächster CSS-Name",
+    "cssVariable": "CSS-Variable",
+    "cssVariableName": "Variablenname",
+    "tailwindClass": "Tailwind-Klasse",
+    "tailwindTheme": "Tailwind v4 @theme",
+    "eyedropper": "Farbe vom Bildschirm wählen"
+  },
+  "palette": {
+    "complementary": "Komplementär",
+    "analogous": "Analog",
+    "triadic": "Triadisch",
+    "splitComplementary": "Geteilt-komplementär",
+    "tetradic": "Tetradisch",
+    "monochromatic": "Monochromatisch",
+    "imageDrop": "Bild hier ablegen oder klicken zum Hochladen (max. 5MB)",
+    "copyAll": "Alle kopieren"
+  },
+  "contrast": {
+    "foreground": "Vordergrund",
+    "background": "Hintergrund",
+    "swap": "Farben tauschen",
+    "wcagTitle": "WCAG 2.1",
+    "apcaTitle": "APCA (WCAG 3 Kandidat)",
+    "normal": "Normaler Text",
+    "large": "Großer Text",
+    "bodyText": "Fließtext",
+    "headline": "Überschrift",
+    "fluent": "Fluent",
+    "suggestionTitle": "Vorschlag",
+    "suggestionText": "Anpassen zu {color}, um {target} zu bestehen",
+    "useThis": "Übernehmen"
+  },
+  "history": {
+    "recent": "Kürzlich",
+    "clear": "Leeren"
+  },
+  "errors": {
+    "invalidColor": "Ungültiger Farbwert",
+    "fileTooLarge": "Bild muss kleiner als 5MB sein",
+    "fileNotImage": "Bitte laden Sie ein PNG-, JPG- oder WebP-Bild hoch"
+  },
+  "descriptions": {
+    "introP1": "Dieses Farb-Tool konvertiert zwischen 7 Farbräumen, erzeugt Harmonien, prüft Kontrastverhältnisse (WCAG und APCA), simuliert Farbfehlsichtigkeit und extrahiert Paletten aus Bildern. Siehe [Zahlenbasen-Konverter](/numbase) für Hex-Berechnungen oder [Bildkompressor](/image-compress) für Bildverarbeitung.",
+    "spacesTitle": "Farbräume",
+    "spaceHex": "HEX — kompakte 6/8-stellige RGB-Notation. Der Standard für CSS.",
+    "spaceRgb": "RGB — additive Primärfarben 0–255. Abbildung direkt auf Bildschirmpixel.",
+    "spaceHsl": "HSL — Farbton/Sättigung/Helligkeit. Für Menschen leichter zu verstehen als RGB.",
+    "spaceHsv": "HSV — Farbton/Sättigung/Wert. Häufig in Design-Tools, aber keine CSS-Funktion.",
+    "spaceCmyk": "CMYK — subtraktive Primärfarben für den Druck. Näherungswert bei Konvertierung aus RGB.",
+    "spaceLab": "LAB — wahrnehmungsgerecht; gleicher nummerischer Abstand ≈ gleicher visueller Abstand.",
+    "spaceOklch": "OKLCH — moderner wahrnehmungsgerechter Farbraum; bevorzugt von Tailwind v4 und CSS Color Module Level 4.",
+    "contrastTitle": "Kontrast (WCAG vs. APCA)",
+    "contrastP1": "WCAG 2.1 verwendet ein Leuchtdichteverhältnis (1:1 bis 21:1) mit Schwellenwerten für AA/AAA. Es ist weit verbreitet, berücksichtigt aber nicht vollständig die Wahrnehmung von kleinem Text oder Dark Mode.",
+    "contrastP2": "APCA ist ein Kandidat für WCAG 3 mit einem polaritätsbewussten Lc-Wert. Er korreliert besser mit der Lesbarkeit von dünnem oder kleinem Text.",
+    "visionP1": "Etwa 1 von 12 Männern und 1 von 200 Frauen haben eine Form von Farbfehlsichtigkeit. Der Sehschwäche-Schalter simuliert Protanopie, Deuteranopie, Tritanopie und Achromatopsie, damit Sie prüfen können, ob Ihr Design standhält.",
+    "tipsTitle": "Tipps",
+    "tipEyedropper": "Verwenden Sie die Pipette, um eine Farbe von einem beliebigen Pixel auf Ihrem Bildschirm zu übernehmen (Chromium-Browser).",
+    "tipImage": "Ziehen Sie ein Bild in die Palette-Registerkarte, um seine 6 dominanten Farben mittels Median-Cut-Quantisierung zu extrahieren.",
+    "tipOklch": "Tailwind v4 gibt Farben in OKLCH für wahrnehmungsgerechte Gleichmäßigkeit aus — kopieren Sie den @theme-Block, um diesen Workflow zu nutzen.",
+    "aeoDefinition": "Der Farbkonverter ist ein kostenloses Online-Tool zur Konvertierung zwischen HEX, RGB, HSL, OKLCH und anderen Farbräumen. Enthält eine visuelle Farbauswahl, Bildpaletten-Extraktion, WCAG-Kontrastprüfung und Vorschau von Farbfehlsichtigkeit. Läuft vollständig in Ihrem Browser.",
+    "faq1Q": "Was ist das Farb-Tool?",
+    "faq1A": "Das Farb-Tool ist ein umfassendes Farbdienstprogramm, das HEX-, RGB-, HSL- und OKLCH-Farbmodelle mit visueller Auswahl, Konvertierungen und Kontrastprüfung unterstützt.",
+    "faq2Q": "Was ist der OKLCH-Farbraum?",
+    "faq2A": "OKLCH ist ein wahrnehmungsgerechter Farbraum, der besser zur menschlichen Sicht passt als HSL oder RGB. Er erzeugt konsistentere Helligkeitsverläufe und barrierefreie Paletten.",
+    "faq3Q": "Kann ich Farben aus einem Bild extrahieren?",
+    "faq3A": "Ja. Ziehen Sie ein beliebiges Bild in den Paletten-Extraktionsbereich, um die dominanten Farben zu erhalten. Sie können auch Farbseh-Schwächen simulieren (Protanopie, Deuteranopie, Tritanopie).",
+    "useCasesP1": "Farben für die Webentwicklung auswählen und konvertieren — den exakten HEX-, RGB-, HSL- oder OKLCH-Wert für CSS oder Tailwind erhalten.",
+    "useCasesP2": "Textkontrast gegen eine Hintergrundfarbe prüfen, um die WCAG-Barrierefreiheitsrichtlinien (AA/AAA) oder den neueren APCA-Standard zu erfüllen.",
+    "useCasesP3": "Dominante Farben aus einem Bild extrahieren, um eine kohärente Designpalette zu erstellen, dann komplementäre, analoge oder triadische Harmonien generieren.",
+    "useCasesTitle": "Gängige Anwendungsfälle",
+    "whatIs": "Ein umfassendes Farbdienstprogramm, das zwischen 7 Farbräumen (HEX, RGB, HSL, HSV, CMYK, LAB, OKLCH) konvertiert, Farbharmonien erzeugt, Kontrastverhältnisse für Barrierefreiheit prüft, Farbfehlsichtigkeit simuliert und Paletten aus Bildern extrahiert.",
+    "whatIsTitle": "Was ist das Farb-Tool?"
+  }
+}

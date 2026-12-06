@@ -1,0 +1,98 @@
+{
+  "tabs": {
+    "imagePalette": "Extraer de imagen",
+    "converter": "Conversor",
+    "palette": "Paleta",
+    "contrast": "Contraste"
+  },
+  "vision": {
+    "label": "Visión",
+    "none": "Visión normal",
+    "protanopia": "Protanopia (ceguera al rojo)",
+    "deuteranopia": "Deuteranopia (ceguera al verde)",
+    "tritanopia": "Tritanopia (ceguera al azul)",
+    "achromatopsia": "Acromatopsia (sin color)"
+  },
+  "converter": {
+    "hex": "HEX",
+    "rgb": "RGB",
+    "hsl": "HSL",
+    "hsv": "HSV",
+    "cmyk": "CMYK",
+    "lab": "LAB",
+    "oklch": "OKLCH",
+    "hsvNote": "HSV es solo de referencia. CSS no tiene función hsv(), usa HSL.",
+    "closestName": "Nombre CSS más cercano",
+    "cssVariable": "Variable CSS",
+    "cssVariableName": "Nombre de variable",
+    "tailwindClass": "Clase Tailwind",
+    "tailwindTheme": "Tailwind v4 @theme",
+    "eyedropper": "Seleccionar color de la pantalla"
+  },
+  "palette": {
+    "complementary": "Complementario",
+    "analogous": "Análogo",
+    "triadic": "Triádico",
+    "splitComplementary": "Complementario dividido",
+    "tetradic": "Tetrádico",
+    "monochromatic": "Monocromático",
+    "imageDrop": "Suelta una imagen aquí o haz clic para subir (máx. 5MB)",
+    "copyAll": "Copiar todo"
+  },
+  "contrast": {
+    "foreground": "Primer plano",
+    "background": "Fondo",
+    "swap": "Intercambiar colores",
+    "wcagTitle": "WCAG 2.1",
+    "apcaTitle": "APCA (candidato WCAG 3)",
+    "normal": "Texto normal",
+    "large": "Texto grande",
+    "bodyText": "Texto del cuerpo",
+    "headline": "Titular",
+    "fluent": "Fluent",
+    "suggestionTitle": "Sugerencia",
+    "suggestionText": "Ajusta a {color} para pasar {target}",
+    "useThis": "Usar este"
+  },
+  "history": {
+    "recent": "Recientes",
+    "clear": "Limpiar"
+  },
+  "errors": {
+    "invalidColor": "Valor de color no válido",
+    "fileTooLarge": "La imagen debe ser menor a 5MB",
+    "fileNotImage": "Sube una imagen PNG, JPG o WebP"
+  },
+  "descriptions": {
+    "introP1": "Esta herramienta de color convierte entre 7 espacios de color, genera armonías, verifica ratios de contraste (WCAG y APCA), simula daltonismo y extrae paletas de imágenes. Consulta el [Conversor de base numérica](/numbase) para cálculos hexadecimales, o el [Compresor de imágenes](/image-compress) para procesamiento de imágenes.",
+    "spacesTitle": "Espacios de color",
+    "spaceHex": "HEX — notación RGB compacta de 6/8 dígitos. La opción por defecto para CSS.",
+    "spaceRgb": "RGB — primarias aditivas de 0 a 255. Se mapea directamente a los píxeles de la pantalla.",
+    "spaceHsl": "HSL — tono/saturación/luminosidad. Más fácil de entender para humanos que RGB.",
+    "spaceHsv": "HSV — tono/saturación/valor. Común en herramientas de diseño, pero no es una función CSS.",
+    "spaceCmyk": "CMYK — primarias sustractivas usadas en impresión. Aproximado al convertir desde RGB.",
+    "spaceLab": "LAB — perceptualmente uniforme; distancia numérica igual ≈ distancia visual igual.",
+    "spaceOklch": "OKLCH — espacio perceptual moderno; preferido por Tailwind v4 y CSS Color Module Level 4.",
+    "contrastTitle": "Contraste (WCAG vs APCA)",
+    "contrastP1": "WCAG 2.1 usa un ratio de luminancia (1:1 a 21:1) con umbrales para AA/AAA. Está ampliamente soportado pero no tiene en cuenta completamente la percepción de texto pequeño o el modo oscuro.",
+    "contrastP2": "APCA es un candidato para WCAG 3 con una puntuación Lc consciente de la polaridad. Se correlaciona mejor con la legibilidad para texto fino o pequeño.",
+    "visionP1": "Aproximadamente 1 de cada 12 hombres y 1 de cada 200 mujeres tienen algún tipo de deficiencia de visión de color. El interruptor de Visión simula protanopia, deuteranopia, tritanopia y acromatopsia para que puedas verificar que tu diseño se mantiene funcional.",
+    "tipsTitle": "Consejos",
+    "tipEyedropper": "Usa el cuentagotas para seleccionar un color de cualquier píxel de tu pantalla (navegadores Chromium).",
+    "tipImage": "Arrastra una imagen a la pestaña Paleta para extraer sus 6 colores dominantes mediante cuantización de corte mediano.",
+    "tipOklch": "Tailwind v4 emite colores en OKLCH para suavidad perceptual — copia el bloque @theme para alinearte con ese flujo de trabajo.",
+    "aeoDefinition": "El Conversor de color es una herramienta gratuita online para convertir entre HEX, RGB, HSL, OKLCH y otros espacios de color. Incluye selector visual, extracción de paleta de imagen, verificador de contraste WCAG y vista previa de daltonismo. Se ejecuta completamente en tu navegador.",
+    "faq1Q": "¿Qué es la herramienta de Color?",
+    "faq1A": "La herramienta de Color es una utilidad completa que soporta modelos de color HEX, RGB, HSL y OKLCH con selector visual, conversiones y verificación de contraste.",
+    "faq2Q": "¿Qué es el espacio de color OKLCH?",
+    "faq2A": "OKLCH es un espacio de color perceptualmente uniforme que coincide mejor con la visión humana que HSL o RGB. Produce gradientes de luminosidad más consistentes y paletas accesibles.",
+    "faq3Q": "¿Puedo extraer colores de una imagen?",
+    "faq3A": "Sí. Arrastra y suelta cualquier imagen en el área de extracción de paleta para obtener los colores dominantes. También puedes simular deficiencias de visión de color (protanopia, deuteranopia, tritanopia).",
+    "whatIsTitle": "¿Qué es la herramienta de Color?",
+    "whatIs": "Una utilidad de color completa que convierte entre 7 espacios de color (HEX, RGB, HSL, HSV, CMYK, LAB, OKLCH), genera armonías de color, verifica ratios de contraste para accesibilidad, simula deficiencias de visión de color y extrae paletas de imágenes.",
+    "useCasesTitle": "Casos de uso comunes",
+    "useCasesP1": "Seleccionar y convertir colores para desarrollo web — obtén el valor exacto HEX, RGB, HSL u OKLCH que necesitas para CSS o Tailwind.",
+    "useCasesP2": "Verificar el contraste del texto contra un color de fondo para cumplir con las directrices de accesibilidad WCAG (AA/AAA) o el estándar más reciente APCA.",
+    "useCasesP3": "Extraer colores dominantes de una imagen para construir una paleta de diseño cohesiva, y luego generar armonías complementarias, análogas o triádicas."
+  }
+}

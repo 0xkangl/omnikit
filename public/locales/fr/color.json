@@ -1,0 +1,98 @@
+{
+  "tabs": {
+    "imagePalette": "Extraire d'une image",
+    "converter": "Convertisseur",
+    "palette": "Palette",
+    "contrast": "Contraste"
+  },
+  "vision": {
+    "label": "Vision",
+    "none": "Vision normale",
+    "protanopia": "Protanopie (aveugle au rouge)",
+    "deuteranopia": "Deutéranopie (aveugle au vert)",
+    "tritanopia": "Tritanopie (aveugle au bleu)",
+    "achromatopsia": "Achromatopsie (sans couleur)"
+  },
+  "converter": {
+    "hex": "HEX",
+    "rgb": "RGB",
+    "hsl": "HSL",
+    "hsv": "HSV",
+    "cmyk": "CMYK",
+    "lab": "LAB",
+    "oklch": "OKLCH",
+    "hsvNote": "HSV est indiqué à titre de référence. CSS n'a pas de fonction hsv(), utilisez HSL.",
+    "closestName": "Nom CSS le plus proche",
+    "cssVariable": "Variable CSS",
+    "cssVariableName": "Nom de la variable",
+    "tailwindClass": "Utilitaire Tailwind",
+    "tailwindTheme": "Tailwind v4 @theme",
+    "eyedropper": "Sélectionner une couleur à l'écran"
+  },
+  "palette": {
+    "complementary": "Complémentaire",
+    "analogous": "Analogue",
+    "triadic": "Triadique",
+    "splitComplementary": "Complémentaire séparée",
+    "tetradic": "Tétradique",
+    "monochromatic": "Monochromatique",
+    "imageDrop": "Déposez une image ici ou cliquez pour charger (5 Mo max)",
+    "copyAll": "Tout copier"
+  },
+  "contrast": {
+    "foreground": "Premier plan",
+    "background": "Arrière-plan",
+    "swap": "Échanger les couleurs",
+    "wcagTitle": "WCAG 2.1",
+    "apcaTitle": "APCA (candidat WCAG 3)",
+    "normal": "Texte normal",
+    "large": "Texte agrandi",
+    "bodyText": "Texte courant",
+    "headline": "Titre",
+    "fluent": "Fluent",
+    "suggestionTitle": "Suggestion",
+    "suggestionText": "Ajustez à {color} pour passer {target}",
+    "useThis": "Utiliser cette couleur"
+  },
+  "history": {
+    "recent": "Récentes",
+    "clear": "Effacer"
+  },
+  "errors": {
+    "invalidColor": "Valeur de couleur invalide",
+    "fileTooLarge": "L'image doit faire moins de 5 Mo",
+    "fileNotImage": "Veuillez charger une image PNG, JPG ou WebP"
+  },
+  "descriptions": {
+    "introP1": "Cet outil de couleur convertit entre 7 espaces colorimétriques, génère des harmonies, vérifie les rapports de contraste (WCAG et APCA), simule le daltonisme et extrait des palettes d'images. Voir le [convertisseur de base numérique](/numbase) pour les calculs hex, ou le [compresseur d'image](/image-compress) pour le traitement d'images.",
+    "spacesTitle": "Espaces colorimétriques",
+    "spaceHex": "HEX — notation RGB compacte à 6/8 chiffres. Le format par défaut en CSS.",
+    "spaceRgb": "RGB — primaires additives de 0 à 255. Correspond directement aux pixels de l'écran.",
+    "spaceHsl": "HSL — teinte/saturation/luminosité. Plus facile à appréhender que RGB pour les humains.",
+    "spaceHsv": "HSV — teinte/saturation/valeur. Courant dans les outils de design mais pas une fonction CSS.",
+    "spaceCmyk": "CMYK — primaires soustractives utilisées en impression. Approximatif lors de la conversion depuis RGB.",
+    "spaceLab": "LAB — perceptuellement uniforme ; une distance numérique égale correspond à une distance visuelle égale.",
+    "spaceOklch": "OKLCH — espace perceptuel moderne ; préféré par Tailwind v4 et CSS Color Module Level 4.",
+    "contrastTitle": "Contraste (WCAG vs APCA)",
+    "contrastP1": "WCAG 2.1 utilise un ratio de luminance (de 1:1 à 21:1) avec des seuils pour AA/AAA. Il est largement supporté mais ne prend pas pleinement en compte la perception des petits textes ou du mode sombre.",
+    "contrastP2": "APCA est un candidat pour WCAG 3 avec un score Lc sensible à la polarité. Il corrèle mieux avec la lisibilité pour les textes fins ou de petite taille.",
+    "visionP1": "Environ 1 homme sur 12 et 1 femme sur 200 ont une forme de déficience de la vision des couleurs. Le bouton Vision simule la protanopie, la deutéranopie, la tritanopie et l'achromatopsie pour vérifier que votre design reste robuste.",
+    "tipsTitle": "Conseils",
+    "tipEyedropper": "Utilisez la pipette pour sélectionner la couleur d'un pixel de votre écran (navigateurs Chromium).",
+    "tipImage": "Déposez une image dans l'onglet Palette pour extraire ses 6 couleurs dominantes par quantification médiane.",
+    "tipOklch": "Tailwind v4 émet les couleurs en OKLCH pour une fluidité perceptuelle — copiez le bloc @theme pour vous aligner sur ce flux de travail.",
+    "aeoDefinition": "Le Convertisseur de couleur est un outil gratuit en ligne pour convertir entre HEX, RGB, HSL, OKLCH et d'autres espaces colorimétriques. Inclut un sélecteur visuel, l'extraction de palette d'image, le vérificateur de contraste WCAG et l'aperçu du daltonisme. Fonctionne entièrement dans votre navigateur.",
+    "faq1Q": "Qu'est-ce que l'outil Couleur ?",
+    "faq1A": "L'outil Couleur est un utilitaire complet qui prend en charge les modèles de couleur HEX, RGB, HSL et OKLCH avec un sélecteur visuel, des conversions et une vérification du contraste.",
+    "faq2Q": "Qu'est-ce que l'espace colorimétrique OKLCH ?",
+    "faq2A": "OKLCH est un espace colorimétrique perceptuellement uniforme qui correspond mieux à la vision humaine que HSL ou RGB. Il produit des dégradés de luminosité plus cohérents et des palettes accessibles.",
+    "faq3Q": "Puis-je extraire les couleurs d'une image ?",
+    "faq3A": "Oui. Glissez-déposez n'importe quelle image dans la zone d'extraction de palette pour obtenir les couleurs dominantes. Vous pouvez aussi simuler les déficiences de vision des couleurs (protanopie, deutéranopie, tritanopie).",
+    "useCasesTitle": "Cas d'utilisation courants",
+    "useCasesP1": "Sélectionner et convertir des couleurs pour le développement web — obtenez la valeur HEX, RGB, HSL ou OKLCH exacte pour CSS ou Tailwind.",
+    "useCasesP2": "Vérifier le contraste du texte par rapport à une couleur de fond pour respecter les guidelines d'accessibilité WCAG (AA/AAA) ou le standard APCA plus récent.",
+    "useCasesP3": "Extraire les couleurs dominantes d'une image pour construire une palette de design cohésive, puis générer des harmonies complémentaires, analogues ou triadiques.",
+    "whatIs": "Un utilitaire de couleur complet qui convertit entre 7 espaces colorimétriques (HEX, RGB, HSL, HSV, CMYK, LAB, OKLCH), génère des harmonies, vérifie les rapports de contraste pour l'accessibilité, simule les déficiences de vision des couleurs et extrait des palettes d'images.",
+    "whatIsTitle": "Qu'est-ce que l'outil Couleur ?"
+  }
+}

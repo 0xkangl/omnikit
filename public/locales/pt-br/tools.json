@@ -1,0 +1,277 @@
+{
+  "relatedTools": "Ferramentas relacionadas",
+  "password": {
+    "title": "Gerador de Senhas e Verificador de Força",
+    "shortTitle": "Gerador de Senhas",
+    "description": "Gere senhas criptograficamente seguras com comprimento e caracteres personalizáveis e verifique a força com análise em tempo real. Grátis, 100% no navegador."
+  },
+  "ascii": {
+    "title": "Tabela ASCII - Referência Completa de Caracteres",
+    "shortTitle": "Tabela ASCII",
+    "description": "Tabela ASCII completa com códigos decimal, hex, octal e HTML dos 128 caracteres. Referência interativa com busca e filtro instantâneos. Grátis, no navegador."
+  },
+  "htmlcode": {
+    "title": "Codificador e Decodificador de Entidades HTML",
+    "shortTitle": "Código HTML",
+    "description": "Codifique e decodifique caracteres especiais e entidades HTML no navegador. Tabela completa com códigos nomeados, decimais e hex — pesquisável e gratuita."
+  },
+  "httpstatus": {
+    "title": "Referência de Códigos de Status HTTP - Guia Completo",
+    "shortTitle": "Status HTTP",
+    "description": "Referência completa de códigos de status HTTP com descrições, referências RFC e guias de uso. Cobre todos os códigos IANA e os não oficiais mais comuns."
+  },
+  "base64": {
+    "title": "Codificador e Decodificador Base64",
+    "shortTitle": "Base64 Encode/Decode",
+    "description": "Codifique e decodifique Base64 com conversão bidirecional em tempo real, charset configurável e cabeçalho Basic Auth. Nenhum dado sai do seu navegador."
+  },
+  "hashing": {
+    "title": "Gerador de Hash - MD5, SHA-256, SHA-512",
+    "shortTitle": "Hashing de Texto",
+    "description": "Gere hashes MD5, SHA-1, SHA-224, SHA-256, SHA-384, SHA-512, SHA3, Keccak e RIPEMD-160 com suporte a HMAC. Calculadora de hash grátis, 100% no navegador."
+  },
+  "checksum": {
+    "title": "Calculadora de Checksum de Arquivos - MD5, SHA-256",
+    "shortTitle": "Checksum de Arquivo",
+    "description": "Calcule checksums MD5, SHA-1, SHA-224, SHA-256, SHA-384, SHA-512, SHA3 e RIPEMD-160 de qualquer arquivo sem limite de tamanho. Grátis, 100% no navegador."
+  },
+  "cipher": {
+    "title": "Criptografia e Descriptografia de Texto - AES, DES, RC4",
+    "shortTitle": "Criptografia de Texto",
+    "description": "Criptografe e descriptografe texto com AES, DES, Triple DES, Rabbit, RC4 e RC4Drop e modos de bloco configuráveis. Grátis — o texto nunca sai do navegador."
+  },
+  "storageunit": {
+    "title": "Conversor de Unidades de Armazenamento - Bytes para TB",
+    "shortTitle": "Conversão de Unidades",
+    "description": "Converta entre bytes, KB, MB, GB, TB, PB e mais com resultados instantâneos. Suporta padrões SI (decimal) e IEC (binário) — ideal para planejar capacidade."
+  },
+  "uuid": {
+    "title": "Gerador UUID - UUID Aleatório v4, v7",
+    "shortTitle": "Gerador UUID",
+    "description": "Gere UUIDs v1/v3/v4/v5/v7 conforme as RFC 4122/9562. Suporta geração em massa e vários formatos de saída. Grátis, 100% local — sem rastreamento de dados."
+  },
+  "urlencoder": {
+    "title": "Codificador e Decodificador de URL",
+    "shortTitle": "URL Encoder/Decoder",
+    "description": "Codifique e decodifique URLs nos modos Componente, URL inteira e Formulário, com tabela de caracteres reservados. Codificador grátis, 100% no navegador."
+  },
+  "yaml": {
+    "title": "Conversor YAML - JSON para YAML e YAML para JSON",
+    "shortTitle": "Conversor JSON / YAML",
+    "description": "Converta entre JSON e YAML com suporte completo a YAML 1.2: multi-documento, anchors e aliases. Ideal para configs de Kubernetes e CI/CD — grátis, no navegador."
+  },
+  "diff": {
+    "title": "Verificador de Diff - Compare Texto Online",
+    "shortTitle": "Diff de Texto",
+    "description": "Compare dois textos com precisão em nível de linha e palavra. Visualização lado a lado ou inline com trechos inalterados recolhíveis. 100% no navegador."
+  },
+  "folder-diff": {
+    "title": "Comparador de Pastas - Compare Duas Pastas Online",
+    "shortTitle": "Diff de Pastas",
+    "description": "Compare duas pastas locais e veja quais arquivos foram adicionados, removidos ou modificados, com diff em nível de linha para arquivos de texto alterados. Grátis, 100% no navegador, sem upload."
+  },
+  "markdown": {
+    "title": "Editor Markdown com Prévia em Tempo Real",
+    "shortTitle": "Editor Markdown",
+    "description": "Escreva e visualize Markdown com GitHub Flavored Markdown, destaque de sintaxe, diagramas Mermaid e exportação PDF/PNG. Editor grátis, 100% no navegador."
+  },
+  "json": {
+    "title": "Formatador e Validador JSON",
+    "shortTitle": "JSON Formatar / Comprimir",
+    "description": "Formate, comprima e valide JSON online. Pretty-print com indentação configurável, minifique em uma linha ou analise JSON5. Seus dados nunca saem do navegador."
+  },
+  "sqlformat": {
+    "title": "Formatador SQL - Formatar e Comprimir SQL Online",
+    "shortTitle": "Formatador SQL",
+    "description": "Formate e minifique consultas SQL com destaque de sintaxe. Suporta MySQL, PostgreSQL, Oracle, SQL Server e mais. Formatador SQL grátis, 100% no navegador."
+  },
+  "jsonts": {
+    "title": "JSON para TypeScript - Gerar Interfaces e Tipos a partir de JSON",
+    "shortTitle": "JSON → TypeScript",
+    "description": "Converta JSON ou JSON5 em interfaces e tipos TypeScript. Suporta objetos aninhados, tipos união e mesclagem de arrays. Gerador grátis, 100% no navegador."
+  },
+  "dbviewer": {
+    "title": "Visualizador SQLite - Navegue e Consulte Arquivos .db",
+    "shortTitle": "DB Viewer",
+    "description": "Abra bancos SQLite: navegue pelo schema, rode SQL somente leitura com autocompletar, pagine resultados e exporte para CSV ou JSON. Tudo no seu dispositivo."
+  },
+  "jwt": {
+    "title": "Depurador JWT - Codifique, Decodifique e Verifique",
+    "shortTitle": "JWT",
+    "description": "Codifique, decodifique e verifique JSON Web Tokens (JWT) com HS256, RS256, ES256, PS256 e mais. Depurador JWT grátis — tokens nunca saem do navegador."
+  },
+  "unixtime": {
+    "title": "Conversor de Timestamp Unix - Segundos e Milissegundos",
+    "shortTitle": "Timestamp Unix",
+    "description": "Converta entre timestamps Unix e datas legíveis com relógio ao vivo. Suporta segundos e milissegundos, mostrando Local e UTC lado a lado. 100% no navegador."
+  },
+  "cron": {
+    "shortTitle": "Cron",
+    "title": "Gerador e Explicador de Expressões Cron",
+    "description": "Construa e decodifique expressões Cron para agendadores Standard, Spring e Quartz. Veja explicações legíveis e as próximas 5 execuções. Grátis, no navegador."
+  },
+  "qrcode": {
+    "title": "Gerador de QR Code - Texto, URL, WiFi",
+    "shortTitle": "Gerador de QR Code",
+    "description": "Gere QR Codes estilizados para texto, URLs, WiFi, vCard, email e SMS com cores, logos e estilos de pontos. Exporte em SVG ou PNG — grátis, 100% no navegador."
+  },
+  "textcase": {
+    "title": "Conversor de Caixa de Texto - camelCase, snake_case, kebab-case",
+    "shortTitle": "Conversor de Caixa de Texto",
+    "description": "Converta texto entre camelCase, PascalCase, snake_case, kebab-case, dot.case, Title Case e mais — instantâneo e em lote. Grátis, 100% no seu navegador."
+  },
+  "deduplines": {
+    "title": "Remover Linhas Duplicadas - Deduplicar Texto Online",
+    "shortTitle": "Deduplicar Linhas",
+    "description": "Remova linhas duplicadas do texto com opções de diferenciação de maiúsculas, remoção de espaços e de linhas vazias. Ferramenta grátis, 100% no navegador."
+  },
+  "color": {
+    "title": "Conversor e Seletor de Cores - HEX, RGB, HSL, OKLCH",
+    "shortTitle": "Conversor de Cores",
+    "description": "Converta HEX, RGB, HSL, HSV, CMYK, LAB, OKLCH. Seletor com conta-gotas, paletas, extração de cores de imagem, contraste WCAG + APCA e prévia de daltonismo."
+  },
+  "regex": {
+    "title": "Testador de Regex e Editor Regex em Tempo Real",
+    "shortTitle": "Testador Regex",
+    "description": "Teste expressões regulares em tempo real com destaque de correspondências, inspeção de grupos de captura e prévia de substituição. Presets e explicação por token."
+  },
+  "csv-md": {
+    "title": "Conversor CSV ↔ Tabela Markdown",
+    "shortTitle": "CSV / Tabela Markdown",
+    "description": "Converta entre CSV e Tabela Markdown com conversão bidirecional em tempo real. Ajuste alinhamento de colunas, delimitadores e layout — grátis, no navegador."
+  },
+  "csv": {
+    "title": "Conversor CSV - JSON para CSV Online",
+    "shortTitle": "Conversor JSON / CSV",
+    "description": "Converta entre JSON e CSV com suporte a objetos aninhados e delimitadores personalizados, além de prévia tabular. Conversor grátis, 100% no navegador."
+  },
+  "numbase": {
+    "title": "Conversor de Base Numérica - Binário, Octal, Hex, Decimal",
+    "shortTitle": "Conversor de Base Numérica",
+    "description": "Converta números entre binário, octal, decimal e hexadecimal com sincronização em tempo real. Complemento de dois de 8/16/32/64 bits e editor visual de bits."
+  },
+  "image-resize": {
+    "title": "Redimensionador de Imagens - Redimensionar Imagens Online",
+    "shortTitle": "Redimensionador de Imagens",
+    "description": "Redimensione imagens por porcentagem ou dimensões personalizadas para redes sociais, web e email. Aceita PNG, JPG, WebP. Tudo processado no seu navegador."
+  },
+  "image-compress": {
+    "title": "Compressor de Imagens - Comprimir PNG, JPG, WebP",
+    "shortTitle": "Compressor de Imagens",
+    "description": "Comprima imagens com qualidade ajustável e prévia de comparação por arraste. Suporta PNG, JPG e WebP. Compressor grátis — imagens nunca saem do navegador."
+  },
+  "image-convert": {
+    "title": "Conversor de Formato de Imagem - PNG, JPG, WebP",
+    "shortTitle": "Conversor de Imagens",
+    "description": "Converta imagens entre os formatos PNG, JPG e WebP em segundos. Conversor grátis — todo o processamento é local no seu navegador, sem necessidade de upload."
+  },
+  "image-crop": {
+    "title": "Recortar Imagem - Cortar Imagens Online",
+    "shortTitle": "Recortar Imagem",
+    "description": "Recorte imagens com seleção livre, proporções predefinidas ou dimensões exatas em pixels. Suporta PNG, JPG e WebP. Grátis — imagens nunca saem do navegador."
+  },
+  "image-rotate": {
+    "title": "Rotacionador de Imagens - Rotacionar e Espelhar Imagens Online",
+    "shortTitle": "Rotacionador de Imagens",
+    "description": "Rotacione imagens em 90°, 180° ou 270° e espelhe na horizontal ou vertical. Suporta PNG, JPG e WebP. Ferramenta grátis — imagens nunca saem do navegador."
+  },
+  "extractor": {
+    "title": "Extrator de Emails, URLs e Telefones — Extração Online",
+    "shortTitle": "Extrator Email / URL / Telefone",
+    "description": "Extraia emails, URLs e telefones de qualquer texto instantaneamente, com resultados sem duplicatas e exportação CSV, JSON ou TXT. Grátis, 100% no navegador."
+  },
+  "wordcounter": {
+    "title": "Contador de Palavras - Caracteres, Tempo de Leitura, Densidade de Palavras-chave",
+    "shortTitle": "Contador de Palavras",
+    "description": "Conte palavras, caracteres, frases e parágrafos, estime tempo de leitura e fala e analise frequência e densidade de palavras-chave para SEO. 100% no navegador."
+  },
+  "tokencounter": {
+    "title": "Contador de Tokens - OpenAI GPT & Visualização BPE",
+    "shortTitle": "Contador de Tokens",
+    "description": "Conte tokens OpenAI GPT (o200k_base) com visualização de tokenização BPE em tempo real. Suporta GPT-4o, GPT-4.1, o1, o3, o4-mini e GPT-5. Grátis, no navegador."
+  },
+  "sshkey": {
+    "title": "Gerador de Chaves SSH - Gere chaves RSA e Ed25519 online",
+    "shortTitle": "Gerador de Chaves SSH",
+    "description": "Gere pares de chaves SSH (RSA, Ed25519) no navegador com criptografia por senha, exibição de fingerprint e inspeção da chave pública. Nada sai do dispositivo."
+  },
+  "httpclient": {
+    "title": "Cliente HTTP - Testador de APIs REST Online",
+    "shortTitle": "Cliente HTTP",
+    "description": "Envie requisições HTTP e teste APIs REST direto no navegador. Suporta GET, POST, PUT e DELETE com cabeçalhos, corpo e autenticação personalizados. Grátis."
+  },
+  "wallet": {
+    "title": "Gerador de Carteira HD - Frase Mnemônica BIP39 e Derivação Multichain",
+    "shortTitle": "Carteira HD",
+    "description": "Gere frases mnemônicas BIP39 e derive endereços de criptomoedas para EVM, Bitcoin, Solana, Tron e Cosmos. Carteira HD grátis — 100% no lado do cliente."
+  },
+  "bip39": {
+    "title": "Lista de Palavras BIP39 - Referência Completa de Mnemônicos",
+    "shortTitle": "Lista BIP39",
+    "description": "Lista de palavras mnemônicas BIP39 com todas as 2048 palavras da lista padrão em inglês, pesquisável por índice ou trecho. Consulta grátis, 100% no navegador."
+  },
+  "cssunit": {
+    "title": "Conversor de unidades CSS - px para rem, em, vw, vh",
+    "shortTitle": "Conversor de unidades CSS",
+    "description": "Converta unidades CSS (px, rem, em, vw, vh) com valores base personalizáveis. Converta blocos de CSS em lote ou consulte a tabela — grátis, no navegador."
+  },
+  "subnet": {
+    "title": "Calculadora de Sub-redes IP - IPv4/IPv6 CIDR e VLSM",
+    "shortTitle": "Calculadora de Sub-redes",
+    "description": "Calculadora CIDR IPv4/IPv6 com divisor de sub-redes e alocador VLSM. Calcule endereço de rede, broadcast, faixa de hosts e máscara — 100% no lado do cliente."
+  },
+  "recipe": {
+    "title": "Recipe - Construtor de receitas de dados",
+    "shortTitle": "Recipe",
+    "description": "Encadeie várias operações em uma receita reutilizável, combinando etapas de texto e imagem no estilo CyberChef. Grátis — todos os dados ficam no navegador."
+  },
+  "batch": {
+    "shortTitle": "Processador em Lote",
+    "title": "Processador em Lote - Ferramenta de Operações em Massa | OmniKit",
+    "description": "Aplique uma única operação a várias entradas de uma vez: codifique, gere hashes, comprima e converta arquivos e texto em lote. Grátis, 100% no navegador."
+  },
+  "pdf-merge": {
+    "title": "Mesclar PDF - Combinar Vários PDFs em Um",
+    "shortTitle": "Mesclar PDF",
+    "description": "Mescle vários PDFs em um único documento com reordenação por arrastar e soltar, prévia de miniaturas e download instantâneo. Grátis — PDFs ficam no navegador."
+  },
+  "pdf-split": {
+    "title": "Dividir PDF - Separar PDF por Páginas ou Intervalos",
+    "shortTitle": "Dividir PDF",
+    "description": "Divida um PDF em páginas separadas, intervalos personalizados ou seleções manuais com prévia de miniaturas e download em ZIP. Grátis — PDFs ficam no navegador."
+  },
+  "pdf-compress": {
+    "title": "Compressor de PDF - Reduza o Tamanho do PDF Online",
+    "shortTitle": "Compressor de PDF",
+    "description": "Comprima arquivos PDF com qualidade ajustável para reduzir o tamanho mantendo a legibilidade. Compressor grátis — PDFs nunca saem do navegador, sem cadastro."
+  },
+  "image-watermark": {
+    "title": "Marca d'Água - Adicionar Texto ou Logo",
+    "shortTitle": "Marca d'Água",
+    "description": "Adicione marcas d'água de texto ou logo em imagens. Personalize posição, opacidade, rotação e mosaico. Suporta PNG, JPG, WebP. Tudo processado no navegador."
+  },
+  "pdf-watermark": {
+    "title": "Marca d'água PDF - Adicione marcas d'água de texto e imagem ao PDF",
+    "shortTitle": "Marca d'água PDF",
+    "description": "Adicione marcas d'água de texto ou imagem a PDFs, personalizando fonte, cor, opacidade, rotação e mosaico. Grátis — PDFs nunca saem do navegador, sem cadastro."
+  },
+  "image-to-pdf": {
+    "title": "Imagens para PDF - Converta Imagens em PDF Online",
+    "shortTitle": "Imagens para PDF",
+    "description": "Converta imagens JPG, PNG, WebP e GIF em um único PDF com vários modos de layout, tamanhos de página e margens. Grátis — imagens nunca saem do navegador."
+  },
+  "pdf-to-image": {
+    "title": "PDF para Imagem - Converter páginas PDF para PNG, JPG, WebP",
+    "shortTitle": "PDF para Imagem",
+    "description": "Converta páginas de PDF em imagens PNG, JPG ou WebP com controle de DPI. Selecione páginas, ajuste a qualidade, baixe uma a uma ou em ZIP. Tudo no navegador."
+  },
+  "categories": {
+    "text": "Processamento de texto",
+    "encoding": "Codificação e conversão",
+    "security": "Segurança e criptografia",
+    "generators": "Geradores",
+    "visual": "Visual e mídia",
+    "reference": "Referência e consulta",
+    "workflows": "Fluxos de trabalho"
+  }
+}

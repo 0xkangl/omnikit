@@ -1,0 +1,39 @@
+{
+  "inputTitle": "Entrée",
+  "outputTitle": "Résultat",
+  "inputPlaceholder": "Collez votre texte ici...",
+  "outputPlaceholder": "Les lignes uniques apparaîtront ici...",
+  "stats": "{original} lignes → {result} lignes (-{removed} doublons)",
+  "statsNoDupes": "{original} lignes → aucun doublon trouvé",
+  "options": {
+    "caseSensitive": "Sensible à la casse",
+    "trimLines": "Ignorer les espaces",
+    "removeEmpty": "Supprimer les lignes vides"
+  },
+  "descriptions": {
+    "whatIsTitle": "Qu'est-ce que la déduplication de lignes ?",
+    "whatIsP1": "La déduplication de lignes supprime les lignes en double du texte, en ne conservant que la première occurrence de chaque ligne unique. L'ordre original est préservé. Utilisez l'[Extracteur](/extractor) pour extraire des adresses uniques, ou le [Compteur de Mots](/wordcounter) pour analyser le résultat nettoyé.",
+    "howTitle": "Comment utiliser",
+    "howP1": "Collez votre texte dans la zone de saisie. Le résultat se met à jour en temps réel. Utilisez les options pour contrôler le comportement de comparaison.",
+    "howCase": "Sensible à la casse : si coché, 'Bonjour' et 'bonjour' sont traités comme des lignes différentes.",
+    "howTrim": "Ignorer les espaces : si coché, les espaces en début et fin de ligne sont ignorés lors de la comparaison.",
+    "howEmpty": "Supprimer les lignes vides : si coché, les lignes vides et les lignes ne contenant que des espaces sont supprimées.",
+    "useCasesP1": "Suppression des entrées en double dans les fichiers de journalisation.",
+    "useCasesP2": "Nettoyage des fichiers de configuration avec des directives répétées.",
+    "useCasesP3": "Déduplication des lignes dans les données CSV avant traitement.",
+    "faq1Q": "Que fait l'outil Déduplicateur de lignes ?",
+    "faq1A": "Il supprime les lignes en double de votre texte tout en offrant des options pour préserver ou supprimer les lignes vides, supprimer les espaces et trier la sortie.",
+    "faq2Q": "La déduplication est-elle sensible à la casse ?",
+    "faq2A": "Par défaut, oui. Vous pouvez activer le mode insensible à la casse pour traiter 'Bonjour' et 'bonjour' comme des doublons.",
+    "faq3Q": "Puis-je voir ce qui a été supprimé ?",
+    "faq3A": "L'outil affiche la sortie nettoyée et le nombre de doublons supprimés. Vous pouvez comparer l'entrée et la sortie pour vérifier les résultats.",
+    "aeoDefinition": "Le Déduplicateur de lignes est un outil gratuit en ligne qui supprime les lignes en doublon du texte tout en préservant l'ordre. Prend en charge la comparaison sensible à la casse, la suppression des espaces et la suppression des lignes vides. Fonctionne entièrement dans votre navigateur.",
+    "stepsTitle": "Comment supprimer les lignes en doublon",
+    "step1Title": "Collez votre texte",
+    "step1Text": "Saisissez ou collez du texte multiligne dans la zone de saisie. L'outil déduplique en temps réel.",
+    "step2Title": "Configurer les options",
+    "step2Text": "Activez ou désactivez la sensibilité à la casse, la suppression des espaces ou la suppression des lignes vides via les boutons d'option.",
+    "step3Title": "Copier la sortie nettoyée",
+    "step3Text": "Les lignes uniques apparaissent dans la zone de sortie avec un compteur des doublons supprimés."
+  }
+}

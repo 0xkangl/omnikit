@@ -1,0 +1,74 @@
+{
+  "text": {
+    "title": "Text Processing Tools - JSON, Regex, Diff & More",
+    "shortTitle": "Text Processing",
+    "description": "Free online text processing tools for developers. Format JSON, test regex, compare diffs, convert cases, and more. All tools run 100% in your browser.",
+    "intro": "A suite of 11 text processing tools designed for developers who work with structured and unstructured text daily. Format and validate JSON, format and minify SQL, test regular expressions with real-time matching, compare text differences, compare folders, write Markdown with live preview, convert text cases, extract emails and URLs, count words and characters, count GPT tokens with BPE visualization, and remove duplicate lines. Your text is processed in your browser.",
+    "faq1Q": "What text processing tools does OmniKit offer?",
+    "faq1A": "OmniKit provides 11 text processing tools: JSON Formatter (with JSON5 support), SQL Formatter, Regex Tester, Text Diff, Folder Diff, Markdown Editor, Text Case Converter, Email & URL Extractor, Word Counter, Token Counter, and Deduplicate Lines.",
+    "faq2Q": "Are these text processing tools free?",
+    "faq2A": "Yes. The tools are free and process your text in your browser. If your Markdown references an external image, the preview can request it from the image host.",
+    "faq3Q": "Can I use these tools with large files?",
+    "faq3A": "File size limits vary by tool. Text Diff uses a Web Worker for larger comparisons, and Regex Tester runs matching and replacement in a worker."
+  },
+  "encoding": {
+    "title": "Encoding & Conversion Tools - Base64, URL, CSV, YAML",
+    "shortTitle": "Encoding & Conversion",
+    "description": "Free online encoding and conversion tools for developers. Base64 encode/decode, URL encode/decode, CSV conversion, YAML conversion, number base conversion, and more. 100% client-side.",
+    "intro": "9 encoding and conversion tools that cover the most common data transformation needs. Encode and decode Base64 strings, URL-encode parameters, convert JSON to TypeScript interfaces, convert between JSON and CSV or YAML, transform number bases, convert storage units, and convert CSS units. Every operation runs locally in your browser — no server uploads.",
+    "faq1Q": "What encoding tools does OmniKit provide?",
+    "faq1A": "OmniKit offers 9 encoding and conversion tools: Base64 Encoder/Decoder, URL Encoder/Decoder, JSON to TypeScript Converter, JSON/CSV Converter, CSV/Markdown Table Converter, Number Base Converter, JSON/YAML Converter, Storage Unit Converter, and CSS Unit Converter.",
+    "faq2Q": "Are the encoding conversions accurate?",
+    "faq2A": "Yes. All conversions follow their respective RFC specifications (RFC 4648 for Base64, RFC 3986 for URL encoding) and produce standards-compliant output."
+  },
+  "security": {
+    "title": "Security & Cryptography Tools - JWT, Hashing, Encryption",
+    "shortTitle": "Security & Crypto",
+    "description": "Free online security and cryptography tools for developers. Debug JWT tokens, generate hashes, create secure passwords, generate SSH keys, manage HD wallets, encrypt text, and calculate file checksums. 100% client-side.",
+    "intro": "7 security and cryptography tools for developers. Debug and verify JWT tokens, generate MD5/SHA hashes, create cryptographically secure passwords, generate SSH key pairs, manage HD cryptocurrency wallets with multi-chain address derivation, encrypt and decrypt text with AES/DES/RC4, and calculate file checksums. All cryptographic operations run entirely in your browser — your data never leaves your device.",
+    "faq1Q": "Are the security tools safe to use with sensitive data?",
+    "faq1A": "Yes. All security tools run 100% client-side using JavaScript cryptographic libraries. No data is ever transmitted to any server. You can verify this yourself in your browser's developer tools by watching the network tab.",
+    "faq2Q": "What encryption algorithms are supported?",
+    "faq2A": "The Encrypt/Decrypt tool supports AES-256, DES, Triple DES, Rabbit, RC4, and RC4Drop. The Hash Generator supports MD5, SHA-1, SHA-224, SHA-256, SHA-384, SHA-512, SHA3, Keccak, and RIPEMD-160."
+  },
+  "generators": {
+    "title": "Generator Tools - UUID, Cron, Timestamp, QR Code",
+    "shortTitle": "Generators",
+    "description": "Free online generator tools for developers. Generate UUIDs, build Cron expressions, convert Unix timestamps, and create QR codes. All tools run 100% in your browser.",
+    "intro": "4 generator tools that help you create common developer artifacts. Generate UUID v1, v3, v4, v5, and v7 identifiers, build and decode Cron expressions with next-run preview, convert Unix timestamps, and generate styled QR codes for text, URLs, WiFi, and more. Everything runs locally in your browser.",
+    "faq1Q": "What can I generate with OmniKit?",
+    "faq1A": "OmniKit provides 4 generator tools: UUID Generator (v1, v3, v4, v5, and v7), Cron Expression Generator, Unix Timestamp Converter, and QR Code Generator with custom styling.",
+    "faq2Q": "Are the generated UUIDs unique?",
+    "faq2A": "It depends on the version. With v3 or v5, the same namespace and name always give the same UUID for that version. Version 4 uses cryptographically secure randomness, and v1 and v7 are time-based. These methods make accidental collisions unlikely but do not guarantee uniqueness."
+  },
+  "visual": {
+    "title": "Visual & Media Tools - Color, Image & PDF Tools",
+    "shortTitle": "Visual & Media",
+    "description": "Free online visual and media tools for developers. Convert colors, edit images (resize, compress, convert, crop, rotate, watermark), and manage PDFs (merge, split, compress, watermark, convert). 100% client-side.",
+    "intro": "13 visual and media tools for design, image, and document workflows. The Color Converter handles 7 color spaces with palette extraction and contrast checking. Image Resizer, Compressor, Converter, Cropper, Rotator, and Watermark handle all common image transformations. Image to PDF and PDF to Image bridge document and image formats. PDF Merger, Splitter, Compressor, and Watermark manage PDF documents. All processing runs locally in your browser.",
+    "faq1Q": "What color spaces are supported?",
+    "faq1A": "The Color Converter supports HEX, RGB, HSL, HSV, CMYK, LAB, and OKLCH with bidirectional conversion and visual comparison.",
+    "faq2Q": "Is there a file size limit for image compression?",
+    "faq2A": "No. Image compression runs entirely in your browser using Canvas API, so there is no server-side file size limit. Very large images may be slower to process."
+  },
+  "reference": {
+    "title": "Reference & Lookup Tools - HTTP Status, ASCII, HTML Codes, Subnet",
+    "shortTitle": "Reference & Lookup",
+    "description": "Free online reference and lookup tools for developers. HTTP status codes, ASCII table, HTML entities, SQLite viewer, HTTP client, and subnet calculator.",
+    "intro": "7 reference and lookup tools for quick developer lookups. Browse HTTP status codes with RFC references, look up ASCII character codes, encode HTML entities, explore SQLite databases with a SQL editor, test REST APIs with the HTTP client, search the BIP39 mnemonic word list, and calculate subnets with the IP Subnet Calculator. The HTTP client sends requests to the address you enter.",
+    "faq1Q": "What reference tools does OmniKit provide?",
+    "faq1A": "OmniKit offers 7 reference tools: HTTP Status Codes reference, HTTP Client for API testing, SQLite Database Viewer, ASCII Table, HTML Entity Encoder, BIP39 Word List, and IP Subnet Calculator.",
+    "faq2Q": "Can I run SQL queries in the DB Viewer?",
+    "faq2A": "Yes. The SQLite Viewer supports read-only SQL queries with autocomplete, query history, pagination, and export to CSV or JSON — all running locally in your browser via WebAssembly."
+  },
+  "workflows": {
+    "title": "Data Pipeline & Workflow Tools - Recipe Builder, Batch Processor",
+    "shortTitle": "Workflows",
+    "description": "Free online data pipeline and workflow tools for developers. Chain operations into recipes, or apply a single step to multiple inputs with Batch Processor. 100% client-side.",
+    "intro": "2 workflow tools: Recipe chains multiple operations into a data processing pipeline, and Batch Processor applies a single operation to many inputs at once. Both run entirely in your browser.",
+    "faq1Q": "What is the Recipe tool?",
+    "faq1A": "Recipe is a data pipeline builder that lets you chain multiple operations together. For example, you can Base64-encode text, then hash the result, then convert to uppercase — all in one flow.",
+    "faq2Q": "What is Batch Processor?",
+    "faq2A": "Batch Processor applies a single processing step — like hashing, encoding, or compression — to multiple inputs simultaneously. Paste text or drop files, pick a step, and get all results instantly."
+  }
+}

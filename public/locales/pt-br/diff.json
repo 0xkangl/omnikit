@@ -1,0 +1,66 @@
+{
+  "textA": "Texto A",
+  "textB": "Texto B",
+  "textAPlaceholder": "Cole ou digite o texto A aqui, ou solte um arquivo",
+  "textBPlaceholder": "Cole ou digite o texto B aqui, ou solte um arquivo",
+  "uploadFile": "Enviar arquivo",
+  "formatJson": "Formatar JSON",
+  "formatJsonInvalid": "JSON inválido: {message}",
+  "swap": "Trocar textos",
+  "copyDiff": "Copiar diff",
+  "compare": "Comparar",
+  "view": {
+    "label": "Visualização",
+    "sideBySide": "Lado a lado",
+    "inline": "Inline"
+  },
+  "layout": {
+    "label": "Layout",
+    "horizontal": "Horizontal",
+    "vertical": "Vertical"
+  },
+  "options": {
+    "label": "Opções",
+    "ignoreWhitespace": "Ignorar espaços",
+    "ignoreCase": "Ignorar maiúsculas/minúsculas"
+  },
+  "fold": {
+    "hiddenLines": "{count} linhas inalteradas",
+    "expand": "Expandir",
+    "collapse": "Recolher",
+    "ariaExpand": "Mostrar {count} linhas ocultas",
+    "ariaCollapse": "Ocultar {count} linhas"
+  },
+  "noChanges": "Nenhuma diferença encontrada",
+  "computing": "Calculando diff...",
+  "manualHint": "Entrada grande — comparação automática desativada. Clique em Comparar quando estiver pronto.",
+  "workerFailed": "Diff falhou, por favor tente novamente",
+  "descriptions": {
+    "whatIsTitle": "O que é um diff?",
+    "whatIsP1": "Um diff é uma comparação estruturada entre dois textos que destaca o que foi adicionado, o que foi removido e o que permaneceu igual. Desenvolvedores o usam diariamente para revisar mudanças de código, auditar divergências de configuração e comparar arquivos [JSON](/json) ou [CSV](/csv).",
+    "whatIsP2": "Esta ferramenta executa a comparação inteiramente no seu navegador usando a biblioteca jsdiff. Nada do que você colar ou enviar é transmitido para qualquer servidor.",
+    "useCasesP1": "Comparar dois arquivos de configuração ([JSON](/json), [YAML](/yaml), .env) para identificar divergências entre ambientes.",
+    "useCasesP2": "Revisar uma mudança de código antes de colar em um commit, especialmente quando se trabalha fora de um editor.",
+    "useCasesP3": "Reconciliar duas versões de um documento, log ou resultado de consulta lado a lado.",
+    "limitationsP1": "A ferramenta compara apenas texto. Arquivos binários são detectados e rejeitados para manter o resultado significativo.",
+    "limitationsP2": "Entradas maiores (acima de ~50KB combinadas) rodam em um Web Worker em segundo plano; a página permanece responsiva, mas o diff em si demora proporcionalmente mais para entradas muito grandes. Acima de 512KB por lado, o diff deixa de rodar automaticamente e deve ser acionado manualmente.",
+    "limitationsP3": "Diferenças em finais de linha (CRLF vs LF) e espaços trailing são normalizadas — nunca aparecerão como mudanças.",
+    "faq1Q": "Existe um limite de tamanho de arquivo?",
+    "faq1A": "O cálculo do diff roda inteiramente no seu navegador usando um Web Worker. Não há limite rígido de tamanho; textos de até alguns MB são comparados suavemente. O desempenho depende do seu dispositivo.",
+    "aeoDefinition": "O Diff de Texto é uma ferramenta online gratuita para comparar dois textos com precisão em nível de linha e palavra. Visualização lado a lado ou inline com mudanças destacadas. Roda inteiramente no seu navegador — nenhum dado é enviado para qualquer servidor.",
+    "useCasesTitle": "Casos de uso comuns",
+    "stepsTitle": "Como comparar dois textos",
+    "step1Title": "Cole ou envie seus textos",
+    "step1Desc": "Insira o texto original no Texto A e a versão modificada no Texto B. Você também pode arrastar e soltar arquivos diretamente em qualquer entrada.",
+    "step2Title": "Escolha sua visualização",
+    "step2Desc": "Alterne entre lado a lado (mostra ambos os textos com mudanças alinhadas) e inline (mostra adições e remoções em um único fluxo).",
+    "step3Title": "Revise as mudanças destacadas",
+    "step3Desc": "Linhas adicionadas aparecem em verde, linhas removidas em vermelho. Destaques em nível de palavra dentro de linhas alteradas mostram exatamente quais palavras diferem — a mesma convenção usada em pull requests do GitHub.",
+    "faq2Q": "Posso ignorar espaços ou diferenças de maiúsculas?",
+    "faq2A": "Sim. Use o menu Opções para ativar 'Ignorar espaços' e 'Ignorar maiúsculas'. Essas configurações filtram mudanças superficiais para que você foque nas diferenças significativas.",
+    "faq3Q": "Qual algoritmo o diff usa?",
+    "faq3A": "A ferramenta usa o algoritmo de diff Myers via biblioteca jsdiff. Primeiro calcula um diff em nível de linha, depois executa uma segunda passagem em nível de palavra nas linhas alteradas adjacentes para destacar quais palavras específicas foram adicionadas ou removidas."
+  },
+  "tooLarge": "O arquivo é muito grande para comparar",
+  "binaryRejected": "Arquivos binários não são suportados"
+}

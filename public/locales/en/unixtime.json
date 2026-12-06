@@ -1,0 +1,83 @@
+{
+  "liveClock": {
+    "title": "Current Unix Timestamp",
+    "pause": "Pause",
+    "resume": "Resume",
+    "localLabel": "Local"
+  },
+  "tsToDate": {
+    "title": "Timestamp → DateTime",
+    "unitLegend": "Unit",
+    "unitAuto": "Auto",
+    "unitSeconds": "Seconds",
+    "unitMilliseconds": "Milliseconds",
+    "inputLabel": "Input",
+    "inputPlaceholder": "e.g. 1714521600",
+    "clear": "Clear",
+    "quickLegend": "Quick",
+    "now": "Now",
+    "todayLocal": "Today 00:00 Local",
+    "todayUtc": "Today 00:00 UTC",
+    "rows": {
+      "local": "Local",
+      "iso": "ISO 8601",
+      "rfc": "RFC 2822",
+      "dayWeek": "Day / Week",
+      "relative": "Relative",
+      "timezone": "Timezone"
+    },
+    "weekShort": "W"
+  },
+  "dateToTs": {
+    "title": "DateTime → Timestamp",
+    "quickLegend": "Quick",
+    "now": "Now",
+    "todayLocal": "Today 00:00 Local",
+    "todayUtc": "Today 00:00 UTC",
+    "dateLabel": "Date",
+    "timeLabel": "Time",
+    "msLabel": "Milliseconds (optional)",
+    "tzLegend": "Timezone",
+    "tzLocal": "Local",
+    "rows": {
+      "seconds": "Seconds",
+      "milliseconds": "Milliseconds"
+    }
+  },
+  "errors": {
+    "notNumeric": "Must be a positive integer",
+    "negative": "Negative timestamps are not supported",
+    "tooLong": "Too long — looks like microseconds. Truncate to 13 digits.",
+    "secondsTooLarge": "Value too large for seconds. Switch to Milliseconds?",
+    "outOfRange": "Out of supported range (1970-01-01 to 9999-12-31)"
+  },
+  "toast": {
+    "paused": "Paused",
+    "resumed": "Resumed",
+    "applied": "Applied"
+  },
+  "descriptions": {
+    "whatIsTitle": "What is a Unix timestamp?",
+    "whatIs": "A Unix timestamp is the number of seconds elapsed since 1970-01-01T00:00:00Z (the Unix epoch). It is timezone-agnostic — the same number always refers to the same instant in time, regardless of where you are.",
+    "secMsTitle": "Seconds vs Milliseconds",
+    "secMs": "Most Unix tools and log files use seconds (10 digits today). JavaScript's Date.getTime(), Java's System.currentTimeMillis(), and many web APIs use milliseconds (13 digits today).",
+    "y2k38Title": "The Year 2038 Problem",
+    "y2k38": "Systems that store Unix seconds in a signed 32-bit integer overflow on 2038-01-19 03:14:07 UTC. Modern 64-bit systems are not affected.",
+    "tzTitle": "Timezones",
+    "tz": "A timestamp itself has no timezone. The human-readable form (e.g. 2024-05-01 00:00:00) depends on which timezone you display it in. This tool always shows both Local and UTC.",
+    "aeoDefinition": "Unix Timestamp Converter is a free online tool for converting between Unix timestamps and human-readable dates. Supports seconds and milliseconds with live clock. Runs entirely in your browser.",
+    "faq1Q": "What is a Unix timestamp?",
+    "faq1A": "A Unix timestamp is the number of seconds (or milliseconds) elapsed since January 1, 1970 UTC (the Unix epoch). It's a universal, timezone-independent way to represent time.",
+    "faq2Q": "Does this tool handle timezones?",
+    "faq2A": "Yes. The tool shows both UTC and your local timezone. You can convert timestamps to dates in either timezone.",
+    "faq3Q": "What is the Unix timestamp range?",
+    "faq3A": "Standard 32-bit signed integers support timestamps up to January 19, 2038 (the Year 2038 problem). This tool supports a much wider range using JavaScript's Date object.",
+    "stepsTitle": "How to Convert a Unix Timestamp",
+    "step1Title": "Enter a timestamp or date",
+    "step1Text": "Paste a Unix timestamp in the Timestamp→Date panel, or pick a date and time in the Date→Timestamp panel.",
+    "step2Title": "Choose seconds or milliseconds",
+    "step2Text": "Select the unit (auto-detection works for most cases). Use the Quick buttons for \"Now\" or \"Today\".",
+    "step3Title": "Read the conversion",
+    "step3Text": "The result shows Local time, ISO 8601, RFC 2822, relative time, and timezone info — all at a glance."
+  }
+}

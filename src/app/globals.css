@@ -1,0 +1,636 @@
+@import "tailwindcss" source("../");
+@import "react-image-crop/dist/ReactCrop.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource-variable/space-grotesk";
+
+/* ===== Theme Variables ===== */
+@layer base {
+  :root {
+    /* 亮色 — 冷调制图纸 */
+    --bg-base: #eef2f6;
+    --bg-surface: #ffffff;
+    --bg-elevated: #f8fafc;
+    --bg-input: #f1f5f9;
+    --fg-primary: #0c1f33;
+    --fg-secondary: #44607a;
+    --fg-muted: #5a7187; /* ≥4.5:1 对比度（含最暗的 bg-base #eef2f6） */
+    --border-default: #d8e1ea;
+    --border-subtle: #e7edf3;
+    /* 强调色：青墨（白底可读的深蓝绿）+ 琥珀信号 */
+    --accent-cyan: #0e7490;
+    --signal: #d97706;
+    --json-brace: #334155;
+    --json-punctuation: #64748b;
+    --json-arrow: #64748b;
+    --json-key: #06d6a0;
+    --cron-hour: #f59e0b;
+    --cron-dom: #e11d48;
+    --cron-month: #10b981;
+    --cron-dow: #3b82f6;
+    --tool-icon-0: #3b82f6;
+    --tool-icon-1: #10b981;
+    --tool-icon-2: #8b5cf6;
+    --tool-icon-3: #f59e0b;
+    --tool-icon-4: #ef4444;
+    --tool-icon-5: #06b6d4;
+    --tool-icon-6: #f97316;
+    --tool-icon-7: #ec4899;
+    --tool-icon-8: #14b8a6;
+    --tool-icon-9: #6366f1;
+    --tool-icon-10: #84cc16;
+    --tool-icon-11: #e879f9;
+    --tool-icon-12: #0ea5e9;
+    --tool-icon-13: #d946ef;
+    --tool-icon-14: #22c55e;
+    --tool-icon-15: #eab308;
+    --tool-icon-16: #f43f5e;
+    --tool-icon-17: #2dd4bf;
+    --tool-icon-18: #a855f7;
+    --tool-icon-19: #fb923c;
+  }
+
+  .dark {
+    /* 暗色 — 蓝图海军蓝 */
+    --bg-base: #0a1622;
+    --bg-surface: #0f2436;
+    --bg-elevated: #16314a;
+    --bg-input: #0b1a2a;
+    --fg-primary: #eaf2f8;
+    --fg-secondary: #93a8bd;
+    --fg-muted: #7a94ac; /* ≥4.5:1 对比度（bg-base/surface/input） */
+    --border-default: #1b3450;
+    --border-subtle: #16273b;
+    /* 强调色：青墨 + 琥珀信号 */
+    --accent-cyan: #22d3ee;
+    --signal: #f59e0b;
+    --json-brace: #e2e8f0;
+    --json-punctuation: #cbd5e1;
+    --json-arrow: #94a3b8;
+    --json-key: #2dd4bf;
+    --cron-hour: #fbbf24;
+    --cron-dom: #fb7185;
+    --cron-month: #34d399;
+    --cron-dow: #60a5fa;
+    --tool-icon-0: #60a5fa;
+    --tool-icon-1: #34d399;
+    --tool-icon-2: #a78bfa;
+    --tool-icon-3: #fbbf24;
+    --tool-icon-4: #f87171;
+    --tool-icon-5: #22d3ee;
+    --tool-icon-6: #fb923c;
+    --tool-icon-7: #f472b6;
+    --tool-icon-8: #2dd4bf;
+    --tool-icon-9: #818cf8;
+    --tool-icon-10: #a3e635;
+    --tool-icon-11: #f0abfc;
+    --tool-icon-12: #38bdf8;
+    --tool-icon-13: #e879f9;
+    --tool-icon-14: #4ade80;
+    --tool-icon-15: #facc15;
+    --tool-icon-16: #fb7185;
+    --tool-icon-17: #5eead4;
+    --tool-icon-18: #c084fc;
+    --tool-icon-19: #fdba74;
+  }
+}
+
+/* ===== Tailwind Theme ===== */
+@theme {
+  --color-bg-base: var(--bg-base);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-input: var(--bg-input);
+  --color-fg-primary: var(--fg-primary);
+  --color-fg-secondary: var(--fg-secondary);
+  --color-fg-muted: var(--fg-muted);
+  --color-border-default: var(--border-default);
+  --color-border-subtle: var(--border-subtle);
+  /* 青墨强调色随主题切换（亮:#0e7490 暗:#22d3ee） */
+  --color-accent-cyan: var(--accent-cyan);
+  --color-accent-purple: #8b5cf6;
+  --color-accent-cyan-dim: color-mix(in oklab, var(--accent-cyan) 15%, transparent);
+  --color-accent-purple-dim: rgba(139, 92, 246, 0.15);
+  /* 琥珀信号色随主题切换（亮:#d97706 暗:#f59e0b） */
+  --color-signal: var(--signal);
+  --color-danger: #ef4444;
+  --color-diff-add-line: color-mix(in oklab, var(--accent-cyan) 12%, transparent);
+  --color-diff-add-word: color-mix(in oklab, var(--accent-cyan) 32%, transparent);
+  --color-diff-del-line: rgba(239, 68, 68, 0.1);
+  --color-diff-del-word: rgba(239, 68, 68, 0.3);
+
+  --color-cron-hour: var(--cron-hour);
+  --color-cron-dom: var(--cron-dom);
+  --color-cron-month: var(--cron-month);
+  --color-cron-dow: var(--cron-dow);
+
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", var(--font-sans);
+  --font-family-mono: var(--font-mono);
+  --font-family-sans: var(--font-sans);
+  --font-family-display: var(--font-display);
+
+  /* 蓝图制图卡片：发丝描边 + 短柔投影，非辉光 */
+  --shadow-card:
+    0 0 0 1px color-mix(in oklab, var(--accent-cyan) 8%, transparent),
+    0 1px 2px rgba(8, 20, 34, 0.06), 0 6px 16px rgba(8, 20, 34, 0.08);
+  --shadow-card-hover:
+    0 0 0 1px color-mix(in oklab, var(--accent-cyan) 45%, transparent),
+    0 2px 4px rgba(8, 20, 34, 0.08), 0 12px 28px rgba(8, 20, 34, 0.14);
+  --shadow-glow: 0 0 0 1px color-mix(in oklab, var(--accent-cyan) 40%, transparent);
+  --shadow-input-focus: 0 0 0 2px color-mix(in oklab, var(--accent-cyan) 55%, transparent);
+}
+
+/* ===== Base Styles ===== */
+@layer base {
+  html {
+    font-family: var(--font-family-sans);
+    background-color: var(--bg-base);
+    color: var(--fg-primary);
+  }
+
+  body {
+    min-height: 100vh;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* 统一键盘焦点环：青墨色 */
+  :focus-visible {
+    outline: 2px solid var(--accent-cyan);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  .dark ::-webkit-scrollbar {
+    width: 8px;
+  }
+  .dark ::-webkit-scrollbar-track {
+    background: var(--bg-base);
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background: var(--border-subtle);
+    border-radius: 4px;
+  }
+}
+
+/* Hide scrollbar for password display while keeping scroll functionality */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Visible thin scrollbar for dropdowns and small scrollable areas */
+.scrollbar-thin {
+  scrollbar-width: thin;
+}
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 3px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: var(--fg-muted);
+}
+
+/* ===== Utility Classes ===== */
+@utility font-display {
+  font-family: var(--font-family-display);
+}
+
+@utility text-shadow-glow {
+  text-shadow: 0 0 24px color-mix(in oklab, var(--accent-cyan) 28%, transparent);
+}
+
+@utility border-glow {
+  border-color: color-mix(in oklab, var(--accent-cyan) 45%, transparent);
+}
+
+@utility border-glow-strong {
+  border-color: color-mix(in oklab, var(--accent-cyan) 80%, transparent);
+}
+
+/* 蓝图网格：次级细线(24px) + 主级线(96px) */
+@utility bg-grid-pattern {
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--accent-cyan) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--accent-cyan) 7%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(color-mix(in oklab, var(--accent-cyan) 3%, transparent) 1px, transparent 1px),
+    linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--accent-cyan) 3%, transparent) 1px,
+      transparent 1px
+    );
+  background-size:
+    96px 96px,
+    96px 96px,
+    24px 24px,
+    24px 24px;
+}
+
+/* 比例尺分隔线:通栏发丝基线,仅起始一段(121px)带主次刻度(大刻度每40px/7px高,小刻度每8px/4px高),如图纸角落的比例尺图例 */
+@utility scale-bar {
+  height: 7px;
+  background-image:
+    linear-gradient(var(--color-border-default), var(--color-border-default)),
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--accent-cyan) 75%, transparent) 0,
+      color-mix(in oklab, var(--accent-cyan) 75%, transparent) 1px,
+      transparent 1px,
+      transparent 40px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--accent-cyan) 45%, transparent) 0,
+      color-mix(in oklab, var(--accent-cyan) 45%, transparent) 1px,
+      transparent 1px,
+      transparent 8px
+    );
+  background-size:
+    100% 1px,
+    121px 7px,
+    121px 4px;
+  background-position:
+    left top,
+    left top,
+    left top;
+  background-repeat: no-repeat;
+}
+
+@layer utilities {
+  .paragraph p {
+    text-indent: 3rem;
+    line-height: 2rem;
+  }
+
+  .sentence {
+    line-height: 2rem;
+  }
+}
+
+/* ===== Fullscreen Layout Overrides ===== */
+:fullscreen .container,
+:-webkit-full-screen .container {
+  max-width: 100%;
+}
+
+/* ===== Nav Button Click Effects ===== */
+@keyframes btn-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes btn-flip {
+  0% {
+    transform: perspective(400px) rotateY(0deg);
+  }
+  100% {
+    transform: perspective(400px) rotateY(360deg);
+  }
+}
+
+@keyframes btn-bounce {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(0.85);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+  75% {
+    transform: scale(0.95);
+  }
+}
+
+.nav-btn-spin {
+  animation: btn-spin 0.5s ease-in-out;
+}
+
+.nav-btn-flip {
+  animation: btn-flip 0.6s ease-in-out;
+}
+
+.nav-btn-bounce {
+  animation: btn-bounce 0.4s ease-in-out;
+}
+
+@keyframes btn-clear {
+  0% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  10% {
+    transform: scale(1.1) rotate(-12deg);
+  }
+  20% {
+    transform: scale(1.1) rotate(12deg);
+  }
+  30% {
+    transform: scale(1.1) rotate(-10deg);
+  }
+  40% {
+    transform: scale(1.1) rotate(10deg);
+  }
+  50% {
+    transform: scale(1.1) rotate(0deg);
+  }
+  70% {
+    transform: scale(0.3) rotate(0deg);
+    opacity: 0.3;
+  }
+  85% {
+    transform: scale(1.15) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.nav-btn-clear {
+  animation: btn-clear 0.6s ease-in-out;
+}
+
+@keyframes onboarding-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(6, 214, 160, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(6, 214, 160, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(6, 214, 160, 0);
+  }
+}
+
+.onboarding-pulse {
+  animation: onboarding-pulse 2s ease-out infinite;
+  background-color: rgba(6, 214, 160, 0.1);
+}
+
+/* ===== Tools Drawer Animations ===== */
+@keyframes drawer-slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawer-slide-in-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes backdrop-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-drawer-right {
+  animation: drawer-slide-in-right 200ms ease-out;
+}
+
+.animate-drawer-up {
+  animation: drawer-slide-in-up 200ms ease-out;
+}
+
+.animate-backdrop {
+  animation: backdrop-fade-in 200ms ease-out;
+}
+
+/* 首页 Hero 错峰淡入 */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-rise {
+  animation: hero-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-drawer-right,
+  .animate-drawer-up,
+  .animate-backdrop,
+  .onboarding-pulse,
+  .hero-rise {
+    animation: none !important;
+  }
+}
+
+/* Markdown rendered preview — minimal typography that respects OmniKit tokens. */
+.prose-md {
+  color: var(--fg-primary);
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+.prose-md h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 1.25rem 0 0.75rem;
+  border-bottom: 1px solid var(--border-default);
+  padding-bottom: 0.3rem;
+}
+.prose-md h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 1.1rem 0 0.6rem;
+  border-bottom: 1px solid var(--border-default);
+  padding-bottom: 0.25rem;
+}
+.prose-md h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 1rem 0 0.5rem;
+}
+.prose-md h4,
+.prose-md h5,
+.prose-md h6 {
+  font-weight: 600;
+  margin: 0.9rem 0 0.4rem;
+}
+.prose-md p {
+  margin: 0.6rem 0;
+}
+.prose-md a {
+  color: var(--accent-cyan);
+  text-decoration: underline;
+}
+.prose-md a:hover {
+  filter: brightness(1.15);
+}
+.prose-md ul,
+.prose-md ol {
+  margin: 0.6rem 0;
+  padding-left: 1.5rem;
+}
+.prose-md li {
+  margin: 0.2rem 0;
+}
+.prose-md blockquote {
+  margin: 0.75rem 0;
+  padding: 0.5rem 0.9rem;
+  border-left: 3px solid var(--accent-purple);
+  color: var(--fg-secondary);
+  background: color-mix(in oklab, var(--accent-purple) 6%, transparent);
+}
+.prose-md table {
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.prose-md th,
+.prose-md td {
+  border: 1px solid var(--border-default);
+  padding: 0.4rem 0.7rem;
+}
+.prose-md th {
+  background: var(--bg-elevated);
+  font-weight: 600;
+}
+.prose-md hr {
+  border: none;
+  border-top: 1px solid var(--border-default);
+  margin: 1rem 0;
+}
+.prose-md code:not([class*="language-"]) {
+  background: var(--bg-elevated);
+  padding: 0.1em 0.35em;
+  border-radius: 0.25rem;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.85em;
+}
+.prose-md img {
+  max-width: 100%;
+  height: auto;
+}
+.prose-md input[type="checkbox"] {
+  margin-right: 0.4rem;
+}
+
+/* ===== Recipe Step Slider (rc-slider) ===== */
+.rc-slider-handle {
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s,
+    border-color 0.2s;
+}
+.rc-slider-handle:hover {
+  box-shadow: 0 0 8px var(--accent-cyan) !important;
+  transform: scale(1.15);
+}
+.rc-slider-handle:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+  box-shadow: 0 0 8px var(--accent-cyan) !important;
+}
+
+/* ===== Recipe Step Toggle (checkbox) ===== */
+.recipe-toggle:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+/* ===== Custom Select Arrow ===== */
+.recipe-select-arrow {
+  pointer-events: none;
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.recipe-select-arrow svg {
+  display: block;
+}
+
+.w-rjv-object-key {
+  color: var(--json-key);
+}
+
+.w-rjv-ellipsis {
+  color: var(--fg-muted);
+}
+
+/* ===== react-image-crop Theme Overrides ===== */
+.ReactCrop {
+  --rc-border-color: #06d6a0;
+  --rc-drag-handle-bg-colour: #06d6a0;
+}
+
+.ReactCrop__rule-of-thirds-hz::before,
+.ReactCrop__rule-of-thirds-vt::before {
+  background-color: rgba(6, 214, 160, 0.3);
+}
+
+/* Print styles — applies to all pages, used primarily by /markdown's "Export PDF". */
+@media print {
+  /* Hide global chrome and any opt-out node */
+  header,
+  footer,
+  [data-no-print] {
+    display: none !important;
+  }
+
+  /* Force light surfaces regardless of theme */
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  /* Ensure code/blockquote stay together when paginated */
+  pre,
+  blockquote {
+    page-break-inside: avoid;
+  }
+
+  @page {
+    margin: 1.5cm;
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "text": {
+    "title": "Outils de traitement de texte — JSON, Regex, Diff et plus",
+    "shortTitle": "Traitement de texte",
+    "description": "Outils gratuits de traitement de texte en ligne pour développeurs : formater du JSON, tester des regex, comparer des diffs, convertir la casse et plus encore. Tout s'exécute 100% dans votre navigateur.",
+    "intro": "Un ensemble de 11 outils de traitement de texte conçus pour les développeurs qui travaillent quotidiennement avec du texte structuré et non structuré. Formater et valider du JSON, formater et minifier du SQL, tester des expressions régulières avec correspondance en temps réel, comparer des différences de texte, comparer des dossiers, écrire du Markdown avec aperçu en direct, convertir la casse de texte, extraire les emails et URL, compter les mots et caractères, compter les tokens GPT avec visualisation BPE, et supprimer les lignes en doublon. Le texte est traité dans votre navigateur.",
+    "faq1Q": "Quels outils de traitement de texte OmniKit propose-t-il ?",
+    "faq1A": "OmniKit fournit 11 outils de traitement de texte : Formateur JSON (avec support JSON5), Formateur SQL, Testeur de Regex, Comparaison de texte, Diff de dossiers, Éditeur Markdown, Convertisseur de casse, Extracteur d'emails et URL, Compteur de mots, Compteur de tokens et Déduplicateur de lignes.",
+    "faq2Q": "Ces outils de traitement de texte sont-ils gratuits ?",
+    "faq2A": "Oui. Ces outils sont gratuits et traitent votre texte dans le navigateur. Si le document Markdown contient une image externe, l’aperçu peut la charger depuis le site qui l’héberge.",
+    "faq3Q": "Puis-je utiliser ces outils avec des fichiers volumineux ?",
+    "faq3A": "La taille des fichiers acceptés dépend de l’outil. Les comparaisons de textes volumineux sont confiées à un Web Worker. Le testeur d’expressions régulières utilise aussi un Web Worker pour rechercher et remplacer les correspondances."
+  },
+  "encoding": {
+    "title": "Outils d'encodage et de conversion — Base64, URL, CSV, YAML",
+    "shortTitle": "Encodage et conversion",
+    "description": "Outils gratuits d'encodage et de conversion en ligne pour développeurs : encodage/décodage Base64 et URL, conversion CSV, YAML, bases numériques et plus encore. 100% côté client.",
+    "intro": "9 outils d'encodage et de conversion qui couvrent les besoins les plus courants de transformation de données. Encoder et décoder des chaînes Base64, encoder les paramètres d'URL, convertir du JSON en interfaces TypeScript, convertir entre JSON et CSV ou YAML, transformer les bases numériques, convertir les unités de stockage et convertir les unités CSS. Chaque opération s'exécute localement dans votre navigateur — aucun téléchargement sur serveur.",
+    "faq1Q": "Quels outils d'encodage OmniKit propose-t-il ?",
+    "faq1A": "OmniKit offre 9 outils d'encodage et de conversion : Encodeur/Décodeur Base64, Encodeur/Décodeur d'URL, Convertisseur JSON vers TypeScript, Convertisseur JSON/CSV, Convertisseur CSV/Tableau Markdown, Convertisseur de base numérique, Convertisseur JSON/YAML, Convertisseur d'unités de stockage et Convertisseur d'unités CSS.",
+    "faq2Q": "Les conversions d'encodage sont-elles fidèles ?",
+    "faq2A": "Oui. Toutes les conversions suivent leurs spécifications RFC respectives (RFC 4648 pour Base64, RFC 3986 pour l'encodage d'URL) et produisent un résultat conforme aux normes."
+  },
+  "security": {
+    "title": "Outils de sécurité et de cryptographie — JWT, Hachage, Chiffrement",
+    "shortTitle": "Sécurité et crypto",
+    "description": "Outils gratuits de sécurité et de cryptographie : déboguer des JWT, générer hachages, mots de passe et clés SSH, gérer des portefeuilles HD, chiffrer du texte et calculer des sommes de contrôle. 100% côté client.",
+    "intro": "7 outils de sécurité et de cryptographie pour les développeurs. Déboguer et vérifier des jetons JWT, générer des hachages MD5/SHA, créer des mots de passe cryptographiquement sécurisés, générer des paires de clés SSH, gérer des portefeuilles de cryptomonnaies HD avec dérivation d'adresses multichaînes, chiffrer et déchiffrer du texte avec AES/DES/RC4, et calculer des sommes de contrôle de fichiers. Toutes les opérations cryptographiques s'exécutent entièrement dans votre navigateur — vos données ne quittent jamais votre appareil.",
+    "faq1Q": "Les outils de sécurité sont-ils sûrs pour les données sensibles ?",
+    "faq1A": "Oui. Tous les outils de sécurité fonctionnent à 100% côté client en utilisant des bibliothèques cryptographiques JavaScript. Aucune donnée n'est jamais transmise à un serveur. Vous pouvez le vérifier vous-même dans les outils de développement de votre navigateur, en observant l'onglet Réseau.",
+    "faq2Q": "Quels algorithmes de chiffrement sont supportés ?",
+    "faq2A": "L'outil Chiffrer/Déchiffrer prend en charge AES-256, DES, Triple DES, Rabbit, RC4 et RC4Drop. Le générateur de hachages prend en charge MD5, SHA-1, SHA-224, SHA-256, SHA-384, SHA-512, SHA3, Keccak et RIPEMD-160."
+  },
+  "generators": {
+    "title": "Outils de génération — UUID, Cron, Horodatage, QR Code",
+    "shortTitle": "Générateurs",
+    "description": "Outils de génération gratuits en ligne pour développeurs : générez des UUID, construisez des expressions Cron, convertissez des timestamps Unix et créez des QR codes. Tout s'exécute 100% dans votre navigateur.",
+    "intro": "4 outils de génération pour créer des artefacts courants de développement. Générer des identifiants UUID v1, v3, v4, v5 et v7, construire et décoder des expressions Cron avec aperçu des prochaines exécutions, convertir des horodatages Unix et générer des QR codes stylisés pour du texte, des URL, du WiFi et plus encore. Tout s'exécute localement dans votre navigateur.",
+    "faq1Q": "Que puis-je générer avec OmniKit ?",
+    "faq1A": "OmniKit fournit 4 outils de génération : Générateur d'UUID (v1, v3, v4, v5 et v7), Générateur d'expressions Cron, Convertisseur d'horodatage Unix et Générateur de QR codes avec personnalisation du style.",
+    "faq2Q": "Les UUID générés sont-ils uniques ?",
+    "faq2A": "Cela dépend de la version. Avec les versions 3 et 5, la même combinaison de version, d’espace de noms et de nom produit toujours le même UUID. La version 4 utilise un générateur aléatoire cryptographiquement sûr, tandis que les versions 1 et 7 reposent sur le temps. Les collisions accidentelles sont très improbables, sans être impossibles."
+  },
+  "visual": {
+    "title": "Outils visuels et média — Couleur, Image et PDF",
+    "shortTitle": "Visuel et média",
+    "description": "Outils visuels et média gratuits : convertir des couleurs, éditer des images (redimensionner, compresser, convertir, recadrer, pivoter, filigraner) et gérer des PDF (fusionner, découper, compresser). 100% côté client.",
+    "intro": "13 outils visuels et média pour les flux de travail de design, d'image et de document. Le convertisseur de couleur gère 7 espaces colorimétriques avec extraction de palette et vérification du contraste. Le redimensionneur, compresseur, convertisseur, recadreur, rotateur et filigrane d'image gèrent toutes les transformations d'image courantes. Images en PDF et PDF en Image font le pont entre formats de document et d'image. Fusionner, Découper, Compresser et Filigrane PDF gèrent les documents PDF. Tout le traitement s'exécute localement dans votre navigateur.",
+    "faq1Q": "Quels espaces colorimétriques sont supportés ?",
+    "faq1A": "Le convertisseur de couleur prend en charge HEX, RGB, HSL, HSV, CMYK, LAB et OKLCH avec conversion bidirectionnelle et comparaison visuelle.",
+    "faq2Q": "Y a-t-il une limite de taille de fichier pour la compression d'image ?",
+    "faq2A": "Non. La compression d'image s'exécute entièrement dans votre navigateur via l'API Canvas, il n'y a donc pas de limite de taille côté serveur. Les images très volumineuses peuvent être plus lentes à traiter."
+  },
+  "reference": {
+    "title": "Outils de référence et recherche — Statut HTTP, ASCII, Codes HTML, Sous-réseaux",
+    "shortTitle": "Référence et recherche",
+    "description": "Outils de référence gratuits en ligne pour développeurs : codes de statut HTTP, table ASCII, entités HTML, visionneuse SQLite, client HTTP et calculateur de sous-réseaux.",
+    "intro": "7 outils de référence et de recherche pour des consultations rapides. Parcourir les codes de statut HTTP avec références RFC, consulter les codes de caractères ASCII, encoder les entités HTML, explorer les bases de données SQLite avec un éditeur SQL, tester les APIs REST avec le client HTTP, rechercher dans la liste de mots mnémoniques BIP39 et calculer des sous-réseaux avec le Calculateur de Sous-réseaux IP. Le client HTTP envoie les requêtes à l’adresse que vous indiquez.",
+    "faq1Q": "Quels outils de référence OmniKit propose-t-il ?",
+    "faq1A": "OmniKit offre 7 outils de référence : Référence des codes de statut HTTP, Client HTTP pour tester des APIs, Visionneuse de base de données SQLite, Table ASCII, Encodeur d'entités HTML, Liste de mots BIP39 et Calculateur de Sous-réseaux IP.",
+    "faq2Q": "Puis-je exécuter des requêtes SQL dans la visionneuse de base de données ?",
+    "faq2A": "Oui. La visionneuse SQLite prend en charge les requêtes SQL en lecture seule avec auto-complétion, historique des requêtes, pagination et export en CSV ou JSON — le tout fonctionnant localement dans votre navigateur via WebAssembly."
+  },
+  "workflows": {
+    "title": "Outils de Pipeline et Flux de Travail - Recipe Builder, Processeur par Lots",
+    "shortTitle": "Flux de Travail",
+    "description": "Outils gratuits de pipelines de données et de flux de travail pour développeurs : enchaînez des opérations en recettes ou appliquez une étape unique à plusieurs entrées avec le Processeur par lots. 100% côté client.",
+    "intro": "2 outils de flux de travail : Recipe enchaîne plusieurs opérations en un pipeline de traitement de données, et le Processeur par Lots applique une seule opération à de nombreuses entrées à la fois. Les deux s'exécutent dans votre navigateur.",
+    "faq1Q": "Qu'est-ce que l'outil Recipe ?",
+    "faq1A": "Recipe est un constructeur de pipelines de données qui permet d'enchaîner plusieurs opérations. Par exemple, vous pouvez encoder du texte en Base64, puis hacher le résultat et convertir en majuscules — le tout en un seul flux.",
+    "faq2Q": "Qu'est-ce que le Processeur par Lots ?",
+    "faq2A": "Le Processeur par Lots applique une seule étape de traitement — comme le hachage, l'encodage ou la compression — à plusieurs entrées simultanément. Collez du texte ou déposez des fichiers, choisissez une étape et obtenez tous les résultats instantanément."
+  }
+}

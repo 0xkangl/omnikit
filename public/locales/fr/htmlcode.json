@@ -1,0 +1,59 @@
+{
+  "tabs": {
+    "letters": "Lettres",
+    "punctuation": "Ponctuation",
+    "currencies": "Monnaies",
+    "mathematical": "Mathématiques",
+    "pronunciations": "Prononciation",
+    "diacritics": "Diacritiques",
+    "ascii": "ASCII",
+    "icons": "Icônes"
+  },
+  "tabDescriptions": {
+    "punctuation": "La ponctuation regroupe les caractères utilisés dans les textes pour améliorer leur lisibilité. Elle indique parfois aussi la prononciation d'une phrase ou le sens d'un mot.",
+    "currencies": "Plusieurs monnaies possèdent leur propre caractère HTML que vous pouvez utiliser sur votre site. Retrouvez-les dans la liste ci-dessous.",
+    "mathematical": "Il existe de nombreux caractères mathématiques HTML utilisables sur votre site. Cette liste vous aidera à trouver le bon caractère mathématique à afficher.",
+    "pronunciations": "Les caractères de prononciation aident les lecteurs à comprendre comment un mot doit être prononcé. Retrouvez tous les caractères de prononciation HTML ci-dessous.",
+    "diacritics": "De nombreuses lettres et caractères possèdent un glyphe ou un accent ajouté. Ces diacritiques peuvent modifier la prononciation ou le sens d'un mot. Cette liste vous permet d'afficher le bon diacritique sur votre site.",
+    "ascii": "Le sous-ensemble ASCII (American Standard Code for Information Interchange) d'Unicode comprend les caractères les plus connus : les chiffres de 0 à 9, les lettres minuscules de a à z, les lettres majuscules de A à Z, ainsi que la ponctuation de base et les codes de contrôle. La liste suivante inclut tous les codes HTML du sous-ensemble ASCII.",
+    "icons": "HTML propose aussi des caractères spéciaux que vous pouvez utiliser. Par exemple, un cœur, une icône de genre, des notes de musique ou des flèches. Utilisez librement les caractères spéciaux et icônes de la liste ci-dessous sur votre site."
+  },
+  "tableHeaders": {
+    "character": "Caractère",
+    "entityName": "Nom d'entité",
+    "entityNumber": "Numéro d'entité",
+    "hexCode": "Code hexadécimal",
+    "description": "Description",
+    "entityCode": "Code d'entité",
+    "ipa": "API",
+    "ipaEntityName": "Nom d'entité API",
+    "ipaEntityCode": "Code d'entité API",
+    "example": "Exemple"
+  },
+  "searchPlaceholder": "Rechercher par caractère, code ou description…",
+  "descriptions": {
+    "p1": "Les entités HTML sont des codes spéciaux utilisés pour représenter les caractères réservés en HTML. Par exemple, &lt; pour <, &amp; pour & et &quot; pour \". Consultez la [Table ASCII](/ascii) pour les codes de caractères, ou les [Codes de statut HTTP](/httpstatus) pour les références de réponses web.",
+    "p2": "Avant d'utiliser l'un des codes ci-dessous sur votre site, assurez-vous que votre document HTML utilise le bon encodage afin que les codes HTML et les caractères spéciaux s'affichent correctement. Pour cela, vérifiez que votre HTML utilise le jeu de caractères Unicode. Ce jeu de caractères doit être défini dans la section head de votre document HTML via une balise meta avec l'attribut charset et la valeur UTF-8. Copiez et collez simplement la balise meta suivante dans votre section head et tous les caractères HTML ci-dessous s'afficheront parfaitement.",
+    "aeoDefinition": "L'Encodeur d'entités HTML est un outil gratuit en ligne pour encoder et décoder les caractères spéciaux et entités HTML. Référence complète avec entités numériques et nommées. Fonctionne entièrement dans votre navigateur.",
+    "faq1Q": "Combien d'entités sont documentées ?",
+    "faq1A": "L'outil fournit une référence complète des caractères spéciaux HTML incluant les entités nommées (&amp;), décimales (&#38;) et hexadécimales (&#x26;).",
+    "faq2Q": "Puis-je rechercher des caractères spécifiques ?",
+    "faq2A": "Oui. Recherchez par nom de caractère, nom d'entité ou point de code pour trouver rapidement l'entité HTML dont vous avez besoin.",
+    "faq3Q": "Quelle est la différence entre les entités nommées et numériques ?",
+    "faq3A": "Les entités nommées utilisent un mnémonique comme &amp; pour & ou &lt; pour <. Les entités numériques utilisent le point de code Unicode : &#38; (décimal) ou &#x26; (hexadécimal). Les entités nommées sont plus lisibles, mais les entités numériques fonctionnent pour tous les caractères Unicode.",
+    "stepsTitle": "Comment trouver des entités HTML",
+    "step1Title": "Choisir une catégorie",
+    "step1Text": "Sélectionnez un onglet — Lettres, Ponctuation, Monnaies, Mathématiques, Prononciation, Diacritiques, ASCII ou Icônes.",
+    "step2Title": "Rechercher ou parcourir",
+    "step2Text": "Utilisez la barre de recherche pour filtrer par caractère, nom d'entité ou point de code. Ou faites défiler le tableau complet.",
+    "step3Title": "Copier le code",
+    "step3Text": "Chaque ligne affiche le caractère, l'entité nommée, le code décimal et le code hexadécimal. Copiez le format dont votre projet a besoin.",
+    "useCasesDesc1": "Échappement HTML",
+    "useCasesP1": "Échappez les caractères HTML réservés comme <, >, & et \" pour qu'ils s'affichent comme du texte au lieu d'être analysés comme balisage.",
+    "useCasesDesc2": "Caractères spéciaux",
+    "useCasesP2": "Insérez des symboles spéciaux comme des signes monétaires, des opérateurs mathématiques ou des marques typographiques dans les pages web en utilisant leurs codes d'entité.",
+    "useCasesTitle": "Cas d'utilisation courants",
+    "whatIs": "Les entités HTML sont des codes qui représentent des caractères réservés en HTML (comme <, >, &) ou des caractères difficiles à saisir. Elles utilisent le format &nom; ou &#nombre; — par exemple, &lt; produit < et &#169; produit le symbole de copyright. Cet outil fournit une référence complète des entités nommées, codes décimaux et codes hexadécimaux dans 8 catégories.",
+    "whatIsTitle": "Qu'est-ce que les entités HTML ?"
+  }
+}

@@ -1,93 +1,36 @@
-# ==============================================================================
-# omnikit - Makefile
-# ==============================================================================
-
-# --- Variables ----------------------------------------------------------------
-
-APP_NAME        := omnikit
-
-# Colors
-CYAN  := \033[36m
-RESET := \033[0m
-BOLD  := \033[1m
-
 .DEFAULT_GOAL := help
+.PHONY: help install dev preview test typecheck build check deploy indexnow indexnow-dry
 
-# ==============================================================================
-# HELP
-# ==============================================================================
+help: ## 显示可用命令
+	@awk 'BEGIN {FS = ":.*## "} /^[a-z-]+:.*## / {printf "  %-16s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
-.PHONY: help
-help: ## Show this help
-	@echo ""
-	@echo "$(BOLD)omnikit$(RESET)"
-	@echo ""
-	@awk 'BEGIN {FS = ":.*##"} /^[a-zA-Z_-]+:.*?##/ { printf "  $(CYAN)%-20s$(RESET) %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
-	@echo ""
+install: ## 从锁文件安装依赖
+	pnpm install --frozen-lockfile
 
-# ==============================================================================
-# BUILD
-# ==============================================================================
+dev: ## 启动开发服务器
+	pnpm dev
 
-.PHONY: build
-build: ## Build for production
-	@echo "TODO: define build command"
+preview: ## 预览已构建的静态站点
+	pnpm preview
 
-# ==============================================================================
-# DEV
-# ==============================================================================
+test: ## 执行逻辑与交互测试
+	pnpm test
 
-.PHONY: dev
-dev: ## Start dev server
-	@echo "TODO: define dev command"
+typecheck: ## 检查 TypeScript 类型
+	pnpm typecheck
 
-# ==============================================================================
-# DEPENDENCY MANAGEMENT
-# ==============================================================================
+build: ## 生成静态站点和索引
+	pnpm build
 
-.PHONY: install
-install: ## Install dependencies
-	@echo "TODO: define install command"
+check: typecheck test build ## 检查代码、测试、生产构建及产物
+	python3 tests/check-artifacts.py
 
-# ==============================================================================
-# TESTING
-# ==============================================================================
+deploy: ## 将已验证的 dist 上传到生产 Pages 项目
+	@test -n "$$CLOUDFLARE_PAGES_PROJECT" || { echo 'Set CLOUDFLARE_PAGES_PROJECT'; exit 1; }
+	pnpm dlx wrangler@4 pages deploy dist --project-name="$$CLOUDFLARE_PAGES_PROJECT" --branch=main
 
-.PHONY: test
-test: ## Run tests
-	$(error $@ is not configured; replace this recipe with the project test command)
+indexnow: ## 从线上 sitemap 读取 URL 并提交
+	node scripts/submit-indexnow.mjs
 
-# ==============================================================================
-# CODE QUALITY
-# ==============================================================================
-
-.PHONY: lint
-lint: ## Run linter
-	$(error $@ is not configured; replace this recipe with the project lint command)
-
-.PHONY: fmt
-fmt: ## Format code
-	$(error $@ is not configured; replace this recipe with the project formatting command)
-
-.PHONY: check
-check: fmt lint test ## Run all quality checks (fmt + lint + test)
-
-.PHONY: release-check
-release-check: lint test ## Pre-release checks (lint + test)
-
-# ==============================================================================
-# TOOLCHAIN
-# ==============================================================================
-
-.PHONY: tools-check
-tools-check: ## Report Node availability (informational)
-	@echo "Checking tools..."
-	@which node            > /dev/null 2>&1 && echo "  ✓ node"     || echo "  ✗ node     (https://nodejs.org/)"
-
-# ==============================================================================
-# HOUSEKEEPING
-# ==============================================================================
-
-.PHONY: clean
-clean: ## Remove build artifacts and generated files
-	@echo "TODO: define clean command"
+indexnow-dry: ## 从线上 sitemap 生成报告
+	node scripts/submit-indexnow.mjs --dry-run

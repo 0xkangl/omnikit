@@ -25,12 +25,20 @@ Thumbs.db
 /output/
 /bin/
 
-# Dependencies (add framework-specific entries as needed)
-# /node_modules/
-# /vendor/
+# Local migration source
+/omnikit-old/
 
 # Coverage
 /coverage/
 
 # Logs
 *.log
+
+/node_modules/
+/.vite/
+*.tsbuildinfo
+/.wrangler/
+/public/pdfjs/
+/public/pdf.worker.min.mjs
+/public/dbviewer/sql-wasm.wasm
+/.pnpm-store/

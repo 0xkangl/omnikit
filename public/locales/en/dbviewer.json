@@ -1,0 +1,90 @@
+{
+  "upload": {
+    "drop": "Drag and drop a .db, .sqlite, or .sqlite3 file here",
+    "click": "or click to choose a file",
+    "tryDemo": "Try sample database",
+    "releaseToLoad": "Release to load",
+    "unsupported": "Unsupported file type",
+    "tooLarge": "File exceeds 200 MB limit.",
+    "engineFailed": "Could not load SQLite engine. Check network or reload.",
+    "initializing": "Initializing engine…",
+    "privacy": "All data processed locally in your browser"
+  },
+  "info": {
+    "close": "Close"
+  },
+  "sidebar": {
+    "tables": "TABLES",
+    "views": "VIEWS",
+    "indexes": "INDEXES",
+    "triggers": "TRIGGERS",
+    "collapse": "Collapse sidebar",
+    "expand": "Expand sidebar"
+  },
+  "schema": {
+    "foreignKeys": "Foreign keys",
+    "indexes": "Indexes",
+    "rowCount": "Rows: {count}",
+    "rowCountLoading": "Counting rows…",
+    "name": "Name",
+    "type": "Type",
+    "nullable": "Nullable",
+    "default": "Default",
+    "pk": "PK"
+  },
+  "editor": {
+    "run": "Run",
+    "stop": "Stop",
+    "format": "Format",
+    "compress": "Compress",
+    "clear": "Clear",
+    "noHistory": "No queries yet",
+    "clearHistory": "Clear history"
+  },
+  "result": {
+    "running": "Running query…",
+    "aborted": "Query aborted",
+    "rowsRange": "Rows {from}–{to}",
+    "elapsed": "{ms} ms",
+    "loadMore": "Load more",
+    "loadAll": "Load all (max 100k)",
+    "loadCeilingHit": "Stopped at 100,000-row ceiling.",
+    "exportCsv": "Export CSV",
+    "exportJson": "Export JSON",
+    "empty": "No results",
+    "tabName": "Result {n}",
+    "exportConfirm": "Cursor is not done. Export current {loaded} rows, or load all first?",
+    "exportLoaded": "Export current rows",
+    "exportLoadAll": "Load all then export"
+  },
+  "cell": {
+    "empty": "(empty)",
+    "blob": "BLOB · {bytes} B",
+    "expandLong": "Show full text"
+  },
+  "status": {},
+  "descriptions": {
+    "whatIsTitle": "What is the SQLite Viewer?",
+    "aeoDefinition": "SQLite Viewer is a free online tool for opening and exploring SQLite database files in your browser. Run SQL queries with autocomplete, browse tables, and export to CSV or JSON. No data leaves your device.",
+    "whatIsP1": "The SQLite Viewer lets you open and explore SQLite database files directly in your browser — no server upload required. Run SQL queries, browse tables, and export data to [CSV](/csv) or [JSON](/json). Powered by sql.js (WebAssembly).",
+    "whatIsP2": "Powered by sql.js (SQLite compiled to WebAssembly), it supports autocomplete, query history, pagination, and handles databases up to browser memory limits.",
+    "faq1Q": "What databases can I view?",
+    "faq1A": "The tool supports SQLite database files (.db, .sqlite, .sqlite3). Open any SQLite file to browse tables, run queries, and export data.",
+    "faq2Q": "Is my database uploaded to a server?",
+    "faq2A": "No. The database is loaded into browser memory using sql.js (SQLite compiled to WebAssembly). All operations happen locally.",
+    "faq3Q": "What SQL features are supported?",
+    "faq3A": "Full read-only SQLite SQL syntax including SELECT, JOINs, subqueries, aggregations, EXPLAIN, and PRAGMA. Write operations (INSERT, UPDATE, DELETE, DDL) are rejected for safety. The editor provides autocomplete for table and column names.",
+    "stepsTitle": "How to View a SQLite Database",
+    "step1Title": "Open a database file",
+    "step1Text": "Drag and drop a .db, .sqlite, or .sqlite3 file, or click \"Try sample database\" to explore a demo.",
+    "step2Title": "Browse tables",
+    "step2Text": "Click any table in the sidebar to view its schema and data. Use pagination to navigate large datasets.",
+    "step3Title": "Run SQL queries",
+    "step3Text": "Write SQL in the editor with autocomplete support. Run SELECT queries and export results as CSV or JSON.",
+    "useCasesTitle": "Common Use Cases",
+    "useCasesDesc1": "Quick data inspection",
+    "useCasesP1": "Open SQLite files from mobile apps, browsers, or embedded devices without installing desktop tools.",
+    "useCasesDesc2": "Data analysis",
+    "useCasesP2": "Run ad-hoc SQL queries against your data and export results. Use [CSV converter](/csv) for further processing."
+  }
+}

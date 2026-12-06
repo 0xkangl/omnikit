@@ -1,0 +1,330 @@
+{
+  "relatedTools": "関連ツール",
+  "password": {
+    "title": "パスワード生成 & 強度チェックツール",
+    "shortTitle": "パスワード生成",
+    "description": "暗号論的に安全な乱数を用いてパスワードを生成する無料オンラインツールです。長さや使用する文字種を細かくカスタマイズでき、リアルタイム分析による強度チェックも即座に確認できます。すべての処理は100%ブラウザ内で完結し、生成したパスワードがサーバーに送信されることはありません。登録不要ですぐに使えます。",
+    "searchTerms": "pasuwaadoseisei pws tsuyosa kensa anzen"
+  },
+  "ascii": {
+    "title": "ASCIIテーブル - 完全キャラクターリファレンス",
+    "shortTitle": "ASCIIテーブル",
+    "description": "128文字すべてのASCII文字を10進数・16進数・8進数・HTMLコードとともに一覧できる完全なASCIIテーブルです。インスタント検索とフィルタリングに対応したインタラクティブなリファレンスで、文字コードの確認や変換作業に便利です。無料・登録不要で、すべての処理はブラウザ内で完結します。今すぐ使えます。",
+    "searchTerms": "asukiiteburu ascii moji koodo hyou"
+  },
+  "htmlcode": {
+    "title": "HTMLエンティティエンコーダー＆デコーダー",
+    "shortTitle": "HTMLコード",
+    "description": "HTMLの特殊文字とエンティティをブラウザ上でエンコード・デコードできる無料ツールです。名前付き・10進数・16進数のエンティティコードを網羅した検索可能なリファレンス表を備え、Web開発でのエスケープ処理の確認に便利です。すべての処理はブラウザ内で完結し、登録不要ですぐに利用できます。インストールも不要です。",
+    "searchTerms": "htmlkoodo htmlekode tokusuumoji"
+  },
+  "httpstatus": {
+    "title": "HTTPステータスコードリファレンス - 完全ガイド",
+    "shortTitle": "HTTPステータス",
+    "description": "説明・RFCリファレンス・使用ガイド付きの完全なHTTPステータスコードリファレンスです。IANAに登録されたすべてのコードに加え、よく使われる非公式コードも網羅しています。API開発やデバッグ時のコード確認に便利で、無料・登録不要、すべての処理はブラウザ内で完結します。今すぐ使えます。インストール不要です。",
+    "searchTerms": "httpsuteetasu suteetasu HTTP koudo webu"
+  },
+  "base64": {
+    "title": "Base64エンコーダー＆デコーダー",
+    "shortTitle": "Base64エンコード/デコード",
+    "description": "Base64文字列をリアルタイムで双方向にエンコード・デコードできる無料オンラインツールです。文字セットの設定やBasic認証ヘッダーの生成にも対応し、API開発やデータ変換に便利です。すべての処理はブラウザ内で完結し、入力データがサーバーに送信されることはありません。登録不要です。今すぐ無料で使えます。",
+    "searchTerms": "base64enkoododekoodo base64 enkoodo dekoodo"
+  },
+  "hashing": {
+    "title": "ハッシュ生成 - MD5、SHA-256、SHA-512",
+    "shortTitle": "テキストハッシュ",
+    "description": "MD5、SHA-1、SHA-224、SHA-256、SHA-384、SHA-512、SHA3、Keccak、RIPEMD-160のハッシュをHMAC対応で生成できる無料オンラインハッシュ計算ツールです。すべての処理は100%ブラウザ内で完結し、入力したテキストがサーバーに送信されることはありません。登録不要で使えます。",
+    "searchTerms": "tekisutohasyu hasyu sanretu MD5 SHA"
+  },
+  "checksum": {
+    "title": "ファイルチェックサム計算 - MD5、SHA-256",
+    "shortTitle": "ファイルチェックサム",
+    "description": "任意のファイルのMD5、SHA-1、SHA-224、SHA-256、SHA-384、SHA-512、SHA3、RIPEMD-160チェックサムを計算できる無料ツールです。ファイルサイズは無制限で、高速に処理できます。すべての計算は100%ブラウザ内で完結し、ファイルがサーバーにアップロードされることはありません。",
+    "searchTerms": "fairutietukusamu tietukusamu kensyou MD5"
+  },
+  "cipher": {
+    "title": "テキスト暗号化・復号 - AES、DES、RC4",
+    "shortTitle": "テキスト暗号化/復号",
+    "description": "AES、DES、Triple DES、Rabbit、RC4、RC4Dropを使ってテキストを暗号化・復号できる無料オンラインツールです。ブロックモードの設定にも対応し、暗号処理の検証や学習に便利です。すべての処理はブラウザ内で完結し、入力したテキストがサーバーに送信されることはありません。登録不要。",
+    "searchTerms": "tekisutoangou anngou fukugou AES"
+  },
+  "storageunit": {
+    "title": "ストレージ単位変換 - バイトからTBへ",
+    "shortTitle": "ストレージ単位変換",
+    "description": "バイト、KB、MB、GB、TB、PBなどのストレージ単位を即座に相互変換できる無料オンラインツールです。SI（10進）とIEC（2進）の両規格に対応し、容量計画やディスク設計の計算に最適です。すべての処理はブラウザ内で完結し、データ送信は一切ありません。登録不要ですぐに使えます。インストールも不要です。",
+    "searchTerms": "sutoreeijitani henkan baito megabaito"
+  },
+  "uuid": {
+    "title": "UUID生成器 - v4、v7ランダムUUID",
+    "shortTitle": "UUID生成",
+    "description": "RFC 4122/9562に準拠したUUID v1/v3/v4/v5/v7を生成できる無料オンラインツールです。一括生成や複数の出力フォーマットに対応し、開発・テスト用の識別子作成に便利です。処理は100%ローカルで実行され、トラッキングもデータ送信も一切ありません。登録不要ですぐに使えます。無料です。",
+    "searchTerms": "UUID seisei yuniikuidoretifaiya"
+  },
+  "urlencoder": {
+    "title": "URLエンコーダー＆デコーダー",
+    "shortTitle": "URLエンコード/デコード",
+    "description": "URL文字列のエンコード・デコードを行う無料オンラインツールです。Component、Whole URL、Formの3つのモードでクエリパラメータや日本語を含むURLを正しく変換でき、予約文字のリファレンス表も参照できます。すべての処理は100%ブラウザ内で完結し、データがサーバーに送信されることはありません。",
+    "searchTerms": "URL enko-do deko-do paasento"
+  },
+  "yaml": {
+    "title": "YAML変換 - JSON⇔YAML相互変換",
+    "shortTitle": "JSON/YAML変換",
+    "description": "JSONとYAML形式を相互変換できる無料オンラインツールです。YAML 1.2に完全対応し、複数ドキュメントYAML、アンカー、エイリアスも処理できます。KubernetesやCI/CDの設定ファイル編集に最適で、すべての処理はブラウザ内で完結します。データがサーバーに送信されることはなく、登録不要です。",
+    "searchTerms": "jsonyamlhenkan jyh yaml anka- eiriasu"
+  },
+  "diff": {
+    "title": "Diffチェッカー - オンラインテキスト比較",
+    "shortTitle": "テキストDiff",
+    "description": "2つのテキストを行・単語レベルの精度で比較できる無料Diffチェッカーです。サイドバイサイドとインラインの表示を切り替えられ、変更のない領域は折りたたんで表示できます。コードレビューや文書の差分確認に便利で、すべての処理は100%ブラウザ内で完結します。登録不要ですぐに使えます。インストールも不要です。",
+    "searchTerms": "tekisutodiffu hikaku saiketsu"
+  },
+  "folder-diff": {
+    "title": "フォルダ比較 - オンラインで2つのディレクトリを比較",
+    "shortTitle": "フォルダ比較",
+    "description": "2つのローカルフォルダを比較し、追加・削除・変更されたファイルをすべて一覧表示。変更されたテキストファイルは行レベルのDiffで確認できます。無料のオンラインフォルダ比較ツール、処理は100%ブラウザ内で完結し、ファイルのアップロードは一切不要、登録なしですぐに使えます。",
+    "searchTerms": "forudahikaku foruda hikaku direkutori"
+  },
+  "markdown": {
+    "title": "Markdownエディタ（ライブプレビュー付き）",
+    "shortTitle": "Markdownエディタ",
+    "description": "GitHub Flavored Markdown対応のMarkdownエディタです。ライブプレビュー、シンタックスハイライト、Mermaid図の描画に対応し、PDF/PNG形式でのエクスポートも可能です。ドキュメントやREADMEの作成に便利な無料ツールで、すべての処理は100%ブラウザ内で完結します。登録不要。",
+    "searchTerms": "markdown edita purebyu- kakou"
+  },
+  "json": {
+    "title": "JSONフォーマッター＆バリデーター",
+    "shortTitle": "JSON整形/圧縮",
+    "description": "JSONをオンラインで整形・圧縮・検証できる無料ツールです。インデント幅を設定できる整形、1行への圧縮、JSON5のパースに対応し、APIレスポンスの確認や設定ファイルの編集に便利です。入力したデータがブラウザの外に送信されることはなく、すべての処理はローカルで完結します。登録不要。今すぐ無料で使えます。",
+    "searchTerms": "JSONseikei assyuku bari-de-to"
+  },
+  "sqlformat": {
+    "title": "SQL フォーマッター - SQL のフォーマット・圧縮",
+    "shortTitle": "SQL フォーマッター",
+    "description": "SQLクエリの整形と圧縮をシンタックスハイライト付きで行える無料オンラインSQLフォーマッターです。MySQL、PostgreSQL、Oracle、SQL Serverをはじめ多数のダイアレクトに対応し、複雑なクエリも読みやすく整えられます。すべての処理は100%ブラウザ内で完結し、登録不要で使えます。",
+    "searchTerms": "sqlfoomatta sqlfmt seikei asshuku dairekuto"
+  },
+  "jsonts": {
+    "title": "JSON → TypeScript - インターフェースと型定義を生成",
+    "shortTitle": "JSON → TypeScript",
+    "description": "JSONまたはJSON5をTypeScriptのインターフェースと型定義に変換できる無料ジェネレーターです。ネストされたオブジェクト、ユニオン型、配列のマージに対応し、APIレスポンスからの型定義作成を効率化します。すべての処理は100%ブラウザ内で完結し、データ送信は一切ありません。登録不要。今すぐ使えます。",
+    "searchTerms": "jsontotypescript jtts kata taipu"
+  },
+  "dbviewer": {
+    "title": "SQLiteビューアー - .dbファイルの閲覧・クエリ",
+    "shortTitle": "DBビューアー",
+    "description": "SQLiteデータベースをブラウザで開き、スキーマの閲覧、オートコンプリート付きの読み取り専用SQL実行、大きな結果セットのページネーション、CSV/JSONへのエクスポートができる無料ツールです。ファイルがデバイスの外に送信されることはなく、すべての処理はローカルで完結します。登録不要。今すぐ使えます。",
+    "searchTerms": "DBbyua- SQLite database kueri"
+  },
+  "jwt": {
+    "title": "JWTデバッガー - エンコード、デコード、検証",
+    "shortTitle": "JWT",
+    "description": "JSON Web Token（JWT）のエンコード・デコード・署名検証ができる無料オンラインJWTデバッガーです。HS256、RS256、ES256、PS256をはじめ多数のアルゴリズムに対応しています。トークンがブラウザの外に送信されることはなく、すべての処理はローカルで完結します。登録不要です。",
+    "searchTerms": "JWT deibatga to-ken kensyou"
+  },
+  "unixtime": {
+    "title": "Unixタイムスタンプ変換 - 秒・ミリ秒",
+    "shortTitle": "Unixタイムスタンプ",
+    "description": "Unixタイムスタンプと人間が読める日付をライブクロック付きで相互変換できる無料ツールです。秒とミリ秒の両方に対応し、ローカル時刻とUTCを並べて表示できます。ログ解析やデバッグでの時刻確認に便利で、すべての処理は100%ブラウザ内で完結します。登録不要ですぐに使えます。タイムゾーンの確認にも役立ちます。",
+    "searchTerms": "unixtaimusutanpu taimu henkan byou"
+  },
+  "cron": {
+    "shortTitle": "Cron",
+    "title": "Cron式ジェネレーター＆解説",
+    "description": "Standard、Spring、Quartzの各スケジューラーに対応したCron式を構築・解読できる無料ツールです。式の内容を人間が読める説明で確認でき、次回5回分の実行時刻もプレビューできます。定期ジョブの設定ミス防止に便利で、すべての処理はブラウザ内で完結します。登録不要で、インストールせずにすぐ使えます。",
+    "searchTerms": "kuron sukejyu-ra- jikkou"
+  },
+  "qrcode": {
+    "title": "QRコード生成 - テキスト、URL、WiFi",
+    "shortTitle": "QRコード生成",
+    "description": "テキスト、URL、WiFi、vCard、メール、SMS向けのQRコードを生成できる無料ツールです。カスタムカラー、ロゴ埋め込み、ドットスタイルでデザインを調整でき、SVGまたはPNG形式でエクスポートできます。すべての処理は100%ブラウザ内で完結し、データ送信は一切ありません。登録不要。今すぐ使えます。",
+    "searchTerms": "qrko-doseisei qrcode wifi vcard rogo"
+  },
+  "textcase": {
+    "title": "テキストケース変換 - camelCase、snake_case、kebab-case",
+    "shortTitle": "テキストケース変換",
+    "description": "camelCase、PascalCase、snake_case、kebab-case、dot.case、Title Caseなどのテキストケースを瞬時に一括変換できる無料ツールです。変数名や定数名の命名規則の変換に便利で、複数行のテキストもまとめて処理できます。すべての処理は100%ブラウザ内で完結します。登録不要。",
+    "searchTerms": "tekisutuke-su henkan moji henshu-"
+  },
+  "deduplines": {
+    "title": "重複行削除 - テキストの重複行をオンラインで削除",
+    "shortTitle": "重複行削除",
+    "description": "テキストから重複行を削除できる無料オンラインツールです。大文字小文字の区別、前後の空白のトリミング、空行の削除といったオプションを組み合わせて柔軟に処理できます。リストやログの整理に便利で、すべての処理は100%ブラウザ内で完結し、データがサーバーに送信されることはありません。登録不要ですぐに使えます。",
+    "searchTerms": "jufukudousakujyo jfkdsk joufuku dyuipuriku hairetsu"
+  },
+  "color": {
+    "title": "カラー変換＆ピッカー - HEX、RGB、HSL、OKLCH",
+    "shortTitle": "カラー変換",
+    "description": "HEX、RGB、HSL、HSV、CMYK、LAB、OKLCHを相互変換できるカラーツールです。スポイト付きビジュアルピッカー、パレット生成、画像からのカラー抽出、WCAGとAPCAのコントラストチェック、色覚シミュレーションを搭載しています。無料で、すべての処理はブラウザ内で完結します。登録不要。今すぐ使えます。",
+    "searchTerms": "kara-henkan iro pikku- hexu RGB"
+  },
+  "regex": {
+    "title": "正規表現テスター＆ライブエディター",
+    "shortTitle": "正規表現テスター",
+    "description": "正規表現をリアルタイムでテストできる無料オンラインツールです。マッチのハイライト表示、キャプチャグループの確認、置換プレビューに対応し、組み込みプリセットライブラリとトークン単位のパターン解説も利用できます。すべての処理はブラウザ内で完結し、テキストがサーバーに送信されることはありません。登録不要です。",
+    "searchTerms": "seikihyougen tesuto pahta-n macchi"
+  },
+  "csv-md": {
+    "title": "CSV⇔Markdownテーブル変換",
+    "shortTitle": "CSV/Markdownテーブル",
+    "description": "CSVとMarkdownテーブル形式をリアルタイムで双方向に相互変換できる無料ツールです。列の配置、区切り文字、レイアウトを調整でき、ドキュメントやREADMEへの表の貼り付けに便利です。すべての処理は100%ブラウザ内で完結し、データがサーバーに送信されることはありません。登録不要です。今すぐ使えます。",
+    "searchTerms": "CSVmakudaun te-buru henkan"
+  },
+  "csv": {
+    "title": "CSV変換 - JSON⇔CSVオンライン変換",
+    "shortTitle": "JSON/CSV変換",
+    "description": "JSONとCSV形式を相互変換できる無料オンラインコンバーターです。ネストされたオブジェクトやカスタム区切り文字に対応し、表形式のデータプレビューも確認できます。データ移行やスプレッドシート連携に便利で、すべての処理は100%ブラウザ内で完結します。登録不要ですぐに使えます。データ送信は一切ありません。",
+    "searchTerms": "CSVJSON henkan de-ta yomikomi"
+  },
+  "numbase": {
+    "title": "進数変換 - 2進数、8進数、16進数、10進数",
+    "shortTitle": "進数変換",
+    "description": "2進数・8進数・10進数・16進数をリアルタイム同期で相互変換できる無料ツールです。8/16/32/64ビットの2の補数表現とビジュアルビットエディタに対応し、低レイヤー開発やビット演算の確認に便利です。すべての処理は100%ブラウザ内で完結し、登録不要ですぐに使えます。データがサーバーに送信されることはありません。",
+    "searchTerms": "shinsuuhenkan nisshin hasshin jusshin"
+  },
+  "image-resize": {
+    "title": "画像リサイズ - オンラインで画像サイズを変更",
+    "shortTitle": "画像リサイズ",
+    "description": "画像をパーセント指定またはカスタム寸法でリサイズできる無料オンラインツールです。SNS投稿、Web素材、メール添付用のサイズ調整に便利で、PNG、JPG、WebPの入力に対応しています。すべての処理はブラウザ内で実行され、画像がサーバーにアップロードされることはありません。登録不要です。今すぐ使えます。",
+    "searchTerms": "gazourisaizu grs risaizu size henko"
+  },
+  "image-compress": {
+    "title": "画像圧縮 - PNG、JPG、WebP を圧縮",
+    "shortTitle": "画像圧縮",
+    "description": "品質を調整しながら画像を圧縮できる無料オンラインツールです。ドラッグで圧縮前後を比較できるプレビューを備え、PNG、JPG、WebPに対応しています。Webサイトの軽量化や共有前のサイズ削減に便利で、すべての処理はブラウザ内で完結し、画像がサーバーに送信されることはありません。登録不要ですぐに使えます。",
+    "searchTerms": "gazouasshuku gaz ashuku hinsitsu webp"
+  },
+  "image-convert": {
+    "title": "画像フォーマット変換 - PNG、JPG、WebP",
+    "shortTitle": "画像フォーマット変換",
+    "description": "PNG、JPG、WebPの各フォーマット間で画像を数秒で変換できる無料オンラインコンバーターです。Web用のWebP化や互換性のためのJPG変換などに便利で、アップロードは不要です。すべての処理はブラウザ内でローカルに実行され、画像がサーバーに送信されることはありません。登録不要です。今すぐ使えます。",
+    "searchTerms": "gazouformat gf fmt henkan webp png"
+  },
+  "image-crop": {
+    "title": "画像トリミング - オンラインで画像を切り抜き",
+    "shortTitle": "画像トリミング",
+    "description": "自由選択、プリセットのアスペクト比、正確なピクセル寸法の指定で画像をトリミングできる無料オンラインツールです。PNG、JPG、WebPに対応し、SNS用やサムネイル用の切り抜きに便利です。すべての処理はブラウザ内で完結し、画像がサーバーに送信されることはありません。登録不要です。インストールも不要です。",
+    "searchTerms": "gazoutorimingu gotrg torimingu gazou kado"
+  },
+  "image-rotate": {
+    "title": "画像回転 - オンラインで画像を回転・反転",
+    "shortTitle": "画像回転",
+    "description": "画像を90°、180°、270°回転し、水平・垂直方向に反転できる無料オンラインツールです。PNG、JPG、WebPに対応し、スマホ写真の向き修正や素材の調整に便利です。すべての処理はブラウザ内で完結し、画像がサーバーにアップロードされることはありません。登録不要ですぐに使えます。インストールも不要です。",
+    "searchTerms": "gazoukaiten gzk 90do 180do tentou"
+  },
+  "extractor": {
+    "title": "メール / URL / 電話番号抽出 — オンラインでメール、URL、電話番号を抽出",
+    "shortTitle": "メール / URL / 電話抽出",
+    "description": "任意のテキストからメールアドレス、URL、電話番号を即座に抽出できる無料オンラインツールです。結果は自動的に重複排除され、CSV、JSON、TXT形式でエクスポートできます。ログや文書からの情報整理に便利で、すべての処理は100%ブラウザ内で完結します。データ送信なし・登録不要です。今すぐ使えます。",
+    "searchTerms": "meeruchuushutsu mrchu url denwa"
+  },
+  "wordcounter": {
+    "title": "文字数カウンター - 文字数、読了時間、キーワード密度",
+    "shortTitle": "文字数カウンター",
+    "description": "単語数、文字数、文の数、段落数をカウントし、読了時間とスピーチ時間を推定できる無料ツールです。SEO向けにキーワードの出現頻度と密度の分析にも対応し、記事や原稿の推敲に便利です。すべての処理は100%ブラウザ内で完結し、テキストがサーバーに送信されることはありません。登録不要で、インストールも不要です。",
+    "searchTerms": "mojisukazyou dokushojikan kiwaado"
+  },
+  "tokencounter": {
+    "title": "Token カウンター - OpenAI GPT トークン数カウント & BPE 視覚化",
+    "shortTitle": "Token カウンター",
+    "description": "OpenAI GPTのトークン数をo200k_baseエンコーディングでカウントできる無料ツールです。BPEトークン化をリアルタイムで可視化し、GPT-4o、GPT-4.1、o1、o3、o4-mini、GPT-5に対応しています。プロンプトのコスト見積もりに便利で、すべての処理は100%ブラウザ内で完結します。",
+    "searchTerms": "tokunkaunta tkkt BPE bunri"
+  },
+  "sshkey": {
+    "title": "SSH 鍵ジェネレーター - RSA & Ed25519 鍵ペア生成",
+    "shortTitle": "SSH 鍵生成",
+    "description": "SSH鍵ペア（RSA、Ed25519）をブラウザ内で生成できる無料ツールです。パスフレーズによる暗号化、フィンガープリントの表示、公開鍵の検査に対応し、サーバー接続用の鍵作成に便利です。鍵がデバイスの外に送信されることはなく、すべての処理はローカルで完結します。登録不要です。インストールも不要です。",
+    "searchTerms": "sshkagiseisei sshkg kagi koukaken ed25519"
+  },
+  "httpclient": {
+    "title": "HTTP クライアント - オンライン REST API テスター",
+    "shortTitle": "HTTP クライアント",
+    "description": "ブラウザから直接HTTPリクエストを送信してREST APIをテストできる無料ツールです。GET、POST、PUT、DELETEに対応し、カスタムヘッダー、リクエストボディ、認証も設定できます。専用アプリのインストールは不要で、API開発やデバッグにすぐ使えます。登録不要・無料で利用できます。今すぐ使えます。",
+    "searchTerms": "httpkuraianto hk rest api"
+  },
+  "wallet": {
+    "title": "HD ウォレットジェネレーター - BIP39 ニーモニック & マルチチェーンアドレス導出",
+    "shortTitle": "HD ウォレット",
+    "description": "BIP39ニーモニックフレーズを生成し、EVM、Bitcoin、Solana、Tron、Cosmosの各チェーンの暗号通貨アドレスを導出できる無料オンラインHDウォレットツールです。処理は100%クライアントサイドで完結し、ニーモニックや鍵が外部に送信されることはありません。登録不要ですぐに使えます。",
+    "searchTerms": "hdworetto nemunikku paishutsu"
+  },
+  "bip39": {
+    "title": "BIP39 ワードリスト - ニーモニック単語リファレンス",
+    "shortTitle": "BIP39 ワードリスト",
+    "description": "標準英語リストの全2048語を収録したBIP39ニーモニックワードリストのリファレンスです。インデックス番号または部分文字列で検索でき、シードフレーズの単語確認に便利です。無料・登録不要で、すべての処理は100%ブラウザ内で完結し、入力がサーバーに送信されることはありません。インストールも不要です。",
+    "searchTerms": "bip39wadorisuto bip39wdlst tango nemonikku"
+  },
+  "cssunit": {
+    "title": "CSS 単位変換 - px ↔ rem, em, vw, vh",
+    "shortTitle": "CSS 単位変換",
+    "description": "CSS単位（px、rem、em、vw、vh）を相互変換できる無料オンラインツールです。基準値のカスタマイズに対応し、CSSコードブロックの一括変換やリファレンス表の参照も可能です。レスポンシブデザインの単位計算に便利で、すべての処理はブラウザ内で完結します。登録不要ですぐに使えます。データ送信は一切ありません。",
+    "searchTerms": "css tanibengou rem em responsive"
+  },
+  "subnet": {
+    "title": "IP サブネット計算機 - IPv4/IPv6 CIDR & VLSM",
+    "shortTitle": "サブネット計算機",
+    "description": "IPv4/IPv6対応のCIDR計算機です。サブネット分割とVLSM割り当てに対応し、ネットワークアドレス、ブロードキャスト、ホスト範囲、サブネットマスクを計算できます。ネットワーク設計やアドレス割り当てに便利で、処理は100%クライアントサイドで完結します。無料・登録不要で使えます。今すぐ使えます。",
+    "searchTerms": "sabunettokarakyurator sbntkr sabunetto CIDR"
+  },
+  "recipe": {
+    "title": "Recipe - データレシピビルダー",
+    "shortTitle": "Recipe レシピ",
+    "description": "複数の操作を連結して再利用可能なレシピを作成できる無料ワークフローツールです。CyberChefスタイルでテキスト処理と画像処理のステップを自由に組み合わせられ、定型作業の効率化に便利です。すべてのデータはブラウザ内で処理され、サーバーに送信されることはありません。登録不要です。インストールも不要です。",
+    "searchTerms": "recipe reshipi buzhou rensa shori"
+  },
+  "batch": {
+    "shortTitle": "バッチプロセッサ",
+    "title": "バッチプロセッサ - 一括操作ツール | OmniKit",
+    "description": "複数の入力に対して1つの操作を一括で適用できる無料バッチプロセッサです。ファイルやテキストの一括エンコード、ハッシュ計算、圧縮、変換に対応し、繰り返し作業を大幅に効率化できます。すべての処理は100%ブラウザ内で完結し、データがサーバーに送信されることはありません。登録不要。インストール不要ですぐに使えます。",
+    "searchTerms": "batchpurosessaa bp ikkatsu batch hash"
+  },
+  "pdf-merge": {
+    "title": "PDF 結合ツール - 複数の PDF を1つに結合",
+    "shortTitle": "PDF 結合",
+    "description": "複数のPDFファイルを1つのドキュメントに結合できる無料オンラインツールです。ドラッグ＆ドロップでの並べ替え、サムネイルプレビューに対応し、結合後すぐにダウンロードできます。すべての処理はブラウザ内で完結し、PDFがサーバーにアップロードされることはありません。登録不要です。インストールも不要です。",
+    "searchTerms": "pdfgattai pdfgt gattai pdf bunnsyo"
+  },
+  "pdf-split": {
+    "title": "PDF 分割ツール - PDF をページまたは範囲ごとに分割",
+    "shortTitle": "PDF 分割",
+    "description": "PDFを個別ページ、カスタム範囲、または手動選択で分割できる無料オンラインツールです。サムネイルプレビューで内容を確認しながら選べ、結果はZIPでまとめてダウンロードできます。すべての処理はブラウザ内で完結し、PDFがサーバーにアップロードされることはありません。登録不要です。インストールも不要です。",
+    "searchTerms": "pdfbunkatsu pdfbs bunkatsu pdf"
+  },
+  "pdf-compress": {
+    "title": "PDF 圧縮 - オンラインで PDF ファイルサイズを縮小",
+    "shortTitle": "PDF 圧縮",
+    "description": "品質を調整しながらPDFファイルを圧縮し、読みやすさを保ったままファイルサイズを削減できる無料オンラインツールです。メール添付やアップロード前のサイズ削減に便利です。すべての処理はブラウザ内で完結し、PDFがサーバーに送信されることはありません。登録不要ですぐに使えます。インストールは一切不要です。",
+    "searchTerms": "pdfasshukuki pdfask asshuku bunsho"
+  },
+  "image-watermark": {
+    "title": "画像ウォーターマーク - テキスト・ロゴ透かし追加",
+    "shortTitle": "画像ウォーターマーク",
+    "description": "画像にテキストまたはロゴのウォーターマークを追加できる無料オンラインツールです。位置、不透明度、回転、タイル配置をカスタマイズでき、PNG、JPG、WebPに対応しています。著作権表示に便利で、すべての処理はブラウザ内で完結し、画像がサーバーに送信されることはありません。登録不要で、今すぐ使えます。",
+    "searchTerms": "gazouwootaamaku mizusukashi sukashi rogo"
+  },
+  "pdf-watermark": {
+    "title": "PDF 透かし - テキストと画像の透かしを追加",
+    "shortTitle": "PDF 透かし",
+    "searchTerms": "pdfsukashi pdfsks mizusukashi sukashi chosakuken",
+    "description": "PDFファイルにテキストまたは画像の透かしを追加できる無料オンラインツールです。フォント、色、不透明度、回転、タイル表示をカスタマイズでき、社外秘表示や著作権保護に便利です。すべての処理はブラウザ内で完結し、PDFがサーバーにアップロードされることはありません。登録不要です。インストールも不要です。"
+  },
+  "image-to-pdf": {
+    "title": "画像を PDF に変換 - 複数画像をまとめて PDF 化",
+    "shortTitle": "画像→PDF",
+    "description": "JPG、PNG、WebP、GIF画像を1つのPDFにまとめて変換できる無料コンバーターです。複数のレイアウトモード、用紙サイズ、余白の設定に対応し、写真やスキャン画像の資料化に便利です。すべての処理はブラウザ内で完結し、画像がサーバーにアップロードされることはありません。登録不要です。今すぐ使えます。",
+    "searchTerms": "gazoupdf gpdf henkan gazou matome"
+  },
+  "pdf-to-image": {
+    "title": "PDF 画像変換 - PDF ページを PNG、JPG、WebP に変換",
+    "shortTitle": "PDF 画像変換",
+    "description": "PDFの各ページをPNG、JPG、WebP画像に変換できる無料オンラインツールです。DPI（解像度）の調整、ページ選択、品質設定に対応し、個別ダウンロードやZIP一括ダウンロードも可能です。すべての処理はブラウザ内で完結し、PDFがサーバーにアップロードされることはありません。登録不要です。今すぐ使えます。",
+    "searchTerms": "pdftogazou ptfp gazou henkan"
+  },
+  "categories": {
+    "text": "テキスト処理",
+    "encoding": "エンコード・変換",
+    "security": "セキュリティ・暗号",
+    "generators": "ジェネレーター",
+    "visual": "ビジュアル・メディア",
+    "reference": "リファレンス",
+    "workflows": "ワークフロー"
+  }
+}

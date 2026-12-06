@@ -1,0 +1,74 @@
+{
+  "text": {
+    "title": "Textverarbeitungstools – JSON, Regex, Diff & mehr",
+    "shortTitle": "Textverarbeitung",
+    "description": "Kostenlose Online-Textverarbeitungstools für Entwickler. JSON formatieren, Regex testen, Diffs vergleichen, Schreibweisen umwandeln und mehr. Alle Tools laufen zu 100% in Ihrem Browser.",
+    "intro": "Eine Suite von 11 Textverarbeitungstools für Entwickler, die täglich mit strukturiertem und unstrukturiertem Text arbeiten. JSON formatieren und validieren, SQL formatieren und minifizieren, reguläre Ausdrücke mit Echtzeit-Matching testen, Textunterschiede vergleichen, Ordner vergleichen, Markdown mit Live-Vorschau schreiben, Schreibweisen umwandeln, E-Mails und URLs extrahieren, Wörter und Zeichen zählen, GPT-Tokens mit BPE-Visualisierung zählen sowie doppelte Zeilen entfernen. Ihr Text wird im Browser verarbeitet.",
+    "faq1Q": "Welche Textverarbeitungstools bietet OmniKit?",
+    "faq1A": "OmniKit bietet 11 Textverarbeitungstools: JSON-Formatierer (mit JSON5-Unterstützung), SQL-Formatierer, Regex-Tester, Text-Diff, Ordner-Diff, Markdown-Editor, Text-Case-Konverter, E-Mail- und URL-Extraktor, Wortzähler, Token-Zähler und Zeilendeduplizierung.",
+    "faq2Q": "Sind diese Textverarbeitungstools kostenlos?",
+    "faq2A": "Ja. Alle Tools sind kostenlos und verarbeiten Ihren Text im Browser. Verweist ein Markdown-Dokument auf ein externes Bild, kann die Vorschau es vom jeweiligen Bildserver laden.",
+    "faq3Q": "Kann ich diese Tools mit großen Dateien verwenden?",
+    "faq3A": "Die Größenlimits für Dateien hängen vom Tool ab. Für größere Textvergleiche nutzt das Diff-Tool einen Web Worker. Auch die Suche und das Ersetzen im Regex-Tester laufen in einem Web Worker."
+  },
+  "encoding": {
+    "title": "Kodierungs- und Konvertierungstools – Base64, URL, CSV, YAML",
+    "shortTitle": "Kodierung & Konvertierung",
+    "description": "Kostenlose Online-Kodierungs- und Konvertierungstools für Entwickler. Base64 kodieren/dekodieren, URL-Kodierung, CSV- und YAML-Konvertierung, Zahlenbasen umrechnen und mehr. 100% clientseitig.",
+    "intro": "9 Kodierungs- und Konvertierungstools, die die häufigsten Datentransformationsanforderungen abdecken. Base64-Zeichenketten kodieren und dekodieren, URL-Parameter kodieren, JSON in TypeScript-Interfaces konvertieren, zwischen JSON und CSV oder YAML konvertieren, Zahlenbasen transformieren, Speichereinheiten umrechnen und CSS-Einheiten konvertieren. Jede Operation läuft lokal in Ihrem Browser — keine Server-Uploads.",
+    "faq1Q": "Welche Kodierungstools bietet OmniKit?",
+    "faq1A": "OmniKit bietet 9 Kodierungs- und Konvertierungstools: Base64-Kodierer/Dekodierer, URL-Kodierer/Dekodierer, JSON-zu-TypeScript-Konverter, JSON/CSV-Konverter, CSV/Markdown-Tabellenkonverter, Zahlenbasenkonverter, JSON/YAML-Konverter, Speichereinheitenkonverter und CSS-Einheitenumrechner.",
+    "faq2Q": "Sind die Kodierungskonvertierungen genau?",
+    "faq2A": "Ja. Alle Konvertierungen folgen den entsprechenden RFC-Spezifikationen (RFC 4648 für Base64, RFC 3986 für URL-Kodierung) und produzieren standardkonforme Ergebnisse."
+  },
+  "security": {
+    "title": "Sicherheits- und Kryptografie-Tools – JWT, Hashing, Verschlüsselung",
+    "shortTitle": "Sicherheit & Krypto",
+    "description": "Kostenlose Sicherheits- und Kryptografie-Tools für Entwickler. JWT debuggen, Hashes generieren, Passwörter und SSH-Schlüssel erstellen, HD-Wallets verwalten, Text verschlüsseln, Prüfsummen berechnen. 100% clientseitig.",
+    "intro": "7 Sicherheits- und Kryptografie-Tools für Entwickler. JWT-Token debuggen und verifizieren, MD5/SHA-Hashes generieren, kryptografisch sichere Passwörter erstellen, SSH-Schlüsselpaare generieren, HD-Kryptowährungs-Wallets mit Multichain-Adressableitung verwalten, Text mit AES/DES/RC4 ver- und entschlüsseln sowie Datei-Prüfsummen berechnen. Alle kryptografischen Operationen laufen vollständig in Ihrem Browser — Ihre Daten verlassen niemals Ihr Gerät.",
+    "faq1Q": "Sind die Sicherheitstools für sensible Daten sicher?",
+    "faq1A": "Ja. Alle Sicherheitstools laufen zu 100% clientseitig mit JavaScript-Kryptografie-Bibliotheken. Es werden niemals Daten an einen Server übertragen. Sie können dies selbst in den Entwicklertools Ihres Browsers überprüfen, indem Sie den Netzwerk-Tab beobachten.",
+    "faq2Q": "Welche Verschlüsselungsalgorithmen werden unterstützt?",
+    "faq2A": "Das Ver-/Entschlüsseln-Tool unterstützt AES-256, DES, Triple DES, Rabbit, RC4 und RC4Drop. Der Hash-Generator unterstützt MD5, SHA-1, SHA-224, SHA-256, SHA-384, SHA-512, SHA3, Keccak und RIPEMD-160."
+  },
+  "generators": {
+    "title": "Generator-Tools – UUID, Cron, Zeitstempel, QR-Code",
+    "shortTitle": "Generatoren",
+    "description": "Kostenlose Online-Generator-Tools für Entwickler. UUIDs generieren, Cron-Ausdrücke erstellen, Unix-Timestamps konvertieren und QR-Codes erzeugen. Alle Tools laufen zu 100% in Ihrem Browser.",
+    "intro": "4 Generator-Tools, die Ihnen helfen, gängige Entwickler-Artefakte zu erstellen. UUIDs der Versionen v1, v3, v4, v5 und v7 generieren, Cron-Ausdrücke erstellen und dekodieren mit Vorschau der nächsten Ausführung, Unix-Zeitstempel konvertieren sowie gestylte QR-Codes für Text, URLs, WiFi und mehr generieren. Alles läuft lokal in Ihrem Browser.",
+    "faq1Q": "Was kann ich mit OmniKit generieren?",
+    "faq1A": "OmniKit bietet 4 Generator-Tools: UUID-Generator (v1, v3, v4, v5 und v7), Cron-Ausdrucks-Generator, Unix-Zeitstempel-Konverter und QR-Code-Generator mit anpassbarem Styling.",
+    "faq2Q": "Sind die generierten UUIDs eindeutig?",
+    "faq2A": "Das hängt von der Version ab. Bei v3 und v5 ergibt dieselbe Kombination aus Version, Namensraum und Name immer dieselbe UUID. Version 4 nutzt kryptografisch sichere Zufallszahlen, während v1 und v7 zeitbasiert sind. Unbeabsichtigte Kollisionen sind sehr unwahrscheinlich, aber nicht ausgeschlossen."
+  },
+  "visual": {
+    "title": "Visuelle & Medien-Tools – Farb-, Bild- und PDF-Tools",
+    "shortTitle": "Visuell & Medien",
+    "description": "Kostenlose Visual- und Medien-Tools. Farben konvertieren, Bilder bearbeiten (skalieren, komprimieren, konvertieren, zuschneiden, drehen, Wasserzeichen) und PDFs zusammenführen, aufteilen und komprimieren. 100% clientseitig.",
+    "intro": "13 Visuell- und Medientools für Design-, Bild- und Dokument-Workflows. Der Farbkonverter verarbeitet 7 Farbräume mit Paletten-Extraktion und Kontrastprüfung. Bild-Resizer, -Kompressor, -Konverter, -Cropper, -Rotator und -Wasserzeichen bewältigen alle gängigen Bildtransformationen. Bilder zu PDF und PDF zu Bild verbinden Dokument- und Bildformate. PDF Zusammenführen, Aufteilen, Kompressor und Wasserzeichen verwalten PDF-Dokumente. Alle Verarbeitung läuft lokal in Ihrem Browser.",
+    "faq1Q": "Welche Farbräume werden unterstützt?",
+    "faq1A": "Der Farbkonverter unterstützt HEX, RGB, HSL, HSV, CMYK, LAB und OKLCH mit bidirektionaler Konvertierung und visuellem Vergleich.",
+    "faq2Q": "Gibt es eine Dateigrößenbeschränkung für die Bildkomprimierung?",
+    "faq2A": "Nein. Die Bildkomprimierung läuft vollständig in Ihrem Browser über die Canvas-API, daher gibt es kein serverseitiges Dateigrößenlimit. Sehr große Bilder können länger dauern."
+  },
+  "reference": {
+    "title": "Referenz- und Nachschlagetools – HTTP-Status, ASCII, HTML-Codes, Subnetze",
+    "shortTitle": "Referenz & Nachschlagewerk",
+    "description": "Kostenlose Online-Referenz- und Nachschlagetools für Entwickler. HTTP-Statuscodes, ASCII-Tabelle, HTML-Entitäten, SQLite-Viewer, HTTP-Client und Subnetzrechner.",
+    "intro": "7 Referenz- und Nachschlagetools für schnelle Entwickler-Recherchen. HTTP-Statuscodes mit RFC-Referenzen durchsuchen, ASCII-Zeichencodes nachschlagen, HTML-Entitäten kodieren, SQLite-Datenbanken mit einem SQL-Editor erkunden, REST-APIs mit dem HTTP-Client testen, die BIP39-mnemonische Wortliste durchsuchen und Subnetze mit dem IP-Subnetzrechner berechnen. Der HTTP-Client sendet Anfragen an die eingegebene Adresse.",
+    "faq1Q": "Welche Referenztools bietet OmniKit?",
+    "faq1A": "OmniKit bietet 7 Referenztools: HTTP-Statuscodes-Referenz, HTTP-Client für API-Tests, SQLite-Datenbank-Viewer, ASCII-Tabelle, HTML-Entity-Kodierer, BIP39-Wortliste und IP-Subnetzrechner.",
+    "faq2Q": "Kann ich im DB-Viewer SQL-Abfragen ausführen?",
+    "faq2A": "Ja. Der SQLite-Viewer unterstützt schreibgeschützte SQL-Abfragen mit Autovervollständigung, Abfrageverlauf, Paginierung und Export als CSV oder JSON — alles läuft lokal in Ihrem Browser über WebAssembly."
+  },
+  "workflows": {
+    "title": "Daten-Pipeline & Workflow-Tools - Recipe Builder, Stapelverarbeitung",
+    "shortTitle": "Workflows",
+    "description": "Kostenlose Daten-Pipeline- und Workflow-Tools für Entwickler. Operationen zu Recipes verketten oder mit dem Batch-Prozessor einen Schritt auf viele Eingaben anwenden. 100% clientseitig.",
+    "intro": "2 Workflow-Tools: Recipe verkettet mehrere Operationen zu einer Datenverarbeitungspipeline, und die Stapelverarbeitung wendet eine einzelne Operation auf viele Eingaben gleichzeitig an. Beide laufen vollständig in Ihrem Browser.",
+    "faq1Q": "Was ist das Recipe-Tool?",
+    "faq1A": "Recipe ist ein Daten-Pipeline-Builder, mit dem Sie mehrere Operationen verketten können. Zum Beispiel können Sie Text Base64-kodieren, dann das Ergebnis hashen und in Großbuchstaben umwandeln — alles in einem Flow.",
+    "faq2Q": "Was ist die Stapelverarbeitung?",
+    "faq2A": "Die Stapelverarbeitung wendet einen einzelnen Verarbeitungsschritt — wie Hashing, Kodierung oder Komprimierung — auf mehrere Eingaben gleichzeitig an. Text einfügen oder Dateien ablegen, Schritt auswählen und alle Ergebnisse sofort erhalten."
+  }
+}

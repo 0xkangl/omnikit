@@ -1,0 +1,62 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { createElement, type ReactNode } from "react";
+import { afterEach, expect, it, vi } from "vitest";
+import MarkdownPage from "@/features/markdown/markdown-page";
+import { exportPng } from "../markdown/export";
+
+vi.mock("use-intl", () => ({ useTranslations: () => (key: string) => key }));
+vi.mock("../../components/layout", () => ({
+  default: ({ children }: { children: ReactNode }) => children,
+}));
+vi.mock("../../components/description-section", () => ({ default: () => null }));
+vi.mock("../../components/related-tools", () => ({ default: () => null }));
+vi.mock("../../hooks/use-is-mobile", () => ({ useIsMobile: () => false }));
+vi.mock("../toast", () => ({ showToast: vi.fn() }));
+vi.mock("../markdown/export", () => ({
+  downloadMd: vi.fn(),
+  printPdf: vi.fn(),
+  exportPng: vi.fn(),
+}));
+vi.mock("../../components/ui/dropdown", () => ({
+  Dropdown: ({
+    items,
+  }: {
+    items: { label: ReactNode; onClick: () => void; disabled: boolean }[];
+  }) =>
+    items.map(({ label, onClick, disabled }, index) =>
+      createElement("button", { key: index, disabled, onClick }, label)
+    ),
+}));
+
+afterEach(() => {
+  cleanup();
+  localStorage.clear();
+});
+
+it("gates remote images in both the preview and the PNG export source", async () => {
+  const capture = vi.mocked(exportPng).mockResolvedValue(undefined);
+  render(createElement(MarkdownPage));
+  fireEvent.click(screen.getByRole("button", { name: "edit" }));
+  const source = "![Remote chart](//example.test/chart.png)";
+  fireEvent.change(screen.getByPlaceholderText("placeholder"), { target: { value: source } });
+  fireEvent.click(screen.getByRole("button", { name: "preview" }));
+  await screen.findByText("Remote chart");
+  expect(screen.queryByRole("img", { name: "Remote chart" })).toBeNull();
+
+  const permission = screen.getByRole<HTMLInputElement>("checkbox", { name: "allowRemoteImages" });
+  expect(permission.checked).toBe(false);
+  fireEvent.click(permission);
+  expect((await screen.findByRole("img", { name: "Remote chart" })).getAttribute("src")).toBe(
+    "//example.test/chart.png"
+  );
+
+  fireEvent.click(permission);
+  expect(screen.queryByRole("img", { name: "Remote chart" })).toBeNull();
+  await screen.findByText("Remote chart");
+  fireEvent.click(screen.getByRole("button", { name: "exportPng" }));
+  await waitFor(() => expect(capture).toHaveBeenCalledOnce());
+  expect(capture.mock.calls[0][0].querySelector("img")).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "edit" }));
+  expect(screen.getByPlaceholderText<HTMLTextAreaElement>("placeholder").value).toBe(source);
+});

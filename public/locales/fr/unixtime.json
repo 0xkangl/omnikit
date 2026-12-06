@@ -1,0 +1,83 @@
+{
+  "liveClock": {
+    "title": "Horodatage Unix actuel",
+    "pause": "Pause",
+    "resume": "Reprendre",
+    "localLabel": "Local"
+  },
+  "tsToDate": {
+    "title": "Horodatage → Date/Heure",
+    "unitLegend": "Unité",
+    "unitAuto": "Auto",
+    "unitSeconds": "Secondes",
+    "unitMilliseconds": "Millisecondes",
+    "inputLabel": "Entrée",
+    "inputPlaceholder": "ex. 1714521600",
+    "clear": "Effacer",
+    "quickLegend": "Raccourci",
+    "now": "Maintenant",
+    "todayLocal": "Aujourd'hui 00:00 Local",
+    "todayUtc": "Aujourd'hui 00:00 UTC",
+    "rows": {
+      "local": "Local",
+      "iso": "ISO 8601",
+      "rfc": "RFC 2822",
+      "dayWeek": "Jour / Semaine",
+      "relative": "Relatif",
+      "timezone": "Fuseau horaire"
+    },
+    "weekShort": "S"
+  },
+  "dateToTs": {
+    "title": "Date/Heure → Horodatage",
+    "quickLegend": "Raccourci",
+    "now": "Maintenant",
+    "todayLocal": "Aujourd'hui 00:00 Local",
+    "todayUtc": "Aujourd'hui 00:00 UTC",
+    "dateLabel": "Date",
+    "timeLabel": "Heure",
+    "msLabel": "Millisecondes (optionnel)",
+    "tzLegend": "Fuseau horaire",
+    "tzLocal": "Local",
+    "rows": {
+      "seconds": "Secondes",
+      "milliseconds": "Millisecondes"
+    }
+  },
+  "errors": {
+    "notNumeric": "Doit être un entier positif",
+    "negative": "Les horodatages négatifs ne sont pas supportés",
+    "tooLong": "Trop long. Cela ressemble à des microsecondes. Tronquez à 13 chiffres.",
+    "secondsTooLarge": "Valeur trop grande pour des secondes. Passer en millisecondes ?",
+    "outOfRange": "Hors de la plage supportée (1970-01-01 à 9999-12-31)"
+  },
+  "toast": {
+    "paused": "En pause",
+    "resumed": "Repris",
+    "applied": "Appliqué"
+  },
+  "descriptions": {
+    "whatIsTitle": "Qu'est-ce qu'un horodatage Unix ?",
+    "whatIs": "Un horodatage Unix est le nombre de secondes écoulées depuis le 1970-01-01T00:00:00Z (l'époque Unix). Il est indépendant du fuseau horaire — le même nombre désigne toujours le même instant, où que vous soyez.",
+    "secMsTitle": "Secondes vs Millisecondes",
+    "secMs": "La plupart des outils Unix et des fichiers de log utilisent les secondes (10 chiffres aujourd'hui). Date.getTime() en JavaScript, System.currentTimeMillis() en Java et de nombreuses APIs web utilisent les millisecondes (13 chiffres aujourd'hui).",
+    "y2k38Title": "Le problème de l'an 2038",
+    "y2k38": "Les systèmes qui stockent les secondes Unix dans un entier signé sur 32 bits déborderont le 2038-01-19 à 03:14:07 UTC. Les systèmes 64 bits modernes ne sont pas concernés.",
+    "tzTitle": "Fuseaux horaires",
+    "tz": "Un horodatage n'a pas de fuseau horaire en soi. La forme lisible (ex. 2024-05-01 00:00:00) dépend du fuseau horaire dans lequel vous l'affichez. Cet outil affiche toujours les deux : local et UTC.",
+    "aeoDefinition": "Le Convertisseur d'horodatage Unix est un outil gratuit en ligne pour convertir entre horodatages Unix et dates lisibles. Prend en charge les secondes et millisecondes avec horloge en direct. Fonctionne entièrement dans votre navigateur.",
+    "faq1Q": "Qu'est-ce qu'un timestamp Unix ?",
+    "faq1A": "Un timestamp Unix est le nombre de secondes (ou millisecondes) écoulées depuis le 1er janvier 1970 UTC (l'époque Unix). C'est un moyen universel et indépendant du fuseau horaire de représenter le temps.",
+    "faq2Q": "Cet outil gère-t-il les fuseaux horaires ?",
+    "faq2A": "Oui. L'outil affiche à la fois l'UTC et votre fuseau horaire local. Vous pouvez convertir les timestamps en dates dans l'un ou l'autre fuseau.",
+    "faq3Q": "Quelle est la plage des timestamps Unix ?",
+    "faq3A": "Les entiers signés 32 bits standard prennent en charge les timestamps jusqu'au 19 janvier 2038 (le problème de l'an 2038). Cet outil prend en charge une plage beaucoup plus large grâce à l'objet Date de JavaScript.",
+    "stepsTitle": "Comment convertir un horodatage Unix",
+    "step1Title": "Entrez un horodatage ou une date",
+    "step1Text": "Collez un horodatage Unix dans le panneau Horodatage→Date, ou choisissez une date et heure dans le panneau Date→Horodatage.",
+    "step2Title": "Choisir secondes ou millisecondes",
+    "step2Text": "Sélectionnez l'unité (l'auto-détection fonctionne dans la plupart des cas). Utilisez les boutons Raccourci pour « Maintenant » ou « Aujourd'hui ».",
+    "step3Title": "Lire la conversion",
+    "step3Text": "Le résultat affiche l'heure locale, ISO 8601, RFC 2822, le temps relatif et les infos de fuseau horaire — tout en un coup d'œil."
+  }
+}

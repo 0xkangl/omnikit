@@ -1,0 +1,90 @@
+{
+  "upload": {
+    "drop": ".db、.sqlite、または.sqlite3ファイルをドラッグ＆ドロップ",
+    "click": "またはクリックしてファイルを選択",
+    "tryDemo": "サンプルデータベースを試す",
+    "releaseToLoad": "ドロップして読み込み",
+    "unsupported": "サポートされていないファイル形式",
+    "tooLarge": "ファイルが200MBの制限を超えています。",
+    "engineFailed": "SQLiteエンジンを読み込めませんでした。ネットワークを確認するか、ページを再読み込みしてください。",
+    "initializing": "エンジンを初期化中…",
+    "privacy": "すべてのデータはブラウザ上でローカルに処理されます"
+  },
+  "info": {
+    "close": "閉じる"
+  },
+  "sidebar": {
+    "tables": "テーブル",
+    "views": "ビュー",
+    "indexes": "インデックス",
+    "triggers": "トリガー",
+    "collapse": "サイドバーを折りたたむ",
+    "expand": "サイドバーを展開"
+  },
+  "schema": {
+    "foreignKeys": "外部キー",
+    "indexes": "インデックス",
+    "rowCount": "行数: {count}",
+    "rowCountLoading": "行数をカウント中…",
+    "name": "名前",
+    "type": "型",
+    "nullable": "Null可",
+    "default": "デフォルト",
+    "pk": "PK"
+  },
+  "editor": {
+    "run": "実行",
+    "stop": "停止",
+    "format": "フォーマット",
+    "compress": "圧縮",
+    "clear": "クリア",
+    "noHistory": "まだクエリがありません",
+    "clearHistory": "履歴をクリア"
+  },
+  "result": {
+    "running": "クエリを実行中…",
+    "aborted": "クエリを中止しました",
+    "rowsRange": "{from}〜{to}行",
+    "elapsed": "{ms} ms",
+    "loadMore": "もっと読み込む",
+    "loadAll": "すべて読み込む（最大10万行）",
+    "loadCeilingHit": "10万行の上限で停止しました。",
+    "exportCsv": "CSVエクスポート",
+    "exportJson": "JSONエクスポート",
+    "empty": "結果なし",
+    "tabName": "結果 {n}",
+    "exportConfirm": "カーソルが完了していません。現在の{loaded}行をエクスポートしますか？それともすべて読み込みますか？",
+    "exportLoaded": "現在の行をエクスポート",
+    "exportLoadAll": "すべて読み込んでからエクスポート"
+  },
+  "cell": {
+    "empty": "（空）",
+    "blob": "BLOB · {bytes} B",
+    "expandLong": "全文を表示"
+  },
+  "status": {},
+  "descriptions": {
+    "aeoDefinition": "SQLiteビューアーは、ブラウザ上でSQLiteデータベースファイルを開いて操作できる無料オンラインツールです。オートコンプリート付きSQLクエリ、テーブル閲覧、CSV/JSONエクスポートに対応。データがデバイスの外に出ることはありません。",
+    "whatIsTitle": "SQLiteビューアーとは？",
+    "whatIsP1": "SQLiteビューアーを使えば、サーバーにアップロードせずにブラウザ上でSQLiteデータベースファイルを直接開いて操作できます。SQLクエリの実行、テーブルの参照、[CSV](/csv)や[JSON](/json)でのエクスポートが可能です。",
+    "whatIsP2": "sql.js（SQLiteをWebAssemblyにコンパイルしたもの）で動作し、オートコンプリート、クエリ履歴、ページネーションをサポートし、ブラウザのメモリ上限までデータベースを扱えます。",
+    "faq1Q": "どのデータベースを閲覧できますか？",
+    "faq1A": "SQLiteデータベースファイル（.db、.sqlite、.sqlite3）に対応しています。SQLiteファイルを開いてテーブルの閲覧、クエリの実行、データのエクスポートが可能です。",
+    "faq2Q": "データベースはサーバーにアップロードされますか？",
+    "faq2A": "いいえ。データベースはsql.js（WebAssemblyにコンパイルされたSQLite）を使用してブラウザのメモリに読み込まれます。すべての操作はローカルで実行されます。",
+    "faq3Q": "どのSQL機能に対応していますか？",
+    "faq3A": "SELECT、JOIN、サブクエリ、集計、EXPLAIN、PRAGMAを含む読み取り専用のSQLite SQL構文に完全対応しています。書き込み操作（INSERT、UPDATE、DELETE、DDL）は安全のため拒否されます。エディタはテーブル名と列名のオートコンプリートを提供します。",
+    "step1Title": "データベースファイルを開く",
+    "step1Text": ".db、.sqlite、または.sqlite3ファイルをドラッグ＆ドロップするか、「サンプルデータベースを試す」をクリックしてデモを確認します。",
+    "step2Title": "テーブルを閲覧する",
+    "step2Text": "サイドバーのテーブルをクリックしてスキーマとデータを表示します。ページネーションで大きなデータセットを操作できます。",
+    "step3Title": "SQLクエリを実行する",
+    "step3Text": "オートコンプリート付きのエディタでSQLを記述します。SELECTクエリを実行し、結果をCSVまたはJSONでエクスポートできます。",
+    "stepsTitle": "SQLiteデータベースの閲覧方法",
+    "useCasesDesc1": "素早いデータ確認",
+    "useCasesP1": "デスクトップツールをインストールせずに、モバイルアプリ、ブラウザ、組み込みデバイスのSQLiteファイルを開けます。",
+    "useCasesDesc2": "データ分析",
+    "useCasesP2": "データに対してアドホックSQLクエリを実行し、結果をエクスポートします。[CSVコンバーター](/csv)でさらに処理できます。",
+    "useCasesTitle": "一般的なユースケース"
+  }
+}

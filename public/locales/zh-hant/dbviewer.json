@@ -1,0 +1,90 @@
+{
+  "upload": {
+    "drop": "拖放 .db、.sqlite 或 .sqlite3 檔案到此處",
+    "click": "或點擊選擇檔案",
+    "tryDemo": "試試範例資料庫",
+    "releaseToLoad": "釋放以載入",
+    "unsupported": "不支援的檔案類型",
+    "tooLarge": "檔案超過 200 MB 限制。",
+    "engineFailed": "無法載入 SQLite 引擎，請檢查網路或重新整理頁面。",
+    "initializing": "正在初始化引擎…",
+    "privacy": "所有資料在瀏覽器本機處理"
+  },
+  "info": {
+    "close": "關閉"
+  },
+  "sidebar": {
+    "tables": "表",
+    "views": "檢視表",
+    "indexes": "索引",
+    "triggers": "觸發器",
+    "collapse": "收起側欄",
+    "expand": "展開側欄"
+  },
+  "schema": {
+    "foreignKeys": "外鍵",
+    "indexes": "索引",
+    "rowCount": "列數：{count}",
+    "rowCountLoading": "正在統計…",
+    "name": "名稱",
+    "type": "類型",
+    "nullable": "可空",
+    "default": "預設值",
+    "pk": "主鍵"
+  },
+  "editor": {
+    "run": "執行",
+    "stop": "停止",
+    "format": "格式化",
+    "compress": "壓縮",
+    "clear": "清空",
+    "noHistory": "暫無查詢記錄",
+    "clearHistory": "清除歷史"
+  },
+  "result": {
+    "running": "正在執行查詢…",
+    "aborted": "查詢已中止",
+    "rowsRange": "第 {from}–{to} 列",
+    "elapsed": "{ms} 毫秒",
+    "loadMore": "載入更多",
+    "loadAll": "載入全部（上限 10 萬列）",
+    "loadCeilingHit": "已達 10 萬列上限。",
+    "exportCsv": "匯出 CSV",
+    "exportJson": "匯出 JSON",
+    "empty": "無結果",
+    "tabName": "結果 {n}",
+    "exportConfirm": "結果尚未全部載入。匯出目前 {loaded} 列，還是先載入全部？",
+    "exportLoaded": "匯出目前列",
+    "exportLoadAll": "先載入全部"
+  },
+  "cell": {
+    "empty": "(空)",
+    "blob": "BLOB · {bytes} B",
+    "expandLong": "展開全文"
+  },
+  "status": {},
+  "descriptions": {
+    "whatIsTitle": "什麼是 SQLite 檢視器？",
+    "aeoDefinition": "SQLite 檢視器是一款免費的線上工具，用於在瀏覽器中開啟和瀏覽 SQLite 資料庫檔案。支援 SQL 查詢、自動補全、瀏覽資料表，並可匯出為 CSV 或 JSON。資料不會離開你的裝置。",
+    "whatIsP1": "SQLite 檢視器讓你直接在瀏覽器中開啟並瀏覽 SQLite 資料庫檔案，無需上傳到伺服器。支援執行 SQL 查詢、瀏覽資料表，並將資料匯出為 [CSV](/csv) 或 [JSON](/json)。",
+    "whatIsP2": "基於 sql.js（SQLite 編譯為 WebAssembly）建構，支援自動補全、查詢歷史、分頁瀏覽，可處理瀏覽器記憶體限制內的資料庫。",
+    "faq1Q": "可以檢視哪些資料庫？",
+    "faq1A": "工具支援 SQLite 資料庫檔案（.db、.sqlite、.sqlite3）。開啟任何 SQLite 檔案即可瀏覽資料表、執行查詢和匯出資料。",
+    "faq2Q": "資料庫會上傳到伺服器嗎？",
+    "faq2A": "不會。資料庫使用 sql.js（編譯為 WebAssembly 的 SQLite）載入到瀏覽器記憶體中，所有操作在本機完成。",
+    "faq3Q": "支援哪些 SQL 功能？",
+    "faq3A": "完整的 SQLite SQL 語法，包括 SELECT、INSERT、UPDATE、DELETE、JOIN、子查詢、聚合和交易。編輯器提供資料表和欄位名稱的自動補全。",
+    "stepsTitle": "如何檢視 SQLite 資料庫",
+    "step1Title": "開啟資料庫檔案",
+    "step1Text": "拖放 .db、.sqlite 或 .sqlite3 檔案，或點擊「試試範例資料庫」瀏覽範例。",
+    "step2Title": "瀏覽資料表",
+    "step2Text": "點擊側欄中的任何資料表以檢視其結構描述和資料。使用分頁瀏覽大型資料集。",
+    "step3Title": "執行 SQL 查詢",
+    "step3Text": "在編輯器中撰寫 SQL，支援自動補全。執行 SELECT 查詢並將結果匯出為 CSV 或 JSON。",
+    "useCasesTitle": "常見使用場景",
+    "useCasesDesc1": "快速資料檢視",
+    "useCasesP1": "開啟來自行動應用、瀏覽器或嵌入式裝置的 SQLite 檔案，無需安裝桌面工具。",
+    "useCasesDesc2": "資料分析",
+    "useCasesP2": "對你的資料執行即席 SQL 查詢並匯出結果。使用 [CSV 轉換器](/csv)進一步處理。"
+  }
+}

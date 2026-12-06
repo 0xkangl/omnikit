@@ -1,0 +1,59 @@
+{
+  "tabs": {
+    "letters": "字母",
+    "punctuation": "标点符号",
+    "currencies": "货币符号",
+    "mathematical": "数学符号",
+    "pronunciations": "注音符号",
+    "diacritics": "变音符号",
+    "ascii": "ASCII",
+    "icons": "图标"
+  },
+  "tabDescriptions": {
+    "punctuation": "标点符号是文本中用于提高可读性的字符。标点符号有时也指示句子的朗读方式，或某个词、某句话的含义。",
+    "currencies": "多种货币有各自的 HTML 字符，你可以在网站中使用。从下面的 HTML 货币代码列表中找到所需的货币字符。",
+    "mathematical": "有相当多的数学 HTML 字符可供你在网站中使用。此 HTML 数学字符列表可帮你找到在 HTML 中显示所需的数学字符。",
+    "pronunciations": "注音字符可帮助读者理解单词的发音方式。以下列出了所有可在 HTML 中使用的注音字符。",
+    "diacritics": "许多字母和字符附加了字形标记或重音符号。这些变音符号可以改变单词的发音或含义。此 HTML 变音符号列表可帮助你在网站上正确显示变音符号。",
+    "ascii": "Unicode 中的 ASCII（美国信息交换标准代码）子集包含数字、字母和最常用的基本字符。ASCII 子集包括数字 0 到 9、小写字母 a 到 z、大写字母 A 到 Z 以及一些基本标点和控制码。以下是 ASCII 子集的所有 Unicode HTML 代码。",
+    "icons": "HTML 还提供了可在 HTML 中使用的特殊字符。例如心形、性别图标、音符或箭头。你可以自由使用以下 HTML 图标和特殊字符列表中的图标和字符。"
+  },
+  "tableHeaders": {
+    "character": "字符",
+    "entityName": "实体名称",
+    "entityNumber": "实体编号",
+    "hexCode": "十六进制代码",
+    "description": "描述",
+    "entityCode": "实体代码",
+    "ipa": "IPA",
+    "ipaEntityName": "IPA 实体名称",
+    "ipaEntityCode": "IPA 实体代码",
+    "example": "示例"
+  },
+  "searchPlaceholder": "按字符、编码或描述搜索...",
+  "descriptions": {
+    "p1": "HTML 实体是用于表示 HTML 中保留字符的特殊代码。例如，&lt; 表示 <，&amp; 表示 &，&quot; 表示 \"。参见 [ASCII 表](/ascii) 了解字符编码，或参见 [HTTP 状态码](/httpstatus) 了解 Web 响应参考。",
+    "p2": "在网页中使用以下代码之前，请确保 HTML 文档使用了正确的编码，以保证 HTML 代码和特殊字符能正确显示。为确保编码正确，应使用 Unicode 字符集，并在 HTML 文档的 head 部分通过带有 charset 属性且值为 UTF-8 的 meta 标签来声明。只需将以下 meta 标签复制到 head 部分，所有 HTML 字符就能完美显示。",
+    "faq1Q": "收录了多少个实体？",
+    "faq1A": "工具提供完整的 HTML 特殊字符参考，包括命名实体（&amp;）、十进制（&#38;）和十六进制（&#x26;）代码。",
+    "faq2Q": "可以搜索特定字符吗？",
+    "faq2A": "可以。按字符名称、实体名称或码点搜索，即可快速找到所需的 HTML 实体。",
+    "aeoDefinition": "HTML 实体编码器是一个免费的在线 HTML 特殊字符和实体编码解码工具。包含完整的数字和命名实体参考。完全在浏览器中运行。",
+    "whatIsTitle": "什么是 HTML 实体？",
+    "whatIs": "HTML 实体是用于表示 HTML 中保留字符（如 <、>、&）或难以直接输入的字符的代码。它们使用 &name; 或 &#number; 格式——例如 &lt; 渲染为 <，&#169; 渲染为版权符号。本工具提供涵盖 8 个类别的命名实体、十进制代码和十六进制代码的完整参考。",
+    "useCasesTitle": "常见使用场景",
+    "useCasesDesc1": "HTML 转义",
+    "useCasesP1": "转义 HTML 保留字符（如 <、>、&、\"），使其显示为文本而不是被解析为标记。",
+    "useCasesDesc2": "特殊字符",
+    "useCasesP2": "使用实体代码在网页中插入特殊符号，如货币符号、数学运算符或排版符号。",
+    "stepsTitle": "如何查找 HTML 实体",
+    "step1Title": "选择分类",
+    "step1Text": "选择一个标签页——字母、标点符号、货币符号、数学符号、注音符号、变音符号、ASCII 或图标。",
+    "step2Title": "搜索或浏览",
+    "step2Text": "使用搜索栏按字符、实体名称或代码点过滤，或直接滚动浏览完整列表。",
+    "step3Title": "复制代码",
+    "step3Text": "每行显示字符、命名实体、十进制代码和十六进制代码。复制你的项目所需的格式。",
+    "faq3Q": "命名实体和数字实体有什么区别？",
+    "faq3A": "命名实体使用助记符，如 &amp; 表示 &，&lt; 表示 <。数字实体使用 Unicode 码点：&#38;（十进制）或 &#x26;（十六进制）。命名实体可读性更好，但数字实体适用于所有 Unicode 字符。"
+  }
+}

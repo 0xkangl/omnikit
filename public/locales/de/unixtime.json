@@ -1,0 +1,83 @@
+{
+  "liveClock": {
+    "title": "Aktueller Unix-Timestamp",
+    "pause": "Pausieren",
+    "resume": "Fortsetzen",
+    "localLabel": "Lokal"
+  },
+  "tsToDate": {
+    "title": "Timestamp → Datum/Uhrzeit",
+    "unitLegend": "Einheit",
+    "unitAuto": "Auto",
+    "unitSeconds": "Sekunden",
+    "unitMilliseconds": "Millisekunden",
+    "inputLabel": "Eingabe",
+    "inputPlaceholder": "z.B. 1714521600",
+    "clear": "Leeren",
+    "quickLegend": "Schnell",
+    "now": "Jetzt",
+    "todayLocal": "Heute 00:00 Lokal",
+    "todayUtc": "Heute 00:00 UTC",
+    "rows": {
+      "local": "Lokal",
+      "iso": "ISO 8601",
+      "rfc": "RFC 2822",
+      "dayWeek": "Tag / Woche",
+      "relative": "Relativ",
+      "timezone": "Zeitzone"
+    },
+    "weekShort": "W"
+  },
+  "dateToTs": {
+    "title": "Datum/Uhrzeit → Timestamp",
+    "quickLegend": "Schnell",
+    "now": "Jetzt",
+    "todayLocal": "Heute 00:00 Lokal",
+    "todayUtc": "Heute 00:00 UTC",
+    "dateLabel": "Datum",
+    "timeLabel": "Uhrzeit",
+    "msLabel": "Millisekunden (optional)",
+    "tzLegend": "Zeitzone",
+    "tzLocal": "Lokal",
+    "rows": {
+      "seconds": "Sekunden",
+      "milliseconds": "Millisekunden"
+    }
+  },
+  "errors": {
+    "notNumeric": "Muss eine positive Ganzzahl sein",
+    "negative": "Negative Timestamps werden nicht unterstützt",
+    "tooLong": "Zu lang. Scheint Mikrosekunden zu sein. Auf 13 Stellen kürzen.",
+    "secondsTooLarge": "Wert zu groß für Sekunden. Auf Millisekunden umschalten?",
+    "outOfRange": "Außerhalb des unterstützten Bereichs (1970-01-01 bis 9999-12-31)"
+  },
+  "toast": {
+    "paused": "Pausiert",
+    "resumed": "Fortgesetzt",
+    "applied": "Angewendet"
+  },
+  "descriptions": {
+    "whatIsTitle": "Was ist ein Unix-Zeitstempel?",
+    "whatIs": "Ein Unix-Zeitstempel ist die Anzahl der Sekunden seit dem 1970-01-01T00:00:00Z (der Unix-Epoche). Er ist zeitzonenunabhängig — dieselbe Zahl bezieht sich immer auf denselben Zeitpunkt, unabhängig davon, wo Sie sich befinden.",
+    "secMsTitle": "Sekunden vs. Millisekunden",
+    "secMs": "Die meisten Unix-Tools und Logdateien verwenden Sekunden (heute 10 Stellen). JavaScripts Date.getTime(), Javas System.currentTimeMillis() und viele Web-APIs verwenden Millisekunden (heute 13 Stellen).",
+    "y2k38Title": "Das Jahr-2038-Problem",
+    "y2k38": "Systeme, die Unix-Sekunden in einem vorzeichenbehafteten 32-Bit-Integer speichern, laufen am 2038-01-19 03:14:07 UTC über. Moderne 64-Bit-Systeme sind nicht betroffen.",
+    "tzTitle": "Zeitzonen",
+    "tz": "Ein Zeitstempel selbst hat keine Zeitzone. Die menschenlesbare Form (z. B. 2024-05-01 00:00:00) hängt davon ab, in welcher Zeitzone Sie ihn anzeigen. Dieses Tool zeigt immer sowohl Lokal als auch UTC an.",
+    "aeoDefinition": "Der Unix-Timestamp-Konverter ist ein kostenloses Online-Tool zur Umwandlung zwischen Unix-Zeitstempeln und menschenlesbaren Daten. Unterstützt Sekunden und Millisekunden mit Live-Uhr. Läuft vollständig in Ihrem Browser.",
+    "faq1Q": "Was ist ein Unix-Zeitstempel?",
+    "faq1A": "Ein Unix-Zeitstempel ist die Anzahl der Sekunden (oder Millisekunden) seit dem 1. Januar 1970 UTC (der Unix-Epoche). Er ist eine universelle, zeitzonenunabhängige Art, Zeit darzustellen.",
+    "faq2Q": "Verarbeitet dieses Tool Zeitzonen?",
+    "faq2A": "Ja. Das Tool zeigt sowohl UTC als auch Ihre lokale Zeitzone an. Sie können Zeitstempel in beiden Zeitzonen in Daten umwandeln.",
+    "faq3Q": "Was ist der Bereich der Unix-Zeitstempel?",
+    "faq3A": "Standardmäßige 32-Bit-Signed-Integers unterstützen Zeitstempel bis zum 19. Januar 2038 (das Jahr-2038-Problem). Dieses Tool unterstützt einen viel größeren Bereich mit dem Date-Objekt von JavaScript.",
+    "step1Title": "Timestamp oder Datum eingeben",
+    "step1Text": "Fügen Sie einen Unix-Timestamp im Panel Timestamp→Datum ein oder wählen Sie Datum und Uhrzeit im Panel Datum→Timestamp.",
+    "step2Title": "Sekunden oder Millisekunden wählen",
+    "step2Text": "Wählen Sie die Einheit (Auto-Erkennung funktioniert in den meisten Fällen). Verwenden Sie die Schnell-Buttons für „Jetzt\" oder „Heute\".",
+    "step3Title": "Konvertierung ablesen",
+    "step3Text": "Das Ergebnis zeigt Lokalzeit, ISO 8601, RFC 2822, relative Zeit und Zeitzonen-Info — alles auf einen Blick.",
+    "stepsTitle": "Unix-Timestamp konvertieren"
+  }
+}

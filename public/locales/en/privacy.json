@@ -1,0 +1,55 @@
+{
+  "title": "Privacy Policy",
+  "metaDescription": "How OmniKit handles tool inputs, HTTP requests and locally saved history.",
+  "lastUpdated": "Last updated: April 23, 2026",
+  "privacyStatementTitle": "Privacy Statement",
+  "privacyStatementP1": "This Privacy Policy describes how OmniKit (\"we\", \"us\", or \"our\") collects, uses, and shares information when you visit our website (the \"Site\"). We are committed to protecting your privacy and being transparent about our data practices.",
+  "privacyStatementP2": "By using the Site, you consent to the data practices described in this policy.",
+  "infoCollectTitle": "Information We Collect",
+  "infoCollectP1": "The following operational data may be processed when you visit the Site.",
+  "infoCollectList1": [
+    "Cloudflare Pages hosts the Site and processes the requests needed to serve it."
+  ],
+  "infoCollectP2": "Formatting, encoding and hashing run in your browser. The HTTP client sends requests to the address you enter. Markdown previews load remote images only when you enable them.",
+  "infoUseTitle": "How We Use Your Information",
+  "infoUseP1": "We use the information we collect for the following purposes:",
+  "infoUseList1": [
+    "Deliver the Site and maintain its operation and security."
+  ],
+  "infoUseP2": "We do not sell your personal information to third parties.",
+  "cookiesTitle": "Cookies and Tracking Technologies",
+  "cookiesP1": "The Site uses cookies and similar technologies for the following purposes:",
+  "cookiesList1": [
+    "Language preferences may be stored in a cookie.",
+    "Browser storage may retain preferences and tool data, such as the HTTP client’s history."
+  ],
+  "cookiesP2": "You can manage your cookie preferences through your browser settings. Please note that disabling certain cookies may affect your experience on the Site. For more information about cookies, visit www.allaboutcookies.org.",
+  "hostingTitle": "Hosting and Request Processing",
+  "hostingP1": "Cloudflare Pages hosts the Site and processes the requests needed to serve it.",
+  "thirdPartyTitle": "Third-Party Services",
+  "thirdPartyP1": "The HTTP client sends requests to the address you enter.",
+  "thirdPartyP2": "Markdown previews load remote images only when you enable them.",
+  "dataSecurityTitle": "Data Security",
+  "dataSecurityP1": "Requests stay in this tab’s session by default. Saving an entry keeps its full settings in this browser, including any credentials.",
+  "dataSecurityP2": "We implement reasonable security measures to protect the Site and its infrastructure. However, no method of electronic transmission or storage is 100% secure, and we cannot guarantee absolute security.",
+  "yourRightsTitle": "Your Rights",
+  "yourRightsP1": "Depending on your location, you may have certain rights regarding your personal information:",
+  "yourRightsList1": [
+    "Access: You have the right to request access to the personal information we hold about you.",
+    "Correction: You have the right to request correction of inaccurate or incomplete personal information.",
+    "Deletion: You have the right to request deletion of your personal information, subject to certain legal exceptions.",
+    "Restriction: Depending on applicable law, you may have the right to object to or restrict certain processing.",
+    "Data Portability: In some jurisdictions, you have the right to receive your personal information in a structured, machine-readable format."
+  ],
+  "yourRightsP2": "To exercise any of these rights, please contact us. We will respond to your request in accordance with applicable laws.",
+  "dataRetentionTitle": "Data Retention",
+  "dataRetentionP1": "After a response, the request settings and response status are kept in the tab’s session. You can explicitly save individual entries in the browser, including any credentials they contain, or clear them from History.",
+  "childrenTitle": "Children's Privacy",
+  "childrenP1": "The Site is not directed at children under the age of 13. We do not knowingly collect personal information from children under 13. If you believe we have inadvertently collected information from a child under 13, please contact us and we will take steps to delete such information promptly.",
+  "changesTitle": "Changes to This Policy",
+  "changesP1": "We may update this Privacy Policy from time to time to reflect changes in our practices, technology, or legal requirements. We will post the updated policy on this page with a revised \"Last updated\" date. Your continued use of the Site after any changes constitutes acceptance of the updated policy.",
+  "linksTitle": "Links to Other Sites",
+  "linksP1": "The Site may contain links to third-party websites or services. We are not responsible for the privacy practices or content of these external sites. We encourage you to review the privacy policies of any third-party sites you visit.",
+  "contactTitle": "Contact Us",
+  "contactP1": "If you have any questions or concerns about this Privacy Policy or our data practices, please contact us."
+}

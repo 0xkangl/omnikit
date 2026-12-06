@@ -1,0 +1,124 @@
+{
+  "url": {
+    "placeholder": "https://api.example.com/users"
+  },
+  "send": "Send",
+  "sending": "Sending...",
+  "tabs": {
+    "params": "Params",
+    "headers": "Headers",
+    "body": "Body",
+    "auth": "Auth"
+  },
+  "bodyType": {
+    "none": "none",
+    "json": "JSON",
+    "form-data": "Form-Data",
+    "urlencoded": "x-www-form-urlencoded",
+    "raw": "Raw"
+  },
+  "authType": {
+    "none": "none",
+    "bearer": "Bearer Token",
+    "basic": "Basic Auth"
+  },
+  "bearerToken": {
+    "placeholder": "Enter Bearer token"
+  },
+  "basicAuth": {
+    "usernamePlaceholder": "Username",
+    "passwordPlaceholder": "Password"
+  },
+  "kv": {
+    "keyPlaceholder": "Key",
+    "valuePlaceholder": "Value"
+  },
+  "bodyPlaceholder": "Enter request body...",
+  "response": {
+    "downloadOriginal": "Download original",
+    "saveText": "Save as text",
+    "emptyState": "Enter a URL and click Send to get started",
+    "tabs": {
+      "body": "Body",
+      "headers": "Headers",
+      "cookies": "Cookies",
+      "timing": "Timing",
+      "redirects": "Redirects"
+    },
+    "download": "Download",
+    "copyBody": "Copy Body",
+    "pretty": "Pretty",
+    "raw": "Raw",
+    "largeResponseWarning": "Response is larger than 1MB. Showing first 100KB.",
+    "noHeaders": "No response headers",
+    "noCookies": "No accessible cookies",
+    "cookieNote": "Browser scripts cannot read Set-Cookie headers from direct requests.",
+    "timingNote": "Detailed timing (TTFB, Download) is only available when the server returns Timing-Allow-Origin header.",
+    "ttfb": "TTFB",
+    "total": "Total",
+    "redirectOccurred": "A redirect occurred",
+    "noRedirect": "No redirects",
+    "finalUrl": "Final URL",
+    "redirectNote": "Browser fetch does not expose intermediate redirect URLs. Only the final destination is shown.",
+    "binaryPreview": "Binary response — hex dump preview (first 4KB)"
+  },
+  "error": {
+    "cors": "CORS policy blocked this request. The target API does not allow cross-origin requests from browsers.",
+    "timeout": "Request timed out after {timeout}s.",
+    "generic": "Request failed"
+  },
+  "history": {
+    "title": "History",
+    "clear": "Clear History",
+    "empty": "No history yet",
+    "saveEntry": "Keep {method} {url} on this browser",
+    "save": "Keep on this browser",
+    "removeSaved": "Remove saved copy",
+    "storageNote": "Requests stay in this tab’s session by default. Saving an entry keeps its full settings in this browser, including any credentials.",
+    "legacyNote": "An earlier version saved requests automatically. Those older entries may contain credentials.",
+    "clearLegacy": "Delete old history",
+    "storageError": "Could not update history in browser storage.",
+    "ago": {
+      "seconds": "{count}s ago",
+      "minutes": "{count}min ago",
+      "hours": "{count}h ago",
+      "days": "{count}d ago"
+    }
+  },
+  "descriptions": {
+    "text": "Send HTTP requests and test REST APIs directly in your browser. Supports all common methods with headers, body, and authentication. Look up status codes in the [HTTP Status](/httpstatus) reference, or encode query parameters with the [URL Encoder](/urlencoder).",
+    "features": {
+      "title": "Features",
+      "methods": "All standard HTTP methods: GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS",
+      "auth": "Authentication: Bearer Token, Basic Auth",
+      "body": "Request body formats: JSON, Form-Data, x-www-form-urlencoded, Raw text",
+      "response": "Response inspection: formatted body, headers, cookies, timing, redirect info",
+      "history": "Session history with one-click restore and optional saving per request"
+    },
+    "cors": {
+      "title": "CORS",
+      "text": "Direct requests are subject to the site's Content Security Policy and the target's CORS rules."
+    },
+    "aeoDefinition": "HTTP Client is a free online tool for sending HTTP requests and testing REST APIs directly in your browser. The HTTP client sends requests to the address you enter.",
+    "whatIsTitle": "What is the HTTP Client?",
+    "whatIs": "A browser-based HTTP client for testing REST APIs. Send GET, POST, PUT, PATCH, DELETE, HEAD, and OPTIONS requests with custom headers, body, and authentication — all from your browser.",
+    "stepsTitle": "How to Send an HTTP Request",
+    "step1Title": "Enter a URL",
+    "step1Text": "Type or paste the API endpoint URL. Select an HTTP method (GET, POST, PUT, etc.).",
+    "step2Title": "Configure the request",
+    "step2Text": "Add query parameters, headers, request body (JSON, form-data, or raw), and authentication as needed.",
+    "step3Title": "Send and inspect",
+    "step3Text": "Click Send. View the response body, headers, cookies, timing, and redirect info in the response panel.",
+    "useCasesTitle": "Common Use Cases",
+    "useCasesDesc1": "API development",
+    "useCasesP1": "Test REST API endpoints during development without installing desktop tools like Postman or curl.",
+    "useCasesDesc2": "Debugging",
+    "useCasesP2": "Inspect response headers, status codes, and timing to diagnose API issues.",
+    "faq1Q": "What is the HTTP Client tool?",
+    "faq1A": "A browser-based HTTP client for testing APIs. Send GET, POST, PUT, PATCH, DELETE, HEAD, and OPTIONS requests with custom headers, query parameters, and request bodies.",
+    "faq2Q": "Can I use authentication?",
+    "faq2A": "Yes. Supports Basic Auth, Bearer tokens, API keys (header and query), and custom authentication headers. The HTTP client sends requests to the address you enter.",
+    "faq3Q": "Does it support request history?",
+    "faq3A": "After a response, the request settings and response status are kept in the tab’s session. You can explicitly save individual entries in the browser, including any credentials they contain, or clear them from History."
+  }
+}

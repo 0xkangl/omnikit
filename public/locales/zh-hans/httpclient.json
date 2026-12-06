@@ -1,0 +1,124 @@
+{
+  "url": {
+    "placeholder": "https://api.example.com/users"
+  },
+  "send": "发送",
+  "sending": "发送中...",
+  "tabs": {
+    "params": "参数",
+    "headers": "请求头",
+    "body": "请求体",
+    "auth": "认证"
+  },
+  "bodyType": {
+    "none": "无",
+    "json": "JSON",
+    "form-data": "表单数据",
+    "urlencoded": "x-www-form-urlencoded",
+    "raw": "原始文本"
+  },
+  "authType": {
+    "none": "无",
+    "bearer": "Bearer Token",
+    "basic": "Basic 认证"
+  },
+  "bearerToken": {
+    "placeholder": "输入 Bearer Token"
+  },
+  "basicAuth": {
+    "usernamePlaceholder": "用户名",
+    "passwordPlaceholder": "密码"
+  },
+  "kv": {
+    "keyPlaceholder": "键",
+    "valuePlaceholder": "值"
+  },
+  "bodyPlaceholder": "输入请求体...",
+  "response": {
+    "downloadOriginal": "下载原始响应",
+    "saveText": "另存为文本",
+    "emptyState": "输入 URL 并点击发送开始测试",
+    "tabs": {
+      "body": "响应体",
+      "headers": "响应头",
+      "cookies": "Cookies",
+      "timing": "耗时",
+      "redirects": "重定向"
+    },
+    "download": "下载",
+    "copyBody": "复制响应体",
+    "pretty": "格式化",
+    "raw": "原始",
+    "largeResponseWarning": "响应超过 1MB，仅显示前 100KB。",
+    "noHeaders": "无响应头",
+    "noCookies": "无可访问的 Cookie",
+    "cookieNote": "直接请求时，浏览器脚本无法读取 Set-Cookie 响应头。",
+    "timingNote": "详细耗时（TTFB、下载）仅在服务器返回 Timing-Allow-Origin 头时可用。",
+    "ttfb": "首字节时间",
+    "total": "总计",
+    "redirectOccurred": "发生了重定向",
+    "noRedirect": "无重定向",
+    "finalUrl": "最终 URL",
+    "redirectNote": "浏览器 fetch 不暴露中间重定向 URL，仅显示最终地址。",
+    "binaryPreview": "二进制响应 — 十六进制预览（前 4KB）"
+  },
+  "error": {
+    "cors": "CORS 策略阻止了此请求。目标 API 不允许来自浏览器的跨域请求。",
+    "timeout": "请求在 {timeout} 秒后超时。",
+    "generic": "请求失败"
+  },
+  "history": {
+    "title": "历史记录",
+    "clear": "清空历史",
+    "empty": "暂无历史记录",
+    "saveEntry": "在此浏览器中长期保存 {method} {url}",
+    "save": "在此浏览器中长期保存",
+    "removeSaved": "移除已保存的副本",
+    "storageNote": "请求默认只保留在当前标签页的会话中。长期保存会在此浏览器中保留完整配置，包括其中的凭据。",
+    "legacyNote": "旧版本曾自动保存请求。这些旧记录可能包含凭据。",
+    "clearLegacy": "删除旧版历史记录",
+    "storageError": "无法更新浏览器中保存的历史记录。",
+    "ago": {
+      "seconds": "{count} 秒前",
+      "minutes": "{count} 分钟前",
+      "hours": "{count} 小时前",
+      "days": "{count} 天前"
+    }
+  },
+  "descriptions": {
+    "text": "直接在浏览器中发送 HTTP 请求、测试 REST API。支持所有常用方法，可自定义请求头、请求体和认证。在 [HTTP 状态码](/httpstatus) 中查阅状态码，或使用 [URL 编码器](/urlencoder) 编码查询参数。",
+    "features": {
+      "title": "功能特性",
+      "methods": "所有标准 HTTP 方法：GET、POST、PUT、PATCH、DELETE、HEAD、OPTIONS",
+      "auth": "认证方式：Bearer Token、Basic Auth",
+      "body": "请求体格式：JSON、Form-Data、x-www-form-urlencoded、原始文本",
+      "response": "响应检查：格式化响应体、响应头、Cookies、耗时、重定向信息",
+      "history": "会话历史支持一键恢复，也可按条长期保存"
+    },
+    "cors": {
+      "title": "CORS",
+      "text": "浏览器直连受本站的内容安全策略（CSP）和目标服务器的跨域规则（CORS）限制。"
+    },
+    "faq1Q": "什么是 HTTP 客户端工具？",
+    "faq1A": "一个基于浏览器的 HTTP 客户端，用于测试 API。支持 GET、POST、PUT、PATCH、DELETE、HEAD 和 OPTIONS 请求，可自定义请求头、查询参数和请求体。",
+    "faq2Q": "可以使用身份认证吗？",
+    "faq2A": "可以。支持 Basic Auth、Bearer Token、API 密钥（请求头和查询参数）和自定义认证头。HTTP 客户端会向你填写的地址发送请求。",
+    "faq3Q": "支持请求历史吗？",
+    "faq3A": "收到响应后，请求配置和响应状态保留在当前标签页的会话中。你可以在历史记录里主动长期保存单条记录及其包含的凭据，也可以清除记录。",
+    "aeoDefinition": "一个基于浏览器的 HTTP 客户端，用于测试 REST API。HTTP 客户端会向你填写的地址发送请求。",
+    "whatIsTitle": "什么是 HTTP 客户端？",
+    "whatIs": "一个基于浏览器的 HTTP 客户端，用于测试 REST API。可发送 GET、POST、PUT、PATCH、DELETE、HEAD 和 OPTIONS 请求，自定义请求头、请求体和认证——全部在浏览器中完成。",
+    "stepsTitle": "如何发送 HTTP 请求",
+    "step1Title": "输入 URL",
+    "step1Text": "输入或粘贴 API 端点 URL，选择 HTTP 方法（GET、POST、PUT 等）。",
+    "step2Title": "配置请求",
+    "step2Text": "按需添加查询参数、请求头、请求体（JSON、表单数据或原始文本）和认证。",
+    "step3Title": "发送并检查",
+    "step3Text": "点击「发送」，在响应面板中查看响应体、响应头、Cookies、耗时和重定向信息。",
+    "useCasesTitle": "常见使用场景",
+    "useCasesDesc1": "API 开发",
+    "useCasesP1": "开发过程中测试 REST API 端点，无需安装 Postman 或 curl 等桌面工具。",
+    "useCasesDesc2": "调试",
+    "useCasesP2": "检查响应头、状态码和耗时来诊断 API 问题。"
+  }
+}

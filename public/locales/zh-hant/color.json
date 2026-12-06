@@ -1,0 +1,98 @@
+{
+  "tabs": {
+    "imagePalette": "從圖片擷取",
+    "converter": "轉換",
+    "palette": "配色",
+    "contrast": "對比度"
+  },
+  "vision": {
+    "label": "色覺",
+    "none": "正常視覺",
+    "protanopia": "紅色盲",
+    "deuteranopia": "綠色盲",
+    "tritanopia": "藍色盲",
+    "achromatopsia": "全色盲"
+  },
+  "converter": {
+    "hex": "HEX",
+    "rgb": "RGB",
+    "hsl": "HSL",
+    "hsv": "HSV",
+    "cmyk": "CMYK",
+    "lab": "LAB",
+    "oklch": "OKLCH",
+    "hsvNote": "HSV 僅供參考。CSS 沒有 hsv() 函式 — 請改用 HSL。",
+    "closestName": "最接近的 CSS 顏色名稱",
+    "cssVariable": "CSS 變數",
+    "cssVariableName": "變數名稱",
+    "tailwindClass": "Tailwind 類別",
+    "tailwindTheme": "Tailwind v4 @theme",
+    "eyedropper": "從螢幕取色"
+  },
+  "palette": {
+    "complementary": "互補色",
+    "analogous": "相鄰色",
+    "triadic": "三色組",
+    "splitComplementary": "分裂互補色",
+    "tetradic": "四色組",
+    "monochromatic": "單色",
+    "imageDrop": "拖入圖片或點擊上傳（最大 5MB）",
+    "copyAll": "全部複製"
+  },
+  "contrast": {
+    "foreground": "前景",
+    "background": "背景",
+    "swap": "交換顏色",
+    "wcagTitle": "WCAG 2.1",
+    "apcaTitle": "APCA（WCAG 3 候選）",
+    "normal": "一般文字",
+    "large": "大型文字",
+    "bodyText": "本文",
+    "headline": "標題",
+    "fluent": "輔助",
+    "suggestionTitle": "建議",
+    "suggestionText": "調整為 {color} 即可通過 {target}",
+    "useThis": "採用"
+  },
+  "history": {
+    "recent": "最近",
+    "clear": "清除"
+  },
+  "errors": {
+    "invalidColor": "無效的顏色值",
+    "fileTooLarge": "圖片必須小於 5MB",
+    "fileNotImage": "請上傳 PNG、JPG 或 WebP 圖片"
+  },
+  "descriptions": {
+    "introP1": "此顏色工具可在 7 種色彩空間之間轉換、產生調和色、檢查對比度（WCAG 和 APCA）、模擬色覺缺陷，以及從圖片提取調色盤。如需十六進位計算，請參見 [進位轉換](/numbase)；如需圖片處理，請參見 [圖片壓縮](/image-compress)。",
+    "spacesTitle": "色彩空間",
+    "spaceHex": "HEX — 緊湊的 6/8 位 RGB 表示法。CSS 的預設格式。",
+    "spaceRgb": "RGB — 加法三原色 0–255。直接對應顯示像素。",
+    "spaceHsl": "HSL — 色相/飽和度/亮度。比 RGB 更容易讓人類理解。",
+    "spaceHsv": "HSV — 色相/飽和度/明度。常用於設計工具，但不是 CSS 函式。",
+    "spaceCmyk": "CMYK — 印刷用的減法三原色。從 RGB 轉換時為近似值。",
+    "spaceLab": "LAB — 感知均勻；相等的數值距離 ≈ 相等的視覺距離。",
+    "spaceOklch": "OKLCH — 現代感知色彩空間；Tailwind v4 和 CSS Color Module Level 4 推薦使用。",
+    "contrastTitle": "對比度（WCAG 與 APCA）",
+    "contrastP1": "WCAG 2.1 使用亮度比率（1:1 到 21:1），設有 AA/AAA 門檻。它被廣泛支援，但未能充分考慮小字或深色模式的感知差異。",
+    "contrastP2": "APCA 是 WCAG 3 的候選方案，使用極性感知的 Lc 分數。它與細字或小字的易讀性相關性更好。",
+    "visionP1": "大約每 12 位男性中有 1 位、每 200 位女性中有 1 位有某種形式的色覺缺陷。「色覺」切換功能可模擬紅色盲、綠色盲、藍色盲和全色盲，讓你驗證設計是否能被所有使用者辨識。",
+    "tipsTitle": "提示",
+    "tipEyedropper": "使用拾色器從螢幕上的任何像素取色（僅限 Chromium 瀏覽器）。",
+    "tipImage": "將圖片拖放到「配色」分頁，透過中位切割量化法提取 6 個主要顏色。",
+    "tipOklch": "Tailwind v4 以 OKLCH 輸出顏色以實現感知平滑——複製 @theme 區塊以配合該工作流程。",
+    "aeoDefinition": "顏色轉換器是一款免費的線上工具，用於在 HEX、RGB、HSL、OKLCH 等色彩空間之間轉換。內建視覺化拾色器、圖片調色盤提取、WCAG 對比度檢查及色覺模擬。所有操作完全在瀏覽器中執行。",
+    "whatIsTitle": "什麼是顏色工具？",
+    "whatIs": "一個綜合顏色工具程式，可在 7 種色彩空間（HEX、RGB、HSL、HSV、CMYK、LAB、OKLCH）之間轉換、產生色彩調和、檢查無障礙對比度、模擬色覺缺陷，以及從圖片提取調色盤。",
+    "useCasesTitle": "常見使用場景",
+    "useCasesP1": "為網頁開發取色和轉換——取得 CSS 或 Tailwind 所需的精確 HEX、RGB、HSL 或 OKLCH 值。",
+    "useCasesP2": "檢查文字與背景顏色的對比度是否符合 WCAG 無障礙指南（AA/AAA）或較新的 APCA 標準。",
+    "useCasesP3": "從圖片提取主要顏色以建立協調的設計調色盤，然後產生互補色、相鄰色或三色組調和。",
+    "faq1Q": "什麼是顏色工具？",
+    "faq1A": "顏色工具是一個綜合顏色工具程式，支援 HEX、RGB、HSL 和 OKLCH 顏色模型，提供視覺化拾色器、格式轉換和對比度檢查。",
+    "faq2Q": "什麼是 OKLCH 顏色空間？",
+    "faq2A": "OKLCH 是一種感知均勻的顏色空間，比 HSL 或 RGB 更好地匹配人類視覺。它能產生更一致的亮度梯度和無障礙調色盤。",
+    "faq3Q": "可以從圖片中提取顏色嗎？",
+    "faq3A": "可以。將圖片拖放到調色盤提取區域即可取得主要顏色。還可以模擬色覺缺陷（紅色盲、綠色盲、藍色盲）。"
+  }
+}

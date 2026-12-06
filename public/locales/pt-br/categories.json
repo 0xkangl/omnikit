@@ -1,0 +1,74 @@
+{
+  "text": {
+    "title": "Ferramentas de Processamento de Texto - JSON, Regex, Diff e mais",
+    "shortTitle": "Processamento de Texto",
+    "description": "Ferramentas online gratuitas de processamento de texto para desenvolvedores. Formate JSON, teste regex, compare diffs, converta cases e mais. Todas as ferramentas rodam 100% no seu navegador.",
+    "intro": "Um conjunto de 11 ferramentas de processamento de texto projetadas para desenvolvedores que trabalham diariamente com texto estruturado e não estruturado. Formate e valide JSON, formate e minifique SQL, teste expressões regulares com correspondência em tempo real, compare diferenças de texto, compare pastas, escreva Markdown com pré-visualização ao vivo, converta cases de texto, extraia emails e URLs, conte palavras e caracteres, conte tokens GPT com visualização BPE e remova linhas duplicadas. O texto é processado no navegador.",
+    "faq1Q": "Quais ferramentas de processamento de texto o OmniKit oferece?",
+    "faq1A": "O OmniKit fornece 11 ferramentas de processamento de texto: Formatador JSON (com suporte a JSON5), Formatador SQL, Testador de Regex, Diff de Texto, Diff de Pastas, Editor Markdown, Conversor de Case de Texto, Extrator de Email e URL, Contador de Palavras, Contador de Tokens e Deduplicador de Linhas.",
+    "faq2Q": "Essas ferramentas de processamento de texto são gratuitas?",
+    "faq2A": "Sim. As ferramentas são gratuitas e processam o texto no seu navegador. Se o documento Markdown incluir uma imagem externa, a pré-visualização poderá carregá-la do site que a hospeda.",
+    "faq3Q": "Posso usar essas ferramentas com arquivos grandes?",
+    "faq3A": "O limite de tamanho varia de acordo com a ferramenta. O comparador de texto usa um Web Worker para comparar textos maiores. O testador de expressões regulares também executa as buscas e substituições em um Web Worker."
+  },
+  "encoding": {
+    "title": "Ferramentas de Codificação e Conversão - Base64, URL, CSV, YAML",
+    "shortTitle": "Codificação e Conversão",
+    "description": "Ferramentas online gratuitas de codificação e conversão para desenvolvedores. Codificar/decodificar Base64, codificar/decodificar URL, conversão CSV, conversão YAML, conversão de base numérica e mais. 100% no lado do cliente.",
+    "intro": "9 ferramentas de codificação e conversão que cobrem as necessidades mais comuns de transformação de dados. Codifique e decodifique strings Base64, codifique parâmetros URL, converta JSON em interfaces TypeScript, converta entre JSON e CSV ou YAML, transforme bases numéricas, converta unidades de armazenamento e converta unidades CSS. Todas as operações rodam localmente no seu navegador — sem uploads para servidores.",
+    "faq1Q": "Quais ferramentas de codificação o OmniKit oferece?",
+    "faq1A": "O OmniKit oferece 9 ferramentas de codificação e conversão: Codificador/Decodificador Base64, Codificador/Decodificador de URL, Conversor de JSON para TypeScript, Conversor JSON/CSV, Conversor CSV/Tabela Markdown, Conversor de Base Numérica, Conversor JSON/YAML, Conversor de Unidades de Armazenamento e Conversor de Unidades CSS.",
+    "faq2Q": "As conversões de codificação são precisas?",
+    "faq2A": "Sim. Todas as conversões seguem suas respectivas especificações RFC (RFC 4648 para Base64, RFC 3986 para codificação URL) e produzem saída compatível com os padrões."
+  },
+  "security": {
+    "title": "Ferramentas de Segurança e Criptografia - JWT, Hashing, Criptografia",
+    "shortTitle": "Segurança e Cripto",
+    "description": "Ferramentas online gratuitas de segurança e criptografia para desenvolvedores. Depure tokens JWT, gere hashes, senhas seguras e chaves SSH, gerencie carteiras HD, criptografe texto e calcule checksums. 100% no lado do cliente.",
+    "intro": "7 ferramentas de segurança e criptografia para desenvolvedores. Depure e verifique tokens JWT, gere hashes MD5/SHA, crie senhas criptograficamente seguras, gere pares de chaves SSH, gerencie carteiras HD de criptomoedas com derivação de endereços multi-chain, criptografe e descriptografe texto com AES/DES/RC4 e calcule checksums de arquivos. Todas as operações criptográficas rodam inteiramente no seu navegador — seus dados nunca saem do seu dispositivo.",
+    "faq1Q": "As ferramentas de segurança são seguras para usar com dados sensíveis?",
+    "faq1A": "Sim. Todas as ferramentas de segurança rodam 100% no lado do cliente usando bibliotecas criptográficas JavaScript. Nenhum dado é transmitido para qualquer servidor. Você mesmo pode verificar isso nas ferramentas de desenvolvedor do seu navegador, observando a aba Rede.",
+    "faq2Q": "Quais algoritmos de criptografia são suportados?",
+    "faq2A": "A ferramenta de Criptografia/Descriptografia suporta AES-256, DES, Triple DES, Rabbit, RC4 e RC4Drop. O Gerador de Hash suporta MD5, SHA-1, SHA-224, SHA-256, SHA-384, SHA-512, SHA3, Keccak e RIPEMD-160."
+  },
+  "generators": {
+    "title": "Ferramentas Geradoras - UUID, Cron, Timestamp, QR Code",
+    "shortTitle": "Geradores",
+    "description": "Ferramentas online gratuitas de geração para desenvolvedores. Gere UUIDs, construa expressões Cron, converta timestamps Unix e crie QR Codes. Todas as ferramentas rodam 100% no seu navegador.",
+    "intro": "4 ferramentas geradoras que ajudam você a criar artefatos comuns de desenvolvimento. Gere identificadores UUID v1, v3, v4, v5 e v7, construa e decodifique expressões Cron com pré-visualização da próxima execução, converta timestamps Unix e gere QR Codes estilizados para texto, URLs, WiFi e mais. Tudo roda localmente no seu navegador.",
+    "faq1Q": "O que posso gerar com o OmniKit?",
+    "faq1A": "O OmniKit fornece 4 ferramentas geradoras: Gerador de UUID (v1, v3, v4, v5 e v7), Gerador de Expressões Cron, Conversor de Timestamp Unix e Gerador de QR Code com estilo personalizado.",
+    "faq2Q": "Os UUIDs gerados são únicos?",
+    "faq2A": "Depende da versão. Com v3 ou v5, a mesma combinação de versão, namespace e nome sempre gera o mesmo UUID. A versão 4 usa números aleatórios criptograficamente seguros, enquanto v1 e v7 se baseiam no tempo. Colisões acidentais são muito improváveis, mas não há garantia absoluta de unicidade."
+  },
+  "visual": {
+    "title": "Ferramentas Visuais e de Mídia - Conversor de Cores, Compressor de Imagens, Mesclar PDF",
+    "shortTitle": "Visual e Mídia",
+    "description": "Ferramentas visuais e de mídia gratuitas. Converta cores, edite imagens (redimensionar, comprimir, converter, recortar, girar, marca d'água) e PDFs (mesclar, dividir, comprimir, marca d'água, converter). 100% no cliente.",
+    "intro": "13 ferramentas visuais e de mídia para fluxos de design, imagem e documento. O Conversor de Cores lida com 7 espaços de cor com extração de paleta e verificação de contraste. O Redimensionador, Compressor, Conversor, Recortador, Rotacionador e Marca d'Água de Imagens lidam com todas as transformações de imagem comuns. Imagens para PDF e PDF para Imagem fazem a ponte entre formatos de documento e imagem. Mesclar, Dividir, Comprimir e Marca d'Água de PDF gerenciam documentos PDF. Todo o processamento roda localmente no seu navegador.",
+    "faq1Q": "Quais espaços de cor são suportados?",
+    "faq1A": "O Conversor de Cores suporta HEX, RGB, HSL, HSV, CMYK, LAB e OKLCH com conversão bidirecional e comparação visual.",
+    "faq2Q": "Existe limite de tamanho de arquivo para compressão de imagens?",
+    "faq2A": "Não. A compressão de imagens roda inteiramente no seu navegador usando Canvas API, então não há limite de tamanho de arquivo no servidor. Imagens muito grandes podem ser mais lentas para processar."
+  },
+  "reference": {
+    "title": "Ferramentas de Referência e Consulta - HTTP Status, ASCII, Códigos HTML, Sub-redes",
+    "shortTitle": "Referência e Consulta",
+    "description": "Ferramentas online gratuitas de referência e consulta para desenvolvedores. Códigos de status HTTP, tabela ASCII, entidades HTML, visualizador SQLite, cliente HTTP e calculadora de sub-redes.",
+    "intro": "7 ferramentas de referência e consulta para consultas rápidas de desenvolvimento. Navegue por códigos de status HTTP com referências RFC, consulte códigos de caracteres ASCII, codifique entidades HTML, explore bancos de dados SQLite com editor SQL, teste APIs REST com o cliente HTTP, pesquise a lista de palavras mnemônicas BIP39 e calcule sub-redes com a Calculadora de Sub-redes IP. O cliente HTTP envia as requisições para o endereço informado.",
+    "faq1Q": "Quais ferramentas de referência o OmniKit oferece?",
+    "faq1A": "O OmniKit oferece 7 ferramentas de referência: referência de Códigos de Status HTTP, Cliente HTTP para teste de APIs, Visualizador de Banco de Dados SQLite, Tabela ASCII, Codificador de Entidades HTML, Lista de Palavras BIP39 e Calculadora de Sub-redes IP.",
+    "faq2Q": "Posso executar consultas SQL no Visualizador de DB?",
+    "faq2A": "Sim. O Visualizador SQLite suporta consultas SQL somente leitura com autocompletar, histórico de consultas, paginação e exportação para CSV ou JSON — tudo rodando localmente no seu navegador via WebAssembly."
+  },
+  "workflows": {
+    "title": "Ferramentas de Pipeline e Fluxo de Trabalho - Recipe Builder, Processador em Lote",
+    "shortTitle": "Fluxos de Trabalho",
+    "description": "Ferramentas gratuitas de pipeline e fluxo de trabalho para desenvolvedores. Encadeie operações em receitas ou aplique um único passo a múltiplas entradas com o Processador em Lote. 100% no lado do cliente.",
+    "intro": "2 ferramentas de fluxo de trabalho: Recipe encadeia múltiplas operações em um pipeline de processamento de dados, e o Processador em Lote aplica uma única operação a muitas entradas de uma vez. Ambas rodam no seu navegador.",
+    "faq1Q": "O que é a ferramenta Recipe?",
+    "faq1A": "Recipe é um construtor de pipelines de dados que permite encadear múltiplas operações. Por exemplo, você pode codificar texto em Base64, depois hashear o resultado e converter para maiúsculas — tudo em um fluxo.",
+    "faq2Q": "O que é o Processador em Lote?",
+    "faq2A": "O Processador em Lote aplica um único passo de processamento — como hashing, codificação ou compressão — a múltiplas entradas simultaneamente. Cole texto ou solte arquivos, escolha um passo e obtenha todos os resultados instantaneamente."
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "tabs": {
+    "imagePalette": "Extract from Image",
+    "converter": "Converter",
+    "palette": "Palette",
+    "contrast": "Contrast"
+  },
+  "vision": {
+    "label": "Vision",
+    "none": "Normal vision",
+    "protanopia": "Protanopia (red-blind)",
+    "deuteranopia": "Deuteranopia (green-blind)",
+    "tritanopia": "Tritanopia (blue-blind)",
+    "achromatopsia": "Achromatopsia (no color)"
+  },
+  "converter": {
+    "hex": "HEX",
+    "rgb": "RGB",
+    "hsl": "HSL",
+    "hsv": "HSV",
+    "cmyk": "CMYK",
+    "lab": "LAB",
+    "oklch": "OKLCH",
+    "hsvNote": "HSV is for reference. CSS has no hsv() function — use HSL.",
+    "closestName": "Closest CSS name",
+    "cssVariable": "CSS Variable",
+    "cssVariableName": "Variable name",
+    "tailwindClass": "Tailwind utility",
+    "tailwindTheme": "Tailwind v4 @theme",
+    "eyedropper": "Pick color from screen"
+  },
+  "palette": {
+    "complementary": "Complementary",
+    "analogous": "Analogous",
+    "triadic": "Triadic",
+    "splitComplementary": "Split-complementary",
+    "tetradic": "Tetradic",
+    "monochromatic": "Monochromatic",
+    "imageDrop": "Drop image here or click to upload (max 5MB)",
+    "copyAll": "Copy All"
+  },
+  "contrast": {
+    "foreground": "Foreground",
+    "background": "Background",
+    "swap": "Swap colors",
+    "wcagTitle": "WCAG 2.1",
+    "apcaTitle": "APCA (WCAG 3 candidate)",
+    "normal": "Normal Text",
+    "large": "Large Text",
+    "bodyText": "Body Text",
+    "headline": "Headline",
+    "fluent": "Fluent",
+    "suggestionTitle": "Suggestion",
+    "suggestionText": "Adjust to {color} to pass {target}",
+    "useThis": "Use this"
+  },
+  "history": {
+    "recent": "Recent",
+    "clear": "Clear"
+  },
+  "errors": {
+    "invalidColor": "Invalid color value",
+    "fileTooLarge": "Image must be smaller than 5MB",
+    "fileNotImage": "Please upload a PNG, JPG, or WebP image"
+  },
+  "descriptions": {
+    "aeoDefinition": "Color Converter is a free online tool for converting between HEX, RGB, HSL, OKLCH and other color spaces. Includes a visual picker, image palette extraction, WCAG contrast checker, and color-blindness preview. Runs entirely in your browser.",
+    "whatIsTitle": "What is the Color Tool?",
+    "whatIs": "A comprehensive color utility that converts between 7 color spaces (HEX, RGB, HSL, HSV, CMYK, LAB, OKLCH), generates color harmonies, checks contrast ratios for accessibility, simulates color vision deficiencies, and extracts palettes from images.",
+    "useCasesTitle": "Common Use Cases",
+    "useCasesP1": "Picking and converting colors for web development — get the exact HEX, RGB, HSL, or OKLCH value you need for CSS or Tailwind.",
+    "useCasesP2": "Checking text contrast against a background color to meet WCAG accessibility guidelines (AA/AAA) or the newer APCA standard.",
+    "useCasesP3": "Extracting dominant colors from an image to build a cohesive design palette, then generating complementary, analogous, or triadic harmonies.",
+    "introP1": "This color tool converts between 7 color spaces, generates harmonies, checks contrast ratios (WCAG and APCA), simulates color blindness, and extracts palettes from images. See [Number Base converter](/numbase) for hex calculations, or [Image compressor](/image-compress) for image processing.",
+    "spacesTitle": "Color Spaces",
+    "spaceHex": "HEX — compact 6/8-digit RGB notation. The default for CSS.",
+    "spaceRgb": "RGB — additive primaries 0–255. Maps directly to display pixels.",
+    "spaceHsl": "HSL — hue/saturation/lightness. Easier for humans to reason about than RGB.",
+    "spaceHsv": "HSV — hue/saturation/value. Common in design tools but not a CSS function.",
+    "spaceCmyk": "CMYK — subtractive primaries used in print. Approximate when converted from RGB.",
+    "spaceLab": "LAB — perceptually uniform; equal numeric distance ≈ equal visual distance.",
+    "spaceOklch": "OKLCH — modern perceptual space; preferred by Tailwind v4 and CSS Color Module Level 4.",
+    "contrastTitle": "Contrast (WCAG vs APCA)",
+    "contrastP1": "WCAG 2.1 uses a luminance ratio (1:1 to 21:1) with thresholds for AA/AAA. It is widely supported but doesn't fully account for perception of small text or dark mode.",
+    "contrastP2": "APCA is a candidate for WCAG 3 with a polarity-aware Lc score. It correlates better with readability for thin or small text.",
+    "visionP1": "Roughly 1 in 12 men and 1 in 200 women have a form of color vision deficiency. The Vision toggle simulates protanopia, deuteranopia, tritanopia, and achromatopsia so you can verify your design holds up.",
+    "tipsTitle": "Tips",
+    "tipEyedropper": "Use the eyedropper to pick a color from any pixel on your screen (Chromium browsers).",
+    "tipImage": "Drop an image into the Palette tab to extract its 6 dominant colors via median-cut quantization.",
+    "tipOklch": "Tailwind v4 emits colors in OKLCH for perceptual smoothness — copy the @theme block to align with that workflow.",
+    "faq1Q": "What is the Color Tool?",
+    "faq1A": "The Color Tool is a comprehensive color utility that supports HEX, RGB, HSL, and OKLCH color models with a visual picker, conversions, and contrast checking.",
+    "faq2Q": "What is OKLCH color space?",
+    "faq2A": "OKLCH is a perceptually uniform color space that better matches human vision than HSL or RGB. It produces more consistent lightness gradients and accessible palettes.",
+    "faq3Q": "Can I extract colors from an image?",
+    "faq3A": "Yes. Drag and drop any image onto the palette extraction area to get the dominant colors. You can also simulate color vision deficiencies (protanopia, deuteranopia, tritanopia)."
+  }
+}

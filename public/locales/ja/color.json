@@ -1,0 +1,98 @@
+{
+  "tabs": {
+    "imagePalette": "画像から抽出",
+    "converter": "変換",
+    "palette": "パレット",
+    "contrast": "コントラスト"
+  },
+  "vision": {
+    "label": "色覚",
+    "none": "正常な視覚",
+    "protanopia": "プロタノピア（赤色盲）",
+    "deuteranopia": "デューテラノピア（緑色盲）",
+    "tritanopia": "トリタノピア（青色盲）",
+    "achromatopsia": "全色盲"
+  },
+  "converter": {
+    "hex": "HEX",
+    "rgb": "RGB",
+    "hsl": "HSL",
+    "hsv": "HSV",
+    "cmyk": "CMYK",
+    "lab": "LAB",
+    "oklch": "OKLCH",
+    "hsvNote": "HSVは参考用です。CSSにはhsv()関数がありません。HSLを使ってください。",
+    "closestName": "最も近いCSS名",
+    "cssVariable": "CSS変数",
+    "cssVariableName": "変数名",
+    "tailwindClass": "Tailwindユーティリティ",
+    "tailwindTheme": "Tailwind v4 @theme",
+    "eyedropper": "画面から色を取得"
+  },
+  "palette": {
+    "complementary": "補色",
+    "analogous": "類似色",
+    "triadic": "トライアド",
+    "splitComplementary": "分裂補色",
+    "tetradic": "テトラード",
+    "monochromatic": "モノクロマティック",
+    "imageDrop": "画像をドロップまたはクリックしてアップロード（最大5MB）",
+    "copyAll": "すべてコピー"
+  },
+  "contrast": {
+    "foreground": "前景色",
+    "background": "背景色",
+    "swap": "色を入れ替え",
+    "wcagTitle": "WCAG 2.1",
+    "apcaTitle": "APCA（WCAG 3候補）",
+    "normal": "通常テキスト",
+    "large": "大きいテキスト",
+    "bodyText": "本文テキスト",
+    "headline": "見出し",
+    "fluent": "Fluent",
+    "suggestionTitle": "提案",
+    "suggestionText": "{color}に調整すると{target}に合格します",
+    "useThis": "この色を使う"
+  },
+  "history": {
+    "recent": "最近使った色",
+    "clear": "クリア"
+  },
+  "errors": {
+    "invalidColor": "無効なカラー値です",
+    "fileTooLarge": "画像は5MB未満にしてください",
+    "fileNotImage": "PNG、JPG、またはWebP画像をアップロードしてください"
+  },
+  "descriptions": {
+    "introP1": "このカラーツールは、7つのカラースペース間の変換、カラーハーモニーの生成、コントラスト比のチェック（WCAGとAPCA）、色覚シミュレーション、画像からのパレット抽出を行います。16進計算には[進数変換ツール](/numbase)を、画像処理には[画像圧縮](/image-compress)をご覧ください。",
+    "spacesTitle": "カラースペース",
+    "spaceHex": "HEX — コンパクトな6/8桁のRGB表記。CSSのデフォルト。",
+    "spaceRgb": "RGB — 加法混色の原色 0–255。ディスプレイピクセルに直接マッピング。",
+    "spaceHsl": "HSL — 色相/彩度/明度。RGBよりも人間が直感的に扱いやすい。",
+    "spaceHsv": "HSV — 色相/彩度/値。デザインツールで一般的だが、CSS関数としては存在しない。",
+    "spaceCmyk": "CMYK — 印刷用の減法混色の原色。RGBからの変換は近似値。",
+    "spaceLab": "LAB — 知覚均等。数値の距離が視覚的な距離にほぼ等しい。",
+    "spaceOklch": "OKLCH — モダンな知覚均等カラースペース。Tailwind v4とCSS Color Module Level 4で推奨。",
+    "contrastTitle": "コントラスト（WCAG vs APCA）",
+    "contrastP1": "WCAG 2.1は輝度比（1:1〜21:1）を使用し、AA/AAAの閾値を定めています。広くサポートされていますが、小さなテキストやダークモードでの知覚を完全には考慮していません。",
+    "contrastP2": "APCAはWCAG 3の候補で、極性を考慮したLcスコアを採用しています。細いテキストや小さなテキストの読みやすさとより相関が高いです。",
+    "visionP1": "約12人に1人の男性と200人に1人の女性が何らかの色覚異常を持っています。色覚トグルでプロタノピア、デューテラノピア、トリタノピア、全色盲をシミュレートし、デザインの耐性を確認できます。",
+    "tipsTitle": "ヒント",
+    "tipEyedropper": "スポイトを使って画面上の任意のピクセルから色を取得できます（Chromium系ブラウザ）。",
+    "tipImage": "パレットタブに画像をドロップすると、メディアンカット量子化で6つの主要色を抽出します。",
+    "tipOklch": "Tailwind v4は知覚的な滑らかさのためOKLCHで色を出力します。@themeブロックをコピーしてそのワークフローに合わせましょう。",
+    "aeoDefinition": "カラー変換ツールは、HEX、RGB、HSL、OKLCHなどカラースペース間の変換ができる無料オンラインツールです。ビジュアルピッカー、画像パレット抽出、WCAGコントラストチェッカー、色覚プレビューを備え、ブラウザ上で完全に動作します。",
+    "faq1Q": "Color Toolとは？",
+    "faq1A": "Color Toolは、HEX、RGB、HSL、OKLCHカラーモデルに対応した包括的なカラーユーティリティで、ビジュアルピッカー、変換、コントラストチェックを備えています。",
+    "faq2Q": "OKLCHカラースペースとは？",
+    "faq2A": "OKLCHはHSLやRGBよりも人間の視覚に近い知覚均等カラースペースです。より一貫性のある明度グラデーションとアクセシビリティの高いパレットを生成します。",
+    "faq3Q": "画像から色を抽出できますか？",
+    "faq3A": "はい。パレット抽出エリアに画像をドラッグ＆ドロップすると主要な色を取得できます。色覚異常のシミュレーション（1型、2型、3型色覚）も可能です。",
+    "useCasesP1": "Web開発でのカラーピッキングと変換 — CSSやTailwindに必要なHEX、RGB、HSL、OKLCHの値を正確に取得。",
+    "useCasesP2": "背景色に対するテキストのコントラストをチェックし、WCAGアクセシビリティガイドライン（AA/AAA）または新しいAPCA標準を満たしているか確認。",
+    "useCasesP3": "画像から主要色を抽出して統一感のあるデザインパレットを構築し、補色、類似色、トライアドのハーモニーを生成。",
+    "useCasesTitle": "一般的なユースケース",
+    "whatIs": "7つのカラースペース（HEX、RGB、HSL、HSV、CMYK、LAB、OKLCH）間の変換、カラーハーモニーの生成、アクセシビリティのためのコントラスト比チェック、色覚異常のシミュレーション、画像からのパレット抽出を備えた包括的なカラーユーティリティです。",
+    "whatIsTitle": "Color Toolとは？"
+  }
+}

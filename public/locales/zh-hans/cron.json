@@ -1,0 +1,169 @@
+{
+  "mode": {
+    "label": "模式",
+    "standard": "标准（5 字段）",
+    "spring": "Spring（6 字段）",
+    "quartz": "Quartz（7 字段）"
+  },
+  "tab": {
+    "generate": "生成",
+    "parse": "解析"
+  },
+  "parse": {
+    "placeholder": "例如 */5 * * * *"
+  },
+  "timezone": {
+    "local": "本地",
+    "utc": "UTC"
+  },
+  "field": {
+    "second": "秒",
+    "minute": "分",
+    "hour": "时",
+    "dayOfMonth": "日",
+    "month": "月",
+    "dayOfWeek": "周",
+    "year": "年"
+  },
+  "fieldType": {
+    "any": "任意",
+    "noSpecific": "不指定",
+    "specific": "指定值",
+    "range": "范围",
+    "step": "步长",
+    "list": "列表",
+    "lastDay": "最后一天",
+    "weekday": "最近工作日",
+    "nthDayOfWeek": "第 N 个星期",
+    "lastDayOffset": "倒数第 N 天"
+  },
+  "monthShort": [
+    "1月",
+    "2月",
+    "3月",
+    "4月",
+    "5月",
+    "6月",
+    "7月",
+    "8月",
+    "9月",
+    "10月",
+    "11月",
+    "12月"
+  ],
+  "weekdayLong": [
+    "星期日",
+    "星期一",
+    "星期二",
+    "星期三",
+    "星期四",
+    "星期五",
+    "星期六"
+  ],
+  "presets": {
+    "everyMinute": "每分钟",
+    "every5Minutes": "每 5 分钟",
+    "every15Minutes": "每 15 分钟",
+    "everyHour": "每小时",
+    "every2Hours": "每 2 小时",
+    "everyDay": "每天 00:00",
+    "everyMondayMorning": "每周一 09:00",
+    "weekdays9am": "工作日 09:00",
+    "firstOfMonth": "每月 1 号",
+    "lastOfMonth": "每月最后一天",
+    "everyQuarter": "每季度（1/4/7/10 月 1 号）"
+  },
+  "describe": {
+    "everyMinute": "每分钟",
+    "everyHour": "每小时",
+    "everyHourAt": "每小时 {time}",
+    "everySecond": "每秒",
+    "atTime": "于 {time}",
+    "everyN": "每 {n} 分钟",
+    "lastDow": "本月最后一个{weekday}",
+    "onDays": "在 {days}",
+    "throughDays": "{from} 至 {to}",
+    "lastDayOfMonth": "本月最后一天",
+    "nthWeekday": "本月第 {ordinal} 个 {weekday}",
+    "nearestWeekdayTo": "距第 {day} 天最近的工作日",
+    "lastWeekdayOfMonth": "本月最后一个工作日",
+    "lastDayMinusN": "本月最后一天前 {n} 天"
+  },
+  "ordinal": {
+    "1": "第 1",
+    "2": "第 2",
+    "3": "第 3",
+    "4": "第 4",
+    "5": "第 5"
+  },
+  "output": {
+    "description": "描述",
+    "nextExecutions": "未来 5 次执行",
+    "header": {
+      "num": "#",
+      "dateTime": "日期与时间",
+      "relative": "相对"
+    },
+    "relative": {
+      "in": "{value} 后",
+      "now": "现在",
+      "past": "已过"
+    }
+  },
+  "warn": {
+    "neverTriggers": "此表达式永远不会触发",
+    "searchWindowExhausted": "在未来 4 年内仅找到 {found}/{requested} 次执行",
+    "secondDropped": "秒字段已丢弃（原值：{value}）",
+    "yearDropped": "年字段已丢弃（原值：{value}）",
+    "specialDroppedFromMode": "特殊字符 {token} 在 {mode} 模式下不受支持，已移除",
+    "bothDayFieldsSet": "日和周字段均已设置 — 表达式将在任一条件匹配时触发",
+    "springBothDayFieldsSet": "Spring 在每月日期和星期条件同时满足时执行。例如，{example} 在恰逢周五的 13 日 09:00 执行。如果已保存的计划依赖任一条件满足即可执行，可为每月日期和星期分别设置计划。两个条件同时满足时，两条计划都可能执行。",
+    "orSemanticsLost": "Quartz 无法表示日字段的 OR 语义 — 保留周字段，将日字段设为 '?'"
+  },
+  "errors": {
+    "wrongFieldCount": "{mode} 模式需要 {expected} 个字段，实际 {got} 个",
+    "outOfRange": "{field} 取值范围 {min}-{max}，实际 {value}",
+    "invalidSyntax": "{field} 字段中存在意外字符 '{char}'",
+    "invalidStep": "步长必须为正数，实际 {value}",
+    "rangeReversed": "{field} 中范围起始（{from}）大于结束（{to}）",
+    "specialNotAllowed": "'{token}' 在 {mode} 模式的 {field} 字段中不允许",
+    "quartzNeedsQuestionMark": "Quartz 模式要求日字段或周字段之一为 '?'",
+    "quartzBothQuestionMarks": "日字段和周字段不能同时为 '?'",
+    "macroRebootUnsupported": "@reboot 不受支持（浏览器无法检测系统启动）",
+    "unknownMacro": "未知的宏 '{macro}'",
+    "unknownAlias": "{field} 字段中存在未知名称 '{name}'",
+    "weekdayOnNonDom": "'W' 仅允许出现在日字段中",
+    "nthOnNonDow": "'#' 仅允许出现在周字段中"
+  },
+  "descriptions": {
+    "whatIsTitle": "什么是 Cron 表达式？",
+    "whatIs": "Cron 是类 Unix 操作系统中基于时间的作业调度器。Cron 表达式是由五个或六个字段组成的字符串，定义了作业应何时运行。此工具支持 Standard、Spring 和 Quartz 方言。配合 [Unix 时间戳](/unixtime) 转换器进行时间计算。",
+    "dstTitle": "夏令时",
+    "dst": "当活跃时区使用夏令时，春季前进间隔内的计划将在下一个有效时间触发，秋季后退重叠内的计划将在第一次出现时触发。切换到 UTC 可完全避免夏令时问题。",
+    "faq1Q": "支持哪些 Cron 方言？",
+    "faq1A": "三种：标准（5 字段）、Spring（6 字段，含秒）和 Quartz（7 字段，含秒和年）。工具会自动检测方言并显示下次运行时间。",
+    "faq2Q": "下次执行时间的预测有多准确？",
+    "faq2A": "预测在客户端计算，与标准 cron 行为一致。工具会显示表达式接下来 5 次的计划执行时间。",
+    "aeoDefinition": "Cron 表达式生成器是一个免费的在线 Cron 表达式构建和解析工具。支持 Standard、Spring 和 Quartz 模式，提供人类可读的解释和下次执行时间预览。数据不会离开你的浏览器。",
+    "stepsTitle": "如何构建 Cron 表达式",
+    "step1Title": "选择模式",
+    "step1Text": "选择标准（5 字段）、Spring（6 字段，含秒）或 Quartz（7 字段，含年）。",
+    "step2Title": "配置每个字段",
+    "step2Text": "使用字段编辑器设置分钟、小时、日、月和周日的值，或者选择预设如「每 5 分钟」。",
+    "step3Title": "查看下次执行时间",
+    "step3Text": "工具显示未来 5 次执行时间和表达式的自然语言描述。",
+    "faq3Q": "夏令时变更时会发生什么？",
+    "faq3A": "春季前进间隔内的计划将在下一个有效时间触发，秋季后退重叠内的计划将在第一次出现时触发。切换到 UTC 可完全避免夏令时问题。"
+  },
+  "editor": {
+    "title": "编辑字段",
+    "preview": "预览",
+    "specificValue": "值",
+    "rangeFrom": "从",
+    "rangeTo": "到",
+    "stepStart": "起始",
+    "stepInterval": "间隔",
+    "specialKind": "类型"
+  },
+  "presetSection": "快速预设"
+}

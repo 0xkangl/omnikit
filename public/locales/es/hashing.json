@@ -1,0 +1,29 @@
+{
+  "passphrasePlaceholder": "Pega o escribe la frase de contraseña secreta para HMAC aquí",
+  "pasteToCompare": "Pegar para comparar",
+  "descriptions": {
+    "hmacTitle": "HMAC",
+    "hmac": "Los códigos de autenticación de mensajes con clave hash (HMAC) son un mecanismo de autenticación de mensajes que usa funciones hash criptográficas.",
+    "faq1Q": "¿Qué es el hash criptográfico?",
+    "faq1A": "El hash criptográfico convierte datos de entrada en una huella digital de tamaño fijo (hash). La misma entrada siempre produce el mismo hash, pero un pequeño cambio altera completamente la salida.",
+    "faq2Q": "¿Es el hashing lo mismo que el cifrado?",
+    "faq2A": "No. El hashing es unidireccional: no puedes revertir un hash al dato de entrada original. El cifrado es bidireccional. El hashing se usa para verificación, no para confidencialidad.",
+    "aeoDefinition": "El Generador de hashes es una herramienta gratuita online para generar hashes MD5, SHA-1, SHA-256, SHA-512, SHA3, Keccak y RIPEMD-160. Soporta HMAC y hashing de archivos. No se envían datos a ningún servidor.",
+    "whatIsTitle": "¿Qué es el hashing criptográfico?",
+    "whatIs": "El hashing criptográfico convierte datos de entrada de cualquier tamaño en una huella digital de tamaño fijo llamada hash. La misma entrada siempre produce el mismo hash, pero incluso un pequeño cambio altera completamente la salida. Los hashes son unidireccionales: no puedes revertir un hash al dato original. Esta herramienta genera hashes usando MD5, SHA-1, SHA-224, SHA-256, SHA-384, SHA-512, SHA3, Keccak y RIPEMD-160.",
+    "useCasesTitle": "Casos de uso comunes",
+    "useCasesDesc1": "Verificación de integridad de datos",
+    "useCasesP1": "Verifica la integridad de los datos comparando hashes de los datos originales y recibidos para detectar cualquier cambio durante la transmisión o almacenamiento.",
+    "useCasesDesc2": "Autenticación de mensajes",
+    "useCasesP2": "Genera firmas HMAC usando una frase de contraseña secreta para autenticar el origen e integridad de los mensajes.",
+    "stepsTitle": "Cómo generar un hash",
+    "step1Title": "Introduce tu texto",
+    "step1Text": "Pega o escribe el texto plano que quieres hashear en el campo de entrada.",
+    "step2Title": "Selecciona los algoritmos",
+    "step2Text": "Marca los algoritmos de hash que necesites en el panel de algoritmos. Se pueden seleccionar múltiples algoritmos simultáneamente.",
+    "step3Title": "Copia el hash",
+    "step3Text": "La salida del hash se muestra al instante. Usa el botón de copiar o pega un hash para comparar y verificar.",
+    "faq3Q": "¿Cuál es la diferencia entre SHA-2 y SHA-3?",
+    "faq3A": "SHA-2 (SHA-256, SHA-512) usa la construcción Merkle-Damgard, mientras que SHA-3 usa la construcción de esponja Keccak. SHA-3 no es un reemplazo de SHA-2 — es una alternativa que ofrece un diseño interno diferente. Ambos se consideran seguros."
+  }
+}

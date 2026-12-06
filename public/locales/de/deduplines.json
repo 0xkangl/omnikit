@@ -1,0 +1,39 @@
+{
+  "inputTitle": "Eingabe",
+  "outputTitle": "Ausgabe",
+  "inputPlaceholder": "Text hier einfügen...",
+  "outputPlaceholder": "Einzelne Zeilen werden hier angezeigt...",
+  "stats": "{original} Zeilen → {result} Zeilen (-{removed} Duplikate)",
+  "statsNoDupes": "{original} Zeilen → keine Duplikate gefunden",
+  "options": {
+    "caseSensitive": "Groß-/Kleinschreibung",
+    "trimLines": "Leerzeichen ignorieren",
+    "removeEmpty": "Leere Zeilen entfernen"
+  },
+  "descriptions": {
+    "whatIsTitle": "Was ist Zeilendeduplizierung?",
+    "whatIsP1": "Die Zeilendeduplizierung entfernt doppelte Zeilen aus dem Text und behält nur das erste Vorkommen jeder eindeutigen Zeile. Die ursprüngliche Reihenfolge bleibt erhalten. Verwenden Sie den [E-Mail-Extraktor](/extractor), um eindeutige Adressen herauszuziehen, oder den [Wortzähler](/wordcounter), um die bereinigte Ausgabe zu analysieren.",
+    "howTitle": "Verwendung",
+    "howP1": "Fügen Sie Ihren Text in den Eingabebereich ein. Das Ergebnis wird in Echtzeit aktualisiert. Verwenden Sie die Optionen, um das Vergleichsverhalten zu steuern.",
+    "howCase": "Groß-/Kleinschreibung: Wenn aktiviert, werden 'Hallo' und 'hallo' als unterschiedliche Zeilen behandelt.",
+    "howTrim": "Leerzeichen ignorieren: Wenn aktiviert, werden führende und nachfolgende Leerzeichen beim Vergleich ignoriert.",
+    "howEmpty": "Leere Zeilen entfernen: Wenn aktiviert, werden leere Zeilen und Zeilen mit nur Leerzeichen entfernt.",
+    "useCasesP1": "Entfernen doppelter Einträge aus Protokolldateien.",
+    "useCasesP2": "Bereinigen von Konfigurationsdateien mit wiederholten Direktiven.",
+    "useCasesP3": "Deduplizierung von Zeilen in CSV-Daten vor der Verarbeitung.",
+    "faq1Q": "Was macht das Zeilen-Deduplizierungs-Tool?",
+    "faq1A": "Es entfernt doppelte Zeilen aus Ihrem Text und bietet Optionen zum Beibehalten oder Entfernen leerer Zeilen, zum Trimmen von Leerzeichen und zum Sortieren der Ausgabe.",
+    "faq2Q": "Ist die Deduplizierung Groß-/Kleinschreibung-sensitiv?",
+    "faq2A": "Standardmäßig ja. Sie können den Modus ohne Groß-/Kleinschreibungsunterscheidung aktivieren, um 'Hallo' und 'hallo' als Duplikate zu behandeln.",
+    "faq3Q": "Kann ich sehen, was entfernt wurde?",
+    "faq3A": "Das Tool zeigt die bereinigte Ausgabe und die Anzahl der entfernten Duplikate. Sie können Ein- und Ausgabe vergleichen, um die Ergebnisse zu überprüfen.",
+    "aeoDefinition": "Die Zeilendeduplizierung ist ein kostenloses Online-Tool, das doppelte Zeilen aus Text entfernt, während die Reihenfolge erhalten bleibt. Unterstützt groß-/kleinsensitive Erkennung, Leerzeichen-Trimming und Entfernung leerer Zeilen. Läuft vollständig in Ihrem Browser.",
+    "step1Title": "Text einfügen",
+    "step1Text": "Geben Sie mehrzeiligen Text in den Eingabebereich ein oder fügen Sie ihn ein. Das Tool dedupliziert in Echtzeit.",
+    "step2Title": "Optionen konfigurieren",
+    "step2Text": "Schalten Sie Groß-/Kleinschreibung, Leerzeichen-Trimming oder Entfernung leerer Zeilen über die Optionsbuttons um.",
+    "step3Title": "Bereinigte Ausgabe kopieren",
+    "step3Text": "Eindeutige Zeilen erscheinen im Ausgabebereich mit einer Anzahl der entfernten Duplikate.",
+    "stepsTitle": "Duplikatzeilen entfernen"
+  }
+}
