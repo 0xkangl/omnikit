@@ -29,8 +29,8 @@ it("offers the supported languages and keeps the current tool, query and fragmen
   fireEvent.click(screen.getByRole("button", { name: "language" }));
   const options = await screen.findAllByRole("menuitem");
   expect(new Set(options.map((option) => option.textContent))).toEqual(
-    new Set(["English", "简体中文", "繁體中文", "한국어"]),
+    new Set(["English", "简体中文", "繁體中文"]),
   );
-  fireEvent.click(screen.getByRole("menuitem", { name: "한국어" }));
-  expect(replace).toHaveBeenCalledWith("/cron?expr=123#builder", { locale: "ko" });
+  fireEvent.click(screen.getByRole("menuitem", { name: "繁體中文" }));
+  expect(replace).toHaveBeenCalledWith("/cron?expr=123#builder", { locale: "zh-hant" });
 });

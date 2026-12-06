@@ -1,5 +1,5 @@
 export const routing = {
-  locales: ["en", "zh-hans", "zh-hant", "ko"],
+  locales: ["en", "zh-hans", "zh-hant"],
   defaultLocale: "en",
 } as const;
 

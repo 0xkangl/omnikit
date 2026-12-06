@@ -224,7 +224,7 @@ describe("buildToolSchemas — sameAs", () => {
 
 it.each([
   ["en", "https://omnikit.run/json"],
-  ["ko", "https://omnikit.run/ko/json"],
+  ["zh-hans", "https://omnikit.run/zh-hans/json"],
 ])("uses the canonical localized URL for %s tool schema", (locale, expectedUrl) => {
   const [schema] = buildToolSchemas({ locale, path: "/json", name: "JSON", description: "JSON" });
   expect(schema).toMatchObject({ url: expectedUrl });

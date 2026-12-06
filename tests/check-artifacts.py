@@ -10,7 +10,7 @@ from urllib.parse import urljoin, urlsplit
 
 DIST = Path(sys.argv[1] if len(sys.argv) > 1 else "dist")
 SITE = os.getenv("SITE_URL", "https://omnikit.run").rstrip("/")
-LANGUAGES = "en zh-hans zh-hant ko".split()
+LANGUAGES = "en zh-hans zh-hant".split()
 INVENTORY = Path(__file__).with_name("fixtures").joinpath("page-slugs.txt").read_text().split()
 SLUGS = ["", "tnc/terms", "tnc/privacy", *INVENTORY]
 VOID = set("area base br col embed hr img input link meta param source track wbr".split())
