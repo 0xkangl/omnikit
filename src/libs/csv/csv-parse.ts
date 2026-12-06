@@ -13,14 +13,14 @@ export interface CsvParseResult {
  * - Auto-converts numeric strings and booleans via dynamicTyping.
  * - Strips UTF-8 BOM if present.
  */
-export function csvParse(csv: string, delimiter?: string, dynamicTyping = true): CsvParseResult {
+export function csvParse(csv: string, delimiter?: string): CsvParseResult {
   // Papa uses plain objects and reserves __parsed_extra. Escape potentially
   // special column names before it constructs rows, including the escape prefix.
   const escapes = new Map<string, string>();
   const result = Papa.parse<Record<string, unknown>>(csv, {
     header: true,
     skipEmptyLines: true,
-    dynamicTyping,
+    dynamicTyping: true,
     transformHeader(header: string) {
       const key = header.trim();
       if (!key.startsWith("~") && key !== "__proto__" && key !== "__parsed_extra") return key;

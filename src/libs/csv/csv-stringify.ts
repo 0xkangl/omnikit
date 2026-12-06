@@ -12,23 +12,17 @@ function escapeField(value: unknown): string {
 
 export function csvStringify(
   data: Record<string, unknown>[],
-  delimiter: string = ",",
-  headers?: string[]
+  delimiter: string = ","
 ): string {
-  if (data.length === 0 && !headers?.length) return "";
+  if (data.length === 0) return "";
 
   const flat = data.map((obj) => flatten(obj));
 
-  const keySet = new Set(headers);
-  const keys = Array.from(keySet);
+  const keySet = new Set<string>();
   for (const obj of flat) {
-    for (const key of Object.keys(obj)) {
-      if (!keySet.has(key)) {
-        keySet.add(key);
-        keys.push(key);
-      }
-    }
+    for (const key of Object.keys(obj)) keySet.add(key);
   }
+  const keys = Array.from(keySet);
 
   const header = keys.map((k) => escapeField(k)).join(delimiter);
   const rows = flat.map((obj) => keys.map((k) => escapeField(obj[k])).join(delimiter));

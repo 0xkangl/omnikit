@@ -15,9 +15,9 @@
     "title": "Encoding & Conversion Tools - Base64, URL, CSV, YAML",
     "shortTitle": "Encoding & Conversion",
     "description": "Free online encoding and conversion tools for developers. Base64 encode/decode, URL encode/decode, CSV conversion, YAML conversion, number base conversion, and more. 100% client-side.",
-    "intro": "7 encoding and conversion tools that cover the most common data transformation needs. Encode and decode Base64 strings, URL-encode parameters, convert between JSON and CSV or YAML, transform number bases, and convert storage units. Every operation runs locally in your browser — no server uploads.",
+    "intro": "6 encoding and conversion tools that cover the most common data transformation needs. Encode and decode Base64 strings, URL-encode parameters, convert between JSON and CSV or YAML, transform number bases, and convert storage units. Every operation runs locally in your browser — no server uploads.",
     "faq1Q": "What encoding tools does OmniKit provide?",
-    "faq1A": "OmniKit offers 7 encoding and conversion tools: Base64 Encoder/Decoder, URL Encoder/Decoder, JSON/CSV Converter, CSV/Markdown Table Converter, Number Base Converter, JSON/YAML Converter, and Storage Unit Converter.",
+    "faq1A": "OmniKit offers 6 encoding and conversion tools: Base64 Encoder/Decoder, URL Encoder/Decoder, JSON/CSV Converter, Number Base Converter, JSON/YAML Converter, and Storage Unit Converter.",
     "faq2Q": "Are the encoding conversions accurate?",
     "faq2A": "Yes. All conversions follow their respective RFC specifications (RFC 4648 for Base64, RFC 3986 for URL encoding) and produce standards-compliant output."
   },

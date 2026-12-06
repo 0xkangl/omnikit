@@ -125,11 +125,6 @@
     "shortTitle": "Regex Tester",
     "description": "Test regular expressions in real-time with match highlighting, capture group inspection, and replacement preview. Built-in preset library and token-level explanation."
   },
-  "csv-md": {
-    "title": "CSV ↔ Markdown Table Converter",
-    "shortTitle": "CSV / Markdown Table",
-    "description": "Convert between CSV and Markdown Table formats with real-time bidirectional conversion. Adjust column alignment, delimiters, and layout — free, 100% in your browser."
-  },
   "csv": {
     "title": "CSV Converter - JSON to CSV Online",
     "shortTitle": "JSON / CSV Converter",

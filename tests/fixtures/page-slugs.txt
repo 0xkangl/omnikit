@@ -7,7 +7,6 @@ cipher
 color
 cron
 csv
-csv-md
 dbviewer
 diff
 encoding-conversion

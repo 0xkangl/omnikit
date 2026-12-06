@@ -150,12 +150,6 @@
     "description": "即時測試正規表示式，提供匹配結果高亮、捕獲群組檢視與取代預覽，內建常用預設模式庫，並支援逐一 Token 的語法解析說明。適合驗證輸入格式、擷取文字與學習正規表示式等情境。免費線上 Regex 測試工具，100% 在瀏覽器本機處理，文字不會上傳到任何伺服器，無需註冊即可使用，開啟網頁即可操作，安全又快速。",
     "searchTerms": "zhengzeceshiqi zzcsq pipei biaodashi"
   },
-  "csv-md": {
-    "title": "CSV ↔ Markdown 表格轉換器",
-    "shortTitle": "CSV / Markdown 表格",
-    "description": "在 CSV 與 Markdown 表格格式之間即時雙向轉換，可調整欄位對齊方式、分隔符號與版面配置，方便撰寫文件、README 與技術部落格。免費線上轉換工具，貼上資料即可立即取得結果，100% 瀏覽器端處理，資料不會離開你的裝置，無需註冊或安裝任何軟體，安全可靠，適合開發者與文件撰寫者的日常使用。",
-    "searchTerms": "csvzhuanmarkdown csvzmd markdownbiaoge biaogezhuanhuan"
-  },
   "csv": {
     "title": "CSV 轉換器 - JSON 轉 CSV 線上工具",
     "shortTitle": "JSON / CSV 轉換",

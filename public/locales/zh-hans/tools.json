@@ -150,12 +150,6 @@
     "description": "在线实时测试正则表达式，输入即匹配：高亮所有匹配结果、查看捕获组详情、预览替换效果。内置常用预设模式库与逐 Token 语法解释，帮你快速编写和调试正则、理解复杂表达式的含义。免费工具，100% 在浏览器本地运行，无需注册账号，打开浏览器即可开始测试，方便高效。永久免费，无付费墙与功能限制，放心长期使用。",
     "searchTerms": "zhengzeceshiqi zzcsq pipei biaodashi"
   },
-  "csv-md": {
-    "title": "CSV ↔ Markdown 表格转换器",
-    "shortTitle": "CSV / Markdown 表格",
-    "description": "在 CSV 和 Markdown 表格格式之间实时双向转换，可调整列对齐方式、分隔符和布局，适合把数据表快速粘贴进 README、文档与 Issue，或将 Markdown 表格导回表格软件。免费在线转换工具，100% 在浏览器本地运行，无需注册账号，打开即可转换。所有操作即时完成，隐私安全，适合开发者日常高频使用。",
-    "searchTerms": "csvzhuanmarkdown csvzmd markdownbiaoge biaogezhuanhuan"
-  },
   "csv": {
     "title": "CSV 转换器 - JSON 转 CSV 在线工具",
     "shortTitle": "JSON / CSV 转换",

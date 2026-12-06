@@ -15,9 +15,9 @@
     "title": "编码转换工具 - Base64、URL、CSV、YAML",
     "shortTitle": "编码转换",
     "description": "面向开发者的免费在线编码转换工具集：Base64 编码解码、URL 编码解码、CSV 转换、YAML 转换、进制转换、存储单位换算等。所有操作 100% 在浏览器本地完成，数据不会发送到任何服务器，无需注册账号，打开浏览器即可使用。永久免费，值得收藏。",
-    "intro": "7 个编码转换工具，覆盖最常见的数据转换需求。Base64 编解码、URL 编码、JSON 与 CSV/YAML 互转、CSV/Markdown 表格转换、数字进制转换、存储单位换算。所有操作均在浏览器本地运行。",
+    "intro": "6 个编码转换工具，覆盖最常见的数据转换需求。Base64 编解码、URL 编码、JSON 与 CSV/YAML 互转、数字进制转换、存储单位换算。所有操作均在浏览器本地运行。",
     "faq1Q": "OmniKit 提供哪些编码转换工具？",
-    "faq1A": "OmniKit 提供 7 个编码转换工具：Base64 编解码、URL 编解码、JSON/CSV 转换器、CSV/Markdown 表格转换、数字进制转换、JSON/YAML 转换、存储单位换算。",
+    "faq1A": "OmniKit 提供 6 个编码转换工具：Base64 编解码、URL 编解码、JSON/CSV 转换器、数字进制转换、JSON/YAML 转换、存储单位换算。",
     "faq2Q": "编码转换是否准确？",
     "faq2A": "是的。所有转换严格遵循相应的 RFC 规范（Base64 遵循 RFC 4648，URL 编码遵循 RFC 3986），输出符合标准。"
   },
