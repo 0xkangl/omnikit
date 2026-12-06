@@ -185,11 +185,6 @@
     "shortTitle": "Wortzähler",
     "description": "Wörter, Zeichen, Sätze und Absätze zählen, Lese- und Sprechzeit schätzen sowie Keyword-Häufigkeit und -Dichte für SEO analysieren. 100% in Ihrem Browser."
   },
-  "tokencounter": {
-    "title": "Token-Zähler - OpenAI GPT & BPE-Visualisierung",
-    "shortTitle": "Token-Zähler",
-    "description": "OpenAI-GPT-Tokens (o200k_base) mit Echtzeit-BPE-Visualisierung zählen. Unterstützt GPT-4o, GPT-4.1, o1, o3, o4-mini und GPT-5. Kostenlos, 100% im Browser."
-  },
   "sshkey": {
     "title": "SSH-Schlüsselgenerator - RSA & Ed25519 Schlüsselpaare online erstellen",
     "shortTitle": "SSH-Schlüsselgenerator",

@@ -222,12 +222,6 @@
     "description": "统计文本的字数、字符数、句子数和段落数，估算阅读与朗读所需时间，并分析关键词出现频率和密度以辅助 SEO 优化，适合撰写文章、准备演讲稿与优化网页文案等场景。免费在线字数统计工具，100% 在浏览器本地运行，即贴即统计，无需注册账号，打开浏览器即可使用。工具永久免费，操作简单直观，是开发者工具箱中值得收藏的常备利器。",
     "searchTerms": "zishutongji zstj guanjianci yuedushijian guanjianmidu"
   },
-  "tokencounter": {
-    "title": "Token 计数器 - OpenAI GPT Token 计数与 BPE 可视化",
-    "shortTitle": "Token 计数器",
-    "description": "使用 o200k_base 编码统计 OpenAI GPT Token 数量，实时 BPE 分词可视化展示文本如何被切分。支持 GPT-4o、GPT-4.1、o1、o3、o4-mini 和 GPT-5，方便估算提示词长度与调用成本。免费，100% 浏览器本地运行，无需注册，打开即可统计。永久免费，放心使用。",
-    "searchTerms": "tokenjishuqi tjsq BPE fenci"
-  },
   "sshkey": {
     "title": "SSH 密钥生成器 - 在线生成 RSA 和 Ed25519 密钥对",
     "shortTitle": "SSH 密钥生成",

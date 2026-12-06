@@ -66,7 +66,7 @@ def check_page(lang, urls):
     links = page.elements["link"]
     assert any(x.get("rel") == "canonical" and x["href"].rstrip("/") == canonical for x in links), file
     assert {x["hreflang"].lower(): x["href"].rstrip("/") for x in links if "hreflang" in x} == urls, file
-    assert not re.search(r'/_next/|/_vercel/|/watermark-remover(?:/|["?#])', html), file
+    assert not re.search(r'/_next/|/_vercel/|/(?:watermark-remover|token-counter)(?:/|["?#])', html), file
     assets = [x["src"] for x in page.elements.get("script", []) if "src" in x]
     assets += [x["href"] for x in links if x.get("rel") in {"stylesheet", "modulepreload"}]
     for asset in assets:
@@ -102,10 +102,12 @@ def check():
     for slug in INVENTORY:
         assert re.search(re.escape(SITE + "/" + slug) + r'(?=[)\s]|$)', llms), slug
     assert "watermark-remover" not in llms
+    assert "/token-counter" not in llms
     key = "90949b5c2bdf4cad96c4f0acd22d09a6"
     assert (DIST / (key + ".txt")).read_text().strip() == key
     for file in DIST.rglob("*"):
         rel = file.relative_to(DIST).as_posix().lower()
+        assert "token-counter" not in rel, rel
         assert not re.search(r'(^|/)(_next|_vercel|onnx|api|watermark-remover)(/|$)|mi-?gan|ort-wasm|\.onnx$', rel), rel
     redirects = DIST / "_redirects"
     if redirects.exists():

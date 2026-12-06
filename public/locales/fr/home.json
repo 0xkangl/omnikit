@@ -1,6 +1,6 @@
 {
   "title": "OmniKit - Outils gratuits en ligne pour développeurs",
-  "metaDescription": "Outils gratuits pour développeurs dans le navigateur : formateur JSON, encodeur Base64, débogueur JWT, testeur regex, QR codes, hachage et 47+ autres.",
+  "metaDescription": "Outils gratuits pour développeurs dans le navigateur : formateur JSON, encodeur Base64, débogueur JWT, testeur regex, QR codes, hachage et 46 autres.",
   "badge": "Gratuit et privé",
   "subtitle": "Votre couteau suisse de développeur",
   "tagline": "Ouvrez les outils dans votre navigateur, sans inscription.",
@@ -12,8 +12,8 @@
   "viewAll": "Tous",
   "clearSearch": "Effacer la recherche",
   "quickAccess": "Accès rapide",
-  "brandDescription": "OmniKit est une collection de plus de 53 outils gratuits pour développeurs basés sur le navigateur.",
-  "toolCount": "Plus de 53 outils gratuits",
+  "brandDescription": "OmniKit est une collection de 52 outils gratuits pour développeurs basés sur le navigateur.",
+  "toolCount": "52 outils gratuits",
   "catEncodingConversion": "Convertissez entre encodages et formats — Base64, encodage URL, bases numériques, YAML, CSV.",
   "catGenerators": "Générez des UUIDs, QR codes, expressions Cron et horodatages.",
   "catReferenceLookup": "Consultez les codes ASCII, codes de statut HTTP, entités HTML et plus encore.",

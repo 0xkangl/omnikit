@@ -190,11 +190,6 @@
     "shortTitle": "Word Counter",
     "description": "Count words, characters, sentences, and paragraphs, estimate reading and speaking time, and analyze keyword frequency and density for SEO. 100% in your browser."
   },
-  "tokencounter": {
-    "title": "Token Counter - OpenAI GPT Token Count & BPE Visualization",
-    "shortTitle": "Token Counter",
-    "description": "Count OpenAI GPT tokens (o200k_base) with real-time BPE tokenization visualization. Supports GPT-4o, GPT-4.1, o1, o3, o4-mini, and GPT-5. Free, 100% in your browser."
-  },
   "sshkey": {
     "title": "SSH Key Generator - Generate RSA & Ed25519 Key Pairs Online",
     "shortTitle": "SSH Key Generator",

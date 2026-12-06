@@ -185,11 +185,6 @@
     "shortTitle": "Contador de Palabras",
     "description": "Cuenta palabras, caracteres, oraciones y párrafos, estima tiempo de lectura y habla, y analiza frecuencia y densidad de palabras clave para SEO. En tu navegador."
   },
-  "tokencounter": {
-    "title": "Contador de Tokens - OpenAI GPT & Visualización BPE",
-    "shortTitle": "Contador de Tokens",
-    "description": "Cuenta tokens de OpenAI GPT (o200k_base) con visualización BPE en tiempo real. Soporta GPT-4o, GPT-4.1, o1, o3, o4-mini y GPT-5. Gratis, 100% en tu navegador."
-  },
   "sshkey": {
     "title": "Generador de Claves SSH - Genera claves RSA y Ed25519 en línea",
     "shortTitle": "Generador de Claves SSH",

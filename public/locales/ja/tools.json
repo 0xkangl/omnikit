@@ -222,12 +222,6 @@
     "description": "単語数、文字数、文の数、段落数をカウントし、読了時間とスピーチ時間を推定できる無料ツールです。SEO向けにキーワードの出現頻度と密度の分析にも対応し、記事や原稿の推敲に便利です。すべての処理は100%ブラウザ内で完結し、テキストがサーバーに送信されることはありません。登録不要で、インストールも不要です。",
     "searchTerms": "mojisukazyou dokushojikan kiwaado"
   },
-  "tokencounter": {
-    "title": "Token カウンター - OpenAI GPT トークン数カウント & BPE 視覚化",
-    "shortTitle": "Token カウンター",
-    "description": "OpenAI GPTのトークン数をo200k_baseエンコーディングでカウントできる無料ツールです。BPEトークン化をリアルタイムで可視化し、GPT-4o、GPT-4.1、o1、o3、o4-mini、GPT-5に対応しています。プロンプトのコスト見積もりに便利で、すべての処理は100%ブラウザ内で完結します。",
-    "searchTerms": "tokunkaunta tkkt BPE bunri"
-  },
   "sshkey": {
     "title": "SSH 鍵ジェネレーター - RSA & Ed25519 鍵ペア生成",
     "shortTitle": "SSH 鍵生成",

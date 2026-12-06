@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { TOOLS } from "../libs/tools";
 import { STORAGE_KEYS } from "../libs/storage-keys";
 
 const MAX_RECENT_TOOLS = 10;
@@ -19,11 +20,9 @@ function getSnapshot(): string[] {
   try {
     const parsed: unknown = raw ? JSON.parse(raw) : [];
     const keys = Array.isArray(parsed)
-      ? parsed.filter((key): key is string => typeof key === "string")
+      ? parsed.filter((key): key is string => TOOLS.some((tool) => tool.key === key))
       : [];
-    cachedSnapshot = [
-      ...new Set(keys.map((key) => (key === "token-counter" ? "tokencounter" : key))),
-    ].slice(0, MAX_RECENT_TOOLS);
+    cachedSnapshot = [...new Set(keys)].slice(0, MAX_RECENT_TOOLS);
   } catch {
     cachedSnapshot = EMPTY;
   }

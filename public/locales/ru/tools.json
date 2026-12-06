@@ -212,12 +212,6 @@
     "description": "Считайте слова, символы, предложения и абзацы, оценивайте время чтения и речи, анализируйте частоту и плотность ключевых слов для SEO. Всё в вашем браузере.",
     "searchTerms": "schetchikslov sch slov vremya chteniya plotnost"
   },
-  "tokencounter": {
-    "title": "Счётчик токенов - OpenAI GPT & Визуализация BPE",
-    "shortTitle": "Счётчик токенов",
-    "description": "Подсчёт токенов OpenAI GPT (o200k_base) с живой визуализацией BPE-токенизации. Поддержка GPT-4o, GPT-4.1, o1, o3, o4-mini и GPT-5. Бесплатно, в браузере.",
-    "searchTerms": "schetchiktokenov schtok token BPE"
-  },
   "sshkey": {
     "title": "Генератор SSH-ключей - Создание RSA и Ed25519 онлайн",
     "shortTitle": "Генератор SSH-ключей",

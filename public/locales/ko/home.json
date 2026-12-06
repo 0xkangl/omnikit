@@ -1,6 +1,6 @@
 {
   "title": "OmniKit - 무료 온라인 개발자 도구",
-  "metaDescription": "무료 브라우저 기반 개발자 도구 모음: JSON 포매터, Base64 인코더, JWT 디버거, 정규식 테스터, QR 생성기, 해시 계산기 등 53개 이상의 도구를 제공합니다.",
+  "metaDescription": "무료 브라우저 기반 개발자 도구 모음: JSON 포매터, Base64 인코더, JWT 디버거, 정규식 테스터, QR 생성기, 해시 계산기 등 52개의 도구를 제공합니다.",
   "badge": "무료 & 프라이버시 보호",
   "subtitle": "개발자를 위한 만능 도구",
   "tagline": "가입 없이 브라우저에서 바로 사용하세요.",
@@ -12,8 +12,8 @@
   "viewAll": "전체",
   "clearSearch": "검색 초기화",
   "quickAccess": "빠른 접근",
-  "brandDescription": "OmniKit은 53개 이상의 무료 브라우저 기반 개발자 도구 모음입니다.",
-  "toolCount": "53+ 무료 개발자 도구",
+  "brandDescription": "OmniKit은 52개의 무료 브라우저 기반 개발자 도구 모음입니다.",
+  "toolCount": "무료 개발자 도구 52개",
   "faqTitle": "자주 묻는 질문",
   "faq1Q": "OmniKit이란 무엇인가요?",
   "faq1A": "OmniKit은 JSON 포매터, Base64 인코더, 비밀번호 생성기, 해시 계산기 등을 포함한 무료 브라우저 기반 개발자 도구 모음입니다.",

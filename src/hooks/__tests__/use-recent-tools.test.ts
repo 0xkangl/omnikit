@@ -70,13 +70,13 @@ describe("useRecentTools", () => {
   });
 });
 
-it("merges the legacy token counter path with its canonical registry key", () => {
+it("drops both retired token counter identifiers while preserving recent tools in order", () => {
   localStorage.setItem(
     STORAGE_KEYS.recentTools,
-    JSON.stringify(["json", "token-counter", "tokencounter", 1])
+    JSON.stringify(["wordcounter", "token-counter", "json", "tokencounter", "wordcounter", 1])
   );
   const { result } = renderHook(() => useRecentTools());
-  expect(result.current.recentTools).toEqual(["json", "tokencounter"]);
+  expect(result.current.recentTools).toEqual(["wordcounter", "json"]);
 });
 
 it("recovers from malformed history after a previously readable value", () => {

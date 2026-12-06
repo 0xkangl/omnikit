@@ -7,6 +7,7 @@
 
 ## Removed
 
+- Token 计数工具及其分词依赖。十种语言的构建产物共 620 个规范页面，已通过页面及索引检查。
 - MI-GAN 去水印工具及 ONNX 运行时、HTTP 请求代理、历史语言前缀 301、Next.js 与 Vercel 专属集成。
 
 ## Open Questions

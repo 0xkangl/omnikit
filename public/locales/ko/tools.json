@@ -222,12 +222,6 @@
     "description": "단어, 문자, 문장, 단락 수를 세고 읽기·말하기 시간을 추정하며 SEO를 위한 키워드 빈도와 밀도를 분석합니다. 무료 단어 카운터로, 모든 분석은 100% 브라우저에서 실행되어 텍스트가 서버로 전송되지 않습니다. 블로그 글, 리포트, 원고 작성 시 분량 관리에 유용합니다.",
     "searchTerms": "geulsujatonggye gstj teukseongeo dokseo sigan"
   },
-  "tokencounter": {
-    "title": "Token 카운터 - OpenAI GPT 토큰 수 계산 & BPE 시각화",
-    "shortTitle": "Token 카운터",
-    "description": "OpenAI GPT 토큰 수(o200k_base)를 실시간 BPE 토큰화 시각화와 함께 계산합니다. GPT-4o, GPT-4.1, o1, o3, o4-mini, GPT-5를 지원하는 무료 도구로, 100% 브라우저에서 실행되어 안전합니다. 프롬프트 길이와 API 비용 관리에 유용합니다.",
-    "searchTerms": "tokenkaunteo teokt BPE bunseok"
-  },
   "sshkey": {
     "title": "SSH 키 생성기 - RSA & Ed25519 키 쌍 생성",
     "shortTitle": "SSH 키 생성기",

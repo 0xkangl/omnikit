@@ -50,7 +50,6 @@
     "fflate": "^0.8.3",
     "file-selector": "^5.0.3",
     "fuzzysort": "^4.0.2",
-    "gpt-tokenizer": "^4.1.2",
     "jose": "^6.2.18",
     "json5": "^2.2.3",
     "lucide-react": "^1.77.0",
