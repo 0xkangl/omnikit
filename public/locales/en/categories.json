@@ -54,12 +54,10 @@
   "reference": {
     "title": "Reference & Lookup Tools - HTTP Status, ASCII, HTML Codes",
     "shortTitle": "Reference & Lookup",
-    "description": "Free online reference and lookup tools for developers. HTTP status codes, ASCII table, HTML entities, SQLite viewer, and HTTP client.",
-    "intro": "6 reference and lookup tools for quick developer lookups. Browse HTTP status codes with RFC references, look up ASCII character codes, encode HTML entities, explore SQLite databases with a SQL editor, test REST APIs with the HTTP client, and search the BIP39 mnemonic word list. The HTTP client sends requests to the address you enter.",
+    "description": "Free online reference and lookup tools for developers. HTTP status codes, ASCII table, HTML entities, and HTTP client.",
+    "intro": "5 reference and lookup tools for quick developer lookups. Browse HTTP status codes with RFC references, look up ASCII character codes, encode HTML entities, test REST APIs with the HTTP client, and search the BIP39 mnemonic word list. The HTTP client sends requests to the address you enter.",
     "faq1Q": "What reference tools does OmniKit provide?",
-    "faq1A": "OmniKit offers 6 reference tools: HTTP Status Codes reference, HTTP Client for API testing, SQLite Database Viewer, ASCII Table, HTML Entity Encoder, and BIP39 Word List.",
-    "faq2Q": "Can I run SQL queries in the DB Viewer?",
-    "faq2A": "Yes. The SQLite Viewer supports read-only SQL queries with autocomplete, query history, pagination, and export to CSV or JSON — all running locally in your browser via WebAssembly."
+    "faq1A": "OmniKit offers 5 reference tools: HTTP Status Codes reference, HTTP Client for API testing, ASCII Table, HTML Entity Encoder, and BIP39 Word List."
   },
   "workflows": {
     "title": "Data Pipeline & Workflow Tools - Recipe Builder, Batch Processor",

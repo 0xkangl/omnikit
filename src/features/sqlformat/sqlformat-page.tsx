@@ -29,9 +29,9 @@ import PrivacyBanner from "../../components/privacy-banner";
 import DescriptionSection from "../../components/description-section";
 import RelatedTools from "../../components/related-tools";
 import { useTheme } from "../../libs/theme";
-import { lightTheme, darkTheme } from "../../libs/dbviewer/codemirror-theme";
+import { lightTheme, darkTheme } from "../../libs/sqlformat/codemirror-theme";
 import { formatSql, compressSql } from "../../libs/sqlformat/main";
-import { createSqlLintSource } from "../../libs/dbviewer/sql-linter";
+import { createSqlLintSource } from "../../libs/sqlformat/sql-linter";
 import {
   DIALECTS,
   KEYWORD_CASES,

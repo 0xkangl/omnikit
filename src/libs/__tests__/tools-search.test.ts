@@ -45,10 +45,10 @@ const TOOLS = [
     description: "Generate MD5, SHA-256, SHA-512 hashes.",
   }),
   makeCard({
-    path: "/dbviewer",
-    title: "DB Viewer",
-    key: "dbviewer",
-    description: "Open SQLite databases, run SQL queries.",
+    path: "/csv",
+    title: "CSV Tools",
+    key: "csv",
+    description: "Preview, edit, and convert spreadsheet data.",
   }),
   makeCard({
     path: "/color",
@@ -81,9 +81,9 @@ describe("searchTools", () => {
   });
 
   it("finds tools by description", () => {
-    const results = searchTools("sql", TOOLS);
+    const results = searchTools("spreadsheet", TOOLS);
     const paths = results.map((r) => r.path);
-    expect(paths).toContain("/dbviewer");
+    expect(paths).toContain("/csv");
   });
 
   it("finds tools by searchTerms", () => {

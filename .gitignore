@@ -40,5 +40,4 @@ Thumbs.db
 /.wrangler/
 /public/pdfjs/
 /public/pdf.worker.min.mjs
-/public/dbviewer/sql-wasm.wasm
 /.pnpm-store/

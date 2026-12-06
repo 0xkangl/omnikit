@@ -35,7 +35,7 @@ const sqlHighlight = HighlightStyle.define([
 
 const sqlHighlightExt = syntaxHighlighting(sqlHighlight);
 
-export function commonTheme(dark: boolean): Extension {
+function commonTheme(dark: boolean): Extension {
   return [
     EditorView.theme(
       {

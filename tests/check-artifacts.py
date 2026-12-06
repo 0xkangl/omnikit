@@ -1,4 +1,4 @@
-"""Check the built release against the legacy site's public route inventory."""
+"""Check the built release against the supported public route inventory."""
 import json
 import os
 import re
@@ -14,6 +14,7 @@ LANGUAGES = "en zh-hans zh-hant".split()
 INVENTORY = Path(__file__).with_name("fixtures").joinpath("page-slugs.txt").read_text().split()
 SLUGS = ["", "tnc/terms", "tnc/privacy", *INVENTORY]
 VOID = set("area base br col embed hr img input link meta param source track wbr".split())
+DBVIEWER_URL = re.compile(r"""/dbviewer(?:[./"'?#<)\s]|$)""")
 
 
 class Page(HTMLParser):
@@ -56,6 +57,7 @@ def check_page(lang, urls):
         directory_index = DIST / rel / "index.html"
         assert not directory_index.exists(), f"{canonical}: unexpected {directory_index}"
     html = file.read_text()
+    assert not DBVIEWER_URL.search(html), f"{file}: links to SQLite Viewer"
     page = Page()
     page.feed(html)
     assert page.elements["html"][0]["lang"].lower() == lang, file
@@ -79,6 +81,11 @@ def check_page(lang, urls):
 
 
 def check():
+    retired_urls = set(alternatives("dbviewer").values())
+    for url in sorted(retired_urls):
+        rel = urlsplit(url).path.lstrip("/")
+        assert not (DIST / f"{rel}.html").exists(), f"{url}: retired page is still published"
+        assert not (DIST / rel / "index.html").exists(), f"{url}: retired page is still published"
     locale_dirs = {path.name for path in (DIST / "locales").iterdir() if path.is_dir()}
     assert locale_dirs == set(LANGUAGES), locale_dirs
     entries = {}
@@ -87,6 +94,7 @@ def check():
         assert loc not in entries, loc
         entries[loc] = {x.attrib["hreflang"].lower(): x.attrib["href"].rstrip("/")
                         for x in item.findall("{*}link")}
+        assert not retired_urls.intersection([loc, *entries[loc].values()]), loc
     assert len(entries) == len(LANGUAGES) * len(SLUGS), len(entries)
     for slug in SLUGS:
         urls = alternatives(slug)
@@ -106,11 +114,13 @@ def check():
         assert re.search(re.escape(SITE + "/" + slug) + r'(?=[)\s]|$)', llms), slug
     assert "watermark-remover" not in llms
     assert "/token-counter" not in llms
+    assert not DBVIEWER_URL.search(llms), "llms.txt: links to SQLite Viewer"
     key = "90949b5c2bdf4cad96c4f0acd22d09a6"
     assert (DIST / (key + ".txt")).read_text().strip() == key
     for file in DIST.rglob("*"):
         rel = file.relative_to(DIST).as_posix().lower()
         assert "token-counter" not in rel, rel
+        assert not re.search(r"dbviewer|sql-wasm.*\.wasm$", rel), rel
         assert not re.search(r'(^|/)(_next|_vercel|onnx|api|watermark-remover)(/|$)|mi-?gan|ort-wasm|\.onnx$', rel), rel
     redirects = DIST / "_redirects"
     if redirects.exists():

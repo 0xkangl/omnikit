@@ -24,7 +24,7 @@
   "descriptions": {
     "aeoDefinition": "SQL 格式化工具是一個免費的線上 SQL 處理器，可以在瀏覽器中即時格式化和壓縮 SQL 查詢。支援 MySQL、PostgreSQL、SQL Server、Oracle、SQLite、BigQuery、Snowflake 等 18 種方言。所有操作均在本地完成，不會上傳任何資料。",
     "whatIsTitle": "什麼是 SQL 格式化？",
-    "whatIsP1": "SQL（結構化查詢語言）是與關聯式資料庫互動的標準語言。無論你使用 MySQL、PostgreSQL、SQL Server、Oracle 還是 BigQuery、Snowflake 等雲端平台撰寫查詢，格式良好的 SQL 能顯著提高可讀性，便於審查和除錯。搭配 [DB Viewer](/dbviewer) 可以對 SQLite 資料庫執行格式化後的查詢。",
+    "whatIsP1": "SQL（結構化查詢語言）是與關聯式資料庫互動的標準語言。無論你使用 MySQL、PostgreSQL、SQL Server、Oracle 還是 BigQuery、Snowflake 等雲端平台撰寫查詢，格式良好的 SQL 能顯著提高可讀性，便於審查和除錯。",
     "whatIsP2": "格式化（美化列印）將密集的 SQL 加入一致的縮排、換行和關鍵字大小寫，讓你一眼就能看到 JOIN 條件、WHERE 子句和子查詢。壓縮（最小化）則相反：移除註解並摺疊空白，產生最小的 SQL 字串。",
     "whatIsP3": "此工具完全在瀏覽器中執行，不會將任何資料傳送到伺服器。",
     "stepsTitle": "如何格式化 SQL",

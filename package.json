@@ -15,7 +15,6 @@
     "indexnow:dry": "node scripts/submit-indexnow.mjs --dry-run"
   },
   "dependencies": {
-    "@codemirror/autocomplete": "^6.20.4",
     "@codemirror/commands": "^6.11.1",
     "@codemirror/lang-sql": "^6.10.0",
     "@codemirror/language": "^6.13.1",
@@ -69,7 +68,6 @@
     "react-dom": "^19.3.1",
     "react-image-crop": "^11.1.2",
     "sql-formatter": "^15.10.0",
-    "sql.js": "^1.17.0",
     "tailwindcss": "^4.3.5",
     "title-case": "^4.3.2",
     "use-intl": "4.15.1",
@@ -87,7 +85,6 @@
     "@types/prismjs": "^1.26.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "@types/sql.js": "^1.16.0",
     "@vitest/coverage-v8": "^5.1.1",
     "jest-axe": "^11.0.0",
     "jsdom": "^31.0.1",

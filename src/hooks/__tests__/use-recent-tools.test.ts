@@ -79,6 +79,14 @@ it("drops both retired token counter identifiers while preserving recent tools i
   expect(result.current.recentTools).toEqual(["uuid", "json"]);
 });
 
+it("drops the retired SQLite Viewer from stored recent tools", () => {
+  localStorage.setItem(STORAGE_KEYS.recentTools, JSON.stringify(["uuid", "dbviewer", "json"]));
+
+  const { result } = renderHook(() => useRecentTools());
+
+  expect(result.current.recentTools).toEqual(["uuid", "json"]);
+});
+
 it("recovers from malformed history after a previously readable value", () => {
   localStorage.setItem(STORAGE_KEYS.recentTools, JSON.stringify(["uuid"]));
   const { result, rerender } = renderHook(() => useRecentTools());

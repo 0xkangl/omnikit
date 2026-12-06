@@ -102,12 +102,6 @@
     "description": "在线格式化和压缩 SQL 查询语句，自动缩进、关键字对齐并提供语法高亮，让复杂查询清晰易读。支持 MySQL、PostgreSQL、Oracle、SQL Server 等多种数据库方言。免费 SQL 美化工具，100% 在浏览器本地运行，无需注册账号，打开浏览器即可使用。工具永久免费，值得收藏备用。",
     "searchTerms": "sqlgeshihua sqlgsh yasuo fangyan"
   },
-  "dbviewer": {
-    "title": "SQLite 数据库查看器 - 浏览和查询 .db 文件",
-    "shortTitle": "数据库查看器",
-    "description": "在浏览器中直接打开 SQLite 数据库：浏览表结构、运行带自动补全的只读 SQL 查询、分页加载大结果集，并可导出为 CSV 或 JSON。无需安装任何客户端即可检查 .db 文件内容。免费在线工具，数据库文件不会离开你的设备，无需注册账号，打开浏览器即可开始查询。工具永久免费，随时打开随时使用，高效又省心。",
-    "searchTerms": "shujukuchakanqi sjkckq sqlite"
-  },
   "jwt": {
     "title": "JWT 调试器 - 编码、解码与验证",
     "shortTitle": "JWT",

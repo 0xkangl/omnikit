@@ -1,6 +1,6 @@
 {
   "title": "OmniKit - 免費線上開發者工具",
-  "metaDescription": "免費的瀏覽器端開發者工具集合：JSON 格式化、Base64 編碼、JWT 除錯、正規表示式測試、QR Code 產生、雜湊計算等，共 45 款工具。",
+  "metaDescription": "免費的瀏覽器端開發者工具集合：JSON 格式化、Base64 編碼、JWT 除錯、正規表示式測試、QR Code 產生、雜湊計算等，共 44 款工具。",
   "badge": "免費 · 隱私優先",
   "subtitle": "開發者的瑞士軍刀",
   "tagline": "開啟瀏覽器即可使用，無須註冊。",
@@ -12,8 +12,8 @@
   "viewAll": "全部",
   "clearSearch": "清除搜尋",
   "quickAccess": "快速存取",
-  "brandDescription": "OmniKit 是一個包含 45 個免費瀏覽器開發者工具的集合。",
-  "toolCount": "45 個免費開發者工具",
+  "brandDescription": "OmniKit 是一個包含 44 個免費瀏覽器開發者工具的集合。",
+  "toolCount": "44 個免費開發者工具",
   "faqTitle": "常見問題",
   "faq1Q": "OmniKit 是什麼？",
   "faq1A": "OmniKit 是一個免費的瀏覽器開發者工具集合，包括 JSON 格式化器、Base64 編碼器、密碼產生器、雜湊計算器等。",

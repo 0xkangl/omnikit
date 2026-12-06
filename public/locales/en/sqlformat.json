@@ -24,7 +24,7 @@
   "descriptions": {
     "aeoDefinition": "SQL Formatter is a free online tool that formats and minifies SQL queries instantly in your browser. Supports MySQL, PostgreSQL, SQL Server, Oracle, SQLite, BigQuery, Snowflake and 18 dialects. No data is sent to any server.",
     "whatIsTitle": "What is SQL Formatting?",
-    "whatIsP1": "SQL (Structured Query Language) is the standard language for interacting with relational databases. Whether you write queries for MySQL, PostgreSQL, SQL Server, Oracle, or cloud platforms like BigQuery and Snowflake, well-formatted SQL is dramatically easier to read, review, and debug. Pair it with the [DB Viewer](/dbviewer) to run formatted queries against SQLite databases.",
+    "whatIsP1": "SQL (Structured Query Language) is the standard language for interacting with relational databases. Whether you write queries for MySQL, PostgreSQL, SQL Server, Oracle, or cloud platforms like BigQuery and Snowflake, well-formatted SQL is dramatically easier to read, review, and debug.",
     "whatIsP2": "Formatting (pretty-printing) takes dense, hard-to-scan SQL and adds consistent indentation, line breaks, and keyword casing — so you can spot JOIN conditions, WHERE clauses, and subqueries at a glance. Compression (minification) does the reverse: it strips comments and collapses whitespace for the smallest possible SQL string.",
     "whatIsP3": "This tool runs entirely in your browser. No data is ever sent to any server.",
     "stepsTitle": "How to Format SQL",

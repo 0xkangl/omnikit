@@ -31,7 +31,7 @@
     "step3Text": "The converted output appears instantly. Copy the result or preview it in the built-in table view.",
     "csvVsJsonTitle": "CSV vs JSON",
     "csvVsJsonP1": "CSV is ideal for flat tabular data and is widely supported by spreadsheet applications. JSON supports nested structures and is the standard format for APIs and web applications. This tool converts between them — nested JSON objects are flattened using dot-notation (e.g., user.name), and single objects are auto-wrapped into arrays.",
-    "useCasesP1": "Importing/exporting data between spreadsheets and web APIs, converting [JSON](/json) API responses to CSV for analysis, preparing data for database bulk import with [DB Viewer](/dbviewer), sharing tabular data in a universally readable format.",
+    "useCasesP1": "Importing/exporting data between spreadsheets and web APIs, converting [JSON](/json) API responses to CSV for analysis, sharing tabular data in a universally readable format.",
     "limitationsP1": "Nested JSON objects are flattened using dot-notation — the original structure cannot be fully restored. Binary files and Excel (.xlsx) format are not supported.",
     "faq1Q": "What CSV dialects are supported?",
     "faq1A": "RFC 4180 standard CSV with customizable delimiters (comma, semicolon, tab, pipe). Quoted fields, escaped quotes, and multiline values are all supported.",

@@ -85,11 +85,6 @@
     "shortTitle": "SQL Formatter",
     "description": "Format and minify SQL queries with syntax highlighting. Supports MySQL, PostgreSQL, Oracle, SQL Server and more. Free SQL beautifier, 100% in your browser."
   },
-  "dbviewer": {
-    "title": "SQLite Viewer - Browse & Query .db Files",
-    "shortTitle": "DB Viewer",
-    "description": "Open SQLite databases: browse schema, run read-only SQL with autocomplete, paginate large result sets, and export to CSV or JSON. Files never leave your device."
-  },
   "jwt": {
     "title": "JWT Debugger - Encode, Decode & Verify",
     "shortTitle": "JWT",

@@ -160,6 +160,12 @@ describe("compressSql", () => {
     expect(compressSql(sql, "mysql")).toBe("SELECT /*+ QB_NAME(q) */ 5--2, /*!80000 1 + */ 2;");
   });
 
+  it("keeps comment markers inside quoted SQLite identifiers", () => {
+    const sql = "SELECT   [a   --b], `c  /* d */` FROM t";
+
+    expect(compressSql(sql, "sqlite")).toBe("SELECT [a   --b], `c  /* d */` FROM t");
+  });
+
   it("keeps quoted Oracle text containing an apostrophe", () => {
     expect(compressSql("SELECT   q'[it's   --literal]' FROM dual", "plsql")).toBe(
       "SELECT q'[it's   --literal]' FROM dual"

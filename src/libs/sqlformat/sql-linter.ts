@@ -1,6 +1,6 @@
 import type { EditorView } from "@codemirror/view";
 import type { Diagnostic } from "@codemirror/lint";
-import type { SqlLanguage } from "../sqlformat/dialects";
+import type { SqlLanguage } from "./dialects";
 
 const DB_MAP: Partial<Record<SqlLanguage, string>> = {
   sql: "MySQL",
