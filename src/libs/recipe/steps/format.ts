@@ -1,7 +1,6 @@
 import YAML from "yaml";
 import { convert } from "../../csv/convert";
 import { formatSql, compressSql } from "../../sqlformat/main";
-import { jsonToTs } from "../../jsonts/main";
 import type { RecipeStepDef } from "../types";
 
 export const formatSteps: RecipeStepDef[] = [
@@ -102,33 +101,6 @@ export const formatSteps: RecipeStepDef[] = [
       } catch (e) {
         return { ok: false as const, error: e instanceof Error ? e.message : String(e) };
       }
-    },
-  },
-  {
-    id: "json-ts",
-    name: "JSON to TypeScript",
-    category: "format",
-    icon: "🔷",
-    description: "Convert JSON to TypeScript interfaces",
-    inputType: "text",
-    outputType: "text",
-    parameters: [
-      {
-        id: "rootName",
-        type: "text",
-        label: "rootName",
-        defaultValue: "Root",
-        placeholder: "rootInterfaceName",
-      },
-    ],
-    async execute(input: string, params: Record<string, string>) {
-      const result = jsonToTs(input, {
-        rootName: params.rootName || "Root",
-        useTypeAlias: false,
-        exportKeyword: false,
-      });
-      if (result.success && result.types) return { ok: true as const, output: result.types };
-      return { ok: false as const, error: result.error ?? "conversionFailed" };
     },
   },
   {

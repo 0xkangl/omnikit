@@ -1,6 +1,4 @@
 import { camelCase, pascalCase, snakeCase, kebabCase } from "change-case";
-import { dedupLines, defaultOptions } from "../../deduplines/main";
-import { extract } from "../../extractor/main";
 import type { RecipeStepDef } from "../types";
 
 export const textSteps: RecipeStepDef[] = [
@@ -122,74 +120,6 @@ export const textSteps: RecipeStepDef[] = [
       } catch (e) {
         return { ok: false as const, error: String(e) };
       }
-    },
-  },
-  {
-    id: "dedup-lines",
-    name: "Deduplicate Lines",
-    category: "text",
-    icon: "📋",
-    description: "Remove duplicate lines",
-    inputType: "text",
-    outputType: "text",
-    parameters: [
-      {
-        id: "caseSensitive",
-        type: "checkbox",
-        label: "caseSensitive",
-        defaultValue: "true",
-      },
-      {
-        id: "trimWhitespace",
-        type: "checkbox",
-        label: "trimWhitespace",
-        defaultValue: "true",
-      },
-      {
-        id: "removeEmpty",
-        type: "checkbox",
-        label: "removeEmpty",
-        defaultValue: "true",
-      },
-    ],
-    async execute(input: string, params: Record<string, string>) {
-      const result = dedupLines(input, {
-        ...defaultOptions,
-        caseSensitive: params.caseSensitive !== "false",
-        trimLines: params.trimWhitespace !== "false",
-        removeEmpty: params.removeEmpty !== "false",
-      });
-      return { ok: true as const, output: result.output };
-    },
-  },
-  {
-    id: "extract-emails",
-    name: "Extract Emails",
-    category: "text",
-    icon: "📧",
-    description: "Extract email addresses from text",
-    inputType: "text",
-    outputType: "text",
-    parameters: [],
-    async execute(input: string) {
-      const results = extract(input, ["email"]);
-      const emails = [...new Set(results.map((r) => r.value))];
-      return { ok: true as const, output: emails.join("\n") };
-    },
-  },
-  {
-    id: "extract-urls",
-    name: "Extract URLs",
-    category: "text",
-    icon: "🔗",
-    description: "Extract URLs from text",
-    inputType: "text",
-    outputType: "text",
-    parameters: [],
-    async execute(input: string) {
-      const results = extract(input, ["url"]);
-      const urls = [...new Set(results.map((r) => r.value))];
-      return { ok: true as const, output: urls.join("\n") };
     },
   },
 ];

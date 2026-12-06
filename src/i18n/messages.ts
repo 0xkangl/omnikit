@@ -4,7 +4,6 @@ const categories = new Set(Object.values(CATEGORY_SLUGS));
 const shared: Record<string, string> = {
   batch: "recipe",
   textcase: "recipe",
-  deduplines: "recipe",
   "csv-md": "markdown",
   "folder-diff": "diff",
 };

@@ -1,6 +1,6 @@
 {
   "title": "OmniKit - Free Online JSON, Base64, JWT, Regex Developer Tools",
-  "metaDescription": "Free browser-based developer tools: JSON formatter, Base64 encoder, JWT debugger, regex tester, QR generator, hash calculator, and 46 more.",
+  "metaDescription": "Free browser-based developer tools: JSON formatter, Base64 encoder, JWT debugger, regex tester, QR generator, hash calculator, and 40 more.",
   "badge": "Free & Private",
   "subtitle": "Your Swiss Army Knife for Dev",
   "tagline": "Open the tools in your browser without signing up.",
@@ -12,8 +12,8 @@
   "viewAll": "All",
   "clearSearch": "Clear search",
   "quickAccess": "Quick Access",
-  "toolCount": "52 free developer tools",
-  "brandDescription": "OmniKit is a collection of 52 free, browser-based developer tools. Tools include a JSON formatter and validator, Base64 encoder and decoder, JWT debugger with signature verification, regex tester with real-time matching, QR code generator with logo support, hash calculator supporting MD5 through SHA-512 and beyond, encryption and decryption for AES and other ciphers, UUID generator, cron expression builder, text diff viewer, and many more.",
+  "toolCount": "46 free developer tools",
+  "brandDescription": "OmniKit is a collection of 46 free, browser-based developer tools. Tools include a JSON formatter and validator, Base64 encoder and decoder, JWT debugger with signature verification, regex tester with real-time matching, QR code generator with logo support, hash calculator supporting MD5 through SHA-512 and beyond, encryption and decryption for AES and other ciphers, UUID generator, cron expression builder, text diff viewer, and many more.",
   "whyTitle": "Why OmniKit?",
   "whyPrivacyTitle": "Privacy First",
   "whyPrivacyDesc": "Formatting, encoding and hashing run in your browser. The HTTP client sends requests to the address you enter.",

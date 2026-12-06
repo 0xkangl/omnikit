@@ -102,12 +102,6 @@
     "description": "在线格式化和压缩 SQL 查询语句，自动缩进、关键字对齐并提供语法高亮，让复杂查询清晰易读。支持 MySQL、PostgreSQL、Oracle、SQL Server 等多种数据库方言。免费 SQL 美化工具，100% 在浏览器本地运行，无需注册账号，打开浏览器即可使用。工具永久免费，值得收藏备用。",
     "searchTerms": "sqlgeshihua sqlgsh yasuo fangyan"
   },
-  "jsonts": {
-    "title": "JSON 转 TypeScript - 生成接口和类型定义",
-    "shortTitle": "JSON 转 TypeScript",
-    "description": "将 JSON 或 JSON5 数据一键转换为 TypeScript 接口和类型定义，支持嵌套对象、联合类型和数组合并，帮你省去手写类型的繁琐工作，快速为接口返回值建立类型约束。免费在线生成器，100% 在浏览器本地运行，数据不会上传，无需注册账号，打开即可使用。所有操作即时完成，隐私安全，适合开发者日常高频使用。",
-    "searchTerms": "jsonzhuantypescript jsonzts leixing jiekou"
-  },
   "dbviewer": {
     "title": "SQLite 数据库查看器 - 浏览和查询 .db 文件",
     "shortTitle": "数据库查看器",
@@ -143,12 +137,6 @@
     "shortTitle": "文本大小写转换",
     "description": "在 camelCase、PascalCase、snake_case、kebab-case、dot.case、Title Case 等命名格式之间即时批量转换，适合重构变量名、整理常量与统一代码风格。免费在线大小写转换工具，100% 在浏览器本地运行，无需注册，打开即用。工具永久免费，随时打开随时使用，高效又省心。",
     "searchTerms": "wenbendaxiaoxiezhuanhuan wbdxxzh"
-  },
-  "deduplines": {
-    "title": "文本行去重 - 在线去除重复行",
-    "shortTitle": "行去重",
-    "description": "在线移除文本中的重复行，支持大小写敏感匹配、去除首尾空白和移除空行等选项，适合清洗日志、整理名单、去重 URL 列表等数据处理场景，粘贴文本即刻得到结果。免费去重工具，100% 在浏览器本地运行，数据不会上传服务器，无需注册账号，打开浏览器即可使用。所有结果即时呈现，永久免费，帮你在日常工作中节省大量重复操作时间。",
-    "searchTerms": "quchonghang qrch quchong chongfu wenben"
   },
   "color": {
     "title": "颜色转换器与选择器 - HEX, RGB, HSL, OKLCH",
@@ -210,18 +198,6 @@
     "description": "在线旋转图片，支持 90°、180°、270° 旋转以及水平或垂直翻转，快速修正拍摄方向、制作镜像效果。支持 PNG、JPG、WebP 格式，操作即点即得。免费旋转翻转工具，所有处理均在浏览器本地完成，图片不会上传到任何服务器，无需注册账号，打开浏览器即可使用。永久免费，无付费墙与功能限制，放心长期使用。",
     "searchTerms": "tupianxuanzhuan tpxz 90du 180du fanzhuan"
   },
-  "extractor": {
-    "title": "邮箱 / URL / 电话提取器 — 在线提取邮箱、网址、电话号码",
-    "shortTitle": "邮箱 / URL / 电话提取",
-    "description": "从任意文本中即时提取邮箱、URL 和电话号码，自动去除重复结果，并支持导出为 CSV、JSON 或 TXT 格式，适合整理联系人、清洗爬取内容与分析日志文本。免费在线提取工具，100% 在浏览器本地运行，文本不会上传到任何服务器，无需注册账号，打开浏览器即可使用。所有操作即时完成，隐私安全，适合开发者日常高频使用。",
-    "searchTerms": "youxiangtiqu yxtq url dianhua"
-  },
-  "wordcounter": {
-    "title": "字数统计 - 字符计数、阅读时间、关键词密度",
-    "shortTitle": "字数统计",
-    "description": "统计文本的字数、字符数、句子数和段落数，估算阅读与朗读所需时间，并分析关键词出现频率和密度以辅助 SEO 优化，适合撰写文章、准备演讲稿与优化网页文案等场景。免费在线字数统计工具，100% 在浏览器本地运行，即贴即统计，无需注册账号，打开浏览器即可使用。工具永久免费，操作简单直观，是开发者工具箱中值得收藏的常备利器。",
-    "searchTerms": "zishutongji zstj guanjianci yuedushijian guanjianmidu"
-  },
   "sshkey": {
     "title": "SSH 密钥生成器 - 在线生成 RSA 和 Ed25519 密钥对",
     "shortTitle": "SSH 密钥生成",
@@ -245,18 +221,6 @@
     "shortTitle": "BIP39 单词表",
     "description": "BIP39 助记词单词表完整参考，收录标准英文词表全部 2048 个单词，支持按索引编号或子字符串即时搜索，方便核对助记词拼写、恢复钱包时确认单词与开发调试派生逻辑。免费在线查询工具，100% 在浏览器本地运行，无需注册账号，打开浏览器即可随时查询单词。所有结果即时呈现，永久免费，帮你在日常工作中节省大量重复操作时间。",
     "searchTerms": "bip39dancibiao bip39dcb zhujici zhuci cibiao"
-  },
-  "cssunit": {
-    "title": "CSS 单位转换器 - px 转 rem、em、vw、vh",
-    "shortTitle": "CSS 单位转换",
-    "description": "在 px、rem、em、vw、vh 等 CSS 单位之间转换，基准字号与视口尺寸均可自定义，支持批量转换整段 CSS 代码，并提供常用数值参考对照表，是响应式布局与移动端适配的实用助手。免费在线工具，100% 在浏览器本地运行，无需注册账号，打开浏览器即可换算。无论工作还是学习场景，都能帮你快速完成任务，省时省力。",
-    "searchTerms": "cssdanweizhuanhuanqi csdwzhq rem em xiangying"
-  },
-  "subnet": {
-    "title": "IP 子网计算器 - IPv4/IPv6 CIDR 与 VLSM",
-    "shortTitle": "子网计算器",
-    "description": "IPv4/IPv6 CIDR 子网计算器，支持子网划分和 VLSM 可变长掩码分配，快速计算网络地址、广播地址、可用主机范围和子网掩码，是网络规划、IP 地址分配与运维排障的实用工具。免费在线使用，100% 客户端运行，无需注册账号，打开浏览器即可开始计算。所有操作即时完成，隐私安全，适合开发者日常高频使用。",
-    "searchTerms": "ziwangjisuanqi zwjsq ziwang CIDR"
   },
   "recipe": {
     "title": "Recipe - 数据配方构建器",

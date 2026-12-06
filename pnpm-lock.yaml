@@ -313,9 +313,6 @@ importers:
       pdfjs-dist:
         specifier: ^6.5.438
         version: 6.5.438
-      pluralize:
-        specifier: ^8.0.0
-        version: 8.0.0
       prismjs:
         specifier: ^1.30.0
         version: 1.30.0
@@ -349,9 +346,6 @@ importers:
       title-case:
         specifier: ^4.3.2
         version: 4.3.2
-      unicode-segmenter:
-        specifier: ^0.17.3
-        version: 0.17.3
       use-intl:
         specifier: 4.15.1
         version: 4.15.1(@types/react@19.3.3)(react@19.3.1)
@@ -383,9 +377,6 @@ importers:
       '@types/papaparse':
         specifier: ^5.5.2
         version: 5.5.2
-      '@types/pluralize':
-        specifier: ^0.0.33
-        version: 0.0.33
       '@types/prismjs':
         specifier: ^1.26.6
         version: 1.26.6
@@ -1145,9 +1136,6 @@ packages:
   '@types/pegjs@0.10.6':
     resolution: {integrity: sha512-eLYXDbZWXh2uxf+w8sXS8d6KSoXTswfps6fvCUuVAGN8eRpfe7h9eSRydxiSJvo9Bf+GzifsDOr9TMQlmJdmkw==}
 
-  '@types/pluralize@0.0.33':
-    resolution: {integrity: sha512-JOqsl+ZoCpP4e8TDke9W79FDcSgPAR0l6pixx2JHkhnRjvShyYiAYw2LVsnA7K08Y6DeOnaU6ujmENO4os/cYg==}
-
   '@types/prismjs@1.26.6':
     resolution: {integrity: sha512-vqlvI7qlMvcCBbVe0AKAb4f97//Hy0EBTaiW8AalRnG/xAN5zOiWWyrNqNXeq8+KAuvRewjCVY1+IPxk4RdNYw==}
 
@@ -1878,10 +1866,6 @@ packages:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
     engines: {node: '>=12'}
 
-  pluralize@8.0.0:
-    resolution: {integrity: sha512-Nc3IT5yHzflTfbjgqWcCPpo7DaKy4FnpB0l/zCAW0Tc7jxAiuqSxHasntB3D7887LSrA93kDJ9IXovxJYxyLCA==}
-    engines: {node: '>=4'}
-
   points-on-curve@0.2.0:
     resolution: {integrity: sha512-0mYKnYYe9ZcqMCWhUjItv/oHjvgEsfKvnUTg8sAtnHr3GVy7rGkXCb6d5cSyqrWqL4k81b9CPg3urd+T7aop3A==}
 
@@ -2120,9 +2104,6 @@ packages:
   undici@8.14.1:
     resolution: {integrity: sha512-mZ8eZekRw1Cv94xAigmXNwZJqvLz8VSt4w61TYkf61twqjTMog818vNzOIbnnuUeyWE5VrKQHG3607WVwRHEGQ==}
     engines: {node: '>=22.19.0'}
-
-  unicode-segmenter@0.17.3:
-    resolution: {integrity: sha512-hKZwqBjJDmqNrq1+LjDxck1qLzJFcLLJM2Xq92ORRHOuau6GSHeELmn+uyk6zNH1CK9mogrUJGP9WJCJUQXMAw==}
 
   use-intl@4.15.1:
     resolution: {integrity: sha512-WJwcDTRzrg4JaEu3Jl1oEEXu5fLkWh+R8jZAhEYrTWMYqGYExKAi51MwtSBZZpYa7HzqluJPx2jmEap21kQlUQ==}
@@ -2944,8 +2925,6 @@ snapshots:
 
   '@types/pegjs@0.10.6': {}
 
-  '@types/pluralize@0.0.33': {}
-
   '@types/prismjs@1.26.6': {}
 
   '@types/react-dom@19.3.0(@types/react@19.3.3)':
@@ -3649,8 +3628,6 @@ snapshots:
 
   picomatch@4.0.7: {}
 
-  pluralize@8.0.0: {}
-
   points-on-curve@0.2.0: {}
 
   points-on-path@0.2.1:
@@ -3880,8 +3857,6 @@ snapshots:
   undici-types@8.9.0: {}
 
   undici@8.14.1: {}
-
-  unicode-segmenter@0.17.3: {}
 
   use-intl@4.15.1(@types/react@19.3.3)(react@19.3.1):
     dependencies:

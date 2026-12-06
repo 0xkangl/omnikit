@@ -67,14 +67,10 @@
     "text-upper": { "name": "UPPERCASE", "desc": "Convert to uppercase" },
     "text-lower": { "name": "lowercase", "desc": "Convert to lowercase" },
     "regex-replace": { "name": "Regex Replace", "desc": "Find and replace using regex" },
-    "dedup-lines": { "name": "Remove Duplicate Lines", "desc": "Remove duplicate lines from text" },
-    "extract-emails": { "name": "Extract Emails", "desc": "Extract email addresses from text" },
-    "extract-urls": { "name": "Extract URLs", "desc": "Extract URLs from text" },
     "json-format": { "name": "JSON Format", "desc": "Format and beautify JSON" },
     "json-minify": { "name": "JSON Minify", "desc": "Minify JSON to compact form" },
     "json-yaml": { "name": "JSON → YAML", "desc": "Convert JSON to YAML" },
     "yaml-json": { "name": "YAML → JSON", "desc": "Convert YAML to JSON" },
-    "json-ts": { "name": "JSON → TypeScript", "desc": "Generate TypeScript interfaces from JSON" },
     "json-csv": { "name": "JSON → CSV", "desc": "Convert JSON to CSV" },
     "csv-json": { "name": "CSV → JSON", "desc": "Convert CSV to JSON" },
     "sql-format": { "name": "SQL Format", "desc": "Format SQL query" },
@@ -103,11 +99,7 @@
     "format": "Format",
     "version": "Version",
     "count": "Count",
-    "caseSensitive": "Case Sensitive",
-    "trimWhitespace": "Trim Whitespace",
-    "removeEmpty": "Remove Empty Lines",
     "flags": "Flags",
-    "rootName": "Root Name",
     "maxWidth": "Max Width",
     "maxHeight": "Max Height",
     "uppercase": "Uppercase (A-Z)",
@@ -130,7 +122,6 @@
     "encryptionKey": "Encryption key",
     "decryptionKey": "Decryption key",
     "hmacKey": "HMAC key",
-    "rootInterfaceName": "Root interface name",
     "regexPattern": "Regular expression pattern",
     "replacementString": "Replacement string",
     "regexFlags": "Regex flags (e.g. g, gi)",
@@ -145,7 +136,6 @@
     "keyRequired": "Key is required",
     "decryptionFailed": "Decryption failed",
     "patternRequired": "Pattern is required",
-    "conversionFailed": "Conversion failed",
     "svgGenerationFailed": "Failed to generate SVG",
     "qrGenerationFailed": "Failed to generate QR code",
     "noImageInput": "No image input"
@@ -184,7 +174,7 @@
     "whatIsP2": "Each step's output becomes the next step's input. You can save and reload entire pipelines as reusable recipes — perfect for repetitive multi-step workflows.",
     "useCasesTitle": "Common Use Cases",
     "useCasesP1": "Build data processing pipelines: encode text to Base64, hash it with SHA-256, and format the result in one flow.",
-    "useCasesP2": "Chain text transformations: convert to lowercase, remove duplicate lines, then extract all URLs from the result.",
+    "useCasesP2": "Chain text transformations: replace a pattern with Regex Replace, then convert the result to lowercase.",
     "useCasesP3": "Automate image workflows: resize, compress, and convert image formats through a single recipe.",
     "stepsTitle": "How to Build a Recipe",
     "step1Title": "Add your input",
@@ -207,8 +197,6 @@
   "append": "Append",
   "examples": "Examples",
   "examplesList": {
-    "encode-hash": "Base64 Encode → SHA-256 Hash",
-    "json-typescript": "JSON Format → TypeScript Interfaces",
-    "text-cleanup": "Lowercase → Deduplicate → Extract URLs"
+    "encode-hash": "Base64 Encode → SHA-256 Hash"
   }
 }

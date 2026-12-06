@@ -217,43 +217,6 @@ describe("Text Steps", () => {
     const result = await step.execute("test", { pattern: "", replacement: "", flags: "g" });
     expect(result.ok).toBe(false);
   });
-
-  it("dedup-lines preserves empty lines when the source tool requests it", async () => {
-    const step = getStep("dedup-lines")!;
-    const result = await step.execute("A\n\na\n A ", {
-      caseSensitive: "false",
-      trimWhitespace: "true",
-      removeEmpty: "false",
-    });
-    expect(result).toEqual({ ok: true, output: "A\n" });
-  });
-
-  it("dedup-lines removes duplicates", async () => {
-    const step = getStep("dedup-lines")!;
-    const result = await step.execute("a\nb\na\nc", {});
-    expect(result.ok).toBe(true);
-    if (result.ok) expect(result.output).toBe("a\nb\nc");
-  });
-
-  it("extract-emails extracts emails", async () => {
-    const step = getStep("extract-emails")!;
-    const result = await step.execute("Contact alice@example.com and bob@test.org", {});
-    expect(result.ok).toBe(true);
-    if (result.ok) {
-      expect(result.output).toContain("alice@example.com");
-      expect(result.output).toContain("bob@test.org");
-    }
-  });
-
-  it("extract-urls extracts urls", async () => {
-    const step = getStep("extract-urls")!;
-    const result = await step.execute("Visit https://example.com and http://test.org/path", {});
-    expect(result.ok).toBe(true);
-    if (result.ok) {
-      expect(result.output).toContain("https://example.com");
-      expect(result.output).toContain("http://test.org/path");
-    }
-  });
 });
 
 describe("Format Steps", () => {
@@ -286,17 +249,6 @@ describe("Format Steps", () => {
       const parsed = JSON.parse(result.output);
       expect(parsed.name).toBe("test");
       expect(parsed.value).toBe(42);
-    }
-  });
-
-  it("json-ts converts JSON to TypeScript", async () => {
-    const step = getStep("json-ts")!;
-    const result = await step.execute('{"name":"test","age":30}', { rootName: "User" });
-    expect(result.ok).toBe(true);
-    if (result.ok) {
-      expect(result.output).toContain("interface User");
-      expect(result.output).toContain("name: string");
-      expect(result.output).toContain("age: number");
     }
   });
 

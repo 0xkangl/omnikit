@@ -67,14 +67,10 @@
     "text-upper": { "name": "大写", "desc": "转换为大写" },
     "text-lower": { "name": "小写", "desc": "转换为小写" },
     "regex-replace": { "name": "正则替换", "desc": "使用正则表达式查找替换" },
-    "dedup-lines": { "name": "去除重复行", "desc": "移除文本中的重复行" },
-    "extract-emails": { "name": "提取邮箱", "desc": "从文本中提取邮箱地址" },
-    "extract-urls": { "name": "提取 URL", "desc": "从文本中提取 URL" },
     "json-format": { "name": "JSON 格式化", "desc": "格式化美化 JSON" },
     "json-minify": { "name": "JSON 压缩", "desc": "压缩 JSON 为紧凑格式" },
     "json-yaml": { "name": "JSON → YAML", "desc": "将 JSON 转换为 YAML" },
     "yaml-json": { "name": "YAML → JSON", "desc": "将 YAML 转换为 JSON" },
-    "json-ts": { "name": "JSON → TypeScript", "desc": "从 JSON 生成 TypeScript 接口" },
     "json-csv": { "name": "JSON → CSV", "desc": "将 JSON 转换为 CSV" },
     "csv-json": { "name": "CSV → JSON", "desc": "将 CSV 转换为 JSON" },
     "sql-format": { "name": "SQL 格式化", "desc": "格式化 SQL 查询" },
@@ -103,11 +99,7 @@
     "format": "格式",
     "version": "版本",
     "count": "数量",
-    "caseSensitive": "区分大小写",
-    "trimWhitespace": "去除空白",
-    "removeEmpty": "移除空行",
     "flags": "标志",
-    "rootName": "根名称",
     "maxWidth": "最大宽度",
     "maxHeight": "最大高度",
     "uppercase": "大写字母 (A-Z)",
@@ -130,7 +122,6 @@
     "encryptionKey": "加密密钥",
     "decryptionKey": "解密密钥",
     "hmacKey": "HMAC 密钥",
-    "rootInterfaceName": "根接口名称",
     "regexPattern": "正则表达式模式",
     "replacementString": "替换字符串",
     "regexFlags": "正则标志（如 g、gi）",
@@ -145,7 +136,6 @@
     "keyRequired": "密钥不能为空",
     "decryptionFailed": "解密失败",
     "patternRequired": "正则模式不能为空",
-    "conversionFailed": "转换失败",
     "svgGenerationFailed": "SVG 生成失败",
     "qrGenerationFailed": "二维码生成失败",
     "noImageInput": "无图片输入"
@@ -184,7 +174,7 @@
     "whatIsP2": "每个步骤的输出会成为下一个步骤的输入。你可以将整个流水线保存为可复用的配方，非常适合重复性的多步骤工作流。",
     "useCasesTitle": "常见用例",
     "useCasesP1": "构建数据处理流水线：将文本编码为 Base64、用 SHA-256 哈希、然后格式化结果，一步到位。",
-    "useCasesP2": "串联文本转换：先转小写、再去重行、最后提取所有 URL。",
+    "useCasesP2": "串联文本操作：先用正则替换匹配的文本，再将结果转为小写。",
     "useCasesP3": "自动化图像处理：通过一个配方完成图片调整大小、压缩和格式转换。",
     "stepsTitle": "如何构建 Recipe",
     "step1Title": "添加输入",
@@ -207,8 +197,6 @@
   "append": "追加",
   "examples": "示例",
   "examplesList": {
-    "encode-hash": "Base64 编码 → SHA-256 哈希",
-    "json-typescript": "JSON 格式化 → TypeScript 类型",
-    "text-cleanup": "转小写 → 去重 → 提取 URL"
+    "encode-hash": "Base64 编码 → SHA-256 哈希"
   }
 }

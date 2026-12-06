@@ -2,10 +2,10 @@
   "text": {
     "title": "文本处理工具 - JSON、正则、文本对比等",
     "shortTitle": "文本处理",
-    "description": "面向开发者的免费在线文本处理工具集：格式化和验证 JSON、格式化 SQL、测试正则表达式、对比文本差异、编辑 Markdown、转换命名大小写、提取邮箱和 URL、统计字数、去除重复行等。文本在浏览器中处理，无需注册。Markdown 预览可以从外部网站加载文档引用的图片。",
-    "intro": "一套包含 10 个文本处理工具的开发者工具集。格式化和验证 JSON、格式化和压缩 SQL、实时测试正则表达式、对比文本差异、对比文件夹、Markdown 实时预览编辑、文本大小写转换、提取邮箱和 URL、字数统计、去除重复行。文本在浏览器中处理。",
+    "description": "面向开发者的免费在线文本处理工具集：格式化和验证 JSON、格式化 SQL、测试正则表达式、对比文本差异、编辑 Markdown、转换命名大小写等。文本在浏览器中处理，无需注册。Markdown 预览可以从外部网站加载文档引用的图片。",
+    "intro": "一套包含 7 个文本处理工具的开发者工具集。格式化和验证 JSON、格式化和压缩 SQL、实时测试正则表达式、对比文本差异、对比文件夹、Markdown 实时预览编辑、文本大小写转换。文本在浏览器中处理。",
     "faq1Q": "OmniKit 提供哪些文本处理工具？",
-    "faq1A": "OmniKit 提供 10 个文本处理工具：JSON 格式化（支持 JSON5）、SQL 格式化、正则测试器、文本对比、文件夹比对、Markdown 编辑器、文本大小写转换、邮箱/URL 提取器、字数统计和去重工具。",
+    "faq1A": "OmniKit 提供 7 个文本处理工具：JSON 格式化（支持 JSON5）、SQL 格式化、正则测试器、文本对比、文件夹比对、Markdown 编辑器、文本大小写转换。",
     "faq2Q": "这些文本处理工具免费吗？",
     "faq2A": "免费。文本在浏览器中处理。如果 Markdown 引用了外部图片，预览时浏览器会向图片所在的网站请求该图片。",
     "faq3Q": "可以处理大文件吗？",
@@ -14,10 +14,10 @@
   "encoding": {
     "title": "编码转换工具 - Base64、URL、CSV、YAML",
     "shortTitle": "编码转换",
-    "description": "面向开发者的免费在线编码转换工具集：Base64 编码解码、URL 编码解码、JSON 转 TypeScript、CSV 转换、YAML 转换、进制转换、存储单位换算、CSS 单位转换等。所有操作 100% 在浏览器本地完成，数据不会发送到任何服务器，无需注册账号，打开浏览器即可使用。永久免费，值得收藏。",
-    "intro": "9 个编码转换工具，覆盖最常见的数据转换需求。Base64 编解码、URL 编码、JSON 转 TypeScript、JSON 与 CSV/YAML 互转、CSV/Markdown 表格转换、数字进制转换、存储单位换算、CSS 单位转换。所有操作均在浏览器本地运行。",
+    "description": "面向开发者的免费在线编码转换工具集：Base64 编码解码、URL 编码解码、CSV 转换、YAML 转换、进制转换、存储单位换算等。所有操作 100% 在浏览器本地完成，数据不会发送到任何服务器，无需注册账号，打开浏览器即可使用。永久免费，值得收藏。",
+    "intro": "7 个编码转换工具，覆盖最常见的数据转换需求。Base64 编解码、URL 编码、JSON 与 CSV/YAML 互转、CSV/Markdown 表格转换、数字进制转换、存储单位换算。所有操作均在浏览器本地运行。",
     "faq1Q": "OmniKit 提供哪些编码转换工具？",
-    "faq1A": "OmniKit 提供 9 个编码转换工具：Base64 编解码、URL 编解码、JSON 转 TypeScript 转换器、JSON/CSV 转换器、CSV/Markdown 表格转换、数字进制转换、JSON/YAML 转换、存储单位换算和 CSS 单位转换器。",
+    "faq1A": "OmniKit 提供 7 个编码转换工具：Base64 编解码、URL 编解码、JSON/CSV 转换器、CSV/Markdown 表格转换、数字进制转换、JSON/YAML 转换、存储单位换算。",
     "faq2Q": "编码转换是否准确？",
     "faq2A": "是的。所有转换严格遵循相应的 RFC 规范（Base64 遵循 RFC 4648，URL 编码遵循 RFC 3986），输出符合标准。"
   },
@@ -52,12 +52,12 @@
     "faq2A": "没有。图片压缩完全在浏览器中使用 Canvas API 处理，因此没有服务端文件大小限制。非常大的图片处理可能会稍慢。"
   },
   "reference": {
-    "title": "参考查询工具 - HTTP 状态码、ASCII、HTML 实体、子网计算",
+    "title": "参考查询工具 - HTTP 状态码、ASCII、HTML 实体",
     "shortTitle": "参考查询",
-    "description": "面向开发者的免费在线参考查询工具集：HTTP 状态码参考、ASCII 字符表、HTML 实体对照、SQLite 数据库查看器、HTTP 客户端、子网计算器等。",
-    "intro": "7 个参考查询工具，方便开发者快速查找。浏览 HTTP 状态码及 RFC 参考、查询 ASCII 字符编码、编码 HTML 实体、使用 SQL 编辑器浏览 SQLite 数据库、使用 HTTP 客户端测试 REST API、搜索 BIP39 助记词列表、使用 IP 子网计算器计算子网。HTTP 客户端会向你填写的地址发送请求。",
+    "description": "面向开发者的免费在线参考查询工具集：HTTP 状态码参考、ASCII 字符表、HTML 实体对照、SQLite 数据库查看器、HTTP 客户端等。",
+    "intro": "6 个参考查询工具，方便开发者快速查找。浏览 HTTP 状态码及 RFC 参考、查询 ASCII 字符编码、编码 HTML 实体、使用 SQL 编辑器浏览 SQLite 数据库、使用 HTTP 客户端测试 REST API、搜索 BIP39 助记词列表。HTTP 客户端会向你填写的地址发送请求。",
     "faq1Q": "OmniKit 提供哪些参考工具？",
-    "faq1A": "OmniKit 提供 7 个参考工具：HTTP 状态码参考、HTTP 客户端（API 测试）、SQLite 数据库浏览器、ASCII 表、HTML 实体编码器、BIP39 助记词列表和 IP 子网计算器。",
+    "faq1A": "OmniKit 提供 6 个参考工具：HTTP 状态码参考、HTTP 客户端（API 测试）、SQLite 数据库浏览器、ASCII 表、HTML 实体编码器、BIP39 助记词列表。",
     "faq2Q": "可以在数据库浏览器中执行 SQL 查询吗？",
     "faq2A": "可以。SQLite 浏览器支持只读 SQL 查询，具备自动补全、查询历史、分页功能，并支持导出为 CSV 或 JSON——全部通过 WebAssembly 在浏览器本地运行。"
   },

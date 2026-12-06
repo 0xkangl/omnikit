@@ -102,12 +102,6 @@
     "description": "格式化與壓縮 SQL 查詢，內建語法高亮，支援 MySQL、PostgreSQL、Oracle、SQL Server 等多種方言。將複雜查詢排版得更清晰易讀，也可壓縮為單行以便嵌入程式碼。免費線上 SQL 美化工具，所有處理完全在瀏覽器本機完成，查詢內容不會上傳到任何伺服器，無需安裝、無需註冊，開啟即用。",
     "searchTerms": "sqlgeshihua sqlgsh yasuo geshi"
   },
-  "jsonts": {
-    "title": "JSON 轉 TypeScript - 產生介面與型別定義",
-    "shortTitle": "JSON 轉 TypeScript",
-    "description": "將 JSON 或 JSON5 轉換為 TypeScript 介面與型別定義，支援巢狀物件、聯合型別與陣列合併，貼上資料即可取得可直接使用的型別程式碼。適合串接 API 回應與整理既有資料結構等情境。免費線上型別產生器，100% 在瀏覽器本機處理，資料不會上傳到任何伺服器，無需註冊即可使用，安全又快速。",
-    "searchTerms": "jsonzhuantypescript jsonzts leixing jiekou"
-  },
   "dbviewer": {
     "title": "SQLite 資料庫檢視器 - 瀏覽和查詢 .db 檔案",
     "shortTitle": "資料庫檢視器",
@@ -143,12 +137,6 @@
     "shortTitle": "文字大小寫轉換",
     "description": "在 camelCase、PascalCase、snake_case、kebab-case、dot.case、Title Case 等多種命名格式之間即時互轉，支援多行批次處理，一鍵複製結果。適合重構變數命名與整理資料欄位等情境。免費線上命名轉換工具，100% 在瀏覽器本機處理，文字不會上傳到任何伺服器，無需註冊即可使用。",
     "searchTerms": "wenzidaxiaoxiezhuanhuan wzdxxzh"
-  },
-  "deduplines": {
-    "title": "文字行去重 - 線上去除重複行",
-    "shortTitle": "行去重",
-    "description": "移除文字中的重複行，可選擇是否區分大小寫、去除前後空白與移除空行，貼上內容即可立即取得去重結果並一鍵複製。適合整理清單、日誌去重與資料清洗等日常工作。免費線上去重工具，100% 在瀏覽器本機處理，文字不會離開你的瀏覽器，也不會上傳到任何伺服器，無需註冊即可使用，電腦與手機開啟網頁即可操作，安全又快速。",
-    "searchTerms": "quchonghang qrch quchong chongfu wenben"
   },
   "color": {
     "title": "顏色轉換與選色器 - HEX, RGB, HSL, OKLCH",
@@ -210,18 +198,6 @@
     "description": "將圖片旋轉 90°、180° 或 270°，並可水平或垂直翻轉，支援 PNG、JPG 與 WebP 格式，即時預覽結果並立即下載。適合修正拍攝方向、調整掃描文件與整理相片等日常需求。免費線上圖片旋轉工具，所有處理完全在瀏覽器本機完成，圖片不會上傳到任何伺服器，無需註冊或安裝任何軟體即可使用，安全快速。",
     "searchTerms": "tupianxuanzhuan tpxz 90du 180du fanzhuan"
   },
-  "extractor": {
-    "title": "信箱 / URL / 電話提取器 — 線上提取信箱、網址、電話號碼",
-    "shortTitle": "信箱 / URL / 電話提取",
-    "description": "從任意文字中即時擷取電子郵件、URL 與電話號碼，結果自動去除重複，並可匯出為 CSV、JSON 或 TXT 檔案。適合整理名單、清洗資料與分析日誌等日常工作。免費線上擷取工具，100% 在瀏覽器本機處理，文字不會離開你的瀏覽器，也不會上傳到任何伺服器，無需註冊即可立即使用，開啟網頁即可操作，安全又快速。",
-    "searchTerms": "youxiangtiqu yxtq url dianhua"
-  },
-  "wordcounter": {
-    "title": "字數統計 - 字元計數、閱讀時間、關鍵詞密度",
-    "shortTitle": "字數統計",
-    "description": "統計字數、字元數、句子與段落數量，估算閱讀與朗讀時間，並分析關鍵字頻率與密度，協助 SEO 內容最佳化。適合撰寫文章、社群貼文與論文字數檢查等情境。免費線上字數統計工具，100% 在瀏覽器本機處理，文字不會離開你的瀏覽器，也不會上傳到任何伺服器，無需註冊即可使用，電腦與手機開啟網頁即可操作，安全又快速。",
-    "searchTerms": "zishutongji zstj guanjianci yuedushijian guanjianmidu"
-  },
   "sshkey": {
     "title": "SSH 金鑰產生器 - 線上產生 RSA 和 Ed25519 金鑰對",
     "shortTitle": "SSH 金鑰產生",
@@ -245,18 +221,6 @@
     "shortTitle": "BIP39 單字表",
     "description": "完整的 BIP39 助記詞單字表參考，收錄標準英文清單全部 2048 個單字，可依索引編號或子字串即時搜尋，快速定位所需單字。適合核對助記詞拼寫、開發錢包功能與學習 BIP39 標準等情境。免費線上查詢工具，100% 在瀏覽器中執行，查詢內容不會上傳到任何伺服器，無需註冊即可使用，開啟網頁即可立即操作。",
     "searchTerms": "bip39danzibiao bip39dzb zhujici cibiao"
-  },
-  "cssunit": {
-    "title": "CSS 單位轉換器 - px 轉 rem、em、vw、vh",
-    "shortTitle": "CSS 單位轉換",
-    "description": "在 CSS 單位（px、rem、em、vw、vh）之間互相換算，支援自訂基準字級等數值，可批次轉換整段 CSS 程式碼，也提供常用對照表快速查閱。適合響應式網頁排版與舊專案單位遷移等情境。免費線上 CSS 單位轉換工具，100% 在瀏覽器中執行，程式碼不會上傳到任何伺服器，無需註冊即可使用，安全快速。",
-    "searchTerms": "cssdanweizhuanhuanqi csdwzhq rem em xiangying"
-  },
-  "subnet": {
-    "title": "IP 子網路計算器 - IPv4/IPv6 CIDR 與 VLSM",
-    "shortTitle": "子網路計算器",
-    "description": "IPv4/IPv6 CIDR 子網路計算器，支援子網路劃分與 VLSM 位址分配，可計算網路位址、廣播位址、主機範圍與子網路遮罩等完整資訊。適合網路規劃、防火牆設定與考試練習等情境。免費線上子網路工具，100% 在瀏覽器本機執行，資料不會上傳到任何伺服器，無需註冊即可使用，網管必備，開啟網頁即可操作。",
-    "searchTerms": "ziwangjisuanqi zwjsq ziwang CIDR"
   },
   "recipe": {
     "title": "Recipe - 資料配方建構工具",

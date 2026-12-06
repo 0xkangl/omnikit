@@ -126,9 +126,9 @@ describe("consumeDraft", () => {
   it("consumes a tab draft once with the original text and step parameters", () => {
     const draft: RecipeDraft = {
       input: "data:image-like plain text\n\n",
-      stepId: "dedup-lines",
-      params: { removeEmpty: "false" },
-      sourceTool: "/deduplines",
+      stepId: "json-format",
+      params: { indent: "4" },
+      sourceTool: "/json",
     };
     let stored: string | null = JSON.stringify(draft);
     vi.stubGlobal("sessionStorage", {

@@ -45,11 +45,6 @@
     "shortTitle": "Storage Unit Conversion",
     "description": "Convert between bytes, KB, MB, GB, TB, PB and more with instant results. Supports both SI (decimal) and IEC (binary) standards — ideal for capacity planning."
   },
-  "cssunit": {
-    "title": "CSS Unit Converter - px to rem, em, vw, vh",
-    "shortTitle": "CSS Unit Converter",
-    "description": "Convert between CSS units (px, rem, em, vw, vh) with customizable base values. Batch convert CSS code blocks or check the reference table — free and in-browser."
-  },
   "uuid": {
     "title": "UUID Generator - v4, v7 Random UUID",
     "shortTitle": "UUID Generator",
@@ -90,11 +85,6 @@
     "shortTitle": "SQL Formatter",
     "description": "Format and minify SQL queries with syntax highlighting. Supports MySQL, PostgreSQL, Oracle, SQL Server and more. Free SQL beautifier, 100% in your browser."
   },
-  "jsonts": {
-    "title": "JSON to TypeScript - Generate Interfaces & Types from JSON",
-    "shortTitle": "JSON / TypeScript",
-    "description": "Convert JSON or JSON5 to TypeScript interfaces and types. Supports nested objects, union types, and array merging. Free generator, 100% in your browser."
-  },
   "dbviewer": {
     "title": "SQLite Viewer - Browse & Query .db Files",
     "shortTitle": "DB Viewer",
@@ -124,11 +114,6 @@
     "title": "Text Case Converter - camelCase, snake_case, kebab-case",
     "shortTitle": "Text Case Converter",
     "description": "Convert text between camelCase, PascalCase, snake_case, kebab-case, dot.case, Title Case and more — instantly and in bulk. Free tool, 100% in your browser."
-  },
-  "deduplines": {
-    "title": "Remove Duplicate Lines - Deduplicate Text Online",
-    "shortTitle": "Deduplicate Lines",
-    "description": "Remove duplicate lines from text with options for case sensitivity, whitespace trimming, and empty line removal. Free deduplication tool, 100% in your browser."
   },
   "color": {
     "title": "Color Converter & Picker - HEX, RGB, HSL, OKLCH",
@@ -180,16 +165,6 @@
     "shortTitle": "Image Rotate",
     "description": "Rotate images by 90°, 180°, or 270° and flip them horizontally or vertically. Supports PNG, JPG, and WebP. Free online rotate tool — images never leave your browser."
   },
-  "extractor": {
-    "title": "Email & URL Extractor - Extract Emails, URLs, Phone Numbers Online",
-    "shortTitle": "Email / URL / Phone Extractor",
-    "description": "Extract emails, URLs, and phone numbers from any text instantly, with deduplicated results and CSV, JSON, or TXT export. Free online extractor, 100% in your browser."
-  },
-  "wordcounter": {
-    "title": "Word Counter - Character Count, Reading Time, Keyword Density",
-    "shortTitle": "Word Counter",
-    "description": "Count words, characters, sentences, and paragraphs, estimate reading and speaking time, and analyze keyword frequency and density for SEO. 100% in your browser."
-  },
   "sshkey": {
     "title": "SSH Key Generator - Generate RSA & Ed25519 Key Pairs Online",
     "shortTitle": "SSH Key Generator",
@@ -209,11 +184,6 @@
     "title": "BIP39 Word List - Complete Mnemonic Word Reference",
     "shortTitle": "BIP39 Word List",
     "description": "BIP39 mnemonic word list reference with all 2048 words in the standard English list, searchable by index or substring. Free lookup tool, 100% in your browser."
-  },
-  "subnet": {
-    "title": "IP Subnet Calculator - IPv4/IPv6 CIDR & VLSM",
-    "shortTitle": "Subnet Calculator",
-    "description": "IPv4/IPv6 CIDR calculator with subnet splitter and VLSM allocator. Compute network address, broadcast, host range, and subnet mask — 100% client-side."
   },
   "recipe": {
     "title": "Recipe - Data Recipe Builder",

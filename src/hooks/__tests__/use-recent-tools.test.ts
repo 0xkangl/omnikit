@@ -73,10 +73,10 @@ describe("useRecentTools", () => {
 it("drops both retired token counter identifiers while preserving recent tools in order", () => {
   localStorage.setItem(
     STORAGE_KEYS.recentTools,
-    JSON.stringify(["wordcounter", "token-counter", "json", "tokencounter", "wordcounter", 1])
+    JSON.stringify(["uuid", "token-counter", "json", "tokencounter", "uuid", 1])
   );
   const { result } = renderHook(() => useRecentTools());
-  expect(result.current.recentTools).toEqual(["wordcounter", "json"]);
+  expect(result.current.recentTools).toEqual(["uuid", "json"]);
 });
 
 it("recovers from malformed history after a previously readable value", () => {
