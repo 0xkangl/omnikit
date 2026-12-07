@@ -70,3 +70,22 @@ it("gates remote images in both the preview and the PNG export source", async ()
   fireEvent.click(screen.getByRole("button", { name: "edit" }));
   expect(screen.getByPlaceholderText<HTMLTextAreaElement>("placeholder").value).toBe(source);
 });
+
+it("withholds exports of a previous revision while the next preview is pending", async () => {
+  render(createElement(MarkdownPage));
+  fireEvent.click(screen.getByRole("button", { name: "split" }));
+  const editor = screen.getByPlaceholderText("placeholder");
+  fireEvent.change(editor, { target: { value: "# First revision" } });
+  await screen.findByRole("heading", { name: "First revision" });
+  const copy = screen.getByRole("button", { name: "copyHtml" });
+  const png = screen.getByRole("button", { name: "exportPng" });
+  expect(copy).toBeEnabled();
+  expect(png).toBeEnabled();
+
+  fireEvent.change(editor, { target: { value: "# Latest revision" } });
+  expect.soft(copy).toBeDisabled();
+  expect.soft(png).toBeDisabled();
+  await screen.findByRole("heading", { name: "Latest revision" });
+  expect(copy).toBeEnabled();
+  expect(png).toBeEnabled();
+});

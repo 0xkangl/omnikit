@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Columns2,
   ArrowUpDown,
@@ -19,8 +19,8 @@ import { StyledTextarea, StyledCheckbox } from "../../components/ui/input";
 import { showToast } from "../../libs/toast";
 import { useIsMobile } from "../../hooks/use-is-mobile";
 import { useDropZone } from "../../hooks/useDropZone";
-import { convert } from "../../libs/csv/convert";
-import { csvParse } from "../../libs/csv/csv-parse";
+import { convert, formatRecords } from "../../libs/csv/convert";
+import { csvParse, type CsvParseResult } from "../../libs/csv/csv-parse";
 import RelatedTools from "../../components/related-tools";
 import PrivacyBanner from "../../components/privacy-banner";
 import { Accordion } from "../../components/ui/accordion";
@@ -44,30 +44,10 @@ const DELIMITERS: { value: Delimiter; labelKey: string }[] = [
 
 // --- CSV Preview Component ---
 
-interface CsvPreviewProps {
-  csvContent: string;
-  delimiter?: Delimiter;
-  csvError: ParseError | null;
-}
-
-function CsvPreview({ csvContent, csvError, delimiter }: CsvPreviewProps) {
+function CsvPreview({ result }: { result: CsvParseResult }) {
   const t = useTranslations("csv");
-  const [isExpanded, setIsExpanded] = useState(false);
-  const prevEmptyRef = useRef(true);
-
-  // Auto-expand when content transitions from empty to non-empty
-  useEffect(() => {
-    const isEmpty = !csvContent.trim() || !!csvError;
-    if (prevEmptyRef.current && !isEmpty) {
-      setIsExpanded(true);
-    }
-    prevEmptyRef.current = isEmpty;
-  }, [csvContent, csvError]);
-
-  if (!csvContent.trim() || csvError) return null;
-
-  const result = csvParse(csvContent, delimiter);
-  if (result.errors.length > 0) return null;
+  const [isExpanded, setIsExpanded] = useState(true);
+  if (result.errors.length) return null;
 
   const headers = result.headers;
   if (headers.length === 0) return null;
@@ -153,11 +133,32 @@ function Conversion() {
   const [jsonContent, setJsonContent] = useState("");
   const [csvContent, setCsvContent] = useState("");
   const [jsonError, setJsonError] = useState<ParseError | null>(null);
-  const [csvError, setCsvError] = useState<ParseError | null>(null);
+  const [conversionError, setConversionError] = useState<ParseError | null>(null);
   const [layoutMode, setLayoutMode] = useState<"horizontal" | "vertical">("horizontal");
   const [indentSize, setIndentSize] = useState<IndentSize>(2);
   const [delimiter, setDelimiter] = useState<Delimiter>();
   const [nestedJson, setNestedJson] = useState(false);
+
+  const [inferTypes, setInferTypes] = useState(false);
+  const [parsedCsv, setParsedCsv] = useState<{
+    source: string;
+    delimiter?: Delimiter;
+    inferTypes: boolean;
+    result: CsvParseResult;
+  } | null>(null);
+  const currentCsv =
+    parsedCsv?.source === csvContent &&
+    parsedCsv.delimiter === delimiter &&
+    parsedCsv.inferTypes === inferTypes
+      ? parsedCsv.result
+      : null;
+  const parseCurrentCsv = useCallback(() => {
+    const result = csvParse(csvContent, delimiter, inferTypes);
+    setParsedCsv({ source: csvContent, delimiter, inferTypes, result });
+    setConversionError(null);
+    return result;
+  }, [csvContent, delimiter, inferTypes]);
+  const csvError = currentCsv?.errors.length ? { message: currentCsv.errors.join("; ") } : conversionError;
 
   const jsonFileRef = useRef<HTMLInputElement>(null);
   const csvFileRef = useRef<HTMLInputElement>(null);
@@ -181,7 +182,7 @@ function Conversion() {
   const csvDrop = useDropZone(async (file) => {
     const text = await file.text();
     setCsvContent(text);
-    setCsvError(null);
+    setConversionError(null);
     showToast(tc("fileLoaded"), "success", 2000);
   });
 
@@ -205,20 +206,10 @@ function Conversion() {
   }, [jsonContent]);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      if (!csvContent.trim()) {
-        setCsvError(null);
-        return;
-      }
-      const result = csvParse(csvContent, delimiter);
-      if (result.errors.length) {
-        setCsvError({ message: result.errors.join("; ") });
-      } else {
-        setCsvError(null);
-      }
-    }, 500);
+    if (!csvContent.trim() || currentCsv) return;
+    const timer = setTimeout(parseCurrentCsv, 500);
     return () => clearTimeout(timer);
-  }, [csvContent, delimiter]);
+  }, [csvContent, currentCsv, parseCurrentCsv]);
 
   // --- Conversion Functions ---
 
@@ -232,25 +223,30 @@ function Conversion() {
       return;
     }
     setCsvContent(result.output);
-    setCsvError(null);
+    setConversionError(null);
     showToast(t("convertedToCsv"), "success", 2000);
   }
 
   function doCsvToJson() {
-    const input = csvContent;
-    if (!input.trim()) return;
-    const result = convert(input, "csv", "json", {
+    if (!csvContent.trim()) return;
+    const parsed = currentCsv ?? parseCurrentCsv();
+    if (parsed.errors.length) {
+      showToast(tc("invalidInput"), "danger", 3000);
+      return;
+    }
+    const result = formatRecords(parsed.data, "json", {
       indent: indentSize,
       unflatten: nestedJson,
-      delimiter,
+      inferTypes,
     });
     if (result.error) {
-      setCsvError({ message: result.error });
+      setConversionError({ message: result.error });
       showToast(tc("invalidInput"), "danger", 3000);
       return;
     }
     setJsonContent(result.output);
     setJsonError(null);
+    setConversionError(null);
     showToast(t("convertedToJson"), "success", 2000);
   }
 
@@ -260,7 +256,7 @@ function Conversion() {
     setJsonContent("");
     setCsvContent("");
     setJsonError(null);
-    setCsvError(null);
+    setConversionError(null);
     showToast(tc("allCleared"), "danger", 2000);
   }
 
@@ -279,7 +275,7 @@ function Conversion() {
     if (!file) return;
     const text = await file.text();
     setCsvContent(text);
-    setCsvError(null);
+    setConversionError(null);
     showToast(tc("fileLoaded"), "success", 2000);
     e.target.value = "";
   }
@@ -490,7 +486,7 @@ function Conversion() {
             className="text-danger text-xs hover:text-danger/80 transition-colors cursor-pointer"
             onClick={() => {
               setCsvContent("");
-              setCsvError(null);
+              setConversionError(null);
               showToast(tc("cleared"), "danger", 2000);
             }}
           >
@@ -629,6 +625,12 @@ function Conversion() {
             </div>
           </div>
 
+          <StyledCheckbox
+            label={t("inferTypes")}
+            checked={inferTypes}
+            onChange={(e) => setInferTypes(e.target.checked)}
+            className="py-2"
+          />
           {/* Nested JSON */}
           <StyledCheckbox
             label={t("nestedJson")}
@@ -640,7 +642,7 @@ function Conversion() {
       </div>
 
       {/* CSV table preview */}
-      <CsvPreview csvContent={csvContent} csvError={csvError} delimiter={delimiter} />
+      {currentCsv && <CsvPreview result={currentCsv} />}
     </section>
   );
 }

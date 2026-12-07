@@ -13,6 +13,7 @@ export interface ConvertOptions {
   indent?: number;
   delimiter?: string;
   unflatten?: boolean;
+  inferTypes?: boolean;
 }
 
 function parseJsonInput(input: string): { data: Record<string, unknown>[]; error?: string } {
@@ -46,7 +47,7 @@ export function convert(
       break;
     }
     case "csv": {
-      const result = csvParse(input, options?.delimiter);
+      const result = csvParse(input, options?.delimiter, options?.inferTypes);
       if (result.errors.length > 0) {
         return { output: "", error: result.errors.join("; ") };
       }
@@ -55,12 +56,18 @@ export function convert(
     }
   }
 
-  const indent = options?.indent ?? 2;
+  return formatRecords(intermediate, to, options);
+}
 
+export function formatRecords(
+  records: Record<string, unknown>[],
+  to: Format,
+  options?: ConvertOptions
+): ConvertResult {
   try {
-    if (to === "csv") return { output: csvStringify(intermediate, options?.delimiter) };
-    const data = options?.unflatten ? intermediate.map((item) => unflatten(item)) : intermediate;
-    return { output: JSON.stringify(data, null, indent) };
+    if (to === "csv") return { output: csvStringify(records, options?.delimiter) };
+    const data = options?.unflatten ? records.map((item) => unflatten(item, options.inferTypes)) : records;
+    return { output: JSON.stringify(data, null, options?.indent ?? 2) };
   } catch (error) {
     return { output: "", error: error instanceof Error ? error.message : String(error) };
   }

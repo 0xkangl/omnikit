@@ -14,7 +14,6 @@ import { exceedsTextByteLimit, MAX_FILE_BYTES } from "../../libs/file/limits";
 import { isBinaryFile } from "../../libs/file/binary-sniff";
 import { renderMarkdown } from "../../libs/markdown/render";
 import { downloadMd, exportPng } from "../../libs/markdown/export";
-import { ensureLanguagesLoaded } from "../../libs/markdown/highlight";
 import { useIsMobile } from "../../hooks/use-is-mobile";
 import { EditorView } from "./components/EditorView";
 import { PreviewView } from "./components/PreviewView";
@@ -51,8 +50,14 @@ function MarkdownPageBody() {
 
   const [markdown, setMarkdown] = useState("");
   const [editorMode, setEditorMode] = useState<EditorMode>(DEFAULT_PERSISTED.editorMode);
-  const [renderedHtml, setRenderedHtml] = useState("");
+  const [preview, setPreview] = useState<{
+    source: string;
+    allowRemoteImages: boolean;
+    html: string;
+  } | null>(null);
   const [allowRemoteImages, setAllowRemoteImages] = useState(false);
+  const renderedHtml = preview?.allowRemoteImages === allowRemoteImages ? preview.html : "";
+  const exportHtml = preview?.source === markdown ? renderedHtml : "";
   const [hydrated, setHydrated] = useState(false);
   const [pendingLargeRender, setPendingLargeRender] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
@@ -65,10 +70,6 @@ function MarkdownPageBody() {
   const scrollLockRef = useRef(false);
 
   const isMobile = useIsMobile();
-
-  useEffect(() => {
-    ensureLanguagesLoaded();
-  }, []);
 
   const tooLargeForAuto = exceedsTextByteLimit(markdown, AUTO_RENDER_MAX_BYTES);
   const wordCount = markdown.trim() ? markdown.trim().split(/\s+/).length : 0;
@@ -99,7 +100,7 @@ function MarkdownPageBody() {
 
   useEffect(() => {
     if (!markdown) {
-      setRenderedHtml("");
+      setPreview(null);
       setPendingLargeRender(false);
       return;
     }
@@ -109,19 +110,19 @@ function MarkdownPageBody() {
     }
     setPendingLargeRender(false);
     const id = setTimeout(() => {
-      setRenderedHtml(renderMarkdown(markdown, allowRemoteImages));
+      setPreview({ source: markdown, allowRemoteImages, html: renderMarkdown(markdown, allowRemoteImages) });
     }, RENDER_DEBOUNCE_MS);
     return () => clearTimeout(id);
   }, [markdown, tooLargeForAuto, allowRemoteImages]);
 
   function manualRender() {
-    setRenderedHtml(renderMarkdown(markdown, allowRemoteImages));
+    setPreview({ source: markdown, allowRemoteImages, html: renderMarkdown(markdown, allowRemoteImages) });
     setPendingLargeRender(false);
   }
 
   function changeRemoteImagePermission(allowed: boolean) {
     setAllowRemoteImages(allowed);
-    if (!allowed) setRenderedHtml("");
+    if (!allowed) setPreview(null);
   }
 
   // ---- File ops ----
@@ -165,7 +166,7 @@ function MarkdownPageBody() {
   }
 
   async function onExportPng() {
-    if (!renderedHtml || !previewRef.current) {
+    if (!exportHtml || !previewRef.current) {
       showToast(t("nothingToExport"), "danger", 2000);
       return;
     }
@@ -366,12 +367,12 @@ function MarkdownPageBody() {
           <Download size={14} />
           {t("downloadFile")}
         </Button>
-        <CopyButton getContent={() => renderedHtml} alwaysShow label={t("copyHtml")} />
+        <CopyButton getContent={() => exportHtml} alwaysShow label={t("copyHtml")} />
         <Button
           variant="primary"
           size="sm"
           onClick={onExportPng}
-          disabled={!markdown || !renderedHtml}
+          disabled={!exportHtml}
         >
           <FileImage size={14} />
           {t("exportPng")}

@@ -2,6 +2,7 @@
 // and the Web Worker. Contains the pure logic with zero Web Worker dependencies.
 
 import { lineDiff, diffWordsWithSpace, createPatch } from "diff";
+import { normalize } from "./normalize";
 import type { DiffRowData, WordSeg } from "./types";
 
 function splitLines(block: string): string[] {
@@ -31,13 +32,42 @@ function wordSegmentsForPair(
   return { delSegs, addSegs };
 }
 
+// Keep original context (including its line endings) wherever the comparison
+// considers two lines equal. Only additions take their text from the new input.
+function patchTarget(
+  original: string,
+  modified: string,
+  changes: ReadonlyArray<{ added: boolean; removed: boolean; count: number }>
+): string {
+  const before = original.match(/[^\n]*\n|[^\n]+$/g) ?? [];
+  const after = modified.match(/[^\n]*\n|[^\n]+$/g) ?? [];
+  const output: string[] = [];
+  let oldIndex = 0;
+  let newIndex = 0;
+  for (const change of changes) {
+    if (!change.removed) {
+      const lines = change.added ? after : before;
+      const start = change.added ? newIndex : oldIndex;
+      for (let i = 0; i < change.count; i++) output.push(lines[start + i]);
+      newIndex += change.count;
+    }
+    if (!change.added) oldIndex += change.count;
+  }
+  // Normalization can erase an unterminated whitespace-only final line.
+  if (oldIndex < before.length) output.push(before[oldIndex]);
+  const newline = original.includes("\r\n") ? "\r\n" : "\n";
+  return output.map((line, i) =>
+    i < output.length - 1 && !line.endsWith("\n") ? line + newline : line
+  ).join("");
+}
+
 export function buildRows(
   original: string,
   modified: string,
   ignoreWhitespace: boolean,
   ignoreCase: boolean
 ): { rows: DiffRowData[]; hasChanges: boolean; unifiedPatch: string } {
-  const changes = lineDiff.diff(original, modified, { ignoreWhitespace, ignoreCase });
+  const changes = lineDiff.diff(normalize(original), normalize(modified), { ignoreWhitespace, ignoreCase });
 
   const rows: DiffRowData[] = [];
   let oldNo = 1;
@@ -97,7 +127,7 @@ export function buildRows(
   }
 
   const unifiedPatch = hasChanges
-    ? createPatch("diff", original, modified, "original", "modified")
+    ? createPatch("diff", original, patchTarget(original, modified, changes), "original", "modified")
     : "";
 
   return { rows, hasChanges, unifiedPatch };

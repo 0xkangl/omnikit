@@ -13,3 +13,7 @@ Vite 在构建时生成英文 HTML，客户端接管交互。页面沿用无语�
 首页支持按工具名或用途查找。使用 ⌘ K（Windows/Linux 为 Ctrl K）进入搜索，上下键选择，Enter 打开。工具页的 Tools 入口可直接切换工具。JSON 页支持并排或上下查看输入和结果，保留 JSON5、键排序、缩进、压缩和树形查看。
 
 导航栏右侧提供清空系统剪贴板、全屏和主题切换。剪贴板与全屏按钮按浏览器能力显示。首次可用时会显示剪贴板提示，关闭后记住选择。
+
+CSV 转 JSON 默认保留原始字符串，包括邮编等字段的前导零；需要数字和布尔值时可启用类型推断。差异补丁沿用当前比较选项。Markdown 的 Tab 与 Shift+Tab 可直接移出编辑区，大文档需渲染当前版本后才能复制 HTML 或导出 PNG。
+
+密码生成器仅在点击 “Save to this browser” 后将密码保存在当前浏览器。共享设备上的其他使用者可以查看这些密码。可在 Saved Passwords 中删除记录。隐私及条款问题可联系 [contact@omnikit.run](mailto:contact@omnikit.run)。

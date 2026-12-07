@@ -10,17 +10,17 @@ export interface CsvParseResult {
  * Parse a CSV string into a JSON object array using papaparse.
  * - First row = column headers (trimmed).
  * - Auto-detects delimiter (comma, tab, semicolon, pipe) unless `delimiter` is provided.
- * - Auto-converts numeric strings and booleans via dynamicTyping.
+ * - Type inference is optional; the library default preserves existing callers.
  * - Strips UTF-8 BOM if present.
  */
-export function csvParse(csv: string, delimiter?: string): CsvParseResult {
+export function csvParse(csv: string, delimiter?: string, inferTypes = true): CsvParseResult {
   // Papa uses plain objects and reserves __parsed_extra. Escape potentially
   // special column names before it constructs rows, including the escape prefix.
   const escapes = new Map<string, string>();
   const result = Papa.parse<Record<string, unknown>>(csv, {
     header: true,
     skipEmptyLines: true,
-    dynamicTyping: true,
+    dynamicTyping: inferTypes,
     transformHeader(header: string) {
       const key = header.trim();
       if (!key.startsWith("~") && key !== "__proto__" && key !== "__parsed_extra") return key;

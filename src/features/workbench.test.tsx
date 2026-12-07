@@ -95,3 +95,19 @@ it("shows a top-level null in the output instead of an empty object", async () =
   const output = within(screen.getByRole("region", { name: /output/i }));
   expect(output.getByText("null")).toBeVisible();
 });
+
+it("offers Back to top in the tab order only while scrolled down", () => {
+  renderPage("/");
+  const back = () => screen.queryByRole<HTMLButtonElement>("button", { name: "Back to top" });
+  const focusable = () => Boolean(back() && !back()!.disabled && back()!.tabIndex >= 0);
+  expect.soft(focusable()).toBe(false);
+  vi.stubGlobal("scrollY", 650);
+  try {
+    fireEvent.scroll(window);
+    expect(focusable()).toBe(true);
+  } finally {
+    vi.unstubAllGlobals();
+  }
+  fireEvent.scroll(window);
+  expect(focusable()).toBe(false);
+});

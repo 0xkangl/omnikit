@@ -109,6 +109,8 @@ export default function Layout({
         <button
           type="button"
           onClick={scrollToTop}
+          disabled={!showBackTop}
+          aria-hidden={!showBackTop}
           aria-label="Back to top"
           className={`fixed bottom-16 right-8 z-50 flex h-10 w-10 items-center justify-center rounded-full border border-border-default bg-bg-surface text-fg-secondary shadow-card hover:text-accent-cyan hover:border-accent-cyan/40 transition-all duration-300 sm:right-8 sm:bottom-16 max-sm:right-4 max-sm:bottom-12 ${
             showBackTop

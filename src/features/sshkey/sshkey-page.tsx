@@ -41,6 +41,7 @@ function GeneratePanel() {
   const [comment, setComment] = useState("");
   const [passphrase, setPassphrase] = useState("");
   const [showPass, setShowPass] = useState(false);
+  const generation = useRef(0);
   const [generating, setGenerating] = useState(false);
   const [result, setResult] = useState<SshKeyResult | null>(null);
   const [deployTarget] = useState(() => {
@@ -56,12 +57,15 @@ function GeneratePanel() {
   const pubFilename = `${privFilename}.pub`;
 
   function handleClear() {
+    generation.current++;
+    setGenerating(false);
     setResult(null);
     setComment("");
     setPassphrase("");
   }
 
   async function handleGenerate() {
+    const request = ++generation.current;
     setGenerating(true);
     try {
       const r = await generateKeyPair({
@@ -70,11 +74,11 @@ function GeneratePanel() {
         comment: comment || undefined,
         passphrase: passphrase || undefined,
       });
-      setResult(r);
+      if (request === generation.current) setResult(r);
     } catch (e: any) {
-      showToast(e.message || "Generation failed", "danger");
+      if (request === generation.current) showToast(e.message || "Generation failed", "danger");
     } finally {
-      setGenerating(false);
+      if (request === generation.current) setGenerating(false);
     }
   }
 
@@ -150,7 +154,7 @@ function GeneratePanel() {
         <Button
           variant="danger"
           onClick={handleClear}
-          disabled={!result && !comment && !passphrase}
+          disabled={!generating && !result && !comment && !passphrase}
         >
           <X size={14} />
           {tc("clear")}

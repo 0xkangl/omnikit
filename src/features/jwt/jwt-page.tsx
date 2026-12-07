@@ -422,17 +422,14 @@ function EncodeTab() {
         >
           {t("generate")}
         </Button>
-        <Button
-          variant="secondary"
+        <CopyButton
+          getContent={() => generatedToken}
+          alwaysShow
+          label={tc("copy")}
+          size="md"
+          timeout={2000}
           className="w-full sm:flex-1"
-          onClick={() => {
-            navigator.clipboard.writeText(generatedToken);
-            showToast(tc("copied"), "success", 2000);
-          }}
-          disabled={!generatedToken}
-        >
-          {tc("copy")}
-        </Button>
+        />
         <Button
           variant="danger"
           className="w-full sm:flex-1"

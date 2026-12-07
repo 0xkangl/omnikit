@@ -58,6 +58,10 @@ export function defaultLength(passwordType: PasswordType): PasswordLength {
   }
 }
 
+function escapeText(value: string): string {
+  return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+}
+
 export function printPassword(type: PasswordType, password: string[]): string {
   switch (type) {
     case "Random":
@@ -65,16 +69,16 @@ export function printPassword(type: PasswordType, password: string[]): string {
       for (var i = 0; i < password[0].length; i++) {
         let char = password[0].charAt(i);
         if (char >= "0" && char <= "9") {
-          html += '<span class="text-primary">' + char + "</span>";
+          html += '<span class="text-primary">' + escapeText(char) + "</span>";
         } else if (characters_symbols.includes(char)) {
-          html += '<span class="text-danger">' + char + "</span>";
+          html += '<span class="text-danger">' + escapeText(char) + "</span>";
         } else {
-          html += char;
+          html += escapeText(char);
         }
       }
       return html;
     case "Memorable":
-      return password.join('<span class="text-danger">-</span>');
+      return password.map(escapeText).join('<span class="text-danger">-</span>');
   }
 }
 
@@ -82,12 +86,12 @@ export function maskPassword(type: PasswordType, password: string[]): string {
   const bullet = "\u2022";
   switch (type) {
     case "Random":
-      return password[0].slice(0, 2) + bullet.repeat(Math.max(0, password[0].length - 2));
+      return escapeText(password[0].slice(0, 2)) + bullet.repeat(Math.max(0, password[0].length - 2));
     case "Memorable":
       return password
         .map((w, i) =>
           i === 0
-            ? w.slice(0, 2) + bullet.repeat(Math.max(0, w.length - 2))
+            ? escapeText(w.slice(0, 2)) + bullet.repeat(Math.max(0, w.length - 2))
             : bullet.repeat(w.length)
         )
         .join('<span class="text-danger">-</span>');

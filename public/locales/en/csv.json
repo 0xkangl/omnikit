@@ -16,6 +16,7 @@
   "delimiterTab": "Tab",
   "delimiterSemicolon": "Semicolon",
   "delimiterPipe": "Pipe",
+  "inferTypes": "Infer value types",
   "nestedJson": "Nested JSON",
 
   "descriptions": {
@@ -26,7 +27,7 @@
     "step1Title": "Paste your data",
     "step1Text": "Paste CSV text in the left panel or JSON in the right panel. The tool auto-detects the direction.",
     "step2Title": "Configure options",
-    "step2Text": "Choose a delimiter (comma, tab, semicolon, pipe) and enable nested JSON flattening if needed.",
+    "step2Text": "CSV values stay as text by default. Enable type inference to convert values such as numbers or booleans. You can also choose a delimiter or restore nested JSON fields.",
     "step3Title": "Copy or download",
     "step3Text": "The converted output appears instantly. Copy the result or preview it in the built-in table view.",
     "csvVsJsonTitle": "CSV vs JSON",

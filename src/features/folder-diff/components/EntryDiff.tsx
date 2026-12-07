@@ -3,7 +3,6 @@ import { useTranslations } from "use-intl";
 import { isBinaryFile } from "../../../libs/file/binary-sniff";
 import { MAX_FILE_BYTES } from "../../../libs/file/limits";
 import { compute, runDiffSync, WORKER_THRESHOLD } from "../../../libs/diff/compute";
-import { normalize } from "../../../libs/diff/normalize";
 import { looksLikeJson } from "../../../libs/diff/json-tokenizer";
 import type { DiffRowData } from "../../../libs/diff/types";
 import { DiffViewer, type ViewerState } from "../../diff/components/DiffViewer";
@@ -37,8 +36,8 @@ export function EntryDiff({ a, b }: EntryDiffProps) {
         if (!cancelled) setState({ kind: "binary" });
         return;
       }
-      const n1 = normalize(await a.text());
-      const n2 = normalize(await b.text());
+      const n1 = await a.text();
+      const n2 = await b.text();
       const jsonMode = looksLikeJson(n1) && looksLikeJson(n2);
       const res =
         n1.length + n2.length < WORKER_THRESHOLD

@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { type ComponentProps, useEffect, useRef, useState } from "react";
 import { Clipboard, ClipboardCheck } from "lucide-react";
 import { useTranslations } from "use-intl";
 import { showToast } from "../../libs/toast";
 import { Button } from "./button";
 
-interface CopyButtonProps {
+interface CopyButtonProps extends Pick<ComponentProps<typeof Button>, "variant" | "size"> {
   getContent: () => string;
   className?: string;
   toast?: boolean;
@@ -22,6 +22,8 @@ export function CopyButton({
   timeout = 3000,
   alwaysShow = false,
   label,
+  variant = "secondary",
+  size = "sm",
 }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
   const resetTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
@@ -68,8 +70,8 @@ export function CopyButton({
   if (label) {
     return (
       <Button
-        variant="secondary"
-        size="sm"
+        variant={variant}
+        size={size}
         onClick={handleCopy}
         disabled={disabled}
         className={className}

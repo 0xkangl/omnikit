@@ -18,6 +18,8 @@
     --border-subtle: #dce1d6;
     /* 强调色：青墨（白底可读的深蓝绿）+ 琥珀信号 */
     --accent-cyan: #315944;
+    --accent-purple: #7041cf;
+    --danger: #b42336;
     --signal: #d97706;
     --json-brace: #334155;
     --json-punctuation: #64748b;
@@ -58,6 +60,8 @@
     --border-subtle: #354138;
     /* 强调色：青墨 + 琥珀信号 */
     --accent-cyan: #a8cfb2;
+    --accent-purple: #bb9aff;
+    --danger: #ff8d94;
     --signal: #f59e0b;
     --json-brace: #e2e8f0;
     --json-punctuation: #cbd5e1;
@@ -99,12 +103,12 @@
   --color-border-subtle: var(--border-subtle);
   /* 青墨强调色随主题切换（亮:#315944 暗:#a8cfb2） */
   --color-accent-cyan: var(--accent-cyan);
-  --color-accent-purple: #8b5cf6;
+  --color-accent-purple: var(--accent-purple);
   --color-accent-cyan-dim: color-mix(in oklab, var(--accent-cyan) 15%, transparent);
   --color-accent-purple-dim: rgba(139, 92, 246, 0.15);
   /* 琥珀信号色随主题切换（亮:#d97706 暗:#f59e0b） */
   --color-signal: var(--signal);
-  --color-danger: #ef4444;
+  --color-danger: var(--danger);
   --color-diff-add-line: color-mix(in oklab, var(--accent-cyan) 12%, transparent);
   --color-diff-add-word: color-mix(in oklab, var(--accent-cyan) 32%, transparent);
   --color-diff-del-line: rgba(239, 68, 68, 0.1);

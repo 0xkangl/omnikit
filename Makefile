@@ -23,7 +23,7 @@ build: ## 生成静态站点和索引
 	pnpm build
 
 check: typecheck test build ## 检查代码、测试、生产构建及产物
-	python3 tests/check-artifacts.py
+	node --test tests/static-artifacts.test.mjs
 
 deploy: ## 将已验证的 dist 上传到生产 Pages 项目
 	@test -n "$$CLOUDFLARE_PAGES_PROJECT" || { echo 'Set CLOUDFLARE_PAGES_PROJECT'; exit 1; }

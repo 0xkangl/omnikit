@@ -1,5 +1,6 @@
 import { useTranslations } from "use-intl";
 import Layout from "../../../components/layout";
+import { CONTACT_EMAIL } from "../../../libs/site";
 
 function tList(t: ReturnType<typeof useTranslations>, key: string): string[] {
   return t.raw(key) as string[];
@@ -185,7 +186,15 @@ export default function PrivacyPage() {
             <h2 className="text-lg font-semibold text-fg-primary">{t("contactTitle")}</h2>
           </div>
           <div className="text-fg-secondary leading-relaxed space-y-3">
-            <p>{t("contactP1")}</p>
+            <p>
+              {t.rich("contactP1", {
+                email: () => (
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="underline">
+                    {CONTACT_EMAIL}
+                  </a>
+                ),
+              })}
+            </p>
           </div>
         </div>
 

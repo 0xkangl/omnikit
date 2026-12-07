@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { RefreshCw, Clipboard, Download, Info } from "lucide-react";
+import { RefreshCw, Download, Info } from "lucide-react";
 import { useTranslations } from "use-intl";
 import "rc-slider/assets/index.css";
 
@@ -15,7 +15,7 @@ import {
   isValidUuid,
   NamespaceLabel,
 } from "../../libs/uuid/main";
-import { showToast } from "../../libs/toast";
+import { CopyButton } from "../../components/ui/copy-btn";
 import Layout from "../../components/layout";
 import { Button } from "../../components/ui/button";
 import RelatedTools from "../../components/related-tools";
@@ -123,14 +123,6 @@ export default function UuidPage() {
     return bytesList.map((b) => formatUuid(b, format, upper));
   }
 
-  function copyCurrent() {
-    if (bytesList.length === 0) return;
-    const text =
-      bytesList.length === 1 ? formatUuid(bytesList[0], format, upper) : formatAll().join("\n");
-    navigator.clipboard.writeText(text);
-    showToast(tc("copied"), "success", TOAST_MS);
-  }
-
   function downloadTxt() {
     if (bytesList.length === 0) return;
 
@@ -179,18 +171,7 @@ export default function UuidPage() {
               {formatAll().map((s, i) => (
                 <div key={i} className="flex items-center gap-3 px-3 py-2 hover:bg-bg-elevated/40">
                   <span className="font-mono text-sm flex-1 truncate">{s}</span>
-                  <button
-                    type="button"
-                    className="text-fg-muted hover:text-accent-cyan transition-colors cursor-pointer p-1"
-                    onClick={() => {
-                      navigator.clipboard.writeText(s);
-                      showToast(tc("copied"), "success", TOAST_MS);
-                    }}
-                    title={tc("copy")}
-                    aria-label={tc("copy")}
-                  >
-                    <Clipboard size={14} />
-                  </button>
+                  <CopyButton getContent={() => s} timeout={TOAST_MS} className="p-1" />
                 </div>
               ))}
             </div>
@@ -202,16 +183,7 @@ export default function UuidPage() {
                 )}
               </div>
               <div className="flex shrink-0 items-center gap-1 border-l border-border-default pl-3">
-                <button
-                  type="button"
-                  className="text-fg-muted hover:text-accent-cyan transition-colors cursor-pointer p-2"
-                  onClick={copyCurrent}
-                  title={tc("copy")}
-                  aria-label={tc("copy")}
-                  disabled={!displayed}
-                >
-                  <Clipboard size={18} />
-                </button>
+                <CopyButton getContent={() => displayed} alwaysShow timeout={TOAST_MS} className="p-2" />
               </div>
             </div>
           )}
@@ -229,16 +201,15 @@ export default function UuidPage() {
             </Button>
           )}
           <div className="flex flex-wrap gap-2">
-            <Button
+            <CopyButton
+              getContent={() => formatAll().join("\n")}
+              label={tc("copy")}
+              alwaysShow
               variant="outline"
               size="lg"
-              onClick={copyCurrent}
-              disabled={!displayed}
               className="rounded-md"
-            >
-              <Clipboard size={16} />
-              {tc("copy")}
-            </Button>
+              timeout={TOAST_MS}
+            />
             <Button
               variant="outline"
               size="lg"

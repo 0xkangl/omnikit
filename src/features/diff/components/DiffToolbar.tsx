@@ -1,7 +1,7 @@
 import { useTranslations } from "use-intl";
-import { ArrowLeftRight, Copy, X, Columns2, ArrowUpDown } from "lucide-react";
+import { ArrowLeftRight, X, Columns2, ArrowUpDown } from "lucide-react";
 import { Button } from "../../../components/ui/button";
-import { showToast } from "../../../libs/toast";
+import { CopyButton } from "../../../components/ui/copy-btn";
 import type { ViewMode } from "./DiffViewer";
 
 export type LayoutMode = "horizontal" | "vertical";
@@ -20,11 +20,10 @@ export interface DiffToolbarProps {
   onOptionsChange: (next: DiffOptions) => void;
   onSwap: () => void;
   onClearAll: () => void;
-  onCopyDiff: () => void;
+  patch: string;
   hideViewToggle: boolean;
   hideLayoutToggle: boolean;
   canSwap: boolean;
-  canCopyDiff: boolean;
   canClearAll: boolean;
 }
 
@@ -37,11 +36,10 @@ export function DiffToolbar({
   onOptionsChange,
   onSwap,
   onClearAll,
-  onCopyDiff,
+  patch,
   hideViewToggle,
   hideLayoutToggle,
   canSwap,
-  canCopyDiff,
   canClearAll,
 }: DiffToolbarProps) {
   const t = useTranslations("diff");
@@ -158,19 +156,14 @@ export function DiffToolbar({
           {t("swap")}
         </Button>
 
-        <Button
+        <CopyButton
+          label={t("copyDiff")}
+          getContent={() => patch}
+          alwaysShow
           variant="outline"
-          size="sm"
-          disabled={!canCopyDiff}
-          onClick={() => {
-            onCopyDiff();
-            showToast(tc("copied"), "success", 2000);
-          }}
+          timeout={2000}
           className="rounded-full max-md:flex-1 !gap-1"
-        >
-          <Copy size={14} />
-          {t("copyDiff")}
-        </Button>
+        />
 
         <Button
           variant="danger"

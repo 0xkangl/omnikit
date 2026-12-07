@@ -36,7 +36,6 @@ import { analyzeStrength } from "../../libs/password/strength";
 import type { StrengthResult } from "../../libs/password/strength";
 
 import {
-  Clipboard,
   RefreshCw,
   Trash2,
   BookmarkPlus,
@@ -96,8 +95,8 @@ function SavedPasswords({
   clearAll,
 }: {
   list: Array<SavedRecord>;
-  delCallback: (index: number) => void;
-  clearAll: () => void;
+  delCallback: (index: number) => boolean;
+  clearAll: () => boolean;
 }) {
   const t = useTranslations("password");
   const tc = useTranslations("common");
@@ -146,13 +145,11 @@ function SavedPasswords({
   }
 
   function onDel(index: number) {
-    delCallback(index);
-    showToast(tc("deleted"), "danger", alert_del_timeout);
+    if (delCallback(index)) showToast(tc("deleted"), "danger", alert_del_timeout);
   }
 
   function onClearAll() {
-    clearAll();
-    showToast(tc("cleared"), "danger", alert_del_timeout);
+    if (clearAll()) showToast(tc("cleared"), "danger", alert_del_timeout);
   }
 
   function toggleAllVisibility() {
@@ -447,7 +444,7 @@ function Generator({
   onCheckPassword,
 }: {
   saved: SavedRecord[];
-  setSaved: React.Dispatch<React.SetStateAction<SavedRecord[]>>;
+  setSaved: (records: SavedRecord[]) => boolean;
   onCheckPassword: (password: string) => void;
 }) {
   const t = useTranslations("password");
@@ -545,10 +542,7 @@ function Generator({
     applySymbols(next);
   }
 
-  function copyAction() {
-    navigator.clipboard.writeText(copyPassword(passwordType, password));
-    showToast(tc("copied"), "success", alert_copy_timeout);
-  }
+  const passwordText = password.length ? copyPassword(passwordType, password) : "";
 
   function generateAction() {
     const password = generate(passwordType, characters, passwordLength.current, selectedSymbols);
@@ -576,8 +570,7 @@ function Generator({
         },
       ];
       savedTemp.push(...saved);
-      setSaved(savedTemp);
-      showToast(tc("bookmarked"), "success", alert_saved_timeout);
+      if (setSaved(savedTemp)) showToast(t("savedToBrowser"), "success", alert_saved_timeout);
     }
   }
 
@@ -609,17 +602,10 @@ function Generator({
                 <Eye size={18} aria-hidden="true" />
               )}
             </button>
-            <button
-              type="button"
-              className="text-fg-muted hover:text-accent-cyan transition-colors cursor-pointer p-2"
-              onClick={copyAction}
-              aria-label={tc("copy")}
-            >
-              <Clipboard size={18} aria-hidden="true" />
-            </button>
+            <CopyButton getContent={() => passwordText} alwaysShow timeout={alert_copy_timeout} className="p-2" />
           </div>
         </div>
-        <StrengthBar password={password.length > 0 ? copyPassword(passwordType, password) : ""} />
+        <StrengthBar password={passwordText} />
       </div>
       <div className="my-4 flex flex-wrap gap-2">
         <Button
@@ -632,15 +618,15 @@ function Generator({
           {t("generatePassword")}
         </Button>
         <div className="flex flex-wrap gap-2">
-          <Button
+          <CopyButton
+            getContent={() => passwordText}
+            label={t("copyPassword")}
             variant="outline"
             size="lg"
-            onClick={copyAction}
             className="rounded-md"
-          >
-            <Clipboard size={16} />
-            {t("copyPassword")}
-          </Button>
+            timeout={alert_copy_timeout}
+            alwaysShow
+          />
           <Button
             variant="outline"
             size="lg"
@@ -873,7 +859,11 @@ function subscribeToSavedPasswords(callback: () => void) {
 }
 
 function getSnapshot(): string {
-  return localStorage.getItem(SAVED_PASSWORDS_KEY) ?? "[]";
+  try {
+    return localStorage.getItem(SAVED_PASSWORDS_KEY) ?? "[]";
+  } catch {
+    return "[]";
+  }
 }
 
 function getServerSnapshot(): string {
@@ -882,7 +872,15 @@ function getServerSnapshot(): string {
 
 function parseSavedPasswords(raw: string): SavedRecord[] {
   try {
-    return JSON.parse(raw);
+    const records: unknown = JSON.parse(raw);
+    if (!Array.isArray(records)) return [];
+    return records.filter((record): record is SavedRecord =>
+      record !== null && typeof record === "object" &&
+      (record.type === "Random" || record.type === "Memorable") &&
+      Array.isArray(record.password) && record.password.length > 0 &&
+      record.password.every((part: unknown) => typeof part === "string") &&
+      Number.isFinite(record.characters) && Number.isFinite(record.timestamp)
+    );
   } catch {
     return [];
   }
@@ -897,12 +895,16 @@ export default function PasswordPage() {
   const rawSaved = useSyncExternalStore(subscribeToSavedPasswords, getSnapshot, getServerSnapshot);
   const saved = parseSavedPasswords(rawSaved);
 
-  const setSaved = (updater: SavedRecord[] | ((prev: SavedRecord[]) => SavedRecord[])) => {
-    const current = parseSavedPasswords(localStorage.getItem(SAVED_PASSWORDS_KEY) ?? "[]");
-    const next = typeof updater === "function" ? updater(current) : updater;
-    localStorage.setItem(SAVED_PASSWORDS_KEY, JSON.stringify(next));
+  function setSaved(records: SavedRecord[]): boolean {
+    try {
+      localStorage.setItem(SAVED_PASSWORDS_KEY, JSON.stringify(records));
+    } catch {
+      showToast(t("storageFailed"), "danger");
+      return false;
+    }
     window.dispatchEvent(new StorageEvent("storage", { key: SAVED_PASSWORDS_KEY }));
-  };
+    return true;
+  }
 
   return (
     <Layout>
@@ -948,11 +950,9 @@ export default function PasswordPage() {
           delCallback={(index) => {
             const temp = saved.slice(0, index);
             temp.push(...saved.slice(index + 1));
-            setSaved(temp);
+            return setSaved(temp);
           }}
-          clearAll={() => {
-            setSaved([]);
-          }}
+          clearAll={() => setSaved([])}
         />
         <DescriptionSection namespace="password" howToStepCount={5} faqCount={3} />
         <RelatedTools currentTool="password" />

@@ -12,7 +12,6 @@ import {
   WORKER_THRESHOLD,
   DEBOUNCE_MS,
 } from "../../libs/diff/compute";
-import { normalize } from "../../libs/diff/normalize";
 import { looksLikeJson } from "../../libs/diff/json-tokenizer";
 import { exceedsTextByteLimit } from "../../libs/file/limits";
 import type { DiffRowData } from "../../libs/diff/types";
@@ -104,12 +103,10 @@ function DiffPageBody() {
       setComputing(false);
       return;
     }
-    const n1 = normalize(original);
-    const n2 = normalize(modified);
-    const totalSize = n1.length + n2.length;
+    const totalSize = original.length + modified.length;
 
-    if (totalSize < WORKER_THRESHOLD && !exceedsTextByteLimit(n1 + n2, WORKER_THRESHOLD - 1)) {
-      const res = runDiffSync(n1, n2, options.ignoreWhitespace, options.ignoreCase);
+    if (totalSize < WORKER_THRESHOLD && !exceedsTextByteLimit(original + modified, WORKER_THRESHOLD - 1)) {
+      const res = runDiffSync(original, modified, options.ignoreWhitespace, options.ignoreCase);
       setRows(res.rows);
       setUnifiedPatch(res.unifiedPatch);
       setHasChanges(res.hasChanges);
@@ -119,7 +116,7 @@ function DiffPageBody() {
 
     const callId = ++latestCallIdRef.current;
     setComputing(true);
-    compute(n1, n2, options.ignoreWhitespace, options.ignoreCase)
+    compute(original, modified, options.ignoreWhitespace, options.ignoreCase)
       .then((res) => {
         if (callId !== latestCallIdRef.current) return;
         setRows(res.rows);
@@ -198,12 +195,6 @@ function DiffPageBody() {
     showToast(tc("allCleared"), "danger", 2000);
   }
 
-  function onCopyDiff() {
-    if (unifiedPatch) {
-      void navigator.clipboard.writeText(unifiedPatch);
-    }
-  }
-
   return (
     <>
       <div
@@ -240,11 +231,10 @@ function DiffPageBody() {
         onOptionsChange={setOptions}
         onSwap={onSwap}
         onClearAll={onClearAll}
-        onCopyDiff={onCopyDiff}
+        patch={hasChanges ? unifiedPatch : ""}
         hideViewToggle={isMobile}
         hideLayoutToggle={isMobile}
         canSwap={original.length > 0 || modified.length > 0}
-        canCopyDiff={hasChanges && unifiedPatch.length > 0}
         canClearAll={original.length > 0 || modified.length > 0}
       />
 
