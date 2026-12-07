@@ -1,3 +1,4 @@
+import { NotFound } from "@/features/not-found";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { renderToStaticMarkup, renderToString } from "react-dom/server";
@@ -66,7 +67,7 @@ export async function generate(outDir: string) {
   }
   await writeFile(
     join(outDir, "404.html"),
-    '<!doctype html><html lang="en"><meta charset="utf-8"><title>404 | OmniKit</title><main><h1>Page not found</h1><a href="/">OmniKit</a></main></html>',
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>404 | OmniKit</title>${template.match(/<link\b[^>]*rel="stylesheet"[^>]*>/g)?.join("") ?? ""}</head><body>${renderToStaticMarkup(<NotFound />)}</body></html>`,
   );
   await writeSearchFiles(outDir);
 }

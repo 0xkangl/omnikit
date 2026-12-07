@@ -66,7 +66,7 @@ function ControlCodeChart({ list }: { list: ControlCode[] }) {
   const t = useTranslations("ascii");
   return (
     <div className="rounded-lg border border-border-default overflow-hidden">
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto overscroll-x-contain">
         <table className="w-full text-center">
           <thead className="bg-bg-elevated/40">
             <tr className="border-b border-border-default">
@@ -174,7 +174,7 @@ function PrintableCharacters({ list }: { list: number[] }) {
         />
       </div>
       <div className="rounded-lg border border-border-default overflow-hidden">
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto overscroll-x-contain">
           <table className="w-full text-center">
             <thead className="bg-bg-elevated/40">
               <tr className="border-b border-border-default">
@@ -312,6 +312,24 @@ export default function AsciiPage() {
     <>
       <Layout>
         <div className="container mx-auto px-4 pt-3 pb-6">
+          <section>
+            <NeonTabs
+              tabs={[
+                {
+                  label: (
+                    <span className="font-mono text-sm font-bold">{ta("printableCharacters")}</span>
+                  ),
+                  content: <PrintableCharacters list={printableCharacters} />,
+                },
+                {
+                  label: (
+                    <span className="font-mono text-sm font-bold">{ta("controlCodeCharts")}</span>
+                  ),
+                  content: <ControlCodeChart list={controlCodes} />,
+                },
+              ]}
+            />
+          </section>
           <section id="description" className="py-3">
             <div className="relative">
               <div
@@ -319,7 +337,7 @@ export default function AsciiPage() {
                   expanded ? "max-h-[500px]" : "max-h-20"
                 }`}
               >
-                <p className="text-fg-secondary text-sm leading-8 indent-12">
+                <p className="text-fg-secondary text-sm leading-relaxed">
                   {ta("descriptions.text")}
                 </p>
               </div>
@@ -348,24 +366,6 @@ export default function AsciiPage() {
           <div className="flex items-start gap-2 border-l-2 border-accent-cyan bg-accent-cyan-dim/30 rounded-r-lg p-3 my-4">
             <span className="text-sm text-fg-secondary leading-relaxed">{ta("tip")}</span>
           </div>
-          <section>
-            <NeonTabs
-              tabs={[
-                {
-                  label: (
-                    <span className="font-mono text-sm font-bold">{ta("printableCharacters")}</span>
-                  ),
-                  content: <PrintableCharacters list={printableCharacters} />,
-                },
-                {
-                  label: (
-                    <span className="font-mono text-sm font-bold">{ta("controlCodeCharts")}</span>
-                  ),
-                  content: <ControlCodeChart list={controlCodes} />,
-                },
-              ]}
-            />
-          </section>
           <Description />
           <RelatedTools currentTool="ascii" />
         </div>

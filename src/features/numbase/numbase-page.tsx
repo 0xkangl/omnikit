@@ -247,7 +247,7 @@ function Converter() {
     <div className="space-y-4">
       <BitWidthSelector value={bitWidth} onChange={handleBitWidthChange} />
 
-      <div className="grid grid-cols-1 gap-3">
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
         {PANELS.map((panel) => (
           <ConversionPanel
             key={panel.radix}
@@ -267,7 +267,7 @@ function Converter() {
         ))}
       </div>
 
-      <div className="border border-border-default rounded-lg p-3">
+      <div className="border border-border-default rounded-md bg-bg-surface p-3">
         <BitVisualEditor value={value} bitWidth={bitWidth} onBitToggle={handleBitToggle} />
       </div>
 

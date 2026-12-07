@@ -63,7 +63,7 @@ function PronunciationPrinter({
         />
       </div>
       <div className="rounded-lg border border-border-default overflow-hidden">
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto overscroll-x-contain">
           <table className="w-full text-center">
             <thead className="bg-bg-elevated/40">
               <tr className="border-b border-border-default">
@@ -180,7 +180,7 @@ function CharacterPrinter({ desc, list }: { list: CharacterData[]; desc: string 
         />
       </div>
       <div className="rounded-lg border border-border-default overflow-hidden">
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto overscroll-x-contain">
           <table className="w-full text-center">
             <thead className="bg-bg-elevated/40">
               <tr className="border-b border-border-default">
@@ -301,7 +301,7 @@ function PrintLetters({ list }: { list: CharacterData[] }) {
         />
       </div>
       <div className="rounded-lg border border-border-default overflow-hidden">
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto overscroll-x-contain">
           <table className="w-full text-center">
             <thead className="bg-bg-elevated/40">
               <tr className="border-b border-border-default">
@@ -376,10 +376,10 @@ function TopDescription() {
             expanded ? "max-h-[500px]" : "max-h-20"
           }`}
         >
-          <p className="text-fg-secondary text-sm leading-8 indent-12">
+          <p className="text-fg-secondary text-sm leading-relaxed">
             {renderLinkedText(t("descriptions.p1"))}
           </p>
-          <p className="text-fg-secondary text-sm leading-8 indent-12">{t("descriptions.p2")}</p>
+          <p className="text-fg-secondary text-sm leading-relaxed">{t("descriptions.p2")}</p>
           <div className="mt-3">
             <pre className="inline-block border border-border-default rounded-lg py-2 px-5 bg-bg-elevated text-fg-secondary font-mono text-sm">
               &lt;meta charset=&quot;utf-8&quot; &gt;
@@ -426,7 +426,6 @@ export default function HtmlCodePage() {
   return (
     <Layout>
       <div className="container mx-auto px-4 pt-3 pb-6">
-        <TopDescription />
         <section>
           <NeonTabs
             tabs={[
@@ -484,6 +483,7 @@ export default function HtmlCodePage() {
             ]}
           />
         </section>
+        <TopDescription />
         <DescriptionSection namespace="htmlcode" />
         <RelatedTools currentTool="htmlcode" />
       </div>

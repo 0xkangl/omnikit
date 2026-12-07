@@ -1,3 +1,4 @@
+import { NotFound } from "../features/not-found";
 import { useLayoutEffect, type ReactNode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { DEFAULT_LOCALE, namespacesForPath } from "@/i18n/messages";
@@ -29,7 +30,7 @@ async function start() {
   const state: PageState | null = embedded ? JSON.parse(embedded.textContent!) : await loadDevState();
   if (!state) {
     root.inert = false;
-    createRoot(root).render(<main><h1>Page not found</h1><a href="/">OmniKit</a></main>);
+    createRoot(root).render(<NotFound />);
     return;
   }
   const content = await renderPage(state);

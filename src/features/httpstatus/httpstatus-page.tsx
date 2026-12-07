@@ -105,7 +105,7 @@ function StatusCodeTable() {
       </div>
 
       <div className="rounded-lg border border-border-default overflow-hidden">
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto overscroll-x-contain">
           <table className="w-full" role="grid">
             <thead className="bg-bg-elevated/40">
               <tr className="border-b border-border-default">
@@ -245,7 +245,7 @@ function TopDescription() {
             expanded ? "max-h-[500px]" : "max-h-20"
           }`}
         >
-          <p className="text-fg-secondary text-sm leading-8 indent-12">
+          <p className="text-fg-secondary text-sm leading-relaxed">
             {renderLinkedText(t("descriptions.text"))}
           </p>
         </div>
@@ -280,13 +280,13 @@ export default function HttpStatusPage() {
   return (
     <Layout>
       <div className="container mx-auto px-4 pt-3 pb-6">
-        <TopDescription />
         <div className="flex items-start gap-2 border-l-2 border-accent-cyan bg-accent-cyan-dim/30 rounded-r-lg p-3 my-4">
           <span className="text-sm text-fg-secondary leading-relaxed">{th("tip")}</span>
         </div>
         <section>
           <StatusCodeTable />
         </section>
+        <TopDescription />
         <DescriptionSection namespace="httpstatus" />
         <RelatedTools currentTool="httpstatus" />
       </div>

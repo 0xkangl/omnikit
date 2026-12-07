@@ -348,7 +348,7 @@ function Checker({ initialInput }: { initialInput: string }) {
 
   return (
     <section>
-      <div className="relative mt-2">
+      <div className="relative mt-2 rounded-md border border-border-default bg-bg-surface">
         <div className="flex items-center relative py-3 px-4">
           <input
             type={visible ? "text" : "password"}
@@ -583,10 +583,10 @@ function Generator({
 
   return (
     <section id="generator">
-      <div className="relative mt-2">
+      <div className="relative mt-2 rounded-md border border-border-default bg-bg-surface">
         <div className="flex items-center relative py-4 sm:py-5 px-4 sm:px-5">
           <div
-            className="flex-1 text-center whitespace-nowrap overflow-x-auto scrollbar-none text-2xl sm:text-3xl font-mono leading-normal"
+            className="min-w-0 flex-1 break-all text-lg sm:text-2xl font-mono leading-normal"
             dangerouslySetInnerHTML={{
               __html:
                 password.length > 0
@@ -596,7 +596,7 @@ function Generator({
                   : "",
             }}
           />
-          <div className="hidden md:flex items-center gap-1 border-l border-border-default pl-3">
+          <div className="flex shrink-0 items-center gap-1 border-l border-border-default pl-3">
             <button
               type="button"
               className="text-fg-muted hover:text-accent-cyan transition-colors cursor-pointer p-2"
@@ -620,6 +620,46 @@ function Generator({
           </div>
         </div>
         <StrengthBar password={password.length > 0 ? copyPassword(passwordType, password) : ""} />
+      </div>
+      <div className="my-4 flex flex-wrap gap-2">
+        <Button
+          variant="primary"
+          size="lg"
+          onClick={generateAction}
+          className="rounded-md"
+        >
+          <RefreshCw size={16} />
+          {t("generatePassword")}
+        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            variant="outline"
+            size="lg"
+            onClick={copyAction}
+            className="rounded-md"
+          >
+            <Clipboard size={16} />
+            {t("copyPassword")}
+          </Button>
+          <Button
+            variant="outline"
+            size="lg"
+            onClick={addToSavedAction}
+            className="rounded-md"
+          >
+            <BookmarkPlus size={16} />
+            {t("bookmarkPassword")}
+          </Button>
+          <Button
+            variant="outline-cyan"
+            size="lg"
+            onClick={() => onCheckPassword(copyPassword(passwordType, password))}
+            className="rounded-md"
+          >
+            <ShieldCheck size={16} />
+            {t("checkThisPassword")}
+          </Button>
+        </div>
       </div>
       <div className="mt-6 px-1">
         <div className="flex items-center justify-between mb-4">
@@ -821,47 +861,7 @@ function Generator({
           </div>
         </div>
       </div>
-      <div className="mt-6 flex flex-col gap-3">
-        <Button
-          variant="primary"
-          size="lg"
-          onClick={generateAction}
-          className="w-full rounded-full font-bold"
-        >
-          <RefreshCw size={16} />
-          {t("generatePassword")}
-        </Button>
-        <div className="grid grid-cols-3 gap-3">
-          <Button
-            variant="outline-blue"
-            size="lg"
-            onClick={copyAction}
-            className="w-full rounded-full font-bold"
-          >
-            <Clipboard size={16} />
-            {t("copyPassword")}
-          </Button>
-          <Button
-            variant="outline-purple"
-            size="lg"
-            onClick={addToSavedAction}
-            className="w-full rounded-full font-bold"
-          >
-            <BookmarkPlus size={16} />
-            {t("bookmarkPassword")}
-          </Button>
-          <Button
-            variant="outline-cyan"
-            size="lg"
-            onClick={() => onCheckPassword(copyPassword(passwordType, password))}
-            className="w-full rounded-full font-bold"
-          >
-            <ShieldCheck size={16} />
-            {t("checkThisPassword")}
-          </Button>
-        </div>
-      </div>
-    </section>
+          </section>
   );
 }
 

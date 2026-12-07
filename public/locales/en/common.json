@@ -1,4 +1,5 @@
 {
+  "notFound": { "title": "Page not found", "findTool": "Find a tool" },
   "fillRequired": "Complete the required fields.",
   "genericError": "Something went wrong.",
   "nav": {
