@@ -1,4 +1,5 @@
 {
+  "emptyResult": "Hashes appear here as you type.",
   "passphrasePlaceholder": "Paste or type the secret passphrase for HMAC here",
   "pasteToCompare": "Paste to compare",
   "descriptions": {

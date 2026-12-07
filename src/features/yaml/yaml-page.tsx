@@ -383,7 +383,7 @@ function Conversion() {
         size="md"
         disabled={isDisabledJsonToYaml}
         onClick={doJsonToYaml}
-        className="rounded-full font-bold w-full"
+        className="rounded-md font-medium w-full"
       >
         {t("jsonToYaml")}
       </Button>
@@ -392,7 +392,7 @@ function Conversion() {
         size="md"
         disabled={isDisabledYamlToJson}
         onClick={doYamlToJson}
-        className="rounded-full font-bold w-full"
+        className="rounded-md font-medium w-full"
       >
         {t("yamlToJson")}
       </Button>
@@ -401,7 +401,7 @@ function Conversion() {
         size="md"
         disabled={isDisabledClear}
         onClick={doClearAll}
-        className="rounded-full font-bold w-full"
+        className="rounded-md font-medium w-full"
       >
         {tc("clearAll")}
         <X size={16} className="ms-1" />
@@ -410,13 +410,13 @@ function Conversion() {
   );
 
   const actionButtonsRow = (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-3 items-center">
+    <div className="flex flex-wrap items-center gap-2">
       <Button
         variant="primary"
         size="md"
         disabled={isDisabledJsonToYaml}
         onClick={doJsonToYaml}
-        className="rounded-full font-bold"
+        className="rounded-md font-medium"
       >
         {t("jsonToYaml")}
       </Button>
@@ -425,7 +425,7 @@ function Conversion() {
         size="md"
         disabled={isDisabledYamlToJson}
         onClick={doYamlToJson}
-        className="rounded-full font-bold"
+        className="rounded-md font-medium"
       >
         {t("yamlToJson")}
       </Button>
@@ -434,7 +434,7 @@ function Conversion() {
         size="md"
         disabled={isDisabledClear}
         onClick={doClearAll}
-        className="rounded-full font-bold"
+        className="rounded-md font-medium"
       >
         {tc("clearAll")}
         <X size={16} className="ms-1" />
@@ -527,7 +527,7 @@ function Conversion() {
   return (
     <section id="conversion">
       {effectiveLayout === "horizontal" ? (
-        <div className="grid grid-cols-[1fr_auto_1fr] gap-4">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-4">
           {jsonInputArea}
           <div className="flex items-center">{actionButtons}</div>
           {yamlInputArea}
@@ -541,7 +541,7 @@ function Conversion() {
       )}
 
       {/* Advanced Settings */}
-      <div className="mt-6 px-1">
+      <div className="mt-5 border-t border-border-default pt-4">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
             <span className="w-1.5 h-4 rounded-full bg-accent-purple" />
@@ -689,8 +689,8 @@ export default function YamlPage() {
         <PrivacyBanner />
 
         <Conversion />
-        <Description />
         <RelatedTools currentTool="yaml" />
+        <Description />
       </div>
     </Layout>
   );

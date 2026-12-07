@@ -40,6 +40,8 @@ export function EntryList({ entries, pairsByPath }: EntryListProps) {
 
   const visible = entries.filter((e) => activeStatuses.has(e.status));
 
+  const selected = visible.find(entry => entry.path === expandedPath && entry.status === "modified");
+  const pair = selected && pairsByPath.get(selected.path);
   const parentRef = useRef<HTMLDivElement | null>(null);
   // eslint-disable-next-line react-hooks/incompatible-library
   const virtualizer = useVirtualizer({
@@ -69,14 +71,15 @@ export function EntryList({ entries, pairsByPath }: EntryListProps) {
   const changedCount = entries.filter((e) => e.status !== "identical").length;
 
   return (
-    <div className="mt-4 flex flex-col gap-2">
-      <div className="flex flex-wrap items-center gap-2">
+    <div className="mt-4 grid items-start gap-3 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+      <div className="flex flex-wrap items-center gap-2 lg:col-span-2">
         {STATUS_ORDER.map((s) => (
           <button
             key={s}
             type="button"
+            aria-pressed={activeStatuses.has(s)}
             onClick={() => toggleStatus(s)}
-            className={`font-mono text-xs px-2 py-1 rounded border transition-colors cursor-pointer ${
+            className={`font-mono text-xs px-2 py-2 rounded border transition-colors cursor-pointer ${
               activeStatuses.has(s)
                 ? "border-border-default bg-bg-elevated " + STATUS_CLASS[s]
                 : "border-transparent text-fg-muted opacity-50"
@@ -96,14 +99,13 @@ export function EntryList({ entries, pairsByPath }: EntryListProps) {
       ) : (
         <div
           ref={parentRef}
-          className="border border-border-default rounded-lg bg-bg-elevated max-h-[70vh] overflow-auto"
+          className={`border border-border-default rounded-lg bg-bg-surface max-h-[45vh] lg:max-h-[70vh] overflow-auto ${pair ? "" : "lg:col-span-2"}`}
         >
           <div style={{ height: `${virtualizer.getTotalSize()}px` }} className="relative">
             {virtualizer.getVirtualItems().map((vi) => {
               const e = visible[vi.index];
               const expandable = e.status === "modified";
               const expanded = expandedPath === e.path;
-              const pair = pairsByPath.get(e.path);
               return (
                 <div
                   key={vi.key}
@@ -114,9 +116,10 @@ export function EntryList({ entries, pairsByPath }: EntryListProps) {
                 >
                   <button
                     type="button"
+                    aria-expanded={expandable ? expanded : undefined}
                     disabled={!expandable}
                     onClick={() => setExpandedPath(expanded ? null : e.path)}
-                    className={`w-full flex items-center gap-2 px-3 py-1.5 text-left font-mono text-xs ${
+                    className={`w-full flex items-center gap-2 px-3 py-2 text-left font-mono text-xs ${
                       expandable ? "cursor-pointer hover:bg-bg-base" : "cursor-default"
                     }`}
                     title={e.status === "skipped" ? t("skippedHint") : undefined}
@@ -130,22 +133,27 @@ export function EntryList({ entries, pairsByPath }: EntryListProps) {
                     ) : (
                       <span className="w-3 shrink-0" />
                     )}
-                    <span className={`w-24 shrink-0 ${STATUS_CLASS[e.status]}`}>
+                    <span className={`w-16 sm:w-24 shrink-0 ${STATUS_CLASS[e.status]}`}>
                       {labelOf(e.status)}
                     </span>
-                    <span className="truncate text-fg-primary">{e.path}</span>
+                    <span className="min-w-0 break-all text-fg-primary">{e.path}</span>
                     <span className="ml-auto shrink-0 text-fg-muted">
                       {e.status === "modified" && e.aSize !== null && e.bSize !== null
                         ? `${formatSize(e.aSize)} → ${formatSize(e.bSize)}`
                         : formatSize(e.bSize ?? e.aSize ?? 0)}
                     </span>
                   </button>
-                  {expanded && pair?.a && pair?.b && <EntryDiff a={pair.a} b={pair.b} />}
                 </div>
               );
             })}
           </div>
         </div>
+      )}
+      {pair?.a && pair.b && selected && (
+        <section className="min-w-0 rounded-md border border-border-default bg-bg-surface p-3" aria-label={selected.path}>
+          <h3 className="break-all font-mono text-sm font-semibold">{selected.path}</h3>
+          <EntryDiff a={pair.a} b={pair.b} />
+        </section>
       )}
     </div>
   );

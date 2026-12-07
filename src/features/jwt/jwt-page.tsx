@@ -144,8 +144,8 @@ function DecodeTab({
       </div>
 
       {hasDecoded && (
-        <>
-          <h4 className="text-sm font-semibold text-fg-primary">{t("decodedResult")}</h4>
+        <section className="grid min-w-0 gap-4 md:grid-cols-2 [&>*]:min-w-0">
+          <h4 className="text-sm font-semibold text-fg-primary md:col-span-2">{t("decodedResult")}</h4>
 
           <div>
             <div className="flex items-center justify-between mb-2">
@@ -171,7 +171,7 @@ function DecodeTab({
             </div>
           </div>
 
-          <div>
+          <div className="md:col-span-2">
             <div className="flex items-center justify-between mb-2">
               <SectionLabel color="purple">{t("signature")}</SectionLabel>
               <CopyButton getContent={() => signatureBase64Url} />
@@ -183,7 +183,7 @@ function DecodeTab({
               className="font-mono text-sm"
             />
           </div>
-        </>
+        </section>
       )}
 
       <div className="border-t border-border-default pt-4">
@@ -532,8 +532,8 @@ export default function JwtPage() {
           ]}
         />
 
-        <DescriptionSection namespace="jwt" />
         <RelatedTools currentTool="jwt" />
+        <DescriptionSection namespace="jwt" />
       </div>
     </Layout>
   );

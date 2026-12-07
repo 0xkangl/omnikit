@@ -262,145 +262,147 @@ function TextHashing() {
   ];
 
   return (
-    <section id="calculator">
-      <div>
-        <div className="flex flex-wrap justify-between items-center">
-          <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-accent-cyan/60" />
-            <span className="font-mono text-sm font-semibold text-accent-cyan">
-              {tc("plainText")}
-            </span>
+    <section id="calculator" className="relative grid min-w-0 items-start gap-x-6 lg:grid-cols-2">
+      <div className="min-w-0">
+        <div>
+          <div className="flex flex-wrap justify-between items-center">
+            <div className="flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-accent-cyan/60" />
+              <span className="font-mono text-sm font-semibold text-accent-cyan">
+                {tc("plainText")}
+              </span>
+            </div>
+            <div className="flex items-center gap-3">
+              <StyledCheckbox
+                label={tc("trimWhiteSpace")}
+                id="isTrimCheck"
+                checked={isTrim}
+                onChange={(e) => {
+                  setIsTrim(e.target.checked);
+                }}
+              />
+              <button
+                type="button"
+                className="text-danger text-xs hover:text-danger/80 transition-colors cursor-pointer"
+                onClick={() => {
+                  setContent("");
+                  showToast(tc("cleared"), "danger", 2000);
+                }}
+              >
+                {tc("clear")}
+              </button>
+            </div>
           </div>
-          <div className="flex items-center gap-3">
-            <StyledCheckbox
-              label={tc("trimWhiteSpace")}
-              id="isTrimCheck"
-              checked={isTrim}
+          <div className="relative mt-1">
+            <StyledTextarea
+              id="contentTextarea"
+              placeholder="Paste or type the plain text here"
+              rows={5}
+              value={content}
               onChange={(e) => {
-                setIsTrim(e.target.checked);
+                setContent(e.target.value);
               }}
+              className="font-mono text-sm"
             />
+            <CopyButton
+              getContent={() => (isTrim ? content.trim() : content)}
+              className="absolute end-2 top-2"
+            />
+          </div>
+        </div>
+
+        <div className="mt-4">
+          <div className="flex flex-wrap justify-between items-center">
+            <span className="font-mono text-sm font-semibold text-accent-purple">
+              {tc("secretPassphrase")}
+            </span>
             <button
               type="button"
               className="text-danger text-xs hover:text-danger/80 transition-colors cursor-pointer"
               onClick={() => {
-                setContent("");
+                setPassphrase("");
                 showToast(tc("cleared"), "danger", 2000);
               }}
             >
               {tc("clear")}
             </button>
           </div>
-        </div>
-        <div className="relative mt-1">
-          <StyledTextarea
-            id="contentTextarea"
-            placeholder="Paste or type the plain text here"
-            rows={5}
-            value={content}
-            onChange={(e) => {
-              setContent(e.target.value);
-            }}
-            className="font-mono text-sm"
-          />
-          <CopyButton
-            getContent={() => (isTrim ? content.trim() : content)}
-            className="absolute end-2 top-2"
-          />
-        </div>
-      </div>
-
-      <div className="mt-4">
-        <div className="flex flex-wrap justify-between items-center">
-          <span className="font-mono text-sm font-semibold text-accent-purple">
-            {tc("secretPassphrase")}
-          </span>
-          <button
-            type="button"
-            className="text-danger text-xs hover:text-danger/80 transition-colors cursor-pointer"
-            onClick={() => {
-              setPassphrase("");
-              showToast(tc("cleared"), "danger", 2000);
-            }}
-          >
-            {tc("clear")}
-          </button>
-        </div>
-        <div className="relative mt-1">
-          <StyledTextarea
-            id="passphraseTextarea"
-            placeholder={t("passphrasePlaceholder")}
-            rows={2}
-            value={passphrase}
-            onChange={(e) => {
-              setPassphrase(e.target.value);
-            }}
-            className="font-mono text-sm"
-          />
-          <CopyButton getContent={() => passphrase} className="absolute end-2 top-2" />
-        </div>
-      </div>
-
-      <div className="flex flex-col-reverse sm:flex-row sm:items-center gap-3 mt-4">
-        <div className="flex items-center gap-2 sm:w-1/2">
-          <label className="font-mono text-xs font-medium text-fg-muted uppercase tracking-wider whitespace-nowrap">
-            {tc("storageUnit")}
-          </label>
-          <div className="flex-1">
-            <StyledSelect
-              aria-label="Storage Unit"
-              value={storageUnit}
+          <div className="relative mt-1">
+            <StyledTextarea
+              id="passphraseTextarea"
+              placeholder={t("passphrasePlaceholder")}
+              rows={2}
+              value={passphrase}
               onChange={(e) => {
-                setStorageUnit(parseInt(e.target.value) as 1000 | 1024);
+                setPassphrase(e.target.value);
               }}
-              className="appearance-none rounded-full font-bold text-center w-full"
-            >
-              <option value="1000">{tc("storageUnit1000")}</option>
-              <option value="1024">{tc("storageUnit1024")}</option>
-            </StyledSelect>
+              className="font-mono text-sm"
+            />
+            <CopyButton getContent={() => passphrase} className="absolute end-2 top-2" />
           </div>
         </div>
-        <div className="w-full sm:w-1/2 sm:flex sm:justify-end">
-          <Button
-            variant="danger"
-            size="sm"
-            disabled={!content && !passphrase}
-            onClick={() => {
-              setContent("");
-              setPassphrase("");
-              showToast(tc("allCleared"), "danger", 2000);
-            }}
-            className="rounded-full uppercase font-bold w-full sm:w-auto"
-          >
-            {tc("clearAll")}
-            <X size={14} className="ms-1" />
-          </Button>
-        </div>
-      </div>
 
-      <div className="mt-4">
-        <div className="flex items-center gap-2 mb-3">
-          <span className="w-1.5 h-4 rounded-full bg-accent-cyan" />
-          <span className="font-mono text-xs font-semibold text-fg-muted uppercase tracking-wider">
-            Algorithms
-          </span>
+        <div className="flex flex-col-reverse sm:flex-row sm:items-center gap-3 mt-4">
+          <div className="flex items-center gap-2 sm:flex-1">
+            <label className="font-mono text-xs font-medium text-fg-muted uppercase tracking-wider whitespace-nowrap">
+              {tc("storageUnit")}
+            </label>
+            <div className="flex-1">
+              <StyledSelect
+                aria-label="Storage Unit"
+                value={storageUnit}
+                onChange={(e) => {
+                  setStorageUnit(parseInt(e.target.value) as 1000 | 1024);
+                }}
+                className="appearance-none rounded-full font-bold text-center w-full"
+              >
+                <option value="1000">{tc("storageUnit1000")}</option>
+                <option value="1024">{tc("storageUnit1024")}</option>
+              </StyledSelect>
+            </div>
+          </div>
+          <div className="w-full sm:flex-1 sm:flex sm:justify-end">
+            <Button
+              variant="danger"
+              size="sm"
+              disabled={!content && !passphrase}
+              onClick={() => {
+                setContent("");
+                setPassphrase("");
+                showToast(tc("allCleared"), "danger", 2000);
+              }}
+              className="rounded-full uppercase font-bold w-full sm:w-auto"
+            >
+              {tc("clearAll")}
+              <X size={14} className="ms-1" />
+            </Button>
+          </div>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-2">
-          {hashTypeOptions.map((opt) => (
-            <StyledCheckbox
-              key={opt.id}
-              label={opt.label}
-              value={opt.value}
-              id={opt.id}
-              checked={types.includes(opt.value)}
-              onChange={onToggleCheck}
-            />
-          ))}
-        </div>
-      </div>
 
-      {hashRes && (
         <div className="mt-4">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="w-1.5 h-4 rounded-full bg-accent-cyan" />
+            <span className="font-mono text-xs font-semibold text-fg-muted uppercase tracking-wider">
+              Algorithms
+            </span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-x-4 gap-y-2">
+            {hashTypeOptions.map((opt) => (
+              <StyledCheckbox
+                key={opt.id}
+                label={opt.label}
+                value={opt.value}
+                id={opt.id}
+                checked={types.includes(opt.value)}
+                onChange={onToggleCheck}
+              />
+            ))}
+          </div>
+        </div>
+
+      </div>
+      {hashRes ? (
+        <div className="min-w-0 mt-4 lg:mt-0">
           <NeonTabs
             tabs={[
               {
@@ -418,6 +420,8 @@ function TextHashing() {
             ]}
           />
         </div>
+      ) : (
+        <p className="mt-4 border-y border-border-default py-8 text-sm text-fg-muted lg:mt-0">{t("emptyResult")}</p>
       )}
     </section>
   );
@@ -459,8 +463,8 @@ export default function HashingPage() {
       <div className="container mx-auto px-4 pt-3 pb-6">
         <PrivacyBanner />
         <TextHashing />
-        <DescriptionSection namespace="hashing" extraSections={<HashingExtraSections />} />
         <RelatedTools currentTool="hashing" />
+        <DescriptionSection namespace="hashing" extraSections={<HashingExtraSections />} />
       </div>
     </Layout>
   );
