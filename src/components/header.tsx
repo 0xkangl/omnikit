@@ -1,162 +1,146 @@
-import { useState, useEffect, useSyncExternalStore, useRef } from "react";
-import { LayoutGrid, Sun, Moon, ClipboardX, Maximize, Minimize, ShieldCheck } from "lucide-react";
-import { useTheme } from "../libs/theme";
+import { useState, useEffect, useSyncExternalStore } from "react";
+import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
+import {
+  Search,
+  Sun,
+  Moon,
+  ClipboardX,
+  Maximize,
+  MoreHorizontal,
+} from "lucide-react";
 import { useTranslations } from "use-intl";
-import ToolsDrawer from "./tools-drawer";
+import { usePathname } from "../i18n/navigation";
+import { useSearchShortcut } from "../hooks/use-search-shortcut";
+import { useTheme } from "../libs/theme";
 import { useFullscreen } from "../hooks/use-fullscreen";
 import { showToast } from "../libs/toast";
-import { STORAGE_KEYS } from "../libs/storage-keys";
-import { useOnboarding } from "../hooks/use-onboarding";
-import { useRecentTools } from "../hooks/use-recent-tools";
-import { OnboardingPopover } from "./ui/onboarding-popover";
+import ToolsDrawer from "./tools-drawer";
 
 export type HeaderPosition = "sticky" | "none" | "hidden";
 
-export default function Header({
-  position,
-  hideToolsButton,
-}: {
-  position: HeaderPosition;
-  hideToolsButton?: boolean;
-}) {
+export default function Header({ position }: { position: HeaderPosition }) {
   const { theme, toggleTheme } = useTheme();
   const t = useTranslations("common");
-  const [spinning, setSpinning] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [flipping, setFlipping] = useState(false);
   const fullscreen = useFullscreen();
-  const [clipAnimating, setClipAnimating] = useState(false);
-  const isClipboardSupported = useSyncExternalStore(
+  const shortcut = useSearchShortcut();
+  const path = usePathname();
+  const clipboardSupported = useSyncExternalStore(
     () => () => {},
-    () => typeof navigator !== "undefined" && !!navigator.clipboard,
-    () => false
+    () => !!navigator.clipboard,
+    () => false,
   );
-  const clipboardBtnRef = useRef<HTMLButtonElement>(null);
-  const { shouldShow: notGuided, dismiss } = useOnboarding(STORAGE_KEYS.onboardingClearClipboard);
-  const { recentTools } = useRecentTools();
-  const shouldShowOnboarding = notGuided && recentTools.length > 0 && isClipboardSupported;
 
   useEffect(() => {
-    if (hideToolsButton || position === "hidden") return;
-    function handleKeyDown(e: KeyboardEvent) {
-      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
-        e.preventDefault();
+    if (path === "/" || position === "hidden") return;
+    function handleKeyDown(event: KeyboardEvent) {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
         setDrawerOpen(true);
       }
     }
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [hideToolsButton, position]);
+  }, [path, position]);
 
-  const handleClearClipboard = async () => {
-    setClipAnimating(true);
+  async function clearClipboard() {
     try {
       await navigator.clipboard.writeText("");
       showToast(t("clearedClipboard"), "success");
     } catch {
       showToast(t("clipboardClearFailed"), "danger");
     }
-  };
-
-  if (position === "hidden") {
-    return <></>;
   }
 
-  const positionClass = position === "sticky" ? "sticky top-0 z-50" : "relative z-40";
+  if (position === "hidden") return null;
 
+  const menuItem =
+    "flex w-full items-center gap-3 rounded px-3 py-2 text-left text-sm data-focus:bg-bg-elevated";
   return (
-    <>
-      <nav
-        className={`${positionClass} bg-bg-surface/80 backdrop-blur-md`}
-        aria-label={t("nav.mainNavigation")}
-      >
-        <div className="mx-auto flex items-center justify-between px-4 py-2 lg:px-6">
-          <div className="flex items-center gap-1.5 min-w-0">
-            <a
-              href="/"
-              className="flex shrink-0 items-center gap-2 text-fg-primary hover:text-accent-cyan transition-colors"
-            >
-              <img src="/favicon.svg" alt="Logo" height={28} width={28} />
-              <span className="font-display text-base font-bold tracking-tight hidden md:inline">
-                {t("nav.brand")}
-              </span>
-            </a>
-          </div>
-
-          <div className="flex items-center gap-2">
-            {!hideToolsButton && (
-              <>
-                <button
-                  type="button"
-                  className={`flex h-8 w-8 items-center justify-center rounded-lg text-fg-secondary hover:text-accent-cyan hover:bg-accent-cyan/10 transition-colors ${spinning ? "nav-btn-spin" : ""}`}
-                  onClick={() => {
-                    setSpinning(true);
-                    setDrawerOpen(true);
-                  }}
-                  onAnimationEnd={() => setSpinning(false)}
-                  aria-label={t("nav.tools")}
-                  title={t("nav.searchToolsHint")}
-                >
-                  <LayoutGrid size={16} />
-                </button>
-                {drawerOpen && <ToolsDrawer open onClose={() => setDrawerOpen(false)} />}
-              </>
-            )}
-
-            {isClipboardSupported && (
-              <>
-                <button
-                  ref={clipboardBtnRef}
-                  type="button"
-                  className={`flex h-8 w-8 items-center justify-center rounded-lg text-fg-secondary hover:text-accent-cyan hover:bg-accent-cyan/10 transition-colors ${clipAnimating ? "nav-btn-clear" : ""} ${shouldShowOnboarding ? "onboarding-pulse" : ""}`}
-                  onClick={handleClearClipboard}
-                  onAnimationEnd={() => setClipAnimating(false)}
-                  aria-label={t("nav.clearClipboard")}
-                  title={t("nav.clearClipboard")}
-                >
-                  <ClipboardX size={16} />
-                </button>
-                <OnboardingPopover
-                  show={shouldShowOnboarding}
-                  onDismiss={dismiss}
-                  targetRef={clipboardBtnRef}
-                  icon={<ShieldCheck size={16} />}
-                  title={t("onboarding.clearClipboardTitle")}
-                  description={t("onboarding.clearClipboardDesc")}
-                  buttonLabel={t("onboarding.gotIt")}
-                />
-              </>
-            )}
-
-            {fullscreen.isSupported && (
-              <button
-                type="button"
-                className="flex h-8 w-8 items-center justify-center rounded-lg text-fg-secondary hover:text-accent-cyan hover:bg-accent-cyan/10 transition-colors"
-                onClick={() => fullscreen.toggle()}
-                aria-label={fullscreen.isFullscreen ? t("nav.exitFullscreen") : t("nav.fullscreen")}
-                title={fullscreen.isFullscreen ? t("nav.exitFullscreen") : t("nav.fullscreen")}
+    <nav
+      className={`${position === "sticky" ? "sticky top-0 z-40" : "relative z-40"} border-b border-border-default bg-bg-base`}
+      aria-label={t("nav.mainNavigation")}
+    >
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 md:px-8">
+        <a
+          href="/"
+          className="flex items-center gap-2 font-display text-xl font-bold tracking-tight text-fg-primary"
+        >
+          <img src="/favicon.svg" alt="" width={26} height={26} />
+          {t("nav.brand")}
+        </a>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            aria-expanded={drawerOpen}
+            aria-label={t("nav.tools")}
+            onClick={() => setDrawerOpen(true)}
+            className="flex min-h-10 items-center gap-2 rounded-md border border-border-default bg-bg-surface px-3 text-sm font-medium hover:border-accent-cyan"
+          >
+            <Search size={15} />
+            {t("nav.tools")}
+            {path !== "/" && (
+              <kbd
+                aria-hidden="true"
+                className="hidden text-xs text-fg-muted sm:inline"
               >
-                {fullscreen.isFullscreen ? <Minimize size={16} /> : <Maximize size={16} />}
-              </button>
+                {shortcut}
+              </kbd>
             )}
-
-            <button
-              type="button"
-              className={`flex h-8 w-8 items-center justify-center rounded-lg text-fg-secondary hover:text-accent-cyan hover:bg-accent-cyan/10 transition-colors ${flipping ? "nav-btn-flip" : ""}`}
-              onClick={() => {
-                setFlipping(true);
-                toggleTheme();
-              }}
-              onAnimationEnd={() => setFlipping(false)}
-              aria-label={t(theme === "dark" ? "nav.switchToLight" : "nav.switchToDark")}
+          </button>
+          <Menu>
+            <MenuButton
+              aria-label={t("nav.options")}
+              className="flex size-10 items-center justify-center rounded-md hover:bg-bg-elevated"
             >
-              {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
-            </button>
-          </div>
+              <MoreHorizontal size={20} />
+            </MenuButton>
+            <MenuItems
+              anchor="bottom end"
+              className="z-50 min-w-48 rounded-lg border border-border-default bg-bg-surface p-1 text-fg-primary shadow-lg"
+            >
+              <MenuItem>
+                <button
+                  type="button"
+                  className={menuItem}
+                  onClick={toggleTheme}
+                >
+                  {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+                  {t(
+                    theme === "dark" ? "nav.switchToLight" : "nav.switchToDark",
+                  )}
+                </button>
+              </MenuItem>
+              {fullscreen.isSupported && (
+                <MenuItem>
+                  <button
+                    type="button"
+                    className={menuItem}
+                    onClick={fullscreen.toggle}
+                  >
+                    <Maximize size={16} />
+                    {t("nav.fullscreen")}
+                  </button>
+                </MenuItem>
+              )}
+              {clipboardSupported && (
+                <MenuItem>
+                  <button
+                    type="button"
+                    className={menuItem}
+                    onClick={clearClipboard}
+                  >
+                    <ClipboardX size={16} />
+                    {t("nav.clearClipboard")}
+                  </button>
+                </MenuItem>
+              )}
+            </MenuItems>
+          </Menu>
         </div>
-
-        <div className="h-px bg-gradient-to-r from-transparent via-accent-cyan/20 to-transparent" />
-      </nav>
-    </>
+      </div>
+      {drawerOpen && <ToolsDrawer open onClose={() => setDrawerOpen(false)} />}
+    </nav>
   );
 }

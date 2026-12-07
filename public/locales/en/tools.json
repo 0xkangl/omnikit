@@ -72,7 +72,7 @@
   },
   "json": {
     "title": "JSON Formatter & Validator",
-    "shortTitle": "JSON Format / Compress",
+    "shortTitle": "JSON formatter",
     "description": "Format, compress, and validate JSON online. Pretty-print with configurable indentation, minify to a single line, or parse JSON5. Your data never leaves the browser."
   },
   "jwt": {

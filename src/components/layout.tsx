@@ -32,6 +32,7 @@ const LayoutContext: Context<LayoutSettings> = createContext<LayoutSettings>({
 
 export default function Layout({
   children,
+  masthead,
   headerPosition,
   footerPosition,
   hidden,
@@ -39,9 +40,9 @@ export default function Layout({
   style,
   bodyClassName,
   bodyStyle,
-  hideToolsButton,
 }: {
   children: ReactNode;
+  masthead?: ReactNode;
   headerPosition?: HeaderPosition;
   footerPosition?: FooterPosition;
   hidden?: boolean;
@@ -49,7 +50,6 @@ export default function Layout({
   style?: CSSProperties;
   bodyClassName?: string;
   bodyStyle?: CSSProperties;
-  hideToolsButton?: boolean;
 }) {
   const [isHidden, setIsHidden] = useState<boolean>(hidden || false);
   const [showBackTop, setShowBackTop] = useState(false);
@@ -102,7 +102,7 @@ export default function Layout({
         >
           {tc("skipToMain")}
         </a>
-        <Header position={headerPos} hideToolsButton={hideToolsButton} />
+        <Header position={headerPos} />
 
         {isInFullscreen && <FloatingToolbar />}
 
@@ -124,7 +124,7 @@ export default function Layout({
           className={`flex-1 ${isInFullscreen ? "w-full" : "mb-6"} ${className || ""}`}
           style={style}
         >
-          {!isInFullscreen && <ToolMasthead />}
+          {!isInFullscreen && (masthead ?? <ToolMasthead />)}
           {children}
         </main>
 

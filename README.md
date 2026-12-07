@@ -9,3 +9,5 @@ Vite 在构建时生成英文 HTML，客户端接管交互。页面沿用无语�
 索引提交使用 SITE_URL 指向的已上线 sitemap。make indexnow-dry 生成 INDEXNOW.md 以供核对，make indexnow 同时提交各搜索引擎。
 
 [Cloudflare Pages 部署与回滚](docs/deployment.md) · [项目规范](AGENTS.md) · [迁移设计](docs/specs/static-pages.md)
+
+首页支持按工具名或用途查找。使用 ⌘ K（Windows/Linux 为 Ctrl K）进入搜索，上下键选择，Enter 打开。工具页的 Tools 入口可直接切换工具。JSON 页支持并排或上下查看输入和结果，保留 JSON5、键排序、缩进、压缩和树形查看。

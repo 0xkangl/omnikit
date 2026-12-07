@@ -11,11 +11,12 @@
     "clearClipboard": "Clear clipboard",
     "fullscreen": "Fullscreen",
     "exitFullscreen": "Exit fullscreen",
-    "searchTools": "Search tools… (Ctrl+K)",
-    "searchToolsHint": "Tools (⌘K)",
+    "options": "Site options",
+    "searchTools": "Find a tool…",
+    "searchToolsHint": "Find a tool",
     "noMatchingTools": "No matching tools found",
     "quickAccess": "Quick Access",
-    "recentTools": "Recent",
+    "recentTools": "Recently used",
     "mainNavigation": "Main navigation"
   },
   "footer": {

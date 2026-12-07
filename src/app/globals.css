@@ -6,23 +6,23 @@
 /* ===== Theme Variables ===== */
 @layer base {
   :root {
-    /* 亮色 — 冷调制图纸 */
-    --bg-base: #eef2f6;
-    --bg-surface: #ffffff;
-    --bg-elevated: #f8fafc;
-    --bg-input: #f1f5f9;
-    --fg-primary: #0c1f33;
-    --fg-secondary: #44607a;
-    --fg-muted: #5a7187; /* ≥4.5:1 对比度（含最暗的 bg-base #eef2f6） */
-    --border-default: #d8e1ea;
-    --border-subtle: #e7edf3;
+    /* 亮色 — 浅色纸面 */
+    --bg-base: #f6f6ef;
+    --bg-surface: #fffefa;
+    --bg-elevated: #ecefe7;
+    --bg-input: #fffefa;
+    --fg-primary: #202a24;
+    --fg-secondary: #47594e;
+    --fg-muted: #5b695f; /* ≥4.5:1 对比度（含最暗的 bg-base #f6f6ef） */
+    --border-default: #c8cfc4;
+    --border-subtle: #dce1d6;
     /* 强调色：青墨（白底可读的深蓝绿）+ 琥珀信号 */
-    --accent-cyan: #0e7490;
+    --accent-cyan: #315944;
     --signal: #d97706;
     --json-brace: #334155;
     --json-punctuation: #64748b;
     --json-arrow: #64748b;
-    --json-key: #06d6a0;
+    --json-key: #35694e;
     --tool-icon-0: #3b82f6;
     --tool-icon-1: #10b981;
     --tool-icon-2: #8b5cf6;
@@ -46,18 +46,18 @@
   }
 
   .dark {
-    /* 暗色 — 蓝图海军蓝 */
-    --bg-base: #0a1622;
-    --bg-surface: #0f2436;
-    --bg-elevated: #16314a;
-    --bg-input: #0b1a2a;
-    --fg-primary: #eaf2f8;
-    --fg-secondary: #93a8bd;
-    --fg-muted: #7a94ac; /* ≥4.5:1 对比度（bg-base/surface/input） */
-    --border-default: #1b3450;
-    --border-subtle: #16273b;
+    /* 暗色 — 深色工作区 */
+    --bg-base: #161d19;
+    --bg-surface: #202923;
+    --bg-elevated: #2a352d;
+    --bg-input: #19221d;
+    --fg-primary: #eaf0e8;
+    --fg-secondary: #b8c6b9;
+    --fg-muted: #99ad9e; /* ≥4.5:1 对比度（bg-base/surface/input） */
+    --border-default: #455348;
+    --border-subtle: #354138;
     /* 强调色：青墨 + 琥珀信号 */
-    --accent-cyan: #22d3ee;
+    --accent-cyan: #a8cfb2;
     --signal: #f59e0b;
     --json-brace: #e2e8f0;
     --json-punctuation: #cbd5e1;
@@ -68,7 +68,7 @@
     --tool-icon-2: #a78bfa;
     --tool-icon-3: #fbbf24;
     --tool-icon-4: #f87171;
-    --tool-icon-5: #22d3ee;
+    --tool-icon-5: #a8cfb2;
     --tool-icon-6: #fb923c;
     --tool-icon-7: #f472b6;
     --tool-icon-8: #2dd4bf;
@@ -97,7 +97,7 @@
   --color-fg-muted: var(--fg-muted);
   --color-border-default: var(--border-default);
   --color-border-subtle: var(--border-subtle);
-  /* 青墨强调色随主题切换（亮:#0e7490 暗:#22d3ee） */
+  /* 青墨强调色随主题切换（亮:#315944 暗:#a8cfb2） */
   --color-accent-cyan: var(--accent-cyan);
   --color-accent-purple: #8b5cf6;
   --color-accent-cyan-dim: color-mix(in oklab, var(--accent-cyan) 15%, transparent);

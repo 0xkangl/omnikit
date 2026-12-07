@@ -21,12 +21,11 @@ import { OnboardingPopover } from "./ui/onboarding-popover";
 import ToolsDrawer from "./tools-drawer";
 
 // 测量前按四个按钮、拖动手柄和两侧边框估算宽度。
-const TOOLBAR_WIDTH = 168;
+const TOOLBAR_WIDTH = 210;
 
 export default function FloatingToolbar() {
   const { theme, toggleTheme } = useTheme();
   const t = useTranslations("common");
-  const [spinning, setSpinning] = useState(false);
   const [flipping, setFlipping] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const fullscreen = useFullscreen();
@@ -34,12 +33,15 @@ export default function FloatingToolbar() {
   const isClipboardSupported = useSyncExternalStore(
     () => () => {},
     () => typeof navigator !== "undefined" && !!navigator.clipboard,
-    () => false
+    () => false,
   );
   const clipboardBtnRef = useRef<HTMLButtonElement>(null);
-  const { shouldShow: notGuided, dismiss } = useOnboarding(STORAGE_KEYS.onboardingClearClipboard);
+  const { shouldShow: notGuided, dismiss } = useOnboarding(
+    STORAGE_KEYS.onboardingClearClipboard,
+  );
   const { recentTools } = useRecentTools();
-  const shouldShowOnboarding = notGuided && recentTools.length > 0 && isClipboardSupported;
+  const shouldShowOnboarding =
+    notGuided && recentTools.length > 0 && isClipboardSupported;
 
   const defaultPosition =
     typeof window !== "undefined"
@@ -90,16 +92,15 @@ export default function FloatingToolbar() {
 
       <button
         type="button"
-        className={`flex h-[34px] w-[34px] items-center justify-center text-fg-secondary hover:text-accent-cyan hover:bg-accent-cyan/10 transition-colors border-r border-border-default ${spinning ? "nav-btn-spin" : ""}`}
-        onClick={() => {
-          setSpinning(true);
-          setDrawerOpen(true);
-        }}
-        onAnimationEnd={() => setSpinning(false)}
+        className="flex h-[34px] items-center justify-center gap-1.5 border-r border-border-default px-2 text-sm text-fg-primary hover:bg-bg-elevated"
+        onClick={() => setDrawerOpen(true)}
+        aria-haspopup="dialog"
+        aria-expanded={drawerOpen}
         aria-label={t("nav.tools")}
         title={t("nav.searchToolsHint")}
       >
         <LayoutGrid size={16} />
+        {t("nav.tools")}
       </button>
       {drawerOpen && <ToolsDrawer open onClose={() => setDrawerOpen(false)} />}
 
@@ -133,10 +134,22 @@ export default function FloatingToolbar() {
           type="button"
           className="flex h-[34px] w-[34px] items-center justify-center text-fg-secondary hover:text-accent-cyan hover:bg-accent-cyan/10 transition-colors border-r border-border-default"
           onClick={() => fullscreen.toggle()}
-          aria-label={fullscreen.isFullscreen ? t("nav.exitFullscreen") : t("nav.fullscreen")}
-          title={fullscreen.isFullscreen ? t("nav.exitFullscreen") : t("nav.fullscreen")}
+          aria-label={
+            fullscreen.isFullscreen
+              ? t("nav.exitFullscreen")
+              : t("nav.fullscreen")
+          }
+          title={
+            fullscreen.isFullscreen
+              ? t("nav.exitFullscreen")
+              : t("nav.fullscreen")
+          }
         >
-          {fullscreen.isFullscreen ? <Minimize size={16} /> : <Maximize size={16} />}
+          {fullscreen.isFullscreen ? (
+            <Minimize size={16} />
+          ) : (
+            <Maximize size={16} />
+          )}
         </button>
       )}
 
@@ -148,7 +161,9 @@ export default function FloatingToolbar() {
           toggleTheme();
         }}
         onAnimationEnd={() => setFlipping(false)}
-        aria-label={t(theme === "dark" ? "nav.switchToLight" : "nav.switchToDark")}
+        aria-label={t(
+          theme === "dark" ? "nav.switchToLight" : "nav.switchToDark",
+        )}
       >
         {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
       </button>
