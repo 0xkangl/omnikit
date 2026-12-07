@@ -24,10 +24,10 @@ export function useToastContext() {
 let globalNextId = 0;
 
 const typeBorderColors: Record<ToastType, string> = {
-  success: "border-l-[#06D6A0]",
-  danger: "border-l-[#EF4444]",
-  info: "border-l-[#06D6A0]",
-  warning: "border-l-[#F59E0B]",
+  success: "border-l-success",
+  danger: "border-l-danger",
+  info: "border-l-info",
+  warning: "border-l-warning",
 };
 
 export function ToastProvider({ children }: { children: ReactNode }) {

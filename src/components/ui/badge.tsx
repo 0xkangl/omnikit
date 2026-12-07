@@ -10,7 +10,7 @@ const variantStyles = {
   default: "bg-bg-elevated text-fg-muted",
   cyan: "bg-accent-cyan-dim text-accent-cyan",
   purple: "bg-accent-purple-dim text-accent-purple",
-  danger: "bg-red-500/10 text-danger",
+  danger: "bg-danger/10 text-danger",
 };
 
 export function Badge({ children, variant = "default", className = "" }: BadgeProps) {

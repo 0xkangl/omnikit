@@ -69,7 +69,7 @@ export function printPassword(type: PasswordType, password: string[]): string {
       for (var i = 0; i < password[0].length; i++) {
         let char = password[0].charAt(i);
         if (char >= "0" && char <= "9") {
-          html += '<span class="text-primary">' + escapeText(char) + "</span>";
+          html += '<span class="text-accent-cyan">' + escapeText(char) + "</span>";
         } else if (characters_symbols.includes(char)) {
           html += '<span class="text-danger">' + escapeText(char) + "</span>";
         } else {

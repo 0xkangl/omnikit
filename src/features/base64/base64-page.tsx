@@ -119,7 +119,7 @@ function Conversion() {
             />
             <button
               type="button"
-              className="text-danger text-xs hover:text-danger/80 transition-colors cursor-pointer"
+              className="text-danger text-xs hover:underline transition-colors cursor-pointer"
               onClick={() => {
                 updateRawContent("");
                 showToast(tc("cleared"), "danger", 2000);
@@ -238,7 +238,7 @@ function Conversion() {
           <div className="flex items-center gap-3">
             <button
               type="button"
-              className="text-danger text-xs hover:text-danger/80 transition-colors cursor-pointer"
+              className="text-danger text-xs hover:underline transition-colors cursor-pointer"
               onClick={() => {
                 setEncodedContent("");
                 showToast(tc("cleared"), "danger", 2000);

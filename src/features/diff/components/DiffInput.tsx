@@ -110,13 +110,13 @@ export function DiffInput({
             type="button"
             onClick={onFormatJson}
             disabled={!value}
-            className="text-xs text-accent-purple hover:text-accent-purple/80 disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+            className="text-xs text-accent-purple hover:underline disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
           >
             {t("formatJson")}
           </button>
           <button
             type="button"
-            className="text-danger text-xs hover:text-danger/80 transition-colors cursor-pointer"
+            className="text-danger text-xs hover:underline transition-colors cursor-pointer"
             onClick={() => {
               onChange("");
               showToast(tc("cleared"), "danger", 2000);

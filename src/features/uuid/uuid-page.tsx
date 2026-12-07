@@ -282,12 +282,12 @@ export default function UuidPage() {
                 style={{
                   borderColor:
                     nsChoice === "Custom" && customNs.length > 0 && !nsValid
-                      ? "#ef4444"
+                      ? "var(--danger)"
                       : undefined,
                 }}
               />
               {nsChoice === "Custom" && customNs.length > 0 && !nsValid && (
-                <span className="text-xs text-red-500 mt-1 block">{t("invalidNamespace")}</span>
+                <span className="text-xs text-danger mt-1 block">{t("invalidNamespace")}</span>
               )}
             </div>
             <div>
@@ -299,7 +299,7 @@ export default function UuidPage() {
                 className="w-full font-mono text-sm bg-bg-elevated border border-border-default rounded-lg px-3 py-2 text-fg-primary focus:outline-none focus:border-accent-cyan placeholder:text-fg-muted"
               />
             </div>
-            <div className="text-xs text-fg-muted/70 mt-3 leading-relaxed border-l-2 border-accent-purple/40 pl-3">
+            <div className="text-xs text-fg-muted mt-3 leading-relaxed border-l-2 border-accent-purple/40 pl-3">
               {t("namespaceDesc")}
             </div>
           </div>
@@ -374,7 +374,7 @@ export default function UuidPage() {
           <label className="flex items-center gap-2 cursor-pointer">
             <input
               type="checkbox"
-              className="w-4 h-4 rounded accent-[#06D6A0] bg-bg-input border-border-default cursor-pointer"
+              className="w-4 h-4 rounded accent-accent-cyan bg-bg-input border-border-default cursor-pointer"
               checked={upper}
               onChange={(e) => setUpper(e.target.checked)}
             />
@@ -406,35 +406,22 @@ export default function UuidPage() {
               </span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              {[
-                { key: "v1", color: "emerald" },
-                { key: "v3", color: "orange" },
-                { key: "v4", color: "cyan" },
-                { key: "v5", color: "purple" },
-                { key: "v7", color: "pink" },
-              ].map(({ key, color }) => {
+              {VERSIONS.map((key) => {
                 const active = version === key;
-                const colorMap: Record<string, string> = {
-                  emerald: "emerald",
-                  orange: "orange",
-                  cyan: "accent-cyan",
-                  purple: "accent-purple",
-                  pink: "pink",
-                };
-                const c = colorMap[color];
                 return (
                   <button
                     key={key}
                     type="button"
-                    onClick={() => onChangeVersion(key as UuidVersion)}
+                    aria-pressed={active}
+                    onClick={() => onChangeVersion(key)}
                     className={`text-left rounded-lg border p-3 transition-all duration-200 cursor-pointer ${
                       active
-                        ? `border-${c} bg-${c}-dim/20`
+                        ? "border-accent-cyan bg-accent-cyan/5"
                         : "border-border-default bg-bg-elevated/30 hover:bg-bg-elevated/60"
                     }`}
                   >
                     <div
-                      className={`text-sm font-mono font-bold ${active ? `text-${c}` : "text-fg-primary"}`}
+                      className={`text-sm font-mono font-bold ${active ? "text-accent-cyan" : "text-fg-primary"}`}
                     >
                       {t(`${key}.name`)}
                     </div>
@@ -442,12 +429,12 @@ export default function UuidPage() {
                       {t(`${key}.desc`)}
                     </div>
                     <div className="mt-2 space-y-1">
-                      <div className="text-xs text-emerald-400">
-                        <span className="opacity-60">+ </span>
+                      <div className="text-xs text-success">
+                        +{" "}
                         {t(`${key}.pros`)}
                       </div>
-                      <div className="text-xs text-red-400/80">
-                        <span className="opacity-60">− </span>
+                      <div className="text-xs text-danger">
+                        −{" "}
                         {t(`${key}.cons`)}
                       </div>
                     </div>

@@ -274,7 +274,7 @@ function TimestampToDate() {
                 value={m}
                 checked={mode === m}
                 onChange={() => setMode(m)}
-                className="accent-[#06D6A0]"
+                className="accent-accent-cyan"
               />
               <span className="text-fg-secondary">
                 {m === "auto"

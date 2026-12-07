@@ -124,7 +124,7 @@ function Display({ data }: { data: Result }) {
         {testChecksum && (
           <button
             type="button"
-            className="px-2.5 py-0.5 text-xs text-danger hover:text-danger/80 font-medium absolute end-2 top-2 transition-colors cursor-pointer"
+            className="px-2.5 py-0.5 text-xs text-danger hover:underline font-medium absolute end-2 top-2 transition-colors cursor-pointer"
             title={tc("clear")}
             onClick={() => {
               setTestChecksum("");
@@ -283,7 +283,7 @@ function TextHashing() {
               />
               <button
                 type="button"
-                className="text-danger text-xs hover:text-danger/80 transition-colors cursor-pointer"
+                className="text-danger text-xs hover:underline transition-colors cursor-pointer"
                 onClick={() => {
                   setContent("");
                   showToast(tc("cleared"), "danger", 2000);
@@ -318,7 +318,7 @@ function TextHashing() {
             </span>
             <button
               type="button"
-              className="text-danger text-xs hover:text-danger/80 transition-colors cursor-pointer"
+              className="text-danger text-xs hover:underline transition-colors cursor-pointer"
               onClick={() => {
                 setPassphrase("");
                 showToast(tc("cleared"), "danger", 2000);

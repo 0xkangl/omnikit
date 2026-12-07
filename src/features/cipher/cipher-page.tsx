@@ -194,7 +194,7 @@ function Conversion() {
             />
             <button
               type="button"
-              className="text-danger text-xs hover:text-danger/80 transition-colors cursor-pointer"
+              className="text-danger text-xs hover:underline transition-colors cursor-pointer"
               onClick={() => {
                 setRawContent("");
                 showToast(tc("cleared"), "danger", 2000);
@@ -231,7 +231,7 @@ function Conversion() {
           </div>
           <button
             type="button"
-            className="text-danger text-xs hover:text-danger/80 transition-colors cursor-pointer"
+            className="text-danger text-xs hover:underline transition-colors cursor-pointer"
             onClick={() => {
               setPassphrase("");
               showToast(tc("cleared"), "danger", 2000);
@@ -406,7 +406,7 @@ function Conversion() {
           </div>
           <button
             type="button"
-            className="text-danger text-xs hover:text-danger/80 transition-colors cursor-pointer"
+            className="text-danger text-xs hover:underline transition-colors cursor-pointer"
             onClick={() => {
               setEncryptedContent("");
               showToast(tc("cleared"), "danger", 2000);

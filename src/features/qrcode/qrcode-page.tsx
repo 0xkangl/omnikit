@@ -155,7 +155,7 @@ function TextForm({
 }) {
   const t = useTranslations("qrcode");
   const borderColor =
-    capacityStatus === "over" ? "#ef4444" : capacityStatus === "near" ? "#eab308" : undefined;
+    capacityStatus === "over" ? "var(--danger)" : capacityStatus === "near" ? "var(--signal)" : undefined;
   return (
     <StyledTextarea
       label={t("fields.content")}
@@ -297,10 +297,10 @@ function EmailForm({
           label={t("fields.to")}
           value={payload.to}
           onChange={(e) => onChange({ ...payload, to: e.target.value })}
-          style={invalid ? { borderColor: "#ef4444" } : undefined}
+          style={invalid ? { borderColor: "var(--danger)" } : undefined}
         />
         {invalid && (
-          <span className="text-xs text-red-500 mt-1 block">{t("errors.invalidEmail")}</span>
+          <span className="text-xs text-danger mt-1 block">{t("errors.invalidEmail")}</span>
         )}
       </div>
       <StyledInput
@@ -540,7 +540,7 @@ function StyleConfig({
             role="button"
             tabIndex={0}
             title={t("styling.reset")}
-            className="flex items-center gap-1 text-[10px] text-fg-muted/40 hover:text-danger transition-colors cursor-pointer"
+            className="flex items-center gap-1 text-[10px] text-fg-muted hover:text-danger transition-colors cursor-pointer"
             onClick={(e) => {
               e.stopPropagation();
               const persisted = loadPersisted();

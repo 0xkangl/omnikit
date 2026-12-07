@@ -82,7 +82,7 @@ export function EntryList({ entries, pairsByPath }: EntryListProps) {
             className={`font-mono text-xs px-2 py-2 rounded border transition-colors cursor-pointer ${
               activeStatuses.has(s)
                 ? "border-border-default bg-bg-elevated " + STATUS_CLASS[s]
-                : "border-transparent text-fg-muted opacity-50"
+                : "border-transparent text-fg-muted hover:bg-bg-elevated"
             }`}
           >
             {labelOf(s)} {counts.get(s) ?? 0}

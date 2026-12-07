@@ -76,7 +76,7 @@ export function FolderPicker({ label, accent, scan, onScan, includeIgnored }: Fo
         {scan && (
           <button
             type="button"
-            className="text-danger text-xs hover:text-danger/80 transition-colors cursor-pointer"
+            className="text-danger text-xs hover:underline transition-colors cursor-pointer"
             onClick={() => {
               revision.current++;
               onScan(null);

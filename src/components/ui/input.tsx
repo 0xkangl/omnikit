@@ -96,7 +96,7 @@ export function StyledCheckbox({ label, className = "", ...props }: StyledCheckb
     <label className={`flex items-center gap-2 cursor-pointer ${className}`}>
       <input
         type="checkbox"
-        className="w-4 h-4 rounded accent-[#06D6A0] bg-bg-input border-border-default cursor-pointer"
+        className="w-4 h-4 rounded accent-accent-cyan bg-bg-input border-border-default cursor-pointer"
         {...props}
       />
       <span className="text-fg-secondary text-sm">{label}</span>

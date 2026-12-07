@@ -211,7 +211,7 @@ function ChecksumDisplay({ data }: { data: HashResult }) {
         {testChecksum && (
           <button
             type="button"
-            className="px-2.5 py-0.5 text-xs text-danger hover:text-danger/80 font-medium absolute end-2 top-2 transition-colors cursor-pointer"
+            className="px-2.5 py-0.5 text-xs text-danger hover:underline font-medium absolute end-2 top-2 transition-colors cursor-pointer"
             title={tc("clear")}
             onClick={() => {
               setTestChecksum("");
@@ -477,7 +477,7 @@ function FileCalculator() {
               />
             ))}
           </div>
-          <p className="text-xs text-fg-muted/70 mt-2.5 flex items-center gap-1.5">
+          <p className="text-xs text-fg-muted mt-2.5 flex items-center gap-1.5">
             <span className="inline-block w-3 h-3 rounded-full border border-current" />
             {t("algoTip")}
           </p>

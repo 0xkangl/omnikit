@@ -393,7 +393,7 @@ function TopDescription() {
       <button
         type="button"
         onClick={() => setExpanded(!expanded)}
-        className="mt-1 flex items-center gap-1 text-xs text-accent-cyan hover:text-accent-cyan/80 transition-colors"
+        className="mt-1 flex items-center gap-1 text-xs text-accent-cyan hover:underline transition-colors"
       >
         {expanded ? (
           <>

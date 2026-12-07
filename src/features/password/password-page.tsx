@@ -59,7 +59,7 @@ function getScoreStyle(score: 0 | 1 | 2 | 3 | 4) {
   const styles = [
     { width: "20%", color: "var(--color-danger)", label: "strengthVeryWeak" },
     { width: "40%", color: "var(--color-danger)", label: "strengthWeak" },
-    { width: "60%", color: "orange", label: "strengthFair" },
+    { width: "60%", color: "var(--signal)", label: "strengthFair" },
     { width: "80%", color: "var(--color-accent-cyan)", label: "strengthStrong" },
     { width: "100%", color: "var(--color-accent-cyan)", label: "strengthVeryStrong" },
   ];
@@ -194,7 +194,7 @@ function SavedPasswords({
           </button>
         </div>
         <button
-          className="text-danger text-xs hover:text-danger/80 transition-colors cursor-pointer"
+          className="text-danger text-xs hover:underline transition-colors cursor-pointer"
           onClick={onClearAll}
         >
           {t("clearAllWithCount", { count: list.length })}

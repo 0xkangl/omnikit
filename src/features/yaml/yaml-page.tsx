@@ -337,7 +337,7 @@ function Conversion() {
           </button>
           <button
             type="button"
-            className="text-danger text-xs hover:text-danger/80 transition-colors cursor-pointer"
+            className="text-danger text-xs hover:underline transition-colors cursor-pointer"
             onClick={() => {
               setJsonContent("");
               setJsonError(null);
@@ -485,7 +485,7 @@ function Conversion() {
           </button>
           <button
             type="button"
-            className="text-danger text-xs hover:text-danger/80 transition-colors cursor-pointer"
+            className="text-danger text-xs hover:underline transition-colors cursor-pointer"
             onClick={() => {
               setYamlContent("");
               setYamlError(null);

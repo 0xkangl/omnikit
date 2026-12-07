@@ -303,7 +303,7 @@ function InspectPanel() {
         </button>
         <button
           type="button"
-          className="text-danger text-xs hover:text-danger/80 transition-colors cursor-pointer inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan/50 rounded"
+          className="text-danger text-xs hover:underline transition-colors cursor-pointer inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan/50 rounded"
           onClick={handleClear}
           disabled={!input}
         >

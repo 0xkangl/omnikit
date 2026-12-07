@@ -7,6 +7,9 @@
 @layer base {
   :root {
     /* 亮色 — 浅色纸面 */
+    color-scheme: light;
+    --info: #245996;
+    --success: #216441;
     --bg-base: #f6f6ef;
     --bg-surface: #fffefa;
     --bg-elevated: #ecefe7;
@@ -20,7 +23,7 @@
     --accent-cyan: #315944;
     --accent-purple: #7041cf;
     --danger: #b42336;
-    --signal: #d97706;
+    --signal: #884900;
     --json-brace: #334155;
     --json-punctuation: #64748b;
     --json-arrow: #64748b;
@@ -49,6 +52,9 @@
 
   .dark {
     /* 暗色 — 深色工作区 */
+    color-scheme: dark;
+    --info: #93c5fd;
+    --success: #78dba3;
     --bg-base: #161d19;
     --bg-surface: #202923;
     --bg-elevated: #2a352d;
@@ -105,9 +111,12 @@
   --color-accent-cyan: var(--accent-cyan);
   --color-accent-purple: var(--accent-purple);
   --color-accent-cyan-dim: color-mix(in oklab, var(--accent-cyan) 15%, transparent);
-  --color-accent-purple-dim: rgba(139, 92, 246, 0.15);
-  /* 琥珀信号色随主题切换（亮:#d97706 暗:#f59e0b） */
+  --color-accent-purple-dim: color-mix(in oklab, var(--accent-purple) 12%, transparent);
+  /* 琥珀信号色随主题切换（亮:#884900 暗:#f59e0b） */
   --color-signal: var(--signal);
+  --color-warning: var(--signal);
+  --color-info: var(--info);
+  --color-success: var(--success);
   --color-danger: var(--danger);
   --color-diff-add-line: color-mix(in oklab, var(--accent-cyan) 12%, transparent);
   --color-diff-add-word: color-mix(in oklab, var(--accent-cyan) 32%, transparent);
