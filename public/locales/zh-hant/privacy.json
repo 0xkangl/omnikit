@@ -1,6 +1,6 @@
 {
   "title": "隱私權政策",
-  "metaDescription": "瞭解 OmniKit 如何處理工具輸入、HTTP 請求及儲存在瀏覽器中的歷史紀錄。",
+  "metaDescription": "瞭解 OmniKit 如何處理工具輸入和瀏覽器中保留的資料。",
   "lastUpdated": "最後更新：2026年4月23日",
   "privacyStatementTitle": "隱私權聲明",
   "privacyStatementP1": "本隱私權政策描述了 OmniKit（以下簡稱「我們」）在您造訪本站（以下簡稱「本站」）時如何收集、使用和分享資訊。我們致力於保護您的隱私權並對資料做法保持透明。",
@@ -10,7 +10,7 @@
   "infoCollectList1": [
     "Cloudflare Pages 代管本站，並處理提供網站服務所需的請求。"
   ],
-  "infoCollectP2": "格式化、編碼和雜湊運算都在瀏覽器中完成。HTTP 用戶端會向你輸入的網址傳送請求。Markdown 預覽只會在你開啟遠端圖片載入時向網站請求圖片。",
+  "infoCollectP2": "格式化、編碼和雜湊運算都在瀏覽器中完成。Markdown 預覽只會在你開啟遠端圖片載入時向網站請求圖片。",
   "infoUseTitle": "我們如何使用您的資訊",
   "infoUseP1": "我們將收集的資訊用於以下目的：",
   "infoUseList1": [
@@ -21,16 +21,14 @@
   "cookiesP1": "本站使用 Cookie 和類似技術用於以下目的：",
   "cookiesList1": [
     "語言偏好可能透過 Cookie 儲存。",
-    "瀏覽器儲存空間可保留設定和工具資料，例如 HTTP 用戶端的歷史記錄。"
+    "瀏覽器可保留偏好設定和工具資料，例如最近使用的工具。"
   ],
   "cookiesP2": "您可以透過瀏覽器設定管理 Cookie 偏好。請注意，停用某些 Cookie 可能會影響您在本站的體驗。有關 Cookie 的更多資訊，請造訪 www.allaboutcookies.org。",
   "hostingTitle": "網站代管與請求處理",
   "hostingP1": "Cloudflare Pages 代管本站，並處理提供網站服務所需的請求。",
   "thirdPartyTitle": "第三方服務",
-  "thirdPartyP1": "HTTP 用戶端會向你輸入的網址傳送請求。",
   "thirdPartyP2": "Markdown 預覽只會在你開啟遠端圖片載入時向網站請求圖片。",
   "dataSecurityTitle": "資料安全",
-  "dataSecurityP1": "請求預設只保留在目前分頁的工作階段。長期儲存會將完整設定及其中的驗證資訊保存在此瀏覽器。",
   "dataSecurityP2": "我們採取合理的安全措施來保護本站及其基礎設施。但是，沒有任何電子傳輸或儲存方法是 100% 安全的，我們無法保證絕對安全。",
   "yourRightsTitle": "您的權利",
   "yourRightsP1": "根據您所在的地區，您可能對個人資訊享有以下權利：",
@@ -43,7 +41,7 @@
   ],
   "yourRightsP2": "如需行使上述任何權利，請聯繫我們。我們將根據適用法律回應您的請求。",
   "dataRetentionTitle": "資料保留",
-  "dataRetentionP1": "收到回應後，請求設定和回應狀態會保留在目前分頁的工作階段。你可以在歷史紀錄中選擇長期儲存單筆紀錄及其中的驗證資訊，也能清除紀錄。",
+  "dataRetentionP1": "你可以在瀏覽器的網站資料設定中清除本機儲存的偏好設定和工具資料。",
   "childrenTitle": "兒童隱私權",
   "childrenP1": "本站不面向 13 歲以下的兒童。我們不會故意收集 13 歲以下兒童的個人資訊。如果您認為我們無意中收集了 13 歲以下兒童的資訊，請聯繫我們，我們將及時採取措施刪除此類資訊。",
   "changesTitle": "政策變更",

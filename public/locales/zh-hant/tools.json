@@ -102,29 +102,11 @@
     "description": "在 Unix 時間戳與可讀日期時間之間雙向轉換，支援秒與毫秒兩種精度，本地時間與 UTC 並列顯示，並附即時時鐘方便取得目前時間戳。適合日誌分析、排程除錯與跨時區開發等情境。免費線上時間戳轉換工具，100% 在瀏覽器本機處理，資料不會上傳到任何伺服器，無需註冊即可使用，開啟網頁即可立即操作，安全又快速。",
     "searchTerms": "unixshijianchuo unixsjc zhuanhuan"
   },
-  "cron": {
-    "shortTitle": "Cron 表示式",
-    "title": "Cron 表示式產生與解析",
-    "description": "為 Standard、Spring 與 Quartz 三種排程器建構與解析 Cron 表示式，提供人類可讀的中文解釋，並預覽未來 5 次執行時間，避免排程設定出錯。適合設定定時任務、備份排程與 CI/CD 工作流程。免費線上 Cron 工具，100% 在瀏覽器中執行，無需註冊即可使用，是後端與維運工程師的實用幫手。",
-    "searchTerms": "cronbiaodashi cronbdsh dingshi"
-  },
   "qrcode": {
     "title": "QR Code 產生器 - 文字/URL/WiFi/名片",
     "shortTitle": "QR Code 產生器",
     "description": "為文字、URL、WiFi、vCard、電子郵件與簡訊產生帶樣式的 QR Code，可自訂顏色、嵌入 Logo 與調整點樣式，並匯出為 SVG 或 PNG 檔案。適合製作活動海報、名片與商品標籤等用途。免費線上 QR Code 產生器，100% 在瀏覽器本機處理，內容不會上傳到任何伺服器，無需註冊即可使用。",
     "searchTerms": "qrcodechanshengqi qrcodecsq mingpian"
-  },
-  "textcase": {
-    "title": "文字大小寫轉換 - camelCase、snake_case、kebab-case",
-    "shortTitle": "文字大小寫轉換",
-    "description": "在 camelCase、PascalCase、snake_case、kebab-case、dot.case、Title Case 等多種命名格式之間即時互轉，支援多行批次處理，一鍵複製結果。適合重構變數命名與整理資料欄位等情境。免費線上命名轉換工具，100% 在瀏覽器本機處理，文字不會上傳到任何伺服器，無需註冊即可使用。",
-    "searchTerms": "wenzidaxiaoxiezhuanhuan wzdxxzh"
-  },
-  "regex": {
-    "title": "正規表示式線上測試工具 - 即時匹配高亮",
-    "shortTitle": "正規測試器",
-    "description": "即時測試正規表示式，提供匹配結果高亮、捕獲群組檢視與取代預覽，內建常用預設模式庫，並支援逐一 Token 的語法解析說明。適合驗證輸入格式、擷取文字與學習正規表示式等情境。免費線上 Regex 測試工具，100% 在瀏覽器本機處理，文字不會上傳到任何伺服器，無需註冊即可使用，開啟網頁即可操作，安全又快速。",
-    "searchTerms": "zhengzeceshiqi zzcsq pipei biaodashi"
   },
   "csv": {
     "title": "CSV 轉換器 - JSON 轉 CSV 線上工具",
@@ -143,12 +125,6 @@
     "shortTitle": "SSH 金鑰產生",
     "description": "在瀏覽器中產生 SSH 金鑰對（RSA、Ed25519），支援密碼短語加密、指紋顯示與公鑰檢視，產生後即可直接下載使用。適合設定伺服器登入、Git 部署金鑰與 CI/CD 自動化等情境。免費線上 SSH 金鑰產生器，100% 在瀏覽器本機執行，金鑰不會離開你的裝置，無需註冊即可安心使用，安全又快速。",
     "searchTerms": "sshjinyaoshengchengqi sshjyscq jinyao gongyao"
-  },
-  "httpclient": {
-    "title": "HTTP 用戶端 - 線上 REST API 測試工具",
-    "shortTitle": "HTTP 用戶端",
-    "description": "直接在瀏覽器中傳送 HTTP 請求並測試 REST API，支援 GET、POST、PUT、DELETE 方法，可自訂請求標頭、請求主體與認證方式，回應內容即時呈現。適合 API 開發、介接除錯與快速驗證端點等情境。免費線上 HTTP 用戶端，100% 在瀏覽器中執行，無需安裝任何軟體，無需註冊即可使用。",
-    "searchTerms": "httpkehuduan hkt rest api"
   },
   "categories": {
     "text": "文字處理",

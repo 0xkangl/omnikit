@@ -1,15 +1,15 @@
 {
   "text": {
-    "title": "Text Processing Tools - JSON, Regex, Diff & More",
+    "title": "Text Processing Tools - JSON, Diff & Markdown",
     "shortTitle": "Text Processing",
-    "description": "Free online text processing tools for developers. Format JSON, test regex, compare diffs, convert cases, and more. All tools run 100% in your browser.",
-    "intro": "A suite of 6 text processing tools designed for developers who work with structured and unstructured text daily. Format and validate JSON, test regular expressions with real-time matching, compare text differences, compare folders, write Markdown with live preview, and convert text cases. Your text is processed in your browser.",
+    "description": "Format JSON, compare text and folders, or edit Markdown with a live preview.",
+    "intro": "Work with text and files using 4 tools. Validate JSON with JSON5 support, compare text or folders side by side, and edit Markdown with a live preview.",
     "faq1Q": "What text processing tools does OmniKit offer?",
-    "faq1A": "OmniKit provides 6 text processing tools: JSON Formatter (with JSON5 support), Regex Tester, Text Diff, Folder Diff, Markdown Editor, and Text Case Converter.",
+    "faq1A": "OmniKit provides 4 text processing tools: JSON Formatter (with JSON5 support), Text Diff, Folder Diff, and Markdown Editor.",
     "faq2Q": "Are these text processing tools free?",
     "faq2A": "Yes. The tools are free and process your text in your browser. If your Markdown references an external image, the preview can request it from the image host.",
     "faq3Q": "Can I use these tools with large files?",
-    "faq3A": "File size limits vary by tool. Text Diff uses a Web Worker for larger comparisons, and Regex Tester runs matching and replacement in a worker."
+    "faq3A": "File size limits vary by tool. Text Diff uses a Web Worker for larger comparisons."
   },
   "encoding": {
     "title": "Encoding & Conversion Tools - Base64, URL, CSV, YAML",
@@ -32,21 +32,21 @@
     "faq2A": "The Encrypt/Decrypt tool supports AES-256, DES, Triple DES, Rabbit, RC4, and RC4Drop. The Hash Generator supports MD5, SHA-1, SHA-224, SHA-256, SHA-384, SHA-512, SHA3, Keccak, and RIPEMD-160."
   },
   "generators": {
-    "title": "Generator Tools - UUID, Cron, Timestamp, QR Code",
+    "title": "Generator Tools - UUID, Timestamp & QR Code",
     "shortTitle": "Generators",
-    "description": "Free online generator tools for developers. Generate UUIDs, build Cron expressions, convert Unix timestamps, and create QR codes. All tools run 100% in your browser.",
-    "intro": "4 generator tools that help you create common developer artifacts. Generate UUID v1, v3, v4, v5, and v7 identifiers, build and decode Cron expressions with next-run preview, convert Unix timestamps, and generate styled QR codes for text, URLs, WiFi, and more. Everything runs locally in your browser.",
+    "description": "Generate UUIDs, convert Unix timestamps, and create styled QR codes in your browser.",
+    "intro": "Use 3 tools to generate UUID v1, v3, v4, v5, or v7 identifiers, convert Unix timestamps, and create styled QR codes for text, URLs, or Wi-Fi.",
     "faq1Q": "What can I generate with OmniKit?",
-    "faq1A": "OmniKit provides 4 generator tools: UUID Generator (v1, v3, v4, v5, and v7), Cron Expression Generator, Unix Timestamp Converter, and QR Code Generator with custom styling.",
+    "faq1A": "OmniKit provides 3 generator tools: UUID Generator (v1, v3, v4, v5, and v7), Unix Timestamp Converter, and QR Code Generator.",
     "faq2Q": "Are the generated UUIDs unique?",
     "faq2A": "It depends on the version. With v3 or v5, the same namespace and name always give the same UUID for that version. Version 4 uses cryptographically secure randomness, and v1 and v7 are time-based. These methods make accidental collisions unlikely but do not guarantee uniqueness."
   },
   "reference": {
     "title": "Reference & Lookup Tools - HTTP Status, ASCII, HTML Codes",
     "shortTitle": "Reference & Lookup",
-    "description": "Free online reference and lookup tools for developers. HTTP status codes, ASCII table, HTML entities, and HTTP client.",
-    "intro": "4 reference and lookup tools for quick developer lookups. Browse HTTP status codes with RFC references, look up ASCII character codes, encode HTML entities, and test REST APIs with the HTTP client. The HTTP client sends requests to the address you enter.",
+    "description": "Free online references for HTTP status codes, ASCII characters, and HTML entities.",
+    "intro": "Browse HTTP status codes with RFC references, look up ASCII characters, and encode HTML entities.",
     "faq1Q": "What reference tools does OmniKit provide?",
-    "faq1A": "OmniKit offers 4 reference tools: HTTP Status Codes reference, HTTP Client for API testing, ASCII Table, and HTML Entity Encoder."
+    "faq1A": "OmniKit offers 3 reference tools: HTTP Status Codes, ASCII Table, and HTML Entity Encoder."
   }
 }

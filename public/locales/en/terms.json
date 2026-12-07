@@ -9,7 +9,7 @@
   "acceptanceP1": "By accessing or using any part of the Site, you acknowledge that you have read, understood, and agree to be bound by these Terms. If you do not agree to all of these Terms, you must not access or use the Site.",
   "acceptanceP2": "You represent that you are at least 13 years of age, or the age of legal majority in your jurisdiction, whichever is greater. If you are under the required age, you may only use the Site under the supervision of a parent or legal guardian who agrees to be bound by these Terms.",
   "servicesTitle": "Description of Services",
-  "servicesP1": "OmniKit provides a suite of free, browser-based developer tools. Formatting, encoding and hashing run in your browser. The HTTP client sends requests to the address you enter. Our current tools include:",
+  "servicesP1": "OmniKit provides a suite of free, browser-based developer tools. Formatting, encoding and hashing run in your browser. Our current tools include:",
   "servicesList1": [
     "Base64 Encode/Decode — Encode and decode Base64 strings, generate Basic Authentication headers",
     "Password Generator — Generate secure, random, and memorable passwords",

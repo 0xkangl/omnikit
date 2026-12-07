@@ -7,15 +7,12 @@ import {
   ShieldCheck,
   Percent,
   FingerprintPattern,
-  Regex,
   QrCode,
   GitCompare,
   FolderGit2,
   Hash,
   KeyRound,
-  CaseSensitive,
   Lock,
-  Clock,
   Timer,
   FileText,
   FileCheck,
@@ -25,7 +22,6 @@ import {
   Binary,
   FileSpreadsheet,
   Terminal,
-  Send,
 } from "lucide-react";
 
 export interface ToolCard {
@@ -64,7 +60,7 @@ export const CATEGORY_SLUGS: Record<ToolCategory, string> = {
 export const TOOL_CATEGORIES: CategoryGroup[] = [
   {
     key: "text",
-    tools: ["json", "regex", "diff", "folder-diff", "markdown", "textcase"],
+    tools: ["json", "diff", "folder-diff", "markdown"],
   },
   {
     key: "encoding",
@@ -74,42 +70,38 @@ export const TOOL_CATEGORIES: CategoryGroup[] = [
     key: "security",
     tools: ["jwt", "hashing", "password", "sshkey", "cipher", "checksum"],
   },
-  { key: "generators", tools: ["uuid", "cron", "unixtime", "qrcode"] },
+  { key: "generators", tools: ["uuid", "unixtime", "qrcode"] },
   {
     key: "reference",
-    tools: ["httpstatus", "httpclient", "ascii", "htmlcode"],
+    tools: ["httpstatus", "ascii", "htmlcode"],
   },
 ];
 
-export const QUICK_ACCESS_DEFAULT: string[] = ["json", "base64", "jwt", "regex", "diff", "hashing"];
+export const QUICK_ACCESS_DEFAULT: string[] = ["json", "base64", "jwt", "diff", "hashing", "uuid"];
 
 // TODO(claude): review this tradeoff — reordering related tools changes which links users see first.
 export const TOOL_RELATIONS: Record<string, string[]> = {
   json: ["csv", "yaml", "diff"],
   base64: ["urlencoder", "hashing", "cipher"],
-  jwt: ["hashing", "password", "sshkey"],
-  regex: ["textcase", "diff", "cron"],
+  jwt: ["hashing", "password", "sshkey", "unixtime"],
   uuid: ["password", "qrcode", "unixtime"],
   hashing: ["checksum", "cipher", "base64", "jwt", "folder-diff"],
-  urlencoder: ["base64", "numbase", "httpstatus", "httpclient", "qrcode"],
-  unixtime: ["cron", "uuid"],
-  diff: ["json", "regex", "folder-diff", "markdown", "textcase"],
+  urlencoder: ["base64", "numbase", "httpstatus", "qrcode"],
+  unixtime: ["uuid", "jwt"],
+  diff: ["json", "folder-diff", "markdown"],
   "folder-diff": ["diff", "checksum", "hashing"],
   password: ["jwt", "sshkey", "uuid"],
   sshkey: ["password", "jwt"],
-  cron: ["unixtime", "regex"],
   markdown: ["diff", "htmlcode"],
   qrcode: ["uuid", "urlencoder"],
-  textcase: ["regex", "diff"],
   csv: ["json", "yaml"],
   cipher: ["hashing", "base64", "checksum"],
   numbase: ["ascii", "urlencoder"],
   checksum: ["hashing", "cipher", "folder-diff"],
-  httpstatus: ["httpclient", "urlencoder", "htmlcode", "ascii"],
+  httpstatus: ["urlencoder", "htmlcode", "ascii"],
   yaml: ["json", "csv"],
   htmlcode: ["ascii", "httpstatus", "markdown"],
   ascii: ["htmlcode", "numbase", "httpstatus"],
-  httpclient: ["httpstatus", "urlencoder"],
 };
 
 const PALETTE_SIZE = 20;
@@ -152,13 +144,6 @@ export const TOOLS: ToolEntry[] = [
       "https://datatracker.ietf.org/doc/html/rfc7519",
       "https://en.wikipedia.org/wiki/JSON_Web_Token",
     ],
-  },
-  {
-    key: "regex",
-    path: "/regex",
-    icon: Regex,
-    emoji: "🔍",
-    references: ["https://en.wikipedia.org/wiki/Regular_expression"],
   },
   {
     key: "uuid",
@@ -220,13 +205,6 @@ export const TOOLS: ToolEntry[] = [
     references: ["https://datatracker.ietf.org/doc/html/rfc4251"],
   },
   {
-    key: "cron",
-    path: "/cron",
-    icon: Clock,
-    emoji: "⏰",
-    references: ["https://en.wikipedia.org/wiki/Cron"],
-  },
-  {
     key: "markdown",
     path: "/markdown",
     icon: FileText,
@@ -243,7 +221,6 @@ export const TOOLS: ToolEntry[] = [
       "https://www.iso.org/standard/62021.html",
     ],
   },
-  { key: "textcase", path: "/textcase", icon: CaseSensitive, emoji: "🔤" },
   {
     key: "csv",
     path: "/csv",
@@ -288,7 +265,6 @@ export const TOOLS: ToolEntry[] = [
     emoji: "⌨️",
     references: ["https://en.wikipedia.org/wiki/ASCII"],
   },
-  { key: "httpclient", path: "/httpclient", icon: Send, emoji: "📡" },
 ];
 
 export const TOOL_PATHS = new Set(TOOLS.map((t) => t.path));

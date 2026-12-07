@@ -92,6 +92,8 @@ it("filters retired tools from history and saves only valid tools on next use", 
     STORAGE_KEYS.recentTools,
     JSON.stringify([
       "uuid",
+      "cron",
+      "httpclient",
       "image-to-pdf",
       "pdf-compress",
       "pdf-merge",
@@ -99,6 +101,8 @@ it("filters retired tools from history and saves only valid tools on next use", 
       "pdf-split",
       "pdf-to-image",
       "pdf-watermark",
+      "regex",
+      "textcase",
       "wallet",
     ])
   );

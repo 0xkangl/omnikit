@@ -1,15 +1,15 @@
 {
   "text": {
-    "title": "文字處理工具 - JSON、Regex、Diff 及更多",
+    "title": "文字處理工具 - JSON、文字比對與 Markdown",
     "shortTitle": "文字處理",
-    "description": "免費的線上文字處理工具，專為開發者設計。格式化與驗證 JSON、測試正規表示式、比較文字差異、轉換命名大小寫等，涵蓋日常開發常用的文字操作。文字會在瀏覽器中處理，無須註冊。預覽 Markdown 時，瀏覽器可能會從外部網站載入文件中引用的圖片。",
-    "intro": "一套為每天處理結構化與非結構化文字的開發者設計的 6 款文字處理工具。格式化與驗證 JSON、即時測試正規表示式、比較文字差異、比對資料夾、即時預覽 Markdown 編輯器、轉換文字大小寫。文字會在瀏覽器中處理。",
+    "description": "格式化與驗證 JSON、比對文字與資料夾，或編輯並即時預覽 Markdown。",
+    "intro": "4 款工具用於處理文字與檔案。驗證 JSON 和 JSON5、比對文字或資料夾，以及編輯並即時預覽 Markdown。",
     "faq1Q": "OmniKit 提供哪些文字處理工具？",
-    "faq1A": "OmniKit 提供 6 款文字處理工具：JSON 格式化器（支援 JSON5）、正規表示式測試器、文字差異比對、資料夾比對、Markdown 編輯器、文字大小寫轉換器。",
+    "faq1A": "OmniKit 提供 4 款文字處理工具：JSON 格式化器（支援 JSON5）、文字比對、資料夾比對和 Markdown 編輯器。",
     "faq2Q": "這些文字處理工具是免費的嗎？",
     "faq2A": "免費。文字會在瀏覽器中處理。如果 Markdown 引用了外部圖片，預覽時瀏覽器會向圖片所在的網站要求載入該圖片。",
     "faq3Q": "可以處理大檔案嗎？",
-    "faq3A": "各工具的檔案大小限制不同。文字差異比對會將較大的輸入交給 Web Worker 處理，正規表示式測試器也會在 Worker 中執行比對與取代。"
+    "faq3A": "各工具的檔案大小限制不同。文字差異比對會將較大的輸入交給 Web Worker 處理。"
   },
   "encoding": {
     "title": "編碼與轉換工具 - Base64、URL、CSV、YAML",
@@ -32,21 +32,21 @@
     "faq2A": "加密/解密工具支援 AES-256、DES、Triple DES、Rabbit、RC4 和 RC4Drop。雜湊產生器支援 MD5、SHA-1、SHA-224、SHA-256、SHA-384、SHA-512、SHA3、Keccak 和 RIPEMD-160。"
   },
   "generators": {
-    "title": "產生器工具 - UUID、Cron、時間戳、QR Code",
+    "title": "產生器工具 - UUID、時間戳與 QR Code",
     "shortTitle": "產生器",
-    "description": "免費的線上產生器工具，專為開發者設計。產生符合標準的 UUID、建構與解析 Cron 排程表示式、轉換 Unix 時間戳、建立可自訂樣式的 QR Code，涵蓋開發流程中常見的產生與轉換需求。所有工具 100% 在瀏覽器本機執行，內容不會上傳到任何伺服器，無需註冊或安裝任何軟體，開啟網頁即可免費使用。",
-    "intro": "4 款產生器工具，幫助你建立常用的開發者產物。產生 UUID v1、v3、v4、v5 和 v7 識別符、建構和解析 Cron 表示式並預覽下次執行時間、轉換 Unix 時間戳、以及產生自訂樣式的 QR Code（支援文字、URL、WiFi 等）。所有操作都在瀏覽器本機執行。",
+    "description": "在瀏覽器中產生 UUID、轉換 Unix 時間戳，以及建立自訂樣式的 QR Code。",
+    "intro": "3 款工具用於產生 UUID v1、v3、v4、v5 或 v7 識別符、轉換 Unix 時間戳，以及為文字、網址或 Wi-Fi 產生 QR Code。",
     "faq1Q": "OmniKit 可以產生什麼？",
-    "faq1A": "OmniKit 提供 4 款產生器工具：UUID 產生器（v1、v3、v4、v5 和 v7）、Cron 表示式產生器、Unix 時間戳轉換器和自訂樣式 QR Code 產生器。",
+    "faq1A": "OmniKit 提供 3 款產生器工具：UUID 產生器（v1、v3、v4、v5 和 v7）、Unix 時間戳轉換器和 QR Code 產生器。",
     "faq2Q": "產生的 UUID 是唯一的嗎？",
     "faq2A": "視版本而定。使用 v3 或 v5 時，只要版本、命名空間和名稱相同，產生的 UUID 就會相同。v4 採用密碼學安全的亂數，v1 和 v7 則以時間為基礎。意外碰撞的機率極低，但無法保證絕對唯一。"
   },
   "reference": {
     "title": "參考與查詢工具 - HTTP 狀態碼、ASCII、HTML 實體",
     "shortTitle": "參考與查詢",
-    "description": "免費的線上參考與查詢工具，專為開發者設計。HTTP 狀態碼、ASCII 對照表、HTML 實體、HTTP 用戶端，涵蓋開發與除錯時常用的查詢需求。",
-    "intro": "4 款參考與查詢工具，用於快速查詢開發者常用資訊。瀏覽 HTTP 狀態碼及 RFC 參考、查詢 ASCII 字元代碼、編碼 HTML 實體、以 HTTP 用戶端測試 REST API。HTTP 用戶端會向你輸入的網址傳送請求。",
+    "description": "免費的線上開發參考，涵蓋 HTTP 狀態碼、ASCII 字元和 HTML 實體。",
+    "intro": "瀏覽附有 RFC 參考的 HTTP 狀態碼、查詢 ASCII 字元並編碼 HTML 實體。",
     "faq1Q": "OmniKit 提供哪些參考工具？",
-    "faq1A": "OmniKit 提供 4 款參考工具：HTTP 狀態碼參考、HTTP 用戶端（API 測試）、ASCII 表、HTML 實體編碼器。"
+    "faq1A": "OmniKit 提供 3 款參考工具：HTTP 狀態碼參考、ASCII 表和 HTML 實體編碼器。"
   }
 }

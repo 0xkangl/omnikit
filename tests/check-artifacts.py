@@ -15,10 +15,12 @@ INVENTORY = Path(__file__).with_name("fixtures").joinpath("page-slugs.txt").read
 SLUGS = ["", "tnc/terms", "tnc/privacy", *INVENTORY]
 VOID = set("area base br col embed hr img input link meta param source track wbr".split())
 RETIRED_SLUGS = (
-    "batch", "bip39", "color", "dbviewer", "image-compress", "image-convert",
+    "batch", "bip39", "color", "cron", "dbviewer", "httpclient", "image-compress",
+    "image-convert",
     "image-crop", "image-resize", "image-rotate", "image-to-pdf", "image-watermark",
     "pdf-compress", "pdf-merge", "pdf-split", "pdf-to-image", "pdf-watermark",
-    "recipe", "sqlformat", "storageunit", "visual-media", "wallet", "workflows",
+    "recipe", "regex", "sqlformat", "storageunit", "textcase", "visual-media",
+    "wallet", "workflows",
 )
 RETIRED_URL = re.compile(
     r"/(?:" + "|".join(map(re.escape, RETIRED_SLUGS)) + r""")(?:[./"'?#<)\s]|$)"""
@@ -96,6 +98,9 @@ def check():
         assert not (DIST / rel / "index.html").exists(), f"{url}: retired page is still published"
     locale_dirs = {path.name for path in (DIST / "locales").iterdir() if path.is_dir()}
     assert locale_dirs == set(LANGUAGES), locale_dirs
+    for lang in LANGUAGES:
+        tool_copy = json.loads((DIST / "locales" / lang / "tools.json").read_text())
+        assert not set(RETIRED_SLUGS).intersection(tool_copy), lang
     entries = {}
     for item in ET.parse(DIST / "sitemap.xml").getroot().findall("{*}url"):
         loc = item.findtext("{*}loc").rstrip("/")

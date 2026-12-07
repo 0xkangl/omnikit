@@ -85,25 +85,10 @@
     "shortTitle": "Unix Timestamp",
     "description": "Convert between Unix timestamps and readable dates with a live clock. Supports seconds and milliseconds, showing Local and UTC side-by-side. 100% in your browser."
   },
-  "cron": {
-    "shortTitle": "Cron",
-    "title": "Cron Expression Generator & Explainer",
-    "description": "Build and decode Cron expressions for Standard, Spring, and Quartz schedulers. See human-readable explanations and preview the next 5 execution times."
-  },
   "qrcode": {
     "title": "QR Code Generator - Text, URL, WiFi",
     "shortTitle": "QR Code Generator",
     "description": "Generate styled QR codes for text, URLs, WiFi, vCard, email, and SMS with custom colors, logos, and dot styles. Export as SVG or PNG — free, 100% in your browser."
-  },
-  "textcase": {
-    "title": "Text Case Converter - camelCase, snake_case, kebab-case",
-    "shortTitle": "Text Case Converter",
-    "description": "Convert text between camelCase, PascalCase, snake_case, kebab-case, dot.case, Title Case and more — instantly and in bulk. Free tool, 100% in your browser."
-  },
-  "regex": {
-    "title": "Regex Tester & Live Regex Editor",
-    "shortTitle": "Regex Tester",
-    "description": "Test regular expressions in real-time with match highlighting, capture group inspection, and replacement preview. Built-in preset library and token-level explanation."
   },
   "csv": {
     "title": "CSV Converter - JSON to CSV Online",
@@ -119,11 +104,6 @@
     "title": "SSH Key Generator - Generate RSA & Ed25519 Key Pairs Online",
     "shortTitle": "SSH Key Generator",
     "description": "Generate SSH key pairs (RSA, Ed25519) in your browser with passphrase encryption, fingerprint display, and public key inspection. Keys never leave your device."
-  },
-  "httpclient": {
-    "title": "HTTP Client - Online REST API Tester",
-    "shortTitle": "HTTP Client",
-    "description": "Send HTTP requests and test REST APIs directly in your browser. Supports GET, POST, PUT, DELETE with custom headers, request body, and authentication."
   },
   "categories": {
     "text": "Text Processing",

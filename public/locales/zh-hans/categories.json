@@ -1,15 +1,15 @@
 {
   "text": {
-    "title": "文本处理工具 - JSON、正则、文本对比等",
+    "title": "文本处理工具 - JSON、文本对比与 Markdown",
     "shortTitle": "文本处理",
-    "description": "面向开发者的免费在线文本处理工具集：格式化和验证 JSON、测试正则表达式、对比文本差异、编辑 Markdown、转换命名大小写等。文本在浏览器中处理，无需注册。Markdown 预览可以从外部网站加载文档引用的图片。",
-    "intro": "一套包含 6 个文本处理工具的开发者工具集。格式化和验证 JSON、实时测试正则表达式、对比文本差异、对比文件夹、Markdown 实时预览编辑、文本大小写转换。文本在浏览器中处理。",
+    "description": "格式化和验证 JSON、对比文本和文件夹，或编辑并实时预览 Markdown。",
+    "intro": "4 个工具用于处理文本和文件。验证 JSON 和 JSON5、对比文本或文件夹，以及编辑并实时预览 Markdown。",
     "faq1Q": "OmniKit 提供哪些文本处理工具？",
-    "faq1A": "OmniKit 提供 6 个文本处理工具：JSON 格式化（支持 JSON5）、正则测试器、文本对比、文件夹比对、Markdown 编辑器、文本大小写转换。",
+    "faq1A": "OmniKit 提供 4 个文本处理工具：JSON 格式化（支持 JSON5）、文本对比、文件夹比对和 Markdown 编辑器。",
     "faq2Q": "这些文本处理工具免费吗？",
     "faq2A": "免费。文本在浏览器中处理。如果 Markdown 引用了外部图片，预览时浏览器会向图片所在的网站请求该图片。",
     "faq3Q": "可以处理大文件吗？",
-    "faq3A": "不同工具的文件大小限制各不相同。文本对比在处理较大输入时使用 Web Worker，正则测试器也在 Worker 中执行匹配和替换。"
+    "faq3A": "不同工具的文件大小限制各不相同。文本对比在处理较大输入时使用 Web Worker。"
   },
   "encoding": {
     "title": "编码转换工具 - Base64、URL、CSV、YAML",
@@ -32,21 +32,21 @@
     "faq2A": "加密解密工具支持 AES-256、DES、Triple DES、Rabbit、RC4 和 RC4Drop。哈希生成器支持 MD5、SHA-1、SHA-224、SHA-256、SHA-384、SHA-512、SHA3、Keccak 和 RIPEMD-160。"
   },
   "generators": {
-    "title": "生成器工具 - UUID、Cron、时间戳、二维码",
+    "title": "生成器工具 - UUID、时间戳与二维码",
     "shortTitle": "生成器",
-    "description": "面向开发者的免费在线生成器工具集：生成符合 RFC 标准的 UUID、构建和解析 Cron 表达式、转换 Unix 时间戳、创建带自定义样式的二维码。所有工具 100% 在浏览器本地运行，生成结果即时呈现，数据不会发送到任何服务器，无需注册账号，打开浏览器即可使用，随时满足日常开发需求。永久免费，放心使用。",
-    "intro": "4 个生成器工具，帮助创建常用的开发者资源。生成 UUID v1、v3、v4、v5 和 v7 标识符、构建和解析 Cron 表达式并预览下次执行时间、转换 Unix 时间戳、生成带样式的二维码。所有操作均在浏览器本地完成。",
+    "description": "在浏览器中生成 UUID、转换 Unix 时间戳，并创建自定义样式的二维码。",
+    "intro": "3 个工具用于生成 UUID v1、v3、v4、v5 或 v7 标识符、转换 Unix 时间戳，以及为文本、网址或 Wi-Fi 生成二维码。",
     "faq1Q": "OmniKit 可以生成什么？",
-    "faq1A": "OmniKit 提供 4 个生成器工具：UUID 生成器（v1、v3、v4、v5 和 v7）、Cron 表达式生成器、Unix 时间戳转换器和带自定义样式的二维码生成器。",
+    "faq1A": "OmniKit 提供 3 个生成器工具：UUID 生成器（v1、v3、v4、v5 和 v7）、Unix 时间戳转换器和二维码生成器。",
     "faq2Q": "生成的 UUID 是否唯一？",
     "faq2A": "取决于版本。使用 v3 或 v5 时，只要版本、命名空间和名称相同，生成的 UUID 就相同。v4 使用密码学安全的随机数，v1 和 v7 基于时间生成。意外碰撞的概率很低，但无法保证绝对唯一。"
   },
   "reference": {
     "title": "参考查询工具 - HTTP 状态码、ASCII、HTML 实体",
     "shortTitle": "参考查询",
-    "description": "面向开发者的免费在线参考查询工具集：HTTP 状态码参考、ASCII 字符表、HTML 实体对照、HTTP 客户端等。",
-    "intro": "4 个参考查询工具，方便开发者快速查找。浏览 HTTP 状态码及 RFC 参考、查询 ASCII 字符编码、编码 HTML 实体、使用 HTTP 客户端测试 REST API。HTTP 客户端会向你填写的地址发送请求。",
+    "description": "免费的在线开发参考，涵盖 HTTP 状态码、ASCII 字符和 HTML 实体。",
+    "intro": "浏览带 RFC 参考的 HTTP 状态码、查询 ASCII 字符并编码 HTML 实体。",
     "faq1Q": "OmniKit 提供哪些参考工具？",
-    "faq1A": "OmniKit 提供 4 个参考工具：HTTP 状态码参考、HTTP 客户端（API 测试）、ASCII 表、HTML 实体编码器。"
+    "faq1A": "OmniKit 提供 3 个参考工具：HTTP 状态码参考、ASCII 表和 HTML 实体编码器。"
   }
 }

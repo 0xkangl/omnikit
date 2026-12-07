@@ -2,7 +2,6 @@ ascii
 base64
 checksum
 cipher
-cron
 csv
 diff
 encoding-conversion
@@ -10,7 +9,6 @@ folder-diff
 generators
 hashing
 htmlcode
-httpclient
 httpstatus
 json
 jwt
@@ -19,11 +17,9 @@ numbase
 password
 qrcode
 reference-lookup
-regex
 security-crypto
 sshkey
 text-processing
-textcase
 unixtime
 urlencoder
 uuid

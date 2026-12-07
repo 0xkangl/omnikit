@@ -5,7 +5,7 @@ import LanguageSwitcher from "../language_switcher";
 
 const replace = vi.hoisted(() => vi.fn());
 vi.mock("@/i18n/navigation", () => ({
-  usePathname: () => "/cron",
+  usePathname: () => "/json",
   useRouter: () => ({ replace }),
 }));
 vi.mock("use-intl", () => ({
@@ -24,7 +24,7 @@ it("offers the supported languages and keeps the current tool, query and fragmen
     unobserve() {}
     disconnect() {}
   });
-  window.history.replaceState(null, "", "/cron?expr=123#builder");
+  window.history.replaceState(null, "", "/json?mode=tree#guide");
   render(<LanguageSwitcher />);
   fireEvent.click(screen.getByRole("button", { name: "language" }));
   const options = await screen.findAllByRole("menuitem");
@@ -32,5 +32,5 @@ it("offers the supported languages and keeps the current tool, query and fragmen
     new Set(["English", "简体中文", "繁體中文"]),
   );
   fireEvent.click(screen.getByRole("menuitem", { name: "繁體中文" }));
-  expect(replace).toHaveBeenCalledWith("/cron?expr=123#builder", { locale: "zh-hant" });
+  expect(replace).toHaveBeenCalledWith("/json?mode=tree#guide", { locale: "zh-hant" });
 });

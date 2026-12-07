@@ -448,7 +448,7 @@
     }
   },
   "descriptions": {
-    "text": "完整的 HTTP 状态码参考，包含描述、分类和 RFC 规范链接。覆盖所有 IANA 注册代码及常见非官方代码。使用 [HTTP 客户端](/httpclient) 测试 API，或使用 [URL 编码器](/urlencoder) 编码 URL。",
+    "text": "完整的 HTTP 状态码参考，包含描述、分类和 RFC 规范链接。覆盖所有 IANA 注册代码及常见非官方代码。使用 [URL 编码器](/urlencoder) 编码 URL。",
     "aeoDefinition": "HTTP 状态码参考是一个免费的在线 HTTP 状态码完整参考，包含描述、分类和 RFC 链接。覆盖 IANA 官方代码和常见非官方代码。",
     "faq1Q": "收录了多少个状态码？",
     "faq1A": "工具涵盖 5 个类别下的所有标准状态码：1xx（信息）、2xx（成功）、3xx（重定向）、4xx（客户端错误）和 5xx（服务器错误）。",

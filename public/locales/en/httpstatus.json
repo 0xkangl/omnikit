@@ -448,7 +448,7 @@
     }
   },
   "descriptions": {
-    "text": "A complete reference of HTTP status codes with descriptions, categories, and RFC specification links. Covers all IANA-registered codes plus common unofficial codes. Test APIs with the [HTTP Client](/httpclient), or encode URLs with the [URL Encoder](/urlencoder).",
+    "text": "A complete reference of HTTP status codes with descriptions, categories, and RFC specification links. Covers all IANA-registered codes plus common unofficial codes. Encode URLs with the [URL Encoder](/urlencoder).",
     "aeoDefinition": "HTTP Status Codes is a free online reference for all HTTP status codes with descriptions, categories, and RFC links. Covers official IANA codes and common unofficial codes.",
     "whatIsTitle": "What are HTTP Status Codes?",
     "whatIs": "HTTP status codes are three-digit numbers returned by a server in response to a client request. They indicate whether the request was successful, redirected, or encountered an error. Codes are grouped into five classes: 1xx (Informational), 2xx (Success), 3xx (Redirection), 4xx (Client Error), and 5xx (Server Error). This reference covers all IANA-registered codes plus common unofficial codes from Nginx and Cloudflare.",

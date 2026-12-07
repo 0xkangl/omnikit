@@ -148,7 +148,7 @@ describe("buildCategorySchema", () => {
     path: "/text-processing",
     tools: [
       { name: "JSON Formatter", url: "https://omnikit.run/json" },
-      { name: "Regex Tester", url: "https://omnikit.run/regex" },
+      { name: "Text Diff", url: "https://omnikit.run/diff" },
     ],
   };
 

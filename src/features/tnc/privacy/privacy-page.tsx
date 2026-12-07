@@ -127,7 +127,6 @@ export default function PrivacyPage() {
             <h3 className="text-lg font-semibold text-fg-primary">{t("thirdPartyTitle")}</h3>
           </div>
           <div className="text-fg-secondary leading-relaxed text-justify space-y-3">
-            <p>{t("thirdPartyP1")}</p>
             <p>{t("thirdPartyP2")}</p>
           </div>
         </div>
@@ -137,7 +136,6 @@ export default function PrivacyPage() {
             <h3 className="text-lg font-semibold text-fg-primary">{t("dataSecurityTitle")}</h3>
           </div>
           <div className="text-fg-secondary leading-relaxed text-justify space-y-3">
-            <p>{t("dataSecurityP1")}</p>
             <p>{t("dataSecurityP2")}</p>
           </div>
         </div>

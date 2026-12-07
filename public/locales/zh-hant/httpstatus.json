@@ -448,7 +448,7 @@
     }
   },
   "descriptions": {
-    "text": "完整的 HTTP 狀態碼參考，包含描述、分類和 RFC 規範連結。涵蓋所有 IANA 註冊碼及常見的非官方碼。使用 [HTTP 用戶端](/httpclient) 測試 API，或使用 [URL 編解碼](/urlencoder) 編碼 URL。",
+    "text": "完整的 HTTP 狀態碼參考，包含描述、分類和 RFC 規範連結。涵蓋所有 IANA 註冊碼及常見的非官方碼。使用 [URL 編解碼](/urlencoder) 編碼 URL。",
     "aeoDefinition": "HTTP 狀態碼是一款免費的線上 HTTP 狀態碼參考工具，提供描述、分類和 RFC 連結。涵蓋官方 IANA 碼及常見的非官方碼。",
     "faq1Q": "記錄了多少個狀態碼？",
     "faq1A": "本工具涵蓋 5 個類別下的所有標準狀態碼：1xx（資訊）、2xx（成功）、3xx（重新導向）、4xx（用戶端錯誤）和 5xx（伺服器錯誤）。",

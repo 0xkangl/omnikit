@@ -1,6 +1,6 @@
 {
   "title": "隐私政策",
-  "metaDescription": "了解 OmniKit 如何处理工具输入、HTTP 请求和保存在浏览器中的历史记录。",
+  "metaDescription": "了解 OmniKit 如何处理工具输入和浏览器中保存的数据。",
   "lastUpdated": "最后更新：2026年4月23日",
   "privacyStatementTitle": "隐私声明",
   "privacyStatementP1": "本隐私政策描述了 OmniKit（以下简称\"我们\"）在你访问本站（以下简称\"本站\"）时如何收集、使用和共享信息。我们致力于保护你的隐私并对数据实践保持透明。",
@@ -10,7 +10,7 @@
   "infoCollectList1": [
     "Cloudflare Pages 托管本站，并处理提供网站服务所需的请求。"
   ],
-  "infoCollectP2": "格式化、编码和哈希计算都在浏览器中完成。HTTP 客户端会向你填写的地址发送请求。只有主动开启远程图片加载时，Markdown 预览才会从网站请求图片。",
+  "infoCollectP2": "格式化、编码和哈希计算都在浏览器中完成。只有主动开启远程图片加载时，Markdown 预览才会从网站请求图片。",
   "infoUseTitle": "我们如何使用你的信息",
   "infoUseP1": "我们将收集的信息用于以下目的：",
   "infoUseList1": [
@@ -21,16 +21,14 @@
   "cookiesP1": "本站使用 Cookie 和类似技术用于以下目的：",
   "cookiesList1": [
     "语言偏好可能通过 Cookie 保存。",
-    "浏览器存储可保存设置和工具数据，例如 HTTP 客户端的历史记录。"
+    "浏览器可保存偏好设置和工具数据，例如最近使用的工具。"
   ],
   "cookiesP2": "你可以通过浏览器设置管理 Cookie 偏好。请注意，禁用某些 Cookie 可能会影响你在本站的体验。有关 Cookie 的更多信息，请访问 www.allaboutcookies.org。",
   "hostingTitle": "网站托管和请求处理",
   "hostingP1": "Cloudflare Pages 托管本站，并处理提供网站服务所需的请求。",
   "thirdPartyTitle": "第三方服务",
-  "thirdPartyP1": "HTTP 客户端会向你填写的地址发送请求。",
   "thirdPartyP2": "只有主动开启远程图片加载时，Markdown 预览才会从网站请求图片。",
   "dataSecurityTitle": "数据安全",
-  "dataSecurityP1": "请求默认只保留在当前标签页的会话中。长期保存会在此浏览器中保留完整配置，包括其中的凭据。",
   "dataSecurityP2": "我们采取合理的安全措施来保护本站及其基础设施。但是，没有任何电子传输或存储方法是 100% 安全的，我们无法保证绝对安全。",
   "yourRightsTitle": "你的权利",
   "yourRightsP1": "根据你所在的地区，你可能对个人信息享有以下权利：",
@@ -43,7 +41,7 @@
   ],
   "yourRightsP2": "如需行使上述任何权利，请联系我们。我们将根据适用法律回应你的请求。",
   "dataRetentionTitle": "数据保留",
-  "dataRetentionP1": "收到响应后，请求配置和响应状态保留在当前标签页的会话中。你可以在历史记录里主动长期保存单条记录及其包含的凭据，也可以清除记录。",
+  "dataRetentionP1": "你可以在浏览器的网站数据设置中清除本地保存的偏好设置和工具数据。",
   "childrenTitle": "儿童隐私",
   "childrenP1": "本站不面向 13 岁以下的儿童。我们不会故意收集 13 岁以下儿童的个人信息。如果你认为我们无意中收集了 13 岁以下儿童的信息，请联系我们，我们将及时采取措施删除此类信息。",
   "changesTitle": "政策变更",

@@ -7,6 +7,8 @@
 
 ## Removed
 
+- Text Case Converter、Regex Tester、Cron 和 HTTP Client 及其专属依赖。通过 `make check` 核验三种语言的 87 个规范页面及索引，本地预览确认 12 个旧路径均返回 HTTP 404。
+
 - SQL 格式化工具及其专用依赖。通过 `make check` 核验三种语言的 99 个规范页面及索引，本地预览确认三个旧路径均返回 HTTP 404。
 
 - 视觉与媒体、工作流及其下全部工具，以及存储单位换算。通过发布前检查，核验三种语言的 102 个规范页面和索引。本地预览中的 36 个退役 URL 均返回 HTTP 404。
@@ -15,7 +17,7 @@
 
 - SQLite Viewer 及其运行时。通过 `make check`，核验三种语言的 162 个规范页面和索引，并确认旧路由返回 404、旧 WASM 不进入构建产物。
 - Token 计数工具及其分词依赖。十种语言的构建产物共 620 个规范页面，已通过页面及索引检查。
-- MI-GAN 去水印工具及 ONNX 运行时、HTTP 请求代理、历史语言前缀 301、Next.js 与 Vercel 专属集成。
+- MI-GAN 去水印工具及 ONNX 运行时、历史语言前缀 301、Next.js 与 Vercel 专属集成。
 
 ## Open Questions
 
