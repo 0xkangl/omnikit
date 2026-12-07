@@ -8,7 +8,6 @@ import {
   type ToolCategory,
 } from "../libs/tools";
 import { Card } from "./ui/card";
-import { Accordion } from "./ui/accordion";
 
 export default function CategoryPage({ categoryKey }: { categoryKey: ToolCategory }) {
   const tc = useTranslations("categories");
@@ -21,13 +20,6 @@ export default function CategoryPage({ categoryKey }: { categoryKey: ToolCategor
   const tools = getToolCardsByKeys(category.tools, cardMap);
 
   const intro = tc.has(`${categoryKey}.intro`) ? tc(`${categoryKey}.intro`) : "";
-  const faqItems = [1, 2, 3]
-    .map((i) =>
-      tc.has(`${categoryKey}.faq${i}Q`)
-        ? { title: tc(`${categoryKey}.faq${i}Q`), content: <p>{tc(`${categoryKey}.faq${i}A`)}</p> }
-        : null
-    )
-    .filter((item): item is NonNullable<typeof item> => item !== null);
 
   return (
     <Layout headerPosition="sticky">
@@ -65,13 +57,6 @@ export default function CategoryPage({ categoryKey }: { categoryKey: ToolCategor
             );
           })}
         </div>
-
-        {faqItems.length > 0 && (
-          <div className="mt-12">
-            <h2 className="text-base font-semibold text-fg-primary mb-4">FAQ</h2>
-            <Accordion items={faqItems} />
-          </div>
-        )}
       </section>
     </Layout>
   );

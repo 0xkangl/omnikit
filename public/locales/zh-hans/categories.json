@@ -3,50 +3,30 @@
     "title": "文本处理工具 - JSON、文本对比与 Markdown",
     "shortTitle": "文本处理",
     "description": "格式化和验证 JSON、对比文本和文件夹，或编辑并实时预览 Markdown。",
-    "intro": "4 个工具用于处理文本和文件。验证 JSON 和 JSON5、对比文本或文件夹，以及编辑并实时预览 Markdown。",
-    "faq1Q": "OmniKit 提供哪些文本处理工具？",
-    "faq1A": "OmniKit 提供 4 个文本处理工具：JSON 格式化（支持 JSON5）、文本对比、文件夹比对和 Markdown 编辑器。",
-    "faq2Q": "这些文本处理工具免费吗？",
-    "faq2A": "免费。文本在浏览器中处理。如果 Markdown 引用了外部图片，预览时浏览器会向图片所在的网站请求该图片。",
-    "faq3Q": "可以处理大文件吗？",
-    "faq3A": "不同工具的文件大小限制各不相同。文本对比在处理较大输入时使用 Web Worker。"
+    "intro": "4 个工具用于处理文本和文件。验证 JSON 和 JSON5、对比文本或文件夹，以及编辑并实时预览 Markdown。"
   },
   "encoding": {
     "title": "编码转换工具 - Base64、URL、CSV、YAML",
     "shortTitle": "编码转换",
     "description": "面向开发者的免费在线编码转换工具集：Base64 编码解码、URL 编码解码、CSV 转换、YAML 转换、进制转换等。所有操作 100% 在浏览器本地完成，数据不会发送到任何服务器，无需注册账号，打开浏览器即可使用。永久免费，值得收藏。",
-    "intro": "5 个编码转换工具，覆盖最常见的数据转换需求。Base64 编解码、URL 编码、JSON 与 CSV/YAML 互转、数字进制转换。所有操作均在浏览器本地运行。",
-    "faq1Q": "OmniKit 提供哪些编码转换工具？",
-    "faq1A": "OmniKit 提供 5 个编码转换工具：Base64 编解码、URL 编解码、JSON/CSV 转换器、数字进制转换、JSON/YAML 转换。",
-    "faq2Q": "编码转换是否准确？",
-    "faq2A": "是的。所有转换严格遵循相应的 RFC 规范（Base64 遵循 RFC 4648，URL 编码遵循 RFC 3986），输出符合标准。"
+    "intro": "5 个编码转换工具，覆盖最常见的数据转换需求。Base64 编解码、URL 编码、JSON 与 CSV/YAML 互转、数字进制转换。所有操作均在浏览器本地运行。"
   },
   "security": {
     "title": "安全加密工具 - JWT、哈希、加密",
     "shortTitle": "安全加密",
     "description": "面向开发者的免费在线安全加密工具集：调试和验证 JWT 令牌、生成哈希值、创建安全密码、生成 SSH 密钥对、加密解密文本、计算文件校验和。所有加密操作 100% 在浏览器本地运行，密钥与数据不会离开你的设备，无需注册账号，打开浏览器即可安全使用。工具永久免费，值得收藏备用。",
-    "intro": "6 个安全加密工具。调试和验证 JWT 令牌、生成 MD5/SHA 哈希、创建加密安全密码、生成 SSH 密钥对、使用 AES/DES/RC4 加密解密文本、计算文件校验和。所有加密操作完全在浏览器中运行，数据不会离开你的设备。",
-    "faq1Q": "安全工具处理敏感数据安全吗？",
-    "faq1A": "安全。所有安全工具使用 JavaScript 加密库在浏览器端 100% 本地运行，不会将任何数据传输到服务器。你可以打开浏览器开发者工具，在网络面板中自行验证没有任何数据外发。",
-    "faq2Q": "支持哪些加密算法？",
-    "faq2A": "加密解密工具支持 AES-256、DES、Triple DES、Rabbit、RC4 和 RC4Drop。哈希生成器支持 MD5、SHA-1、SHA-224、SHA-256、SHA-384、SHA-512、SHA3、Keccak 和 RIPEMD-160。"
+    "intro": "6 个安全加密工具。调试和验证 JWT 令牌、生成 MD5/SHA 哈希、创建加密安全密码、生成 SSH 密钥对、使用 AES/DES/RC4 加密解密文本、计算文件校验和。所有加密操作完全在浏览器中运行，数据不会离开你的设备。"
   },
   "generators": {
     "title": "生成器工具 - UUID、时间戳与二维码",
     "shortTitle": "生成器",
     "description": "在浏览器中生成 UUID、转换 Unix 时间戳，并创建自定义样式的二维码。",
-    "intro": "3 个工具用于生成 UUID v1、v3、v4、v5 或 v7 标识符、转换 Unix 时间戳，以及为文本、网址或 Wi-Fi 生成二维码。",
-    "faq1Q": "OmniKit 可以生成什么？",
-    "faq1A": "OmniKit 提供 3 个生成器工具：UUID 生成器（v1、v3、v4、v5 和 v7）、Unix 时间戳转换器和二维码生成器。",
-    "faq2Q": "生成的 UUID 是否唯一？",
-    "faq2A": "取决于版本。使用 v3 或 v5 时，只要版本、命名空间和名称相同，生成的 UUID 就相同。v4 使用密码学安全的随机数，v1 和 v7 基于时间生成。意外碰撞的概率很低，但无法保证绝对唯一。"
+    "intro": "3 个工具用于生成 UUID v1、v3、v4、v5 或 v7 标识符、转换 Unix 时间戳，以及为文本、网址或 Wi-Fi 生成二维码。"
   },
   "reference": {
     "title": "参考查询工具 - HTTP 状态码、ASCII、HTML 实体",
     "shortTitle": "参考查询",
     "description": "免费的在线开发参考，涵盖 HTTP 状态码、ASCII 字符和 HTML 实体。",
-    "intro": "浏览带 RFC 参考的 HTTP 状态码、查询 ASCII 字符并编码 HTML 实体。",
-    "faq1Q": "OmniKit 提供哪些参考工具？",
-    "faq1A": "OmniKit 提供 3 个参考工具：HTTP 状态码参考、ASCII 表和 HTML 实体编码器。"
+    "intro": "浏览带 RFC 参考的 HTTP 状态码、查询 ASCII 字符并编码 HTML 实体。"
   }
 }

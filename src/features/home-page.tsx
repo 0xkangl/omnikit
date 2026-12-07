@@ -13,9 +13,8 @@ import {
 } from "../libs/tools";
 import { searchTools } from "../libs/tools-search";
 import { Card } from "../components/ui/card";
-import { Accordion } from "../components/ui/accordion";
 import { useRecentTools } from "../hooks/use-recent-tools";
-import { Search, X, LayoutGrid, Grid3X3, CircleHelp, Shield, Globe, Heart } from "lucide-react";
+import { Search, X, LayoutGrid, Grid3X3, Shield, Globe, Heart } from "lucide-react";
 
 type ViewMode = "grouped" | "all";
 
@@ -628,7 +627,7 @@ export default function HomeClient() {
             </p>
           </section>
 
-          <section className="mx-auto mt-16 max-w-4xl">
+          <section className="mx-auto mt-16 max-w-4xl pb-12">
             <h2 className="text-center font-display text-2xl font-bold tracking-tight text-fg-primary mb-8">
               {tHome("whyTitle")}
             </h2>
@@ -665,49 +664,6 @@ export default function HomeClient() {
                 </p>
               </div>
             </div>
-          </section>
-
-          <section className="mx-auto mt-16 max-w-4xl">
-            <h2 className="text-center font-display text-2xl font-bold tracking-tight text-fg-primary mb-8">
-              {tHome("categoryIntroTitle")}
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {TOOL_CATEGORIES.map((cat) => {
-                const slug = CATEGORY_SLUGS[cat.key];
-                const descKey =
-                  "cat" +
-                  slug
-                    .split("-")
-                    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-                    .join("");
-                return (
-                  <div
-                    key={cat.key}
-                    className="rounded-lg border border-border-default bg-bg-surface p-5 shadow-card"
-                  >
-                    <h3 className="text-sm font-semibold text-fg-primary">
-                      {categoryNames[cat.key] ?? cat.key}
-                    </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-fg-secondary">
-                      {tHome(descKey)}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-
-          <section className="mx-auto mt-12 max-w-4xl pb-12">
-            <div className="mb-4 flex items-center gap-2">
-              <CircleHelp size={16} className="shrink-0 text-accent-cyan" aria-hidden="true" />
-              <h2 className="text-base font-semibold text-fg-primary">{tHome("faqTitle")}</h2>
-            </div>
-            <Accordion
-              items={[1, 2, 3, 4].map((i) => ({
-                title: tHome(`faq${i}Q`),
-                content: <p>{tHome(`faq${i}A`)}</p>,
-              }))}
-            />
           </section>
         </>
       )}

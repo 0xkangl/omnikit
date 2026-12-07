@@ -3,50 +3,30 @@
     "title": "Text Processing Tools - JSON, Diff & Markdown",
     "shortTitle": "Text Processing",
     "description": "Format JSON, compare text and folders, or edit Markdown with a live preview.",
-    "intro": "Work with text and files using 4 tools. Validate JSON with JSON5 support, compare text or folders side by side, and edit Markdown with a live preview.",
-    "faq1Q": "What text processing tools does OmniKit offer?",
-    "faq1A": "OmniKit provides 4 text processing tools: JSON Formatter (with JSON5 support), Text Diff, Folder Diff, and Markdown Editor.",
-    "faq2Q": "Are these text processing tools free?",
-    "faq2A": "Yes. The tools are free and process your text in your browser. If your Markdown references an external image, the preview can request it from the image host.",
-    "faq3Q": "Can I use these tools with large files?",
-    "faq3A": "File size limits vary by tool. Text Diff uses a Web Worker for larger comparisons."
+    "intro": "Work with text and files using 4 tools. Validate JSON with JSON5 support, compare text or folders side by side, and edit Markdown with a live preview."
   },
   "encoding": {
     "title": "Encoding & Conversion Tools - Base64, URL, CSV, YAML",
     "shortTitle": "Encoding & Conversion",
     "description": "Free online encoding and conversion tools for developers. Base64 encode/decode, URL encode/decode, CSV conversion, YAML conversion, number base conversion, and more. 100% client-side.",
-    "intro": "5 encoding and conversion tools that cover the most common data transformation needs. Encode and decode Base64 strings, URL-encode parameters, convert JSON to and from CSV or YAML, and convert numbers between bases. Every operation runs locally in your browser — no server uploads.",
-    "faq1Q": "What encoding tools does OmniKit provide?",
-    "faq1A": "OmniKit offers 5 encoding and conversion tools: Base64 Encoder/Decoder, URL Encoder/Decoder, JSON/CSV Converter, Number Base Converter, and JSON/YAML Converter.",
-    "faq2Q": "Are the encoding conversions accurate?",
-    "faq2A": "Yes. All conversions follow their respective RFC specifications (RFC 4648 for Base64, RFC 3986 for URL encoding) and produce standards-compliant output."
+    "intro": "5 encoding and conversion tools that cover the most common data transformation needs. Encode and decode Base64 strings, URL-encode parameters, convert JSON to and from CSV or YAML, and convert numbers between bases. Every operation runs locally in your browser — no server uploads."
   },
   "security": {
     "title": "Security & Cryptography Tools - JWT, Hashing, Encryption",
     "shortTitle": "Security & Crypto",
     "description": "Free online security and cryptography tools for developers. Debug JWT tokens, generate hashes, create secure passwords, generate SSH keys, encrypt text, and calculate file checksums. 100% client-side.",
-    "intro": "6 security and cryptography tools for developers. Debug and verify JWT tokens, generate MD5/SHA hashes, create cryptographically secure passwords, generate SSH key pairs, encrypt and decrypt text with AES/DES/RC4, and calculate file checksums. All cryptographic operations run entirely in your browser — your data never leaves your device.",
-    "faq1Q": "Are the security tools safe to use with sensitive data?",
-    "faq1A": "Yes. All security tools run 100% client-side using JavaScript cryptographic libraries. No data is ever transmitted to any server. You can verify this yourself in your browser's developer tools by watching the network tab.",
-    "faq2Q": "What encryption algorithms are supported?",
-    "faq2A": "The Encrypt/Decrypt tool supports AES-256, DES, Triple DES, Rabbit, RC4, and RC4Drop. The Hash Generator supports MD5, SHA-1, SHA-224, SHA-256, SHA-384, SHA-512, SHA3, Keccak, and RIPEMD-160."
+    "intro": "6 security and cryptography tools for developers. Debug and verify JWT tokens, generate MD5/SHA hashes, create cryptographically secure passwords, generate SSH key pairs, encrypt and decrypt text with AES/DES/RC4, and calculate file checksums. All cryptographic operations run entirely in your browser — your data never leaves your device."
   },
   "generators": {
     "title": "Generator Tools - UUID, Timestamp & QR Code",
     "shortTitle": "Generators",
     "description": "Generate UUIDs, convert Unix timestamps, and create styled QR codes in your browser.",
-    "intro": "Use 3 tools to generate UUID v1, v3, v4, v5, or v7 identifiers, convert Unix timestamps, and create styled QR codes for text, URLs, or Wi-Fi.",
-    "faq1Q": "What can I generate with OmniKit?",
-    "faq1A": "OmniKit provides 3 generator tools: UUID Generator (v1, v3, v4, v5, and v7), Unix Timestamp Converter, and QR Code Generator.",
-    "faq2Q": "Are the generated UUIDs unique?",
-    "faq2A": "It depends on the version. With v3 or v5, the same namespace and name always give the same UUID for that version. Version 4 uses cryptographically secure randomness, and v1 and v7 are time-based. These methods make accidental collisions unlikely but do not guarantee uniqueness."
+    "intro": "Use 3 tools to generate UUID v1, v3, v4, v5, or v7 identifiers, convert Unix timestamps, and create styled QR codes for text, URLs, or Wi-Fi."
   },
   "reference": {
     "title": "Reference & Lookup Tools - HTTP Status, ASCII, HTML Codes",
     "shortTitle": "Reference & Lookup",
     "description": "Free online references for HTTP status codes, ASCII characters, and HTML entities.",
-    "intro": "Browse HTTP status codes with RFC references, look up ASCII characters, and encode HTML entities.",
-    "faq1Q": "What reference tools does OmniKit provide?",
-    "faq1A": "OmniKit offers 3 reference tools: HTTP Status Codes, ASCII Table, and HTML Entity Encoder."
+    "intro": "Browse HTTP status codes with RFC references, look up ASCII characters, and encode HTML entities."
   }
 }

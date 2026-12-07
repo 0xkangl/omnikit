@@ -135,9 +135,8 @@ export function buildCategorySchema(options: {
   path: string;
   locale?: string;
   tools: { name: string; url: string }[];
-  faqItems?: { q: string; a: string }[];
 }): object[] {
-  const { name, description, path, tools, faqItems } = options;
+  const { name, description, path, tools } = options;
   const locale = options.locale ?? "en";
   const url = localizedSiteUrl(locale, path);
 
@@ -170,18 +169,6 @@ export function buildCategorySchema(options: {
       { "@type": "ListItem", position: 2, name, item: url },
     ],
   });
-
-  if (faqItems && faqItems.length > 0) {
-    schemas.push({
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: faqItems.map((item) => ({
-        "@type": "Question",
-        name: item.q,
-        acceptedAnswer: { "@type": "Answer", text: item.a },
-      })),
-    });
-  }
 
   return schemas;
 }

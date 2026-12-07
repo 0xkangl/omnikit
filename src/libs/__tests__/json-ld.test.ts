@@ -160,16 +160,6 @@ describe("buildCategorySchema", () => {
     expect((schemas[2] as Record<string, unknown>)["@type"]).toBe("BreadcrumbList");
   });
 
-  it("returns FAQPage when faqItems provided", () => {
-    const schemas = buildCategorySchema({
-      ...base,
-      faqItems: [{ q: "What is this?", a: "A collection" }],
-    });
-    expect(schemas).toHaveLength(4);
-    const faq = schemas[3] as Record<string, unknown>;
-    expect(faq["@type"]).toBe("FAQPage");
-  });
-
   it("BreadcrumbList is 2-level (OmniKit > Category)", () => {
     const schemas = buildCategorySchema(base);
     const breadcrumb = schemas[2] as Record<string, unknown>;

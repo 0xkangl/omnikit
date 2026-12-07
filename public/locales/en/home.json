@@ -20,20 +20,5 @@
   "whyNoInstallTitle": "No Installation",
   "whyNoInstallDesc": "No download or setup — open in your browser and start using",
   "whyFreeTitle": "Free Forever",
-  "whyFreeDesc": "Free to use without an account.",
-  "categoryIntroTitle": "Explore by Category",
-  "catTextProcessing": "Format JSON, compare text and folders, and edit Markdown.",
-  "catEncodingConversion": "Convert between encodings and formats — Base64, URL encoding, number bases, YAML, CSV.",
-  "catSecurityCrypto": "Encrypt, hash, and secure your data with JWT, hashing, cipher, SSH key, and password tools.",
-  "catGenerators": "Generate UUIDs and QR codes, and convert Unix timestamps.",
-  "catReferenceLookup": "Look up ASCII codes, HTTP status codes, HTML entities, and more.",
-  "faqTitle": "Frequently Asked Questions",
-  "faq1Q": "What is OmniKit?",
-  "faq1A": "OmniKit is a free collection of browser-based developer tools including JSON formatter, Base64 encoder, password generator, hash calculator, and more.",
-  "faq2Q": "Is OmniKit free to use?",
-  "faq2A": "Yes, all tools are completely free with no sign-up required. OmniKit will remain free forever.",
-  "faq3Q": "Is my data safe?",
-  "faq3A": "Formatting, encoding and hashing run in your browser. Embedded images in a Markdown preview may load from external sites.",
-  "faq4Q": "Do I need to install anything?",
-  "faq4A": "No installation needed. OmniKit works in any modern browser — just open and start using."
+  "whyFreeDesc": "Free to use without an account."
 }

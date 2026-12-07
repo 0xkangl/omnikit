@@ -9,7 +9,7 @@ import {
 import { localizedSiteUrl } from "../libs/site";
 import CategoryPage from "../components/category-page";
 
-export function categoryRoute(categoryKey: ToolCategory, faqCount = 3) {
+export function categoryRoute(categoryKey: ToolCategory) {
   return function CategoryRoute() {
     const locale = useLocale();
     const t = useTranslations("tools");
@@ -30,16 +30,6 @@ export function categoryRoute(categoryKey: ToolCategory, faqCount = 3) {
       description: tc(`${categoryKey}.description`),
       path: `/${CATEGORY_SLUGS[categoryKey]}`,
       tools: toolSchemas,
-      faqItems: Array.from({ length: faqCount }, (_, index) => index + 1)
-        .map((i) =>
-          tc.has(`${categoryKey}.faq${i}Q`)
-            ? {
-                q: tc(`${categoryKey}.faq${i}Q`),
-                a: tc(`${categoryKey}.faq${i}A`),
-              }
-            : null,
-        )
-        .filter(Boolean) as { q: string; a: string }[],
     });
 
     return (

@@ -14,10 +14,6 @@ export default function HomeRoute() {
     name: "OmniKit",
     description: t("metaDescription"),
     path: "/",
-    faqItems: [1, 2, 3, 4].map((i) => ({
-      q: t(`faq${i}Q`),
-      a: t(`faq${i}A`),
-    })),
   });
 
   schemas.push({
