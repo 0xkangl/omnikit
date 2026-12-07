@@ -87,7 +87,7 @@
   "markdown": {
     "title": "Markdown 編輯器 - 即時預覽",
     "shortTitle": "Markdown 編輯器",
-    "description": "撰寫並即時預覽 Markdown，完整支援 GitHub Flavored Markdown、語法高亮與 Mermaid 圖表，並可匯出為 PDF 或 PNG 檔案。適合撰寫 README、技術文件與部落格草稿等情境。免費線上 Markdown 編輯器，100% 在瀏覽器本機處理，文件內容不會上傳到任何伺服器，無需註冊即可使用。",
+    "description": "撰寫並即時預覽 Markdown，完整支援 GitHub Flavored Markdown、語法高亮與 Mermaid 圖表，並可匯出為 PNG 檔案。適合撰寫 README、技術文件與部落格草稿等情境。免費線上 Markdown 編輯器，100% 在瀏覽器本機處理，文件內容不會上傳到任何伺服器，無需註冊即可使用。",
     "searchTerms": "markdownbianjiqi markdownbjq yulan"
   },
   "json": {
@@ -222,47 +222,11 @@
     "description": "將單一操作同時套用到多個輸入，批次編碼、雜湊、壓縮與轉換檔案及文字，一次處理大量資料，省去逐一操作的時間。適合批量產生雜湊、整理檔案與大量文字轉換等情境。免費線上批次處理工具，100% 在瀏覽器本機執行，檔案與文字不會上傳到任何伺服器，無需註冊即可立即使用，電腦與手機開啟網頁即可立即操作，安全又快速。",
     "searchTerms": "picichuliqi pccq pici hash bianma yasuo"
   },
-  "pdf-merge": {
-    "title": "PDF 合併工具 - 線上合併多個 PDF 檔案",
-    "shortTitle": "PDF 合併",
-    "description": "將多個 PDF 檔案合併為單一文件，支援拖曳調整順序、縮圖預覽與合併後立即下載，操作簡單直覺，幾秒鐘即可完成。適合整理報告、合併掃描文件與彙整合約等日常需求。免費線上 PDF 合併工具，所有處理完全在瀏覽器本機完成，PDF 不會離開你的瀏覽器，無需註冊或安裝任何軟體即可使用，開啟網頁即可操作，安全又快速。",
-    "searchTerms": "pdfhebing pdfhb hebing pdf wenjian"
-  },
-  "pdf-split": {
-    "title": "PDF 拆分工具 - 線上拆分 PDF 頁面或範圍",
-    "shortTitle": "PDF 拆分",
-    "description": "將 PDF 拆分為單獨頁面、自訂頁面範圍或手動挑選的頁面組合，提供縮圖預覽方便確認，並可打包為 ZIP 一次下載。適合擷取合約章節、拆分掃描文件與整理報告等需求。免費線上 PDF 分割工具，所有處理完全在瀏覽器本機完成，PDF 不會離開你的瀏覽器，無需註冊或安裝任何軟體即可使用，開啟網頁即可立即操作。",
-    "searchTerms": "pdfchaifen pdfcf chafen fenye"
-  },
-  "pdf-compress": {
-    "title": "PDF 壓縮 - 線上減小 PDF 檔案大小",
-    "shortTitle": "PDF 壓縮",
-    "description": "壓縮 PDF 檔案並自由調整品質，在縮小檔案大小的同時維持內容可讀性，壓縮後立即下載，操作簡單快速。適合電子郵件附件瘦身、上傳系統的檔案大小限制與節省儲存空間等需求。免費線上 PDF 壓縮工具，檔案完全在瀏覽器本機處理，不會上傳到任何伺服器，無需註冊或安裝任何軟體即可使用，開啟網頁即可操作，安全又快速。",
-    "searchTerms": "pdfyasuoqi pdfysq yasuo wendang tuxiang"
-  },
   "image-watermark": {
     "title": "圖片浮水印 - 新增文字或 Logo 浮水印",
     "shortTitle": "圖片浮水印",
     "description": "為圖片新增文字或 Logo 浮水印，可自訂位置、透明度、旋轉角度與拼貼模式，支援 PNG、JPG、WebP 格式，即時預覽效果。免費線上圖片浮水印工具，適合保護作品版權與標註品牌識別，所有處理完全在瀏覽器本機完成，圖片不會上傳到任何伺服器，無需註冊或安裝即可免費使用，個人創作與商業用途皆可放心使用。",
     "searchTerms": "tupianfushuiyin tpfyy fushuiyin yinji banquan"
-  },
-  "pdf-watermark": {
-    "title": "PDF 浮水印 - 為 PDF 添加文字與圖片浮水印",
-    "shortTitle": "PDF 浮水印",
-    "searchTerms": "pdffuyin pdfsy fuyin yinji banquan",
-    "description": "為 PDF 檔案加入文字或圖片浮水印，可自訂字型、顏色、透明度、旋轉角度與平鋪方式，即時預覽套用效果並立即下載。適合標註機密文件、保護合約與品牌識別等各種情境。免費線上 PDF 浮水印工具，檔案完全在瀏覽器本機處理，PDF 不會離開你的瀏覽器，無需註冊或安裝任何軟體即可使用，開啟網頁即可操作，安全又快速。"
-  },
-  "image-to-pdf": {
-    "title": "圖片轉 PDF - 線上將多張圖片合併為 PDF",
-    "shortTitle": "圖片轉 PDF",
-    "description": "將 JPG、PNG、WebP 與 GIF 圖片轉換為單一 PDF 檔案，提供多種版面配置模式、頁面尺寸與邊距設定，轉換後立即下載。適合彙整掃描文件、製作相簿與提交作業等各種需求。免費線上轉換工具，所有處理完全在瀏覽器本機完成，圖片不會離開你的瀏覽器，無需註冊或安裝任何軟體即可使用，開啟網頁即可立即操作。",
-    "searchTerms": "tupianzhuanpdf tpzpdf pdf hebing tupian"
-  },
-  "pdf-to-image": {
-    "title": "PDF 轉圖片 - 將 PDF 頁面轉換為 PNG、JPG、WebP",
-    "shortTitle": "PDF 轉圖片",
-    "description": "將 PDF 頁面轉換為 PNG、JPG 或 WebP 圖片，支援 DPI 解析度調整、頁面選擇與品質設定，可單獨下載或打包為 ZIP 一次取得。適合製作簡報截圖、社群分享與文件預覽圖等需求。免費線上轉換工具，所有處理完全在瀏覽器本機完成，PDF 不會上傳到任何伺服器，無需註冊即可使用，開啟網頁即可操作。",
-    "searchTerms": "pdftupian pftp zhuanhuan tupian daochu"
   },
   "categories": {
     "text": "文字處理",

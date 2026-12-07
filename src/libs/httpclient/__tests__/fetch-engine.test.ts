@@ -40,8 +40,8 @@ describe("detectBodyType", () => {
     expect(detectBodyType("image/png", new ArrayBuffer(8))).toBe("binary");
   });
 
-  it("detects binary from application/pdf", () => {
-    expect(detectBodyType("application/pdf", new ArrayBuffer(8))).toBe("binary");
+  it("detects a binary body without a recognized media type", () => {
+    expect(detectBodyType("application/x-custom", new ArrayBuffer(8))).toBe("binary");
   });
 
   it("falls back to text for text/plain", () => {
@@ -161,6 +161,18 @@ it.each(["font/woff2", "application/wasm", "application/x-custom", ""])(
     expect(new Uint8Array(await result.downloadBlob!.arrayBuffer())).toEqual(bytes);
   }
 );
+it("sniffs JSON content even when the response is labeled application/pdf", async () => {
+  const body = '{"ok":true}';
+  const result = await parseResponse(
+    new Response(body, { headers: { "content-type": "application/pdf" } }),
+    Date.now()
+  );
+
+  expect(result.bodyType).toBe("json");
+  expect(result.body).toBe(body);
+  expect(await result.downloadBlob!.text()).toBe(body);
+});
+
 it("preserves the original BOM and byte count when decoding a text preview", async () => {
   const bytes = Uint8Array.of(0xef, 0xbb, 0xbf, 0x48, 0x69);
   const result = await parseResponse(

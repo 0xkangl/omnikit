@@ -607,30 +607,3 @@
 .ReactCrop__rule-of-thirds-vt::before {
   background-color: rgba(6, 214, 160, 0.3);
 }
-
-/* Print styles — applies to all pages, used primarily by /markdown's "Export PDF". */
-@media print {
-  /* Hide global chrome and any opt-out node */
-  header,
-  footer,
-  [data-no-print] {
-    display: none !important;
-  }
-
-  /* Force light surfaces regardless of theme */
-  html,
-  body {
-    background: #fff !important;
-    color: #000 !important;
-  }
-
-  /* Ensure code/blockquote stay together when paginated */
-  pre,
-  blockquote {
-    page-break-inside: avoid;
-  }
-
-  @page {
-    margin: 1.5cm;
-  }
-}

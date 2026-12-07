@@ -3,18 +3,17 @@ import "../../styles/prism-theme.css";
 import { useEffect, useRef, useState, type ChangeEvent, type DragEvent, type UIEvent } from "react";
 import { useTranslations } from "use-intl";
 import DescriptionSection from "../../components/description-section";
-import { Upload, Download, FileDown, FileImage, Printer, Trash2, Columns2 } from "lucide-react";
+import { Upload, Download, FileImage, Trash2, Columns2 } from "lucide-react";
 import Layout from "../../components/layout";
 import { Button } from "../../components/ui/button";
 import { StyledCheckbox } from "../../components/ui/input";
-import { Dropdown } from "../../components/ui/dropdown";
 import { CopyButton } from "../../components/ui/copy-btn";
 import { showToast } from "../../libs/toast";
 import { STORAGE_KEYS } from "../../libs/storage-keys";
 import { exceedsTextByteLimit, MAX_FILE_BYTES } from "../../libs/file/limits";
 import { isBinaryFile } from "../../libs/file/binary-sniff";
 import { renderMarkdown } from "../../libs/markdown/render";
-import { downloadMd, printPdf, exportPng } from "../../libs/markdown/export";
+import { downloadMd, exportPng } from "../../libs/markdown/export";
 import { ensureLanguagesLoaded } from "../../libs/markdown/highlight";
 import { useIsMobile } from "../../hooks/use-is-mobile";
 import { EditorView } from "./components/EditorView";
@@ -304,7 +303,7 @@ function MarkdownPageBody() {
   let contentArea;
   if (editorMode === "edit") {
     contentArea = (
-      <div data-no-print className="min-h-[50vh]">
+      <div className="min-h-[50vh]">
         {editorEl}
       </div>
     );
@@ -313,7 +312,7 @@ function MarkdownPageBody() {
   } else {
     contentArea = (
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div data-no-print className="min-h-[50vh] min-w-0">
+        <div className="min-h-[50vh] min-w-0">
           {editorEl}
         </div>
         <div className="min-h-[50vh] min-w-0">{previewEl}</div>
@@ -342,7 +341,7 @@ function MarkdownPageBody() {
         </div>
       )}
       {editorMode !== "edit" && (
-        <div data-no-print className="my-3 space-y-1">
+        <div className="my-3 space-y-1">
           <StyledCheckbox
             label={t("allowRemoteImages")}
             checked={allowRemoteImages}
@@ -352,7 +351,7 @@ function MarkdownPageBody() {
         </div>
       )}
 
-      <div data-no-print className="flex flex-wrap items-center gap-2 my-3">
+      <div className="flex flex-wrap items-center gap-2 my-3">
         {/* Actions */}
         <input
           ref={fileInputRef}
@@ -370,43 +369,15 @@ function MarkdownPageBody() {
           {t("downloadFile")}
         </Button>
         <CopyButton getContent={() => renderedHtml} alwaysShow label={tc("copy")} />
-        {!markdown ? (
-          <Button variant="primary" size="sm" disabled>
-            <FileDown size={14} />
-            {t("exportLabel")}
-          </Button>
-        ) : (
-          <Dropdown
-            trigger={
-              <Button variant="primary" size="sm">
-                <FileDown size={14} />
-                {t("exportLabel")}
-              </Button>
-            }
-            items={[
-              {
-                label: (
-                  <>
-                    <Printer size={14} className="inline mr-2" />
-                    {t("exportPdf")}
-                  </>
-                ),
-                onClick: printPdf,
-                disabled: !renderedHtml,
-              },
-              {
-                label: (
-                  <>
-                    <FileImage size={14} className="inline mr-2" />
-                    {t("exportPng")}
-                  </>
-                ),
-                onClick: onExportPng,
-                disabled: !renderedHtml,
-              },
-            ]}
-          />
-        )}
+        <Button
+          variant="primary"
+          size="sm"
+          onClick={onExportPng}
+          disabled={!markdown || !renderedHtml}
+        >
+          <FileImage size={14} />
+          {t("exportPng")}
+        </Button>
         <Button
           variant="danger"
           size="sm"
@@ -421,7 +392,6 @@ function MarkdownPageBody() {
 
       {pendingLargeRender && (
         <div
-          data-no-print
           className="flex items-center justify-between gap-3 my-2 px-3 py-2 border border-accent-purple/50 rounded-lg bg-accent-purple-dim/20 text-sm text-fg-secondary"
         >
           <span>{t("renderTooLarge")}</span>
@@ -433,10 +403,7 @@ function MarkdownPageBody() {
 
       {contentArea}
 
-      <div
-        data-no-print
-        className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-fg-muted font-mono"
-      >
+      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-fg-muted font-mono">
         <span>{t("wordsCount", { count: wordCount })}</span>
         <span>·</span>
         <span>{t("charsCount", { count: charCount })}</span>

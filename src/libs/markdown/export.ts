@@ -13,11 +13,6 @@ export function downloadMd(text: string, filename = "document.md"): void {
   URL.revokeObjectURL(url);
 }
 
-/** Open the browser's print dialog. CSS @media print handles layout. */
-export function printPdf(): void {
-  window.print();
-}
-
 /** Capture `el` as a PNG and trigger a download. Throws on failure. */
 export async function exportPng(el: HTMLElement, filename = "preview.png"): Promise<void> {
   const bodyBg = getComputedStyle(document.body).backgroundColor;

@@ -38,6 +38,4 @@ Thumbs.db
 /.vite/
 *.tsbuildinfo
 /.wrangler/
-/public/pdfjs/
-/public/pdf.worker.min.mjs
 /.pnpm-store/

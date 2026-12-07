@@ -87,6 +87,30 @@ it("drops the retired SQLite Viewer from stored recent tools", () => {
   expect(result.current.recentTools).toEqual(["uuid", "json"]);
 });
 
+it("filters retired PDF tools from history and saves only valid tools on next use", () => {
+  localStorage.setItem(
+    STORAGE_KEYS.recentTools,
+    JSON.stringify([
+      "uuid",
+      "image-to-pdf",
+      "pdf-compress",
+      "pdf-merge",
+      "json",
+      "pdf-split",
+      "pdf-to-image",
+      "pdf-watermark",
+    ])
+  );
+
+  const { result } = renderHook(() => useRecentTools());
+
+  expect(result.current.recentTools).toEqual(["uuid", "json"]);
+
+  act(() => result.current.trackUsage("base64"));
+
+  expect(localStorage.getItem(STORAGE_KEYS.recentTools)).toBe('["base64","uuid","json"]');
+});
+
 it("recovers from malformed history after a previously readable value", () => {
   localStorage.setItem(STORAGE_KEYS.recentTools, JSON.stringify(["uuid"]));
   const { result, rerender } = renderHook(() => useRecentTools());

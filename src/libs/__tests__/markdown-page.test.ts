@@ -13,25 +13,35 @@ vi.mock("../../components/description-section", () => ({ default: () => null }))
 vi.mock("../../components/related-tools", () => ({ default: () => null }));
 vi.mock("../../hooks/use-is-mobile", () => ({ useIsMobile: () => false }));
 vi.mock("../toast", () => ({ showToast: vi.fn() }));
-vi.mock("../markdown/export", () => ({
+vi.mock("../markdown/export", async (importOriginal) => ({
+  ...await importOriginal<typeof import("../markdown/export")>(),
   downloadMd: vi.fn(),
-  printPdf: vi.fn(),
   exportPng: vi.fn(),
-}));
-vi.mock("../../components/ui/dropdown", () => ({
-  Dropdown: ({
-    items,
-  }: {
-    items: { label: ReactNode; onClick: () => void; disabled: boolean }[];
-  }) =>
-    items.map(({ label, onClick, disabled }, index) =>
-      createElement("button", { key: index, disabled, onClick }, label)
-    ),
 }));
 
 afterEach(() => {
   cleanup();
   localStorage.clear();
+});
+
+it("offers Markdown download and PNG export without a PDF export action", async () => {
+  render(createElement(MarkdownPage));
+  fireEvent.click(screen.getByRole("button", { name: "edit" }));
+  fireEvent.change(screen.getByPlaceholderText("placeholder"), {
+    target: { value: "# Report" },
+  });
+
+  expect(
+    screen.getByRole<HTMLButtonElement>("button", { name: "downloadFile" })
+      .disabled,
+  ).toBe(false);
+  await waitFor(() => {
+    expect(
+      screen.getByRole<HTMLButtonElement>("button", { name: "exportPng" })
+        .disabled,
+    ).toBe(false);
+  });
+  expect(screen.queryByRole("button", { name: "exportPdf" })).toBeNull();
 });
 
 it("gates remote images in both the preview and the PNG export source", async () => {

@@ -37,12 +37,7 @@ import {
   BookOpen,
   FlaskConical,
   Layers,
-  Scissors,
-  FileStack,
   Droplets,
-  Stamp,
-  FileImage,
-  ImageDown,
 } from "lucide-react";
 
 export interface ToolCard {
@@ -120,12 +115,6 @@ export const TOOL_CATEGORIES: CategoryGroup[] = [
       "image-watermark",
       "image-crop",
       "image-rotate",
-      "image-to-pdf",
-      "pdf-to-image",
-      "pdf-merge",
-      "pdf-split",
-      "pdf-compress",
-      "pdf-watermark",
     ],
   },
   {
@@ -153,7 +142,7 @@ export const TOOL_RELATIONS: Record<string, string[]> = {
   password: ["jwt", "sshkey", "uuid", "wallet", "bip39"],
   wallet: ["sshkey", "password", "jwt", "bip39"],
   sshkey: ["password", "jwt", "wallet"],
-  color: ["numbase", "image-watermark", "pdf-watermark"],
+  color: ["numbase", "image-watermark"],
   cron: ["unixtime", "regex"],
   markdown: ["diff", "htmlcode"],
   qrcode: ["uuid", "urlencoder"],
@@ -161,8 +150,8 @@ export const TOOL_RELATIONS: Record<string, string[]> = {
   csv: ["json", "yaml"],
   cipher: ["hashing", "base64", "checksum"],
   numbase: ["color", "storageunit", "ascii", "urlencoder"],
-  checksum: ["hashing", "cipher", "pdf-compress", "folder-diff"],
-  storageunit: ["numbase", "pdf-compress"],
+  checksum: ["hashing", "cipher", "folder-diff"],
+  storageunit: ["numbase", "image-compress"],
   httpstatus: ["httpclient", "urlencoder", "htmlcode", "ascii"],
   yaml: ["json", "csv", "sqlformat"],
   "image-crop": ["image-resize", "image-convert", "image-rotate"],
@@ -171,16 +160,14 @@ export const TOOL_RELATIONS: Record<string, string[]> = {
     "image-crop",
     "image-rotate",
     "image-watermark",
-    "image-to-pdf",
   ],
   "image-compress": [
     "image-resize",
     "image-rotate",
-    "image-to-pdf",
-    "pdf-to-image",
     "image-convert",
+    "storageunit",
   ],
-  "image-convert": ["image-crop", "image-rotate", "image-to-pdf", "pdf-to-image", "image-compress"],
+  "image-convert": ["image-crop", "image-rotate", "image-compress"],
   "image-rotate": [
     "image-resize",
     "image-compress",
@@ -192,7 +179,6 @@ export const TOOL_RELATIONS: Record<string, string[]> = {
     "image-resize",
     "image-rotate",
     "color",
-    "pdf-watermark",
   ],
   htmlcode: ["ascii", "httpstatus", "markdown"],
   ascii: ["htmlcode", "numbase", "httpstatus"],
@@ -200,12 +186,6 @@ export const TOOL_RELATIONS: Record<string, string[]> = {
   bip39: ["wallet", "password"],
   recipe: ["json", "base64", "batch", "textcase", "sqlformat"],
   batch: ["recipe", "base64"],
-  "image-to-pdf": ["image-resize", "image-compress", "image-convert", "pdf-merge", "pdf-to-image"],
-  "pdf-to-image": ["image-compress", "image-convert", "pdf-merge", "pdf-split", "image-to-pdf"],
-  "pdf-merge": ["pdf-split", "pdf-watermark", "image-to-pdf", "pdf-to-image", "pdf-compress"],
-  "pdf-split": ["pdf-merge", "pdf-to-image"],
-  "pdf-compress": ["checksum", "pdf-merge", "storageunit"],
-  "pdf-watermark": ["image-watermark", "pdf-merge", "color"],
 };
 
 const PALETTE_SIZE = 20;
@@ -434,61 +414,10 @@ export const TOOLS: ToolEntry[] = [
     references: ["https://en.wikipedia.org/wiki/Batch_processing"],
   },
   {
-    key: "pdf-merge",
-    path: "/pdf-merge",
-    icon: FileStack,
-    emoji: "📑",
-    references: [
-      "https://en.wikipedia.org/wiki/PDF",
-      "https://developer.mozilla.org/en-US/docs/Glossary/PDF",
-    ],
-  },
-  {
-    key: "pdf-split",
-    path: "/pdf-split",
-    icon: Scissors,
-    emoji: "✂️",
-    references: ["https://www.adobe.com/acrobat/online/split-pdf.html"],
-  },
-  {
-    key: "pdf-compress",
-    path: "/pdf-compress",
-    icon: FileText,
-    emoji: "🗜️",
-    references: [
-      "https://en.wikipedia.org/wiki/PDF",
-      "https://developer.mozilla.org/en-US/docs/Glossary/PDF",
-    ],
-  },
-  {
     key: "image-watermark",
     path: "/image-watermark",
     icon: Droplets,
     emoji: "💧",
-  },
-  {
-    key: "pdf-watermark",
-    path: "/pdf-watermark",
-    icon: Stamp,
-    emoji: "🔏",
-    references: ["https://en.wikipedia.org/wiki/Watermark"],
-  },
-  {
-    key: "image-to-pdf",
-    path: "/image-to-pdf",
-    icon: FileImage,
-    emoji: "🖼️",
-    references: [
-      "https://en.wikipedia.org/wiki/PDF",
-      "https://developer.mozilla.org/en-US/docs/Glossary/PDF",
-    ],
-  },
-  {
-    key: "pdf-to-image",
-    path: "/pdf-to-image",
-    icon: ImageDown,
-    emoji: "📄",
-    references: ["https://www.adobe.com/acrobat/online/pdf-to-image.html"],
   },
 ];
 

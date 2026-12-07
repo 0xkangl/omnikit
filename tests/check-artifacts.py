@@ -14,7 +14,13 @@ LANGUAGES = "en zh-hans zh-hant".split()
 INVENTORY = Path(__file__).with_name("fixtures").joinpath("page-slugs.txt").read_text().split()
 SLUGS = ["", "tnc/terms", "tnc/privacy", *INVENTORY]
 VOID = set("area base br col embed hr img input link meta param source track wbr".split())
-DBVIEWER_URL = re.compile(r"""/dbviewer(?:[./"'?#<)\s]|$)""")
+RETIRED_SLUGS = (
+    "dbviewer", "image-to-pdf", "pdf-compress", "pdf-merge", "pdf-split",
+    "pdf-to-image", "pdf-watermark",
+)
+RETIRED_URL = re.compile(
+    r"/(?:" + "|".join(map(re.escape, RETIRED_SLUGS)) + r""")(?:[./"'?#<)\s]|$)"""
+)
 
 
 class Page(HTMLParser):
@@ -57,7 +63,7 @@ def check_page(lang, urls):
         directory_index = DIST / rel / "index.html"
         assert not directory_index.exists(), f"{canonical}: unexpected {directory_index}"
     html = file.read_text()
-    assert not DBVIEWER_URL.search(html), f"{file}: links to SQLite Viewer"
+    assert not RETIRED_URL.search(html), f"{file}: links to a retired tool"
     page = Page()
     page.feed(html)
     assert page.elements["html"][0]["lang"].lower() == lang, file
@@ -76,12 +82,12 @@ def check_page(lang, urls):
         if url.netloc == urlsplit(SITE).netloc:
             assert (DIST / url.path.lstrip("/")).is_file(), (file, asset)
         if rel in {"", lang}:
-            assert not re.search(r'pdf\.worker|sqlite.*\.wasm|ort-wasm', asset), (file, asset)
+            assert not re.search(r'sqlite.*\.wasm|ort-wasm', asset), (file, asset)
     return " ".join(page.text["title"]), " ".join(page.text["body"])
 
 
 def check():
-    retired_urls = set(alternatives("dbviewer").values())
+    retired_urls = {url for slug in RETIRED_SLUGS for url in alternatives(slug).values()}
     for url in sorted(retired_urls):
         rel = urlsplit(url).path.lstrip("/")
         assert not (DIST / f"{rel}.html").exists(), f"{url}: retired page is still published"
@@ -114,12 +120,14 @@ def check():
         assert re.search(re.escape(SITE + "/" + slug) + r'(?=[)\s]|$)', llms), slug
     assert "watermark-remover" not in llms
     assert "/token-counter" not in llms
-    assert not DBVIEWER_URL.search(llms), "llms.txt: links to SQLite Viewer"
+    assert not RETIRED_URL.search(llms), "llms.txt: links to a retired tool"
     key = "90949b5c2bdf4cad96c4f0acd22d09a6"
     assert (DIST / (key + ".txt")).read_text().strip() == key
     for file in DIST.rglob("*"):
         rel = file.relative_to(DIST).as_posix().lower()
         assert "token-counter" not in rel, rel
+        assert not RETIRED_URL.search("/" + rel), rel
+        assert not re.search(r"(^|/)(pdfjs/|pdf\.worker\.|pdf-[^/]+\.js$)", rel), rel
         assert not re.search(r"dbviewer|sql-wasm.*\.wasm$", rel), rel
         assert not re.search(r'(^|/)(_next|_vercel|onnx|api|watermark-remover)(/|$)|mi-?gan|ort-wasm|\.onnx$', rel), rel
     redirects = DIST / "_redirects"

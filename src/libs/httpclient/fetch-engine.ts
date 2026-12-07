@@ -23,7 +23,6 @@ export function detectBodyType(contentType: string, body: string | ArrayBuffer):
     ct.includes("image/") ||
     ct.includes("video/") ||
     ct.includes("audio/") ||
-    ct.includes("application/pdf") ||
     ct.includes("application/zip") ||
     ct.includes("application/gzip") ||
     body instanceof ArrayBuffer

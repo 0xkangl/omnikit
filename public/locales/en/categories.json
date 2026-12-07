@@ -42,10 +42,10 @@
     "faq2A": "It depends on the version. With v3 or v5, the same namespace and name always give the same UUID for that version. Version 4 uses cryptographically secure randomness, and v1 and v7 are time-based. These methods make accidental collisions unlikely but do not guarantee uniqueness."
   },
   "visual": {
-    "title": "Visual & Media Tools - Color, Image & PDF Tools",
+    "title": "Visual & Media Tools - Color and Image Tools",
     "shortTitle": "Visual & Media",
-    "description": "Free online visual and media tools for developers. Convert colors, edit images (resize, compress, convert, crop, rotate, watermark), and manage PDFs (merge, split, compress, watermark, convert). 100% client-side.",
-    "intro": "13 visual and media tools for design, image, and document workflows. The Color Converter handles 7 color spaces with palette extraction and contrast checking. Image Resizer, Compressor, Converter, Cropper, Rotator, and Watermark handle all common image transformations. Image to PDF and PDF to Image bridge document and image formats. PDF Merger, Splitter, Compressor, and Watermark manage PDF documents. All processing runs locally in your browser.",
+    "description": "Free online tools to convert colors and to resize, compress, convert, crop, rotate, and watermark images. All processing runs locally in your browser.",
+    "intro": "7 visual and media tools for design and image editing. The Color Converter handles 7 color spaces with palette extraction and contrast checking. The image tools resize, compress, convert, crop, rotate, and add watermarks.",
     "faq1Q": "What color spaces are supported?",
     "faq1A": "The Color Converter supports HEX, RGB, HSL, HSV, CMYK, LAB, and OKLCH with bidirectional conversion and visual comparison.",
     "faq2Q": "Is there a file size limit for image compression?",
