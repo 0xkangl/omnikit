@@ -1,5 +1,5 @@
 import { useTranslations } from "use-intl";
-import { TOOLS, TOOL_RELATIONS, getToolIconColor } from "../libs/tools";
+import { TOOLS, TOOL_RELATIONS } from "../libs/tools";
 
 interface RelatedToolsProps {
   currentTool: string;
@@ -20,7 +20,7 @@ export default function RelatedTools({ currentTool }: RelatedToolsProps) {
   return (
     <section className="mt-10">
       <div className="flex items-center gap-4 mb-4">
-        <h2 className="font-mono text-xs font-medium text-fg-muted uppercase tracking-[0.18em] whitespace-nowrap">
+        <h2 className="text-sm font-semibold text-fg-secondary whitespace-nowrap">
           {t("relatedTools")}
         </h2>
         <div className="h-px flex-1 bg-border-default" aria-hidden="true" />
@@ -36,8 +36,8 @@ export default function RelatedTools({ currentTool }: RelatedToolsProps) {
             >
               <Icon
                 size={14}
-                style={{ color: getToolIconColor(tool.path) }}
-                className="shrink-0"
+
+                className="shrink-0 text-accent-cyan"
                 aria-hidden="true"
               />
               <span>{t(`${tool.key}.shortTitle`)}</span>

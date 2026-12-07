@@ -505,7 +505,7 @@ function Description() {
 export default function JsonPage() {
   const t = useTranslations("json");
   const masthead = (
-    <header className="json-page-width json-page-heading">
+    <header className="container mx-auto px-4 json-page-heading">
       <h1 className="font-display">{t("workspaceTitle")}</h1>
       <p>{t("workspaceSummary")}</p>
     </header>
@@ -513,7 +513,7 @@ export default function JsonPage() {
 
   return (
     <Layout masthead={masthead}>
-      <div className="json-page-width pb-8">
+      <div className="container mx-auto px-4 pb-8">
         <Conversion />
         <RelatedTools currentTool="json" />
         <details className="json-guide">

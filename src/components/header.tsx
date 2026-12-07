@@ -1,12 +1,14 @@
-import { useState, useEffect, useSyncExternalStore } from "react";
-import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
+import { useState, useEffect, useRef, useSyncExternalStore } from "react";
+import { OnboardingPopover } from "./ui/onboarding-popover";
+import { useOnboarding } from "../hooks/use-onboarding";
+import { STORAGE_KEYS } from "../libs/storage-keys";
 import {
   Search,
   Sun,
   Moon,
   ClipboardX,
   Maximize,
-  MoreHorizontal,
+  ShieldCheck,
 } from "lucide-react";
 import { useTranslations } from "use-intl";
 import { usePathname } from "../i18n/navigation";
@@ -25,6 +27,13 @@ export default function Header({ position }: { position: HeaderPosition }) {
   const fullscreen = useFullscreen();
   const shortcut = useSearchShortcut();
   const path = usePathname();
+  const clipboardButton = useRef<HTMLButtonElement>(null);
+  const { shouldShow, dismiss } = useOnboarding(
+    STORAGE_KEYS.onboardingClearClipboard,
+  );
+  const themeLabel = t(
+    theme === "dark" ? "nav.switchToLight" : "nav.switchToDark",
+  );
   const clipboardSupported = useSyncExternalStore(
     () => () => {},
     () => !!navigator.clipboard,
@@ -54,14 +63,12 @@ export default function Header({ position }: { position: HeaderPosition }) {
 
   if (position === "hidden") return null;
 
-  const menuItem =
-    "flex w-full items-center gap-3 rounded px-3 py-2 text-left text-sm data-focus:bg-bg-elevated";
   return (
     <nav
       className={`${position === "sticky" ? "sticky top-0 z-40" : "relative z-40"} border-b border-border-default bg-bg-base`}
       aria-label={t("nav.mainNavigation")}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 md:px-8">
+      <div className="flex items-center justify-between gap-2 px-4 py-2 lg:px-6">
         <a
           href="/"
           className="flex items-center gap-2 font-display text-xl font-bold tracking-tight text-fg-primary"
@@ -69,7 +76,7 @@ export default function Header({ position }: { position: HeaderPosition }) {
           <img src="/favicon.svg" alt="" width={26} height={26} />
           {t("nav.brand")}
         </a>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2">
           <button
             type="button"
             aria-haspopup="dialog"
@@ -89,55 +96,49 @@ export default function Header({ position }: { position: HeaderPosition }) {
               </kbd>
             )}
           </button>
-          <Menu>
-            <MenuButton
-              aria-label={t("nav.options")}
-              className="flex size-10 items-center justify-center rounded-md hover:bg-bg-elevated"
+          {clipboardSupported && (
+            <>
+              <button
+                ref={clipboardButton}
+                type="button"
+                className="nav-shortcut"
+                title={t("nav.clearClipboard")}
+                aria-label={t("nav.clearClipboard")}
+                onClick={clearClipboard}
+              >
+                <ClipboardX size={16} />
+              </button>
+              <OnboardingPopover
+                show={shouldShow && !drawerOpen}
+                onDismiss={dismiss}
+                targetRef={clipboardButton}
+                icon={<ShieldCheck size={16} />}
+                title={t("onboarding.clearClipboardTitle")}
+                description={t("onboarding.clearClipboardDesc")}
+                buttonLabel={t("onboarding.gotIt")}
+              />
+            </>
+          )}
+          {fullscreen.isSupported && (
+            <button
+              type="button"
+              className="nav-shortcut"
+              title={t("nav.fullscreen")}
+              aria-label={t("nav.fullscreen")}
+              onClick={fullscreen.toggle}
             >
-              <MoreHorizontal size={20} />
-            </MenuButton>
-            <MenuItems
-              anchor="bottom end"
-              className="z-50 min-w-48 rounded-lg border border-border-default bg-bg-surface p-1 text-fg-primary shadow-lg"
-            >
-              <MenuItem>
-                <button
-                  type="button"
-                  className={menuItem}
-                  onClick={toggleTheme}
-                >
-                  {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
-                  {t(
-                    theme === "dark" ? "nav.switchToLight" : "nav.switchToDark",
-                  )}
-                </button>
-              </MenuItem>
-              {fullscreen.isSupported && (
-                <MenuItem>
-                  <button
-                    type="button"
-                    className={menuItem}
-                    onClick={fullscreen.toggle}
-                  >
-                    <Maximize size={16} />
-                    {t("nav.fullscreen")}
-                  </button>
-                </MenuItem>
-              )}
-              {clipboardSupported && (
-                <MenuItem>
-                  <button
-                    type="button"
-                    className={menuItem}
-                    onClick={clearClipboard}
-                  >
-                    <ClipboardX size={16} />
-                    {t("nav.clearClipboard")}
-                  </button>
-                </MenuItem>
-              )}
-            </MenuItems>
-          </Menu>
+              <Maximize size={16} />
+            </button>
+          )}
+          <button
+            type="button"
+            className="nav-shortcut"
+            title={themeLabel}
+            aria-label={themeLabel}
+            onClick={toggleTheme}
+          >
+            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
         </div>
       </div>
       {drawerOpen && <ToolsDrawer open onClose={() => setDrawerOpen(false)} />}

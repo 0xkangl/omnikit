@@ -1,7 +1,5 @@
 .tool-index {
-  width: min(100%, 75rem);
-  margin-inline: auto;
-  padding: clamp(2rem, 4.5vw, 4rem) clamp(1rem, 4vw, 3rem) 4rem;
+  padding-block: clamp(2rem, 4.5vw, 4rem) 4rem;
 }
 
 .index-heading {

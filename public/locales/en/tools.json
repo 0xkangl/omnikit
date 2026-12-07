@@ -3,107 +3,128 @@
   "password": {
     "title": "Secure Password Generator & Strength Checker",
     "shortTitle": "Password Generator",
-    "description": "Generate cryptographically secure passwords with customizable length and characters, and check strength instantly with real-time analysis. Free, 100% in-browser."
+    "description": "Generate cryptographically secure passwords with customizable length and characters, and check strength instantly with real-time analysis. Free, 100% in-browser.",
+    "summary": "Generate a password or check its strength."
   },
   "ascii": {
     "title": "ASCII Table - Complete Character Reference",
     "shortTitle": "ASCII Table",
-    "description": "Complete ASCII character table with decimal, hex, octal, and HTML codes for all 128 characters. Interactive reference with instant search and filtering."
+    "description": "Complete ASCII character table with decimal, hex, octal, and HTML codes for all 128 characters. Interactive reference with instant search and filtering.",
+    "summary": "Look up characters by code, glyph, or name."
   },
   "htmlcode": {
     "title": "HTML Entity Encoder & Decoder",
     "shortTitle": "HTML Code",
-    "description": "Encode and decode HTML special characters and entities in your browser. Full reference table with named, decimal, and hex entity codes — searchable and free to use."
+    "description": "Encode and decode HTML special characters and entities in your browser. Full reference table with named, decimal, and hex entity codes — searchable and free to use.",
+    "summary": "Look up HTML entities and their character codes."
   },
   "httpstatus": {
     "title": "HTTP Status Code Reference - Complete Guide",
     "shortTitle": "HTTP Status",
-    "description": "Complete HTTP status code reference with descriptions, RFC references, and usage guides. Covers all IANA-registered codes plus common unofficial codes."
+    "description": "Complete HTTP status code reference with descriptions, RFC references, and usage guides. Covers all IANA-registered codes plus common unofficial codes.",
+    "summary": "Find an HTTP response code and its meaning."
   },
   "base64": {
     "title": "Base64 Encoder & Decoder",
     "shortTitle": "Base64 Encode/Decode",
-    "description": "Encode and decode Base64 strings with real-time bidirectional conversion, configurable charset, and Basic Authentication header support. No data leaves your browser."
+    "description": "Encode and decode Base64 strings with real-time bidirectional conversion, configurable charset, and Basic Authentication header support. No data leaves your browser.",
+    "summary": "Encode or decode text and files with Base64."
   },
   "hashing": {
     "title": "Hash Generator - MD5, SHA-256, SHA-512",
     "shortTitle": "Text Hashing",
-    "description": "Generate MD5, SHA-1, SHA-224, SHA-256, SHA-384, SHA-512, SHA3, Keccak, and RIPEMD-160 hashes with HMAC support. Free online hash calculator, 100% in your browser."
+    "description": "Generate MD5, SHA-1, SHA-224, SHA-256, SHA-384, SHA-512, SHA3, Keccak, and RIPEMD-160 hashes with HMAC support. Free online hash calculator, 100% in your browser.",
+    "summary": "Calculate hashes and message authentication codes."
   },
   "checksum": {
     "title": "File Checksum Calculator - MD5, SHA-256",
     "shortTitle": "File Checksum",
-    "description": "Calculate MD5, SHA-1, SHA-224, SHA-256, SHA-384, SHA-512, SHA3, and RIPEMD-160 checksums for any file with no size limit — fast, free, and 100% in your browser."
+    "description": "Calculate MD5, SHA-1, SHA-224, SHA-256, SHA-384, SHA-512, SHA3, and RIPEMD-160 checksums for any file with no size limit — fast, free, and 100% in your browser.",
+    "summary": "Calculate file checksums and compare expected values."
   },
   "cipher": {
     "title": "Text Encrypt & Decrypt - AES, DES, RC4",
     "shortTitle": "Text Encrypt/Decrypt",
-    "description": "Encrypt and decrypt text using AES, DES, Triple DES, Rabbit, RC4, and RC4Drop with configurable block modes. Free online tool — text never leaves your browser."
+    "description": "Encrypt and decrypt text using AES, DES, Triple DES, Rabbit, RC4, and RC4Drop with configurable block modes. Free online tool — text never leaves your browser.",
+    "summary": "Encrypt or decrypt a message."
   },
   "uuid": {
     "title": "UUID Generator - v4, v7 Random UUID",
     "shortTitle": "UUID Generator",
-    "description": "Generate v1/v3/v4/v5/v7 UUIDs conforming to RFC 4122/9562. Supports bulk generation and multiple output formats. Free, 100% local — no tracking, no data sent."
+    "description": "Generate v1/v3/v4/v5/v7 UUIDs conforming to RFC 4122/9562. Supports bulk generation and multiple output formats. Free, 100% local — no tracking, no data sent.",
+    "summary": "Generate identifiers and copy them individually or in bulk."
   },
   "urlencoder": {
     "title": "URL Encoder & Decoder",
     "shortTitle": "URL Encoder/Decoder",
-    "description": "Encode and decode URLs with Component, Whole URL, and Form modes, plus a reserved-character reference table. Free URL encoder/decoder, 100% in your browser."
+    "description": "Encode and decode URLs with Component, Whole URL, and Form modes, plus a reserved-character reference table. Free URL encoder/decoder, 100% in your browser.",
+    "summary": "Encode and decode URL text."
   },
   "yaml": {
     "title": "YAML Converter - JSON to YAML & YAML to JSON",
     "shortTitle": "JSON / YAML Converter",
-    "description": "Convert between JSON and YAML formats with full YAML 1.2 support: multi-document YAML, anchors, and aliases. Ideal for Kubernetes and CI/CD configs — free."
+    "description": "Convert between JSON and YAML formats with full YAML 1.2 support: multi-document YAML, anchors, and aliases. Ideal for Kubernetes and CI/CD configs — free.",
+    "summary": "Convert between JSON and YAML."
   },
   "diff": {
     "title": "Diff Checker - Compare Text Online",
     "shortTitle": "Text Diff",
-    "description": "Compare two texts with line and word-level precision. Side-by-side or inline view with collapsible unchanged regions. Free diff checker, 100% in your browser."
+    "description": "Compare two texts with line and word-level precision. Side-by-side or inline view with collapsible unchanged regions. Free diff checker, 100% in your browser.",
+    "summary": "Compare two texts and inspect each change."
   },
   "folder-diff": {
     "title": "Folder Diff - Compare Two Folders Online",
     "shortTitle": "Folder Diff",
-    "description": "Compare two local folders and see which files were added, removed, or modified — with line-level diffs for changed text files. 100% in your browser, no upload."
+    "description": "Compare two local folders and see which files were added, removed, or modified — with line-level diffs for changed text files. 100% in your browser, no upload.",
+    "summary": "Compare directories and inspect changed files."
   },
   "markdown": {
     "title": "Markdown Editor with Live Preview",
     "shortTitle": "Markdown Editor",
-    "description": "Write and preview Markdown with GitHub Flavored Markdown support, syntax highlighting, Mermaid diagrams, and PNG export. Free editor, 100% in your browser."
+    "description": "Write and preview Markdown with GitHub Flavored Markdown support, syntax highlighting, Mermaid diagrams, and PNG export. Free editor, 100% in your browser.",
+    "summary": "Write Markdown and preview the rendered document."
   },
   "json": {
     "title": "JSON Formatter & Validator",
     "shortTitle": "JSON formatter",
-    "description": "Format, compress, and validate JSON online. Pretty-print with configurable indentation, minify to a single line, or parse JSON5. Your data never leaves the browser."
+    "description": "Format, compress, and validate JSON online. Pretty-print with configurable indentation, minify to a single line, or parse JSON5. Your data never leaves the browser.",
+    "summary": "Format, minify, and inspect JSON or JSON5."
   },
   "jwt": {
     "title": "JWT Debugger - Encode, Decode & Verify",
     "shortTitle": "JWT",
-    "description": "Encode, decode, and verify JSON Web Tokens (JWT) with HS256, RS256, ES256, PS256 and more algorithms. Free online JWT debugger — tokens never leave your browser."
+    "description": "Encode, decode, and verify JSON Web Tokens (JWT) with HS256, RS256, ES256, PS256 and more algorithms. Free online JWT debugger — tokens never leave your browser.",
+    "summary": "Decode, verify, or sign a JSON Web Token."
   },
   "unixtime": {
     "title": "Unix Timestamp Converter - Seconds & Milliseconds",
     "shortTitle": "Unix Timestamp",
-    "description": "Convert between Unix timestamps and readable dates with a live clock. Supports seconds and milliseconds, showing Local and UTC side-by-side. 100% in your browser."
+    "description": "Convert between Unix timestamps and readable dates with a live clock. Supports seconds and milliseconds, showing Local and UTC side-by-side. 100% in your browser.",
+    "summary": "Convert Unix timestamps and dates."
   },
   "qrcode": {
     "title": "QR Code Generator - Text, URL, WiFi",
     "shortTitle": "QR Code Generator",
-    "description": "Generate styled QR codes for text, URLs, WiFi, vCard, email, and SMS with custom colors, logos, and dot styles. Export as SVG or PNG — free, 100% in your browser."
+    "description": "Generate styled QR codes for text, URLs, WiFi, vCard, email, and SMS with custom colors, logos, and dot styles. Export as SVG or PNG — free, 100% in your browser.",
+    "summary": "Preview a QR code and download the result."
   },
   "csv": {
     "title": "CSV Converter - JSON to CSV Online",
     "shortTitle": "JSON / CSV Converter",
-    "description": "Convert between JSON and CSV formats with support for nested objects and custom delimiters, plus a tabular data preview. Free online converter, 100% in your browser."
+    "description": "Convert between JSON and CSV formats with support for nested objects and custom delimiters, plus a tabular data preview. Free online converter, 100% in your browser.",
+    "summary": "Convert between JSON and CSV and inspect the table."
   },
   "numbase": {
     "title": "Number Base Converter - Binary, Octal, Hex, Decimal",
     "shortTitle": "Number Base Converter",
-    "description": "Convert numbers between binary, octal, decimal, and hexadecimal with real-time sync. Supports 8/16/32/64-bit two's complement and a visual bit editor."
+    "description": "Convert numbers between binary, octal, decimal, and hexadecimal with real-time sync. Supports 8/16/32/64-bit two's complement and a visual bit editor.",
+    "summary": "Convert between bases and inspect individual bits."
   },
   "sshkey": {
     "title": "SSH Key Generator - Generate RSA & Ed25519 Key Pairs Online",
     "shortTitle": "SSH Key Generator",
-    "description": "Generate SSH key pairs (RSA, Ed25519) in your browser with passphrase encryption, fingerprint display, and public key inspection. Keys never leave your device."
+    "description": "Generate SSH key pairs (RSA, Ed25519) in your browser with passphrase encryption, fingerprint display, and public key inspection. Keys never leave your device.",
+    "summary": "Generate an SSH key pair or inspect an existing key."
   },
   "categories": {
     "text": "Text Processing",

@@ -1,7 +1,3 @@
-.json-page-width {
-  inline-size: min(100% - 2rem, 76rem);
-  margin-inline: auto;
-}
 .json-page-heading {
   padding-block: clamp(1.25rem, 3vw, 2.5rem) 1.25rem;
 }

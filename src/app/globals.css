@@ -557,3 +557,16 @@
 .w-rjv-ellipsis {
   color: var(--fg-muted);
 }
+
+.nav-shortcut {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.5rem;
+  border-radius: .45rem;
+  color: var(--fg-secondary);
+}
+.nav-shortcut:hover, .nav-shortcut:focus-visible {
+  background: var(--bg-elevated);
+  color: var(--accent-cyan);
+}

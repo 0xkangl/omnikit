@@ -11,7 +11,6 @@
     "clearClipboard": "Clear clipboard",
     "fullscreen": "Fullscreen",
     "exitFullscreen": "Exit fullscreen",
-    "options": "Site options",
     "searchTools": "Find a tool…",
     "searchToolsHint": "Find a tool",
     "noMatchingTools": "No matching tools found",
@@ -26,8 +25,8 @@
     "copyright": "{year} OmniKit. All Rights Reserved."
   },
   "alert": {
-    "notTransferred": "All processing happens locally in your browser — nothing is sent to any server",
-    "filesNotTransferred": "Your files never leave your device — all processing is done locally",
+    "notTransferred": "Processed in your browser.",
+    "filesNotTransferred": "Files are processed on this device.",
     "checksumInfo": "Calculate file checksums using the HTML5 File API — supports unlimited files with no size limit.",
     "invalidCipher": "Invalid ciphertext, passphrase or settings"
   },
@@ -105,7 +104,7 @@
   "searchTools": "Search tools",
   "onboarding": {
     "clearClipboardTitle": "Clear Clipboard",
-    "clearClipboardDesc": "One-click to clear sensitive data from your browser clipboard",
+    "clearClipboardDesc": "Use this button to clear text from your system clipboard.",
     "gotIt": "Got it"
   }
 }

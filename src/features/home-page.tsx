@@ -84,7 +84,7 @@ export default function HomeClient() {
     function focusSearch(event: globalThis.KeyboardEvent) {
       if (
         document.fullscreenElement ||
-        document.querySelector('[role="dialog"]')
+        document.querySelector('[role="dialog"][aria-modal="true"]')
       )
         return;
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
@@ -155,7 +155,7 @@ export default function HomeClient() {
     : home("quickAccess");
   return (
     <Layout headerPosition="sticky">
-      <div className="tool-index">
+      <div className="tool-index container mx-auto px-4">
         <h1 className="index-heading">{home("subtitle")}</h1>
         <div className="index-search">
           <Search size={19} aria-hidden="true" />
