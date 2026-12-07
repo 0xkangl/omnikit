@@ -173,7 +173,7 @@ export default function UuidPage() {
       <div className="container mx-auto px-4 pt-3 pb-6">
         <PrivacyBanner />
 
-        <div className="relative mt-2">
+        <div className="relative mt-2 rounded-md border border-border-default bg-bg-surface">
           {bytesList.length > 1 ? (
             <div className="max-h-[30vh] overflow-y-auto border border-border-default rounded-lg divide-y divide-border-default">
               {formatAll().map((s, i) => (
@@ -196,12 +196,12 @@ export default function UuidPage() {
             </div>
           ) : (
             <div className="flex items-center relative py-4 sm:py-5 px-4 sm:px-5">
-              <div className="flex-1 text-center whitespace-nowrap overflow-x-auto scrollbar-none text-2xl sm:text-3xl font-mono leading-normal">
+              <div className="min-w-0 flex-1 break-all text-lg sm:text-2xl font-mono leading-normal">
                 {displayed || (
                   <span className="text-fg-muted text-base">{t("waitingForName")}</span>
                 )}
               </div>
-              <div className="hidden md:flex items-center gap-1 border-l border-border-default pl-3">
+              <div className="flex shrink-0 items-center gap-1 border-l border-border-default pl-3">
                 <button
                   type="button"
                   className="text-fg-muted hover:text-accent-cyan transition-colors cursor-pointer p-2"
@@ -215,6 +215,41 @@ export default function UuidPage() {
               </div>
             </div>
           )}
+        </div>
+        <div className="my-4 flex flex-wrap gap-2">
+          {version !== "v3" && version !== "v5" && (
+            <Button
+              variant="primary"
+              size="lg"
+              onClick={() => runGenerate()}
+              className="rounded-md"
+            >
+              <RefreshCw size={16} />
+              {tc("generate")}
+            </Button>
+          )}
+          <div className="flex flex-wrap gap-2">
+            <Button
+              variant="outline"
+              size="lg"
+              onClick={copyCurrent}
+              disabled={!displayed}
+              className="rounded-md"
+            >
+              <Clipboard size={16} />
+              {tc("copy")}
+            </Button>
+            <Button
+              variant="outline"
+              size="lg"
+              onClick={downloadTxt}
+              disabled={!displayed}
+              className="rounded-md"
+            >
+              <Download size={16} />
+              {tc("download")}
+            </Button>
+          </div>
         </div>
 
         <div className="mt-6 px-1">
@@ -376,43 +411,7 @@ export default function UuidPage() {
           </label>
         </div>
 
-        <div className="mt-6 flex flex-col gap-3">
-          {version !== "v3" && version !== "v5" && (
-            <Button
-              variant="primary"
-              size="lg"
-              onClick={() => runGenerate()}
-              className="w-full rounded-full font-bold"
-            >
-              <RefreshCw size={16} />
-              {tc("generate")}
-            </Button>
-          )}
-          <div className="grid grid-cols-2 gap-3">
-            <Button
-              variant="outline-blue"
-              size="lg"
-              onClick={copyCurrent}
-              disabled={!displayed}
-              className="w-full rounded-full font-bold"
-            >
-              <Clipboard size={16} />
-              {tc("copy")}
-            </Button>
-            <Button
-              variant="outline-purple"
-              size="lg"
-              onClick={downloadTxt}
-              disabled={!displayed}
-              className="w-full rounded-full font-bold"
-            >
-              <Download size={16} />
-              {tc("download")}
-            </Button>
-          </div>
-        </div>
-
-        {/* UUID Explanation Section */}
+                {/* UUID Explanation Section */}
         <div className="mt-8 space-y-6">
           {/* What is UUID */}
           <div className="flex items-start gap-2 border-l-2 border-accent-purple bg-accent-purple-dim/30 rounded-r-lg p-4">

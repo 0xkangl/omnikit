@@ -70,7 +70,7 @@ function LiveClock() {
 
   return (
     <section
-      className="rounded-lg border border-border-default bg-bg-surface p-5"
+      className="min-w-0 rounded-md border border-border-default bg-bg-surface p-4"
       suppressHydrationWarning
     >
       <div className="flex items-center justify-between mb-3">
@@ -198,7 +198,7 @@ function TimestampToDate() {
 
   return (
     <section
-      className="rounded-lg border border-border-default bg-bg-surface p-5"
+      className="min-w-0 rounded-md border border-border-default bg-bg-surface p-4"
       suppressHydrationWarning
     >
       <div className="flex items-center gap-2 mb-3">
@@ -471,7 +471,7 @@ function DateToTimestamp() {
 
   return (
     <section
-      className="rounded-lg border border-border-default bg-bg-surface p-5"
+      className="min-w-0 rounded-md border border-border-default bg-bg-surface p-4"
       suppressHydrationWarning
     >
       <div className="flex items-center gap-2 mb-3">
@@ -654,7 +654,7 @@ function Description() {
   ];
 
   return (
-    <section className="rounded-lg border border-border-default bg-bg-surface p-5 space-y-3">
+    <section className="min-w-0 rounded-md border border-border-default bg-bg-surface p-4 space-y-3">
       <div className="border-l-2 border-accent-cyan/40 pl-4 py-2.5 mb-4">
         <p className="text-fg-secondary text-sm leading-relaxed">
           {t("descriptions.aeoDefinition")}
@@ -674,8 +674,8 @@ export default function UnixtimePage() {
   return (
     <Layout>
       <div className="container mx-auto px-4 pt-3 pb-6 space-y-4">
-        <LiveClock />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid items-start gap-4 lg:grid-cols-[minmax(15rem,0.8fr)_repeat(2,minmax(0,1fr))]">
+          <LiveClock />
           <TimestampToDate />
           <DateToTimestamp />
         </div>

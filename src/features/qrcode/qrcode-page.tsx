@@ -852,7 +852,7 @@ export default function QrCodePage() {
       <div className="container mx-auto px-4 pt-3 pb-6">
         <PrivacyBanner />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+        <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(16rem,24rem)] gap-6 mt-4 items-start">
           <div className="flex flex-col gap-4">
             <div className="flex flex-wrap items-center gap-2 text-xs font-mono font-semibold self-start">
               {CONTENT_TYPES.map((tp) => (
@@ -907,10 +907,10 @@ export default function QrCodePage() {
               />
             )}
 
-            <StyleConfig styling={styling} onChange={setStyling} />
+
           </div>
 
-          <div className="flex flex-col items-center gap-4">
+          <div className="flex min-w-0 flex-col items-center gap-4 md:col-start-2 md:row-span-2 md:sticky md:top-20">
             <div className="relative bg-bg-surface rounded-lg p-4 border border-border-default flex items-center justify-center h-[300px] w-full max-w-[360px] overflow-hidden">
               <div
                 ref={containerRef}
@@ -956,6 +956,7 @@ export default function QrCodePage() {
               )}
             </div>
           </div>
+          <StyleConfig styling={styling} onChange={setStyling} />
         </div>
 
         <DescriptionSection namespace="qrcode" />
