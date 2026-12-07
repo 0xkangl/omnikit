@@ -33,7 +33,6 @@ const NAMESPACE_CHOICES: NamespaceChoice[] = ["DNS", "URL", "OID", "X500", "Cust
 export default function UuidPage() {
   const t = useTranslations("uuid");
   const tc = useTranslations("common");
-  const tTools = useTranslations("tools");
 
   const [version, setVersion] = useState<UuidVersion>(DEFAULT_VERSION);
   const [format, setFormat] = useState<UuidFormat>("standard");
@@ -170,7 +169,7 @@ export default function UuidPage() {
   const displayed = bytesList.length > 0 ? formatUuid(bytesList[0], format, upper) : "";
 
   return (
-    <Layout categoryLabel={tTools("categories.generators")} categorySlug="generators">
+    <Layout>
       <div className="container mx-auto px-4 pt-3 pb-6">
         <PrivacyBanner />
 

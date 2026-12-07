@@ -2,9 +2,8 @@ import { pages } from "./manifest";
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { SITE_URL, siteUrl } from "../libs/site";
-import { TOOLS, TOOL_CATEGORIES, CATEGORY_SLUGS } from "../libs/tools";
+import { TOOLS, TOOL_CATEGORIES } from "../libs/tools";
 import toolsEn from "../../public/locales/en/tools.json";
-import categoriesEn from "../../public/locales/en/categories.json";
 import homeEn from "../../public/locales/en/home.json";
 
 function xml(value: string) {
@@ -29,12 +28,7 @@ export async function writeSearchFiles(outDir: string) {
   const lines = ["# OmniKit", "", "> " + homeEn.metaDescription, ""];
   const tools = new Map(TOOLS.map((tool) => [tool.key, tool]));
   for (const group of TOOL_CATEGORIES) {
-    lines.push(
-      "## " + categoriesEn[group.key].shortTitle,
-      "",
-      "Category page: " + SITE_URL + "/" + CATEGORY_SLUGS[group.key],
-      "",
-    );
+    lines.push("## " + toolsEn.categories[group.key], "");
     for (const key of group.tools) {
       const tool = tools.get(key);
       if (!tool) throw new Error("Unknown category tool: " + key);

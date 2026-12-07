@@ -467,7 +467,6 @@ function EncodeTab() {
 
 export default function JwtPage() {
   const t = useTranslations("jwt");
-  const ts = useTranslations("tools");
 
   // Decode state
   const [token, setToken] = useState("");
@@ -507,7 +506,7 @@ export default function JwtPage() {
   /* eslint-enable react-hooks/set-state-in-effect */
 
   return (
-    <Layout categoryLabel={ts("categories.security")} categorySlug="security-crypto">
+    <Layout>
       <div className="container mx-auto px-4 pt-3 pb-6">
         <PrivacyBanner />
 

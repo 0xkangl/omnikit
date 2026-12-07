@@ -387,10 +387,8 @@ function InspectPanel() {
 
 export default function SshKeyPage() {
   const t = useTranslations("sshkey");
-  const ts = useTranslations("tools");
-
   return (
-    <Layout categoryLabel={ts("categories.security")} categorySlug="security-crypto">
+    <Layout>
       <div className="container mx-auto px-4 pt-3 pb-6">
         <div className="space-y-4">
           <PrivacyBanner />

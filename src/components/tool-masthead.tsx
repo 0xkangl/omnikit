@@ -1,7 +1,7 @@
 import { useTranslations } from "use-intl";
 import { usePathname } from "@/i18n/navigation";
 import { pathTrim } from "../utils/path";
-import { TOOLS, TOOL_CATEGORIES, CATEGORY_SLUGS, getToolIconColor } from "../libs/tools";
+import { TOOLS, getToolIconColor } from "../libs/tools";
 
 /* 图纸标题栏:工具页统一页头。由路由匹配工具注册表自动渲染,非工具页返回 null */
 export default function ToolMasthead() {
@@ -12,7 +12,6 @@ export default function ToolMasthead() {
   const tool = TOOLS.find((item) => item.path === path);
   if (!tool) return null;
 
-  const category = TOOL_CATEGORIES.find((c) => c.tools.includes(tool.key));
   const Icon = tool.icon;
   const color = getToolIconColor(tool.path);
 
@@ -40,18 +39,9 @@ export default function ToolMasthead() {
           </div>
         </div>
 
-        {/* 图号读出:图别(分类)+ 图号(路由) */}
-        <div className="hidden shrink-0 flex-col items-end gap-1 font-mono text-[11px] text-fg-muted md:flex">
-          {category && (
-            <a
-              href={`/${CATEGORY_SLUGS[category.key]}`}
-              className="uppercase tracking-[0.18em] transition-colors hover:text-accent-cyan"
-            >
-              {t(`categories.${category.key}`)}
-            </a>
-          )}
-          <span className="text-accent-cyan/70">{tool.path}</span>
-        </div>
+        <span className="hidden shrink-0 font-mono text-[11px] text-accent-cyan/70 md:block">
+          {tool.path}
+        </span>
       </div>
 
       <div className="scale-bar mt-4" aria-hidden="true" />

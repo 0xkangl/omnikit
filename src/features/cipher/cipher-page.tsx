@@ -470,9 +470,8 @@ function CipherExtras() {
 }
 
 export default function CipherPage() {
-  const t = useTranslations("tools");
   return (
-    <Layout categoryLabel={t("categories.security")} categorySlug="security-crypto">
+    <Layout>
       <div className="container mx-auto px-4 pt-3 pb-6">
         <PrivacyBanner />
         <Conversion />

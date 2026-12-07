@@ -254,10 +254,8 @@ function DiffPageBody() {
 }
 
 export default function DiffPage() {
-  const tTools = useTranslations("tools");
-
   return (
-    <Layout categoryLabel={tTools("categories.text")} categorySlug="text-processing">
+    <Layout>
       <div className="container mx-auto px-4 pt-3 pb-6">
         <PrivacyBanner />
 

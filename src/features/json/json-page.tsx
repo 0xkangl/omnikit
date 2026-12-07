@@ -504,10 +504,8 @@ function Description() {
 }
 
 export default function JsonPage() {
-  const t = useTranslations("tools");
-
   return (
-    <Layout categoryLabel={t("categories.text")} categorySlug="text-processing">
+    <Layout>
       <div className="container mx-auto px-4 pt-3 pb-6">
         <PrivacyBanner />
 

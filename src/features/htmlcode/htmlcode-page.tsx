@@ -412,7 +412,6 @@ function TopDescription() {
 }
 
 export default function HtmlCodePage() {
-  const t = useTranslations("tools");
   const th = useTranslations("htmlcode");
 
   const letters = getLetters();
@@ -425,7 +424,7 @@ export default function HtmlCodePage() {
   const pronunciations = getPronunciations();
 
   return (
-    <Layout categoryLabel={t("categories.reference")} categorySlug="reference-lookup">
+    <Layout>
       <div className="container mx-auto px-4 pt-3 pb-6">
         <TopDescription />
         <section>

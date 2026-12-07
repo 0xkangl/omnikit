@@ -671,9 +671,8 @@ function Description() {
 }
 
 export default function UnixtimePage() {
-  const tt = useTranslations("tools");
   return (
-    <Layout categoryLabel={tt("categories.generators")} categorySlug="generators">
+    <Layout>
       <div className="container mx-auto px-4 pt-3 pb-6 space-y-4">
         <LiveClock />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

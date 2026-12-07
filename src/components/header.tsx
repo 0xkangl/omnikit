@@ -15,13 +15,9 @@ export type HeaderPosition = "sticky" | "none" | "hidden";
 export default function Header({
   position,
   hideToolsButton,
-  categoryLabel,
-  categorySlug,
 }: {
   position: HeaderPosition;
   hideToolsButton?: boolean;
-  categoryLabel?: string;
-  categorySlug?: string;
 }) {
   const { theme, toggleTheme } = useTheme();
   const t = useTranslations("common");
@@ -85,18 +81,6 @@ export default function Header({
                 {t("nav.brand")}
               </span>
             </a>
-
-            {categoryLabel && categorySlug && (
-              <>
-                <span className="text-fg-muted/40 shrink-0 hidden md:inline">·</span>
-                <a
-                  href={`/${categorySlug}`}
-                  className="shrink-0 text-sm font-medium text-fg-secondary hover:text-accent-cyan transition-colors truncate"
-                >
-                  {categoryLabel}
-                </a>
-              </>
-            )}
           </div>
 
           <div className="flex items-center gap-2">

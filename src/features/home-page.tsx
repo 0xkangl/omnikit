@@ -8,7 +8,6 @@ import {
   getToolCardsByKeys,
   TOOL_CATEGORIES,
   QUICK_ACCESS_DEFAULT,
-  CATEGORY_SLUGS,
 } from "../libs/tools";
 import { searchTools } from "../libs/tools-search";
 import { Card } from "../components/ui/card";
@@ -286,13 +285,8 @@ function CategorySections({
         return (
           <section key={cat.key}>
             <div className="flex items-center gap-4 mb-3">
-              <h2 className="font-mono text-xs font-medium uppercase tracking-[0.18em] whitespace-nowrap">
-                <a
-                  href={`/${CATEGORY_SLUGS[cat.key]}`}
-                  className="text-fg-muted hover:text-accent-cyan transition-colors"
-                >
-                  {categoryNames[cat.key] ?? cat.key}
-                </a>
+              <h2 className="font-mono text-xs font-medium uppercase tracking-[0.18em] whitespace-nowrap text-fg-muted">
+                {categoryNames[cat.key] ?? cat.key}
               </h2>
               <div className="scale-bar flex-1" aria-hidden="true" />
             </div>

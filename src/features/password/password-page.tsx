@@ -890,7 +890,6 @@ function parseSavedPasswords(raw: string): SavedRecord[] {
 
 export default function PasswordPage() {
   const t = useTranslations("password");
-  const tTools = useTranslations("tools");
 
   const [activeTab, setActiveTab] = useState(0);
   const [checkerInput, setCheckerInput] = useState("");
@@ -906,7 +905,7 @@ export default function PasswordPage() {
   };
 
   return (
-    <Layout categoryLabel={tTools("categories.security")} categorySlug="security-crypto">
+    <Layout>
       <div className="container mx-auto px-4 pt-3 pb-6">
         <PrivacyBanner />
         <NeonTabs

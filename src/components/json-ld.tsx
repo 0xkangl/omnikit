@@ -44,12 +44,9 @@ export function buildToolSchemas(options: {
   path: string;
   faqItems?: { q: string; a: string }[];
   howToSteps?: { name: string; text: string }[];
-  categoryName?: string;
-  categoryPath?: string;
   sameAs?: string[];
 }): object[] {
-  const { name, description, path, faqItems, howToSteps, categoryName, categoryPath, sameAs } =
-    options;
+  const { name, description, path, faqItems, howToSteps, sameAs } = options;
   const url = siteUrl(path);
 
   const schemas: object[] = [];
@@ -78,18 +75,8 @@ export function buildToolSchemas(options: {
 
   const breadcrumbItems: object[] = [
     { "@type": "ListItem", position: 1, name: "OmniKit", item: SITE_URL },
+    { "@type": "ListItem", position: 2, name, item: url },
   ];
-  if (categoryName && categoryPath) {
-    breadcrumbItems.push({
-      "@type": "ListItem",
-      position: 2,
-      name: categoryName,
-      item: siteUrl(categoryPath),
-    });
-    breadcrumbItems.push({ "@type": "ListItem", position: 3, name, item: url });
-  } else {
-    breadcrumbItems.push({ "@type": "ListItem", position: 2, name, item: url });
-  }
 
   schemas.push({
     "@context": "https://schema.org",
@@ -123,48 +110,6 @@ export function buildToolSchemas(options: {
       })),
     });
   }
-
-  return schemas;
-}
-
-export function buildCategorySchema(options: {
-  name: string;
-  description: string;
-  path: string;
-  tools: { name: string; url: string }[];
-}): object[] {
-  const { name, description, path, tools } = options;
-  const url = siteUrl(path);
-
-  const schemas: object[] = [];
-
-  schemas.push({
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name,
-    description,
-    url,
-  });
-
-  schemas.push({
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    itemListElement: tools.map((tool, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      name: tool.name,
-      url: tool.url,
-    })),
-  });
-
-  schemas.push({
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "OmniKit", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name, item: url },
-    ],
-  });
 
   return schemas;
 }

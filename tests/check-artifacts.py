@@ -12,7 +12,7 @@ DIST = Path(sys.argv[1] if len(sys.argv) > 1 else "dist")
 SITE = os.getenv("SITE_URL", "https://omnikit.run").rstrip("/")
 RETIRED_LOCALES = ("zh-hans", "zh-hant")
 ENGLISH_NAMESPACES = (
-    "common", "tools", "home", "categories", "terms", "privacy",
+    "common", "tools", "home", "terms", "privacy",
     "ascii", "base64", "checksum", "cipher", "csv", "diff", "folder-diff",
     "hashing", "htmlcode", "httpstatus", "json", "jwt", "markdown", "numbase",
     "password", "qrcode", "sshkey", "unixtime", "urlencoder", "uuid", "yaml",
@@ -21,11 +21,12 @@ INVENTORY = Path(__file__).with_name("fixtures").joinpath("page-slugs.txt").read
 SLUGS = ["", "tnc/terms", "tnc/privacy", *INVENTORY]
 VOID = set("area base br col embed hr img input link meta param source track wbr".split())
 RETIRED_SLUGS = (
-    "batch", "bip39", "color", "cron", "dbviewer", "httpclient", "image-compress",
-    "image-convert",
+    "batch", "bip39", "color", "cron", "dbviewer", "encoding-conversion", "generators",
+    "httpclient", "image-compress", "image-convert",
     "image-crop", "image-resize", "image-rotate", "image-to-pdf", "image-watermark",
     "pdf-compress", "pdf-merge", "pdf-split", "pdf-to-image", "pdf-watermark",
-    "recipe", "regex", "sqlformat", "storageunit", "textcase", "visual-media",
+    "recipe", "reference-lookup", "regex", "security-crypto", "sqlformat", "storageunit",
+    "text-processing", "textcase", "visual-media",
     "wallet", "workflows",
 )
 RETIRED_URL = re.compile(
@@ -41,6 +42,7 @@ class Page(HTMLParser):
         super().__init__()
         self.elements = {}
         self.has_hreflang = False
+        self.schemas = []
         self.stack = []
         self.text = {"title": [], "h1": [], "body": []}
 
@@ -58,6 +60,12 @@ class Page(HTMLParser):
             del self.stack[len(self.stack) - self.stack[::-1].index(tag) - 1:]
 
     def handle_data(self, data):
+        if (
+            self.stack
+            and self.stack[-1] == "script"
+            and self.elements["script"][-1].get("type") == "application/ld+json"
+        ):
+            self.schemas.append(json.loads(data))
         if data.strip() and not {"script", "style", "noscript"}.intersection(self.stack):
             for tag in self.text.keys() & set(self.stack):
                 self.text[tag].append(data.strip())
@@ -71,7 +79,7 @@ def check_page(slug):
         directory_index = DIST / slug / "index.html"
         assert not directory_index.exists(), f"{canonical}: unexpected {directory_index}"
     html = file.read_text()
-    assert not RETIRED_URL.search(html), f"{file}: links to a retired tool"
+    assert not RETIRED_URL.search(html), f"{file}: links to a retired page"
     assert not RETIRED_LOCALE_URL.search(html), f"{file}: links to a retired locale"
     page = Page()
     page.feed(html)
@@ -97,6 +105,16 @@ def check_page(slug):
             assert (DIST / url.path.lstrip("/")).is_file(), (file, asset)
         if not slug:
             assert not re.search(r'sqlite.*\.wasm|ort-wasm', asset), (file, asset)
+    if slug in INVENTORY:
+        breadcrumbs = [
+            schema["itemListElement"]
+            for schema in page.schemas
+            if schema.get("@type") == "BreadcrumbList"
+        ]
+        assert len(breadcrumbs) == 1, f"{file}: expected a single BreadcrumbList"
+        assert [(item["position"], item["item"]) for item in breadcrumbs[0]] == [
+            (1, SITE), (2, canonical),
+        ], f"{file}: expected a breadcrumb from the homepage to the tool"
     return " ".join(page.text["title"]), " ".join(page.text["body"])
 
 
@@ -129,6 +147,7 @@ def check():
             assert "Encode" in body and "Decode" in body, slug
 
     html = (DIST / "404.html").read_text()
+    assert not RETIRED_URL.search(html), "404.html: links to a retired page"
     assert not RETIRED_LOCALE_URL.search(html), "404.html: links to a retired locale"
     not_found = Page()
     not_found.feed(html)
@@ -144,7 +163,7 @@ def check():
         assert re.search(re.escape(SITE + "/" + slug) + r'(?=[)\s]|$)', llms), slug
     assert "watermark-remover" not in llms
     assert "/token-counter" not in llms
-    assert not RETIRED_URL.search(llms), "llms.txt: links to a retired tool"
+    assert not RETIRED_URL.search(llms), "llms.txt: links to a retired page"
     key = "90949b5c2bdf4cad96c4f0acd22d09a6"
     assert (DIST / (key + ".txt")).read_text().strip() == key
     for file in DIST.rglob("*"):
@@ -157,6 +176,7 @@ def check():
     redirects = DIST / "_redirects"
     if redirects.exists():
         rules = redirects.read_text()
+        assert not RETIRED_URL.search(rules), "_redirects: rule for a retired page"
         assert not RETIRED_LOCALE_URL.search(rules), "_redirects: rule for a retired locale"
         assert not re.search(r'\s301!?\s*$', rules, re.MULTILINE)
     print(f"Verified {len(entries)} canonical pages and discovery files")

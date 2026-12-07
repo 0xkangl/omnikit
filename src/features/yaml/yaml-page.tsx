@@ -683,10 +683,8 @@ function Description() {
 // --- Page Export ---
 
 export default function YamlPage() {
-  const t = useTranslations("tools");
-
   return (
-    <Layout categoryLabel={t("categories.encoding")} categorySlug="encoding-conversion">
+    <Layout>
       <div className="container mx-auto px-4 pt-3 pb-6">
         <PrivacyBanner />
 

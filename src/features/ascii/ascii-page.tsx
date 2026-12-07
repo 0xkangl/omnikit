@@ -305,13 +305,12 @@ function Description() {
 }
 
 export default function AsciiPage() {
-  const t = useTranslations("tools");
   const ta = useTranslations("ascii");
   const tc = useTranslations("common");
   const [expanded, setExpanded] = useState(false);
   return (
     <>
-      <Layout categoryLabel={t("categories.reference")} categorySlug="reference-lookup">
+      <Layout>
         <div className="container mx-auto px-4 pt-3 pb-6">
           <section id="description" className="py-3">
             <div className="relative">

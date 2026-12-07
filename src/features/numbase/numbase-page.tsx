@@ -291,10 +291,8 @@ function TwosComplementSection() {
 }
 
 export default function NumbasePage() {
-  const ts = useTranslations("tools");
-
   return (
-    <Layout categoryLabel={ts("categories.encoding")} categorySlug="encoding-conversion">
+    <Layout>
       <div className="container mx-auto px-4 pt-3 pb-6">
         <Converter />
         <TwosComplementSection />

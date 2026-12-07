@@ -718,7 +718,6 @@ type QrInstance = {
 export default function QrCodePage() {
   const t = useTranslations("qrcode");
   const tc = useTranslations("common");
-  const tTools = useTranslations("tools");
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const qrRef = useRef<QrInstance | null>(null);
@@ -849,7 +848,7 @@ export default function QrCodePage() {
   };
 
   return (
-    <Layout categoryLabel={tTools("categories.generators")} categorySlug="generators">
+    <Layout>
       <div className="container mx-auto px-4 pt-3 pb-6">
         <PrivacyBanner />
 

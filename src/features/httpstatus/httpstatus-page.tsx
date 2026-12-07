@@ -275,11 +275,10 @@ function TopDescription() {
 }
 
 export default function HttpStatusPage() {
-  const t = useTranslations("tools");
   const th = useTranslations("httpstatus");
 
   return (
-    <Layout categoryLabel={t("categories.reference")} categorySlug="reference-lookup">
+    <Layout>
       <div className="container mx-auto px-4 pt-3 pb-6">
         <TopDescription />
         <div className="flex items-start gap-2 border-l-2 border-accent-cyan bg-accent-cyan-dim/30 rounded-r-lg p-3 my-4">

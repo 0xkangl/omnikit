@@ -1,6 +1,6 @@
 # OmniKit
 
-OmniKit 是一个提供英文界面的浏览器工具箱，共有 21 个工具，涵盖文本处理、编码转换、安全与密码学、生成工具和开发参考。工具清单由 [src/libs/tools.ts](src/libs/tools.ts) 维护。
+OmniKit 是一个提供英文界面的浏览器工具箱，共有 21 个工具，涵盖文本处理、编码转换、安全与密码学、生成工具和开发参考。可在首页和工具抽屉按分组浏览，分类页的旧网址返回 HTTP 404。工具清单由 [src/libs/tools.ts](src/libs/tools.ts) 维护。
 
 使用 Node.js 26 和 package.json 固定的 pnpm 版本。运行 make install，然后运行 make dev。本地构建使用 make build，make preview 用于查看 dist。make test 执行测试，make check 运行发布前检查，make help 列出全部命令。
 

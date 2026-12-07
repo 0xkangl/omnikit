@@ -537,9 +537,8 @@ function FileCalculator() {
 
 export default function ChecksumPage() {
   const tc = useTranslations("common");
-  const t = useTranslations("tools");
   return (
-    <Layout categoryLabel={t("categories.security")} categorySlug="security-crypto">
+    <Layout>
       <div className="container mx-auto px-4 pt-3 pb-6">
         <PrivacyBanner variant="files" />
         <div className="flex items-start gap-2 border-l-2 border-accent-purple bg-accent-purple-dim/30 rounded-r-lg p-3 my-4">

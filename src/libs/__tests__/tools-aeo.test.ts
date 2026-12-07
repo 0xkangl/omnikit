@@ -1,23 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { CATEGORY_SLUGS, TOOL_PATHS, getToolCategory, TOOLS, TOOL_CATEGORIES } from "../tools";
-
-describe("CATEGORY_SLUGS", () => {
-  it("has a slug for every ToolCategory", () => {
-    const categories: string[] = TOOL_CATEGORIES.map((c) => c.key);
-    for (const cat of categories) {
-      expect(
-        CATEGORY_SLUGS[cat as keyof typeof CATEGORY_SLUGS],
-        `Missing slug for ${cat}`
-      ).toBeDefined();
-    }
-  });
-
-  it("slugs are lowercase-with-hyphens", () => {
-    for (const slug of Object.values(CATEGORY_SLUGS)) {
-      expect(slug).toMatch(/^[a-z]+(-[a-z]+)*$/);
-    }
-  });
-});
+import { TOOL_PATHS, TOOLS, TOOL_CATEGORIES } from "../tools";
 
 describe("TOOL_PATHS", () => {
   it("contains every tool path from TOOLS", () => {
@@ -31,16 +13,10 @@ describe("TOOL_PATHS", () => {
   });
 });
 
-describe("getToolCategory", () => {
-  it("returns correct category for each tool", () => {
-    for (const cat of TOOL_CATEGORIES) {
-      for (const toolKey of cat.tools) {
-        expect(getToolCategory(toolKey), `${toolKey} should be ${cat.key}`).toBe(cat.key);
-      }
-    }
-  });
+describe("TOOL_CATEGORIES", () => {
+  it("lists each registered tool once across the browsing groups", () => {
+    const groupedKeys = TOOL_CATEGORIES.flatMap((category) => category.tools);
 
-  it("returns undefined for unknown tool", () => {
-    expect(getToolCategory("nonexistent")).toBeUndefined();
+    expect(groupedKeys.sort()).toEqual(TOOLS.map((tool) => tool.key).sort());
   });
 });

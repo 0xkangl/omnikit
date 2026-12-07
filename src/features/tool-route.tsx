@@ -1,7 +1,7 @@
 import type { ComponentType } from "react";
 import { useTranslations } from "use-intl";
 import { buildToolSchemas } from "../components/json-ld";
-import { CATEGORY_SLUGS, TOOL_CATEGORIES, TOOLS } from "../libs/tools";
+import { TOOLS } from "../libs/tools";
 
 interface SchemaOptions {
   faqCount?: number;
@@ -21,11 +21,9 @@ export function toolRoute(
   }: SchemaOptions = {},
 ) {
   const tool = TOOLS.find((entry) => entry.key === key)!;
-  const category = TOOL_CATEGORIES.find((entry) => entry.tools.includes(key))!;
   return function ToolRoute() {
     const tools = useTranslations("tools");
     const details = useTranslations(tool.path.slice(1));
-    const categories = useTranslations("categories");
     const faqItems = Array.from({ length: faqCount }, (_, index) => {
       const prefix = `descriptions.faq${index + 1}`;
       return details.has(`${prefix}Q`)
@@ -51,8 +49,6 @@ export function toolRoute(
           ? details("descriptions.aeoDefinition")
           : tools(`${key}.description`),
       path: tool.path,
-      categoryName: categories(`${category.key}.shortTitle`),
-      categoryPath: `/${CATEGORY_SLUGS[category.key]}`,
       faqItems,
       howToSteps,
       sameAs: tool.sameAs,

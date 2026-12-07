@@ -4,9 +4,7 @@ checksum
 cipher
 csv
 diff
-encoding-conversion
 folder-diff
-generators
 hashing
 htmlcode
 httpstatus
@@ -16,10 +14,7 @@ markdown
 numbase
 password
 qrcode
-reference-lookup
-security-crypto
 sshkey
-text-processing
 unixtime
 urlencoder
 uuid

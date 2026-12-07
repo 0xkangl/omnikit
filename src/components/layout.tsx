@@ -40,8 +40,6 @@ export default function Layout({
   bodyClassName,
   bodyStyle,
   hideToolsButton,
-  categoryLabel,
-  categorySlug,
 }: {
   children: ReactNode;
   headerPosition?: HeaderPosition;
@@ -52,8 +50,6 @@ export default function Layout({
   bodyClassName?: string;
   bodyStyle?: CSSProperties;
   hideToolsButton?: boolean;
-  categoryLabel?: string;
-  categorySlug?: string;
 }) {
   const [isHidden, setIsHidden] = useState<boolean>(hidden || false);
   const [showBackTop, setShowBackTop] = useState(false);
@@ -106,12 +102,7 @@ export default function Layout({
         >
           {tc("skipToMain")}
         </a>
-        <Header
-          position={headerPos}
-          hideToolsButton={hideToolsButton}
-          categoryLabel={categoryLabel}
-          categorySlug={categorySlug}
-        />
+        <Header position={headerPos} hideToolsButton={hideToolsButton} />
 
         {isInFullscreen && <FloatingToolbar />}
 
