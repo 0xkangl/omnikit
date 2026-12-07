@@ -527,7 +527,7 @@ function Conversion() {
   return (
     <section id="conversion">
       {effectiveLayout === "horizontal" ? (
-        <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-4">
           {jsonInputArea}
           <div className="flex items-center">{actionButtons}</div>
           {yamlInputArea}
