@@ -55,7 +55,7 @@ const TOOLS = [
     title: "Number Base Converter",
     key: "numbase",
     description: "Convert between binary, octal, decimal, and hexadecimal.",
-    searchTerms: "jinzhizhuanhuan jzzh",
+    searchTerms: "radix converter",
   }),
 ];
 
@@ -86,8 +86,8 @@ describe("searchTools", () => {
     expect(paths).toContain("/csv");
   });
 
-  it("finds tools by searchTerms", () => {
-    const results = searchTools("jinzhi", TOOLS);
+  it("finds tools by a fuzzy match on an English alias", () => {
+    const results = searchTools("rdx", TOOLS);
     const paths = results.map((r) => r.path);
     expect(paths).toContain("/numbase");
   });

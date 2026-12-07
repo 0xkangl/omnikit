@@ -9,7 +9,7 @@ import {
   Upload,
   X,
 } from "lucide-react";
-import { useTranslations, useLocale } from "use-intl";
+import { useTranslations } from "use-intl";
 import { renderLinkedText } from "../../utils/linked-text";
 
 import Layout from "../../components/layout";
@@ -648,7 +648,6 @@ function Conversion() {
 function Description() {
   const t = useTranslations("csv");
   const tc = useTranslations("common");
-  const locale = useLocale();
 
   const faqItems = [1, 2].map((i) => ({
     title: t(`descriptions.faq${i}Q`),
@@ -664,7 +663,7 @@ function Description() {
       <div className="mb-4">
         <h2 className="font-semibold text-fg-primary text-base">{t("descriptions.whatIsTitle")}</h2>
         <div className="mt-1 space-y-1.5 text-fg-secondary text-sm leading-relaxed">
-          <p>{renderLinkedText(t("descriptions.whatIsP1"), locale)}</p>
+          <p>{renderLinkedText(t("descriptions.whatIsP1"))}</p>
         </div>
       </div>
 
@@ -682,7 +681,7 @@ function Description() {
           {tc("descriptions.useCasesTitle")}
         </h2>
         <div className="mt-1 space-y-1.5 text-fg-secondary text-sm leading-relaxed">
-          <p>{renderLinkedText(t("descriptions.useCasesP1"), locale)}</p>
+          <p>{renderLinkedText(t("descriptions.useCasesP1"))}</p>
         </div>
       </div>
 

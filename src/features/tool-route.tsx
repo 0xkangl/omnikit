@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import { useLocale, useTranslations } from "use-intl";
+import { useTranslations } from "use-intl";
 import { buildToolSchemas } from "../components/json-ld";
 import { CATEGORY_SLUGS, TOOL_CATEGORIES, TOOLS } from "../libs/tools";
 
@@ -23,7 +23,6 @@ export function toolRoute(
   const tool = TOOLS.find((entry) => entry.key === key)!;
   const category = TOOL_CATEGORIES.find((entry) => entry.tools.includes(key))!;
   return function ToolRoute() {
-    const locale = useLocale();
     const tools = useTranslations("tools");
     const details = useTranslations(tool.path.slice(1));
     const categories = useTranslations("categories");
@@ -46,7 +45,6 @@ export function toolRoute(
         : [];
     }).flat();
     const schemas = buildToolSchemas({
-      locale,
       name: tools(`${key}.title`),
       description:
         !useToolDescription && details.has("descriptions.aeoDefinition")

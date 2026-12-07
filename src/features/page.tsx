@@ -1,16 +1,12 @@
-import { useLocale, useTranslations } from "use-intl";
+import { useTranslations } from "use-intl";
 import { buildToolSchemas } from "../components/json-ld";
-import { localizedSiteUrl } from "../libs/site";
+import { SITE_URL } from "../libs/site";
 import HomeClient from "./home-page";
 
-const PATH = "";
-
 export default function HomeRoute() {
-  const locale = useLocale();
   const t = useTranslations("home");
 
   const schemas = buildToolSchemas({
-    locale,
     name: "OmniKit",
     description: t("metaDescription"),
     path: "/",
@@ -19,11 +15,11 @@ export default function HomeRoute() {
   schemas.push({
     "@context": "https://schema.org",
     "@type": "AboutPage",
-    url: localizedSiteUrl(locale, PATH),
+    url: SITE_URL,
     mainEntity: {
       "@type": "WebApplication",
       name: "OmniKit",
-      url: localizedSiteUrl(locale, PATH),
+      url: SITE_URL,
       description: t("metaDescription"),
       applicationCategory: "DeveloperApplication",
       operatingSystem: "Any",

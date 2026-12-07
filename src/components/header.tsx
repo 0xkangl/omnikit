@@ -1,9 +1,7 @@
 import { useState, useEffect, useSyncExternalStore, useRef } from "react";
-import { Link } from "@/i18n/navigation";
 import { LayoutGrid, Sun, Moon, ClipboardX, Maximize, Minimize, ShieldCheck } from "lucide-react";
 import { useTheme } from "../libs/theme";
 import { useTranslations } from "use-intl";
-import LanguageSwitcher from "./language_switcher";
 import ToolsDrawer from "./tools-drawer";
 import { useFullscreen } from "../hooks/use-fullscreen";
 import { showToast } from "../libs/toast";
@@ -78,7 +76,7 @@ export default function Header({
       >
         <div className="mx-auto flex items-center justify-between px-4 py-2 lg:px-6">
           <div className="flex items-center gap-1.5 min-w-0">
-            <Link
+            <a
               href="/"
               className="flex shrink-0 items-center gap-2 text-fg-primary hover:text-accent-cyan transition-colors"
             >
@@ -86,17 +84,17 @@ export default function Header({
               <span className="font-display text-base font-bold tracking-tight hidden md:inline">
                 {t("nav.brand")}
               </span>
-            </Link>
+            </a>
 
             {categoryLabel && categorySlug && (
               <>
                 <span className="text-fg-muted/40 shrink-0 hidden md:inline">·</span>
-                <Link
+                <a
                   href={`/${categorySlug}`}
                   className="shrink-0 text-sm font-medium text-fg-secondary hover:text-accent-cyan transition-colors truncate"
                 >
                   {categoryLabel}
-                </Link>
+                </a>
               </>
             )}
           </div>
@@ -170,8 +168,6 @@ export default function Header({
             >
               {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
             </button>
-
-            <LanguageSwitcher />
           </div>
         </div>
 

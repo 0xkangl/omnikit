@@ -31,7 +31,7 @@ Define settled terms in [CONTEXT.md](./CONTEXT.md). For domain-driven designs, d
 
 ## Build & Verification
 
-运行 `make help` 查看入口。安装使用 `make install`，发布前执行 `make check`。测试范围为功能与逻辑，产物检查验证多语言页面、路由与静态索引。
+运行 `make help` 查看入口。安装使用 `make install`，发布前执行 `make check`。测试范围为功能与逻辑，产物检查验证英文页面、路由与静态索引。界面文案由 `use-intl` 读取 `public/locales/en/`。
 
 ## Progress Tracking
 

@@ -22,7 +22,7 @@ const ENDPOINTS = [
   "https://indexnow.yep.com/indexnow",
 ];
 
-// 1. 抓取线上 sitemap,提取 <loc>(hreflang alternates 是 <xhtml:link href> 属性,不会被误抓)
+// 1. 抓取线上 sitemap 并提取规范 URL
 const sitemapUrl = `${SITE_URL}/sitemap.xml`;
 console.log(`抓取 ${sitemapUrl} ...`);
 const res = await fetch(sitemapUrl);

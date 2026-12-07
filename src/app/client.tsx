@@ -1,20 +1,19 @@
 import { useLayoutEffect, type ReactNode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
-import { namespacesForPath } from "@/i18n/messages";
+import { DEFAULT_LOCALE, namespacesForPath } from "@/i18n/messages";
 import { pages } from "./manifest";
-import { parsePath } from "@/i18n/routing";
 import { renderPage, type PageState } from "./render-page";
 import "./globals.css";
 
 async function loadDevState(): Promise<PageState | null> {
-  const { locale, path } = parsePath(location.pathname);
+  const path = location.pathname.replace(/\/+$/, "") || "/";
   if (!pages.some(page => page.path === path)) return null;
   const entries = await Promise.all(namespacesForPath(path).map(async name => {
-    const response = await fetch(`/locales/${locale}/${name}.json`);
+    const response = await fetch(`/locales/${DEFAULT_LOCALE}/${name}.json`);
     if (!response.ok) throw new Error(`Unable to load ${response.url}`);
     return [name, await response.json()];
   }));
-  return { locale, path, messages: Object.fromEntries(entries) };
+  return { path, messages: Object.fromEntries(entries) };
 }
 
 function Interactive({ children }: { children: ReactNode }) {
@@ -33,7 +32,6 @@ async function start() {
     createRoot(root).render(<main><h1>Page not found</h1><a href="/">OmniKit</a></main>);
     return;
   }
-  document.documentElement.lang = state.locale;
   const content = await renderPage(state);
   const interactive = <Interactive>{content ?? <h1>404</h1>}</Interactive>;
   if (embedded) hydrateRoot(root, interactive);

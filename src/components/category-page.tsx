@@ -1,5 +1,5 @@
 import Layout from "./layout";
-import { useLocale, useTranslations } from "use-intl";
+import { useTranslations } from "use-intl";
 import {
   TOOL_CATEGORIES,
   getToolCardMap,
@@ -12,8 +12,6 @@ import { Card } from "./ui/card";
 export default function CategoryPage({ categoryKey }: { categoryKey: ToolCategory }) {
   const tc = useTranslations("categories");
   const t = useTranslations("tools");
-  const locale = useLocale();
-  const prefix = locale === "en" ? "" : `/${locale}`;
 
   const category = TOOL_CATEGORIES.find((c) => c.key === categoryKey)!;
   const cardMap = getToolCardMap(t);
@@ -34,7 +32,7 @@ export default function CategoryPage({ categoryKey }: { categoryKey: ToolCategor
           {tools.map((tool) => {
             const Icon = tool.icon;
             return (
-              <a key={tool.path} href={`${prefix}${tool.path}`}>
+              <a key={tool.path} href={tool.path}>
                 <Card hover className="group flex flex-col items-center cursor-pointer h-full">
                   <div className="flex flex-1 flex-col items-center p-2">
                     {Icon && (

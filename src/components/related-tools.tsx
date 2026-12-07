@@ -1,4 +1,4 @@
-import { useLocale, useTranslations } from "use-intl";
+import { useTranslations } from "use-intl";
 import { TOOLS, TOOL_RELATIONS, getToolIconColor } from "../libs/tools";
 
 interface RelatedToolsProps {
@@ -7,7 +7,6 @@ interface RelatedToolsProps {
 
 export default function RelatedTools({ currentTool }: RelatedToolsProps) {
   const t = useTranslations("tools");
-  const locale = useLocale();
   const relatedKeys = TOOL_RELATIONS[currentTool];
   if (!relatedKeys || relatedKeys.length === 0) return null;
 
@@ -17,7 +16,6 @@ export default function RelatedTools({ currentTool }: RelatedToolsProps) {
 
   if (relatedTools.length === 0) return null;
 
-  const prefix = locale === "en" ? "" : `/${locale}`;
 
   return (
     <section className="mt-10">
@@ -33,7 +31,7 @@ export default function RelatedTools({ currentTool }: RelatedToolsProps) {
           return (
             <a
               key={tool.key}
-              href={`${prefix}${tool.path}`}
+              href={tool.path}
               className="group flex items-center gap-2 rounded-lg border border-border-default bg-bg-surface px-3 py-2 text-sm text-fg-secondary transition-all hover:border-accent-cyan/40 hover:bg-bg-elevated hover:text-fg-primary"
             >
               <Icon

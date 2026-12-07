@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useTranslations, useLocale } from "use-intl";
+import { useTranslations } from "use-intl";
 import { Search, ChevronDown, ChevronUp } from "lucide-react";
 import Layout from "../../components/layout";
 import { Badge } from "../../components/ui/badge";
@@ -234,7 +234,6 @@ function StatusCodeTable() {
 
 function TopDescription() {
   const t = useTranslations("httpstatus");
-  const locale = useLocale();
   const tc = useTranslations("common");
   const [expanded, setExpanded] = useState(false);
 
@@ -247,7 +246,7 @@ function TopDescription() {
           }`}
         >
           <p className="text-fg-secondary text-sm leading-8 indent-12">
-            {renderLinkedText(t("descriptions.text"), locale)}
+            {renderLinkedText(t("descriptions.text"))}
           </p>
         </div>
         {!expanded && (

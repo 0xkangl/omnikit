@@ -1,8 +1,7 @@
 import React from "react";
 import { TOOL_PATHS } from "../libs/tools";
 
-export function renderLinkedText(text: string, locale: string): React.ReactNode[] {
-  const prefix = locale === "en" ? "" : `/${locale}`;
+export function renderLinkedText(text: string): React.ReactNode[] {
   const pattern = /\[([^\]]+)\]\((\/[^)]+)\)/g;
 
   const result: React.ReactNode[] = [];
@@ -24,7 +23,7 @@ export function renderLinkedText(text: string, locale: string): React.ReactNode[
           "a",
           {
             key: `link-${key++}`,
-            href: `${prefix}${path}`,
+            href: path,
             className: "text-accent-cyan hover:underline",
           },
           linkText

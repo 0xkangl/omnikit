@@ -1,5 +1,4 @@
 import { useState, useEffect, useSyncExternalStore, useRef } from "react";
-import { useRouter, usePathname } from "@/i18n/navigation";
 import {
   LayoutGrid,
   Sun,
@@ -7,13 +6,11 @@ import {
   ClipboardX,
   Maximize,
   Minimize,
-  Globe,
   GripVertical,
   ShieldCheck,
 } from "lucide-react";
 import { useTheme } from "../libs/theme";
-import { useTranslations, useLocale } from "use-intl";
-import { Dropdown } from "./ui/dropdown";
+import { useTranslations } from "use-intl";
 import { useFullscreen } from "../hooks/use-fullscreen";
 import { useDraggable } from "../hooks/use-draggable";
 import { showToast } from "../libs/toast";
@@ -21,25 +18,19 @@ import { STORAGE_KEYS } from "../libs/storage-keys";
 import { useOnboarding } from "../hooks/use-onboarding";
 import { useRecentTools } from "../hooks/use-recent-tools";
 import { OnboardingPopover } from "./ui/onboarding-popover";
-import { languages } from "../libs/i18n/languages";
 import ToolsDrawer from "./tools-drawer";
 
-// Approximate toolbar width: 5 buttons × 34px + drag handle 30px + border paddings
-// Used as fallback before element is measured
-const TOOLBAR_WIDTH = 200;
+// 测量前按四个按钮、拖动手柄和两侧边框估算宽度。
+const TOOLBAR_WIDTH = 168;
 
 export default function FloatingToolbar() {
-  const router = useRouter();
-  const currentPath = usePathname();
   const { theme, toggleTheme } = useTheme();
   const t = useTranslations("common");
-  const currentLocale = useLocale();
   const [spinning, setSpinning] = useState(false);
   const [flipping, setFlipping] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const fullscreen = useFullscreen();
   const [clipAnimating, setClipAnimating] = useState(false);
-  const [globeBouncing, setGlobeBouncing] = useState(false);
   const isClipboardSupported = useSyncExternalStore(
     () => () => {},
     () => typeof navigator !== "undefined" && !!navigator.clipboard,
@@ -151,7 +142,7 @@ export default function FloatingToolbar() {
 
       <button
         type="button"
-        className={`flex h-[34px] w-[34px] items-center justify-center text-fg-secondary hover:text-accent-cyan hover:bg-accent-cyan/10 transition-colors border-r border-border-default ${flipping ? "nav-btn-flip" : ""}`}
+        className={`flex h-[34px] w-[34px] items-center justify-center text-fg-secondary hover:text-accent-cyan hover:bg-accent-cyan/10 transition-colors ${flipping ? "nav-btn-flip" : ""}`}
         onClick={() => {
           setFlipping(true);
           toggleTheme();
@@ -161,28 +152,6 @@ export default function FloatingToolbar() {
       >
         {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
       </button>
-
-      <Dropdown
-        trigger={
-          <button
-            type="button"
-            className={`flex h-[34px] w-[34px] items-center justify-center text-fg-secondary hover:text-accent-cyan hover:bg-accent-cyan/10 transition-colors ${globeBouncing ? "nav-btn-bounce" : ""}`}
-            onClick={() => setGlobeBouncing(true)}
-            onAnimationEnd={() => setGlobeBouncing(false)}
-            aria-label={t("language")}
-          >
-            <Globe size={16} />
-          </button>
-        }
-        items={languages.map((lang) => ({
-          label: lang.label,
-          onClick: () =>
-            router.replace(`${currentPath}${window.location.search}${window.location.hash}`, {
-              locale: lang.code,
-            }),
-          active: lang.code === currentLocale,
-        }))}
-      />
     </div>
   );
 }

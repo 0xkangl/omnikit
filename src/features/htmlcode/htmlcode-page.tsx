@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useTranslations, useLocale } from "use-intl";
+import { useTranslations } from "use-intl";
 import { renderLinkedText } from "../../utils/linked-text";
 import { Search, ChevronDown, ChevronUp } from "lucide-react";
 import Layout from "../../components/layout";
@@ -365,7 +365,6 @@ function PrintLetters({ list }: { list: CharacterData[] }) {
 
 function TopDescription() {
   const t = useTranslations("htmlcode");
-  const locale = useLocale();
   const tc = useTranslations("common");
   const [expanded, setExpanded] = useState(false);
 
@@ -378,7 +377,7 @@ function TopDescription() {
           }`}
         >
           <p className="text-fg-secondary text-sm leading-8 indent-12">
-            {renderLinkedText(t("descriptions.p1"), locale)}
+            {renderLinkedText(t("descriptions.p1"))}
           </p>
           <p className="text-fg-secondary text-sm leading-8 indent-12">{t("descriptions.p2")}</p>
           <div className="mt-3">

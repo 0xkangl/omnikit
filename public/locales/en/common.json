@@ -24,10 +24,6 @@
     "privacy": "Privacy",
     "copyright": "{year} OmniKit. All Rights Reserved."
   },
-  "notFound": {
-    "message": "The page you are looking for does not exist.",
-    "backHome": "Back to Home"
-  },
   "alert": {
     "notTransferred": "All processing happens locally in your browser — nothing is sent to any server",
     "filesNotTransferred": "Your files never leave your device — all processing is done locally",
@@ -68,7 +64,6 @@
   "size": "Size",
   "calculating": "Calculating...",
   "close": "Close",
-  "language": "Language",
   "encode": "Encode",
   "decode": "Decode",
   "secretPassphrase": "Secret Passphrase",

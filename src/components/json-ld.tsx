@@ -1,4 +1,4 @@
-import { localizedSiteUrl, SITE_URL } from "../libs/site";
+import { siteUrl, SITE_URL } from "../libs/site";
 import { TOOLS } from "../libs/tools";
 
 function WebsiteJsonLd() {
@@ -42,7 +42,6 @@ export function buildToolSchemas(options: {
   name: string;
   description: string;
   path: string;
-  locale?: string;
   faqItems?: { q: string; a: string }[];
   howToSteps?: { name: string; text: string }[];
   categoryName?: string;
@@ -51,8 +50,7 @@ export function buildToolSchemas(options: {
 }): object[] {
   const { name, description, path, faqItems, howToSteps, categoryName, categoryPath, sameAs } =
     options;
-  const locale = options.locale ?? "en";
-  const url = localizedSiteUrl(locale, path);
+  const url = siteUrl(path);
 
   const schemas: object[] = [];
 
@@ -79,14 +77,14 @@ export function buildToolSchemas(options: {
   schemas.push(webApp);
 
   const breadcrumbItems: object[] = [
-    { "@type": "ListItem", position: 1, name: "OmniKit", item: localizedSiteUrl(locale, "") },
+    { "@type": "ListItem", position: 1, name: "OmniKit", item: SITE_URL },
   ];
   if (categoryName && categoryPath) {
     breadcrumbItems.push({
       "@type": "ListItem",
       position: 2,
       name: categoryName,
-      item: localizedSiteUrl(locale, categoryPath),
+      item: siteUrl(categoryPath),
     });
     breadcrumbItems.push({ "@type": "ListItem", position: 3, name, item: url });
   } else {
@@ -133,12 +131,10 @@ export function buildCategorySchema(options: {
   name: string;
   description: string;
   path: string;
-  locale?: string;
   tools: { name: string; url: string }[];
 }): object[] {
   const { name, description, path, tools } = options;
-  const locale = options.locale ?? "en";
-  const url = localizedSiteUrl(locale, path);
+  const url = siteUrl(path);
 
   const schemas: object[] = [];
 
@@ -165,7 +161,7 @@ export function buildCategorySchema(options: {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "OmniKit", item: localizedSiteUrl(locale, "") },
+      { "@type": "ListItem", position: 1, name: "OmniKit", item: SITE_URL },
       { "@type": "ListItem", position: 2, name, item: url },
     ],
   });

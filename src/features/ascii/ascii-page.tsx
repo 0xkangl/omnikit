@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useTranslations, useLocale } from "use-intl";
+import { useTranslations } from "use-intl";
 import { Search, ChevronDown, ChevronUp } from "lucide-react";
 import Layout from "../../components/layout";
 import { ControlCode, getControlCodes, getPrintableCharacters } from "../../libs/ascii";
@@ -272,7 +272,6 @@ function PrintableCharacters({ list }: { list: number[] }) {
 function Description() {
   const t = useTranslations("ascii");
   const tc = useTranslations("common");
-  const locale = useLocale();
 
   const faqItems = [1, 2, 3].map((i) => ({
     title: t(`descriptions.faq${i}Q`),
@@ -288,7 +287,7 @@ function Description() {
       <div className="mb-4">
         <h2 className="font-semibold text-fg-primary text-base">{t("descriptions.whatIsTitle")}</h2>
         <div className="mt-1 space-y-1.5 text-fg-secondary text-sm leading-relaxed">
-          <p>{renderLinkedText(t("descriptions.whatIsP1"), locale)}</p>
+          <p>{renderLinkedText(t("descriptions.whatIsP1"))}</p>
           <p>{t("descriptions.whatIsP2")}</p>
         </div>
       </div>

@@ -1,4 +1,3 @@
-import { Link } from "@/i18n/navigation";
 import { useTranslations } from "use-intl";
 
 export type FooterPosition = "sticky" | "fixed" | "none" | "hidden";
@@ -28,21 +27,21 @@ export default function Footer({ position }: { position: FooterPosition }) {
           © {t("footer.copyright", { year: new Date().getFullYear() })}
         </p>
         <nav className="flex items-center gap-3">
-          <Link href="/" className="text-fg-muted text-xs hover:text-accent-cyan transition-colors">
+          <a href="/" className="text-fg-muted text-xs hover:text-accent-cyan transition-colors">
             {t("footer.home")}
-          </Link>
-          <Link
+          </a>
+          <a
             href="/tnc/terms"
             className="text-fg-muted text-xs hover:text-accent-cyan transition-colors"
           >
             {t("footer.terms")}
-          </Link>
-          <Link
+          </a>
+          <a
             href="/tnc/privacy"
             className="text-fg-muted text-xs hover:text-accent-cyan transition-colors"
           >
             {t("footer.privacy")}
-          </Link>
+          </a>
         </nav>
       </div>
     </footer>

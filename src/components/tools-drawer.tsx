@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Dialog, DialogPanel } from "@headlessui/react";
 import { Search } from "lucide-react";
 import { useTranslations } from "use-intl";
-import { useRouter, usePathname } from "@/i18n/navigation";
+import { usePathname } from "@/i18n/navigation";
 import {
   getToolIconColor,
   getToolCardMap,
@@ -223,7 +223,6 @@ function DrawerBody({
 }
 
 export default function ToolsDrawer({ open, onClose }: ToolsDrawerProps) {
-  const router = useRouter();
   const currentPath = usePathname();
   const t = useTranslations("common");
   const tTools = useTranslations("tools");
@@ -279,7 +278,7 @@ export default function ToolsDrawer({ open, onClose }: ToolsDrawerProps) {
   function handleSelect(path: string) {
     const tool = cardMap.get(path);
     if (tool) trackUsage(tool.key);
-    router.push(path);
+    window.location.assign(path);
     onClose();
   }
 

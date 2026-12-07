@@ -1,7 +1,6 @@
 import { useState, useRef, useEffect, startTransition } from "react";
 import Layout from "../components/layout";
-import { useRouter } from "@/i18n/navigation";
-import { useTranslations, useLocale } from "use-intl";
+import { useTranslations } from "use-intl";
 import {
   getToolCards,
   getToolIconColor,
@@ -273,13 +272,11 @@ function CategorySections({
   cardMap,
   onToolClick,
   categoryNames,
-  localePrefix,
 }: {
   categories: typeof TOOL_CATEGORIES;
   cardMap: Map<string, ReturnType<typeof getToolCards>[0]>;
   onToolClick: (path: string, key: string) => void;
   categoryNames: Record<string, string>;
-  localePrefix: string;
 }) {
   return (
     <div className="space-y-8">
@@ -291,7 +288,7 @@ function CategorySections({
             <div className="flex items-center gap-4 mb-3">
               <h2 className="font-mono text-xs font-medium uppercase tracking-[0.18em] whitespace-nowrap">
                 <a
-                  href={`${localePrefix}/${CATEGORY_SLUGS[cat.key]}`}
+                  href={`/${CATEGORY_SLUGS[cat.key]}`}
                   className="text-fg-muted hover:text-accent-cyan transition-colors"
                 >
                   {categoryNames[cat.key] ?? cat.key}
@@ -404,11 +401,8 @@ function SearchResults({
 }
 
 export default function HomeClient() {
-  const router = useRouter();
   const t = useTranslations("tools");
   const tHome = useTranslations("home");
-  const locale = useLocale();
-  const prefix = locale === "en" ? "" : `/${locale}`;
   const { recentTools, trackUsage } = useRecentTools();
 
   const [query, setQuery] = useState("");
@@ -454,7 +448,7 @@ export default function HomeClient() {
 
   const handleToolClick = (path: string, key: string) => {
     trackUsage(key);
-    router.push(path);
+    window.location.assign(path);
   };
 
   const handleViewModeChange = (mode: ViewMode) => {
@@ -598,7 +592,6 @@ export default function HomeClient() {
                   cardMap={cardMap}
                   onToolClick={handleToolClick}
                   categoryNames={categoryNames}
-                  localePrefix={prefix}
                 />
               ) : (
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">

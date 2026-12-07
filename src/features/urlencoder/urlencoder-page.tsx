@@ -2,7 +2,7 @@ import { useState } from "react";
 import { CopyButton } from "../../components/ui/copy-btn";
 import Layout from "../../components/layout";
 import { showToast } from "../../libs/toast";
-import { useTranslations, useLocale } from "use-intl";
+import { useTranslations } from "use-intl";
 import { renderLinkedText } from "../../utils/linked-text";
 import { StyledTextarea, StyledCheckbox } from "../../components/ui/input";
 import { Button } from "../../components/ui/button";
@@ -268,7 +268,6 @@ function Conversion() {
 function Description() {
   const t = useTranslations("urlencoder");
   const tc = useTranslations("common");
-  const locale = useLocale();
 
   return (
     <section id="description" className="mt-8">
@@ -280,7 +279,7 @@ function Description() {
       <div className="mb-4">
         <h2 className="font-semibold text-fg-primary text-base">{t("descriptions.whatIsTitle")}</h2>
         <div className="mt-1 space-y-1.5 text-fg-secondary text-sm leading-relaxed">
-          <p>{renderLinkedText(t("descriptions.whatIsP1"), locale)}</p>
+          <p>{renderLinkedText(t("descriptions.whatIsP1"))}</p>
           <p>{t("descriptions.whatIsP2")}</p>
         </div>
       </div>
