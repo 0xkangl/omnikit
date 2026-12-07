@@ -107,8 +107,8 @@ export default function FolderDiffPage() {
       <div className="container mx-auto px-4 pt-3 pb-6">
         <PrivacyBanner />
         <FolderDiffBody />
-        <DescriptionSection namespace="folder-diff" />
         <RelatedTools currentTool="folder-diff" />
+        <DescriptionSection namespace="folder-diff" />
       </div>
     </Layout>
   );

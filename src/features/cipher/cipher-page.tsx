@@ -175,12 +175,11 @@ function Conversion() {
   }
 
   return (
-    <section id="conversion">
-      <div>
+    <section id="conversion" className="grid min-w-0 items-start gap-x-6 lg:grid-cols-2">
+      <div className="min-w-0 lg:col-start-1">
         <div className="flex flex-wrap justify-between items-center">
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-accent-cyan/60" />
-            <span className="font-mono text-sm font-semibold text-accent-cyan">
+            <span className="text-sm font-semibold text-fg-primary">
               {t("plaintext")}
             </span>
           </div>
@@ -214,19 +213,18 @@ function Conversion() {
             onChange={(e) => {
               setRawContent(e.target.value);
             }}
-            className="font-mono text-sm"
+            className="font-mono text-sm pe-9"
           />
           <CopyButton getContent={() => rawContent} className="absolute end-2 top-2" />
         </div>
       </div>
 
-      <div className="mt-4">
+      <div className="lg:col-start-1 mt-4">
         <div className="flex flex-wrap justify-between items-center">
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-accent-purple/60" />
             <label
               htmlFor="passphraseTextarea"
-              className="font-mono text-sm font-semibold text-accent-purple"
+              className="text-sm font-semibold text-fg-primary"
             >
               {tc("secretPassphrase")}
             </label>
@@ -252,7 +250,7 @@ function Conversion() {
             onChange={(e) => {
               setPassphrase(e.target.value);
             }}
-            className="font-mono text-sm"
+            className="font-mono text-sm pe-9"
           />
           <CopyButton getContent={() => passphrase} className="absolute end-2 top-2" />
         </div>
@@ -267,7 +265,7 @@ function Conversion() {
         />
       </div>
 
-      <div className="mt-4">
+      <div className="lg:col-start-1 mt-4">
         <div className="flex items-center gap-2 mb-3">
           <span className="w-1.5 h-4 rounded-full bg-accent-cyan" />
           <span className="font-mono text-xs font-semibold text-fg-muted uppercase tracking-wider">
@@ -288,7 +286,7 @@ function Conversion() {
                   setDroppedWords(192);
                 }
               }}
-              className="appearance-none rounded-full font-bold text-center flex-1 sm:w-full"
+              className="appearance-none rounded-md font-medium text-center flex-1 sm:w-full"
             >
               <option value="AES">AES</option>
               <option value="DES">DES</option>
@@ -308,7 +306,7 @@ function Conversion() {
               onChange={(e) => {
                 setMode(e.target.value as BlockMode);
               }}
-              className="appearance-none rounded-full font-bold text-center flex-1 sm:w-full"
+              className="appearance-none rounded-md font-medium text-center flex-1 sm:w-full"
             >
               <option value="CBC">CBC</option>
               <option value="CFB">CFB</option>
@@ -327,7 +325,7 @@ function Conversion() {
               onChange={(e) => {
                 setPaddingScheme(e.target.value as PaddingScheme);
               }}
-              className="appearance-none rounded-full font-bold text-center flex-1 sm:w-full"
+              className="appearance-none rounded-md font-medium text-center flex-1 sm:w-full"
             >
               <option value="Pkcs7">Pkcs7</option>
               <option value="Iso97971">Iso97971</option>
@@ -353,33 +351,33 @@ function Conversion() {
                 onChange={(e) => {
                   setDroppedWords(parseInt(e.target.value));
                 }}
-                className="rounded-full font-bold text-center flex-1 sm:w-full"
+                className="rounded-md font-medium text-center flex-1 sm:w-full"
               />
             </div>
           )}
         </div>
       </div>
 
-      <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3">
+      <div className="lg:col-start-1 mt-4 grid grid-cols-2 gap-3 md:grid-cols-3">
         <Button
           variant="primary"
           size="md"
           disabled={!getRawContent() || !passphrase}
           onClick={doEncrypt}
-          className="rounded-full font-bold"
+          className="rounded-md font-medium"
         >
           {tc("encrypted")}
-          <ChevronsDown size={16} className="ms-1" />
+          <ChevronsDown size={16} className="ms-1 lg:-rotate-90" />
         </Button>
         <Button
           variant="primary"
           size="md"
           disabled={!encryptedContent.trim() || !decryptionPassphrase}
           onClick={doDecrypt}
-          className="rounded-full font-bold"
+          className="rounded-md font-medium"
         >
           {tc("decrypted")}
-          <ChevronsUp size={16} className="ms-1" />
+          <ChevronsUp size={16} className="ms-1 lg:-rotate-90" />
         </Button>
         <Button
           variant="danger"
@@ -392,18 +390,17 @@ function Conversion() {
             setLegacyPassphraseTrim(false);
             showToast(tc("allCleared"), "danger", 2000);
           }}
-          className="rounded-full font-bold col-span-2 md:col-span-1"
+          className="rounded-md font-medium col-span-2 md:col-span-1"
         >
           {tc("clearAll")}
           <X size={16} className="ms-1" />
         </Button>
       </div>
 
-      <div className="mt-4">
+      <div className="mt-4 min-w-0 lg:col-start-2 lg:row-start-1 lg:mt-0">
         <div className="flex flex-wrap justify-between items-center">
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-accent-purple/60" />
-            <span className="font-mono text-sm font-semibold text-accent-purple">
+            <span className="text-sm font-semibold text-fg-primary">
               {t("ciphertext")}
             </span>
           </div>
@@ -427,7 +424,7 @@ function Conversion() {
             onChange={(e) => {
               setEncryptedContent(e.target.value);
             }}
-            className="font-mono text-sm"
+            className="font-mono text-sm pe-9"
           />
           <CopyButton getContent={() => encryptedContent.trim()} className="absolute end-2 top-2" />
         </div>
@@ -475,8 +472,8 @@ export default function CipherPage() {
       <div className="container mx-auto px-4 pt-3 pb-6">
         <PrivacyBanner />
         <Conversion />
-        <DescriptionSection namespace="cipher" extraSections={<CipherExtras />} />
         <RelatedTools currentTool="cipher" />
+        <DescriptionSection namespace="cipher" extraSections={<CipherExtras />} />
       </div>
     </Layout>
   );

@@ -128,12 +128,11 @@ function Conversion() {
   ];
 
   return (
-    <section id="conversion">
-      <div>
+    <section id="conversion" className="grid min-w-0 items-start gap-x-6 lg:grid-cols-2">
+      <div className="min-w-0 lg:col-start-1">
         <div className="flex flex-wrap justify-between items-center">
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-accent-cyan/60" />
-            <span className="font-mono text-sm font-semibold text-accent-cyan">
+            <span className="text-sm font-semibold text-fg-primary">
               {tc("plainText")}
             </span>
           </div>
@@ -160,10 +159,10 @@ function Conversion() {
           <StyledTextarea
             id="rawContentTextarea"
             placeholder={t("plainTextPlaceholder")}
-            rows={6}
+            rows={8}
             value={rawContent}
             onChange={(e) => setRawContent(e.target.value)}
-            className="font-mono text-sm"
+            className="font-mono text-sm pe-9"
           />
           <CopyButton getContent={() => rawContent} className="absolute end-2 top-2" />
         </div>
@@ -193,26 +192,26 @@ function Conversion() {
         ))}
       </div>
 
-      <div className="mt-4 grid grid-cols-3 gap-3 items-center">
+      <div className="lg:col-start-1 mt-4 grid grid-cols-3 gap-3 items-center">
         <Button
           variant="primary"
           size="md"
           disabled={isDisabledEncode()}
           onClick={doEncode}
-          className="rounded-full font-bold"
+          className="rounded-md font-medium"
         >
           {tc("encode")}
-          <ChevronsDown size={16} className="ms-1" />
+          <ChevronsDown size={16} className="ms-1 lg:-rotate-90" />
         </Button>
         <Button
           variant="primary"
           size="md"
           disabled={isDisabledDecode()}
           onClick={doDecode}
-          className="rounded-full font-bold"
+          className="rounded-md font-medium"
         >
           {tc("decode")}
-          <ChevronsUp size={16} className="ms-1" />
+          <ChevronsUp size={16} className="ms-1 lg:-rotate-90" />
         </Button>
         <Button
           variant="danger"
@@ -223,18 +222,17 @@ function Conversion() {
             setEncodedContent("");
             showToast(tc("allCleared"), "danger", 2000);
           }}
-          className="rounded-full font-bold"
+          className="rounded-md font-medium"
         >
           {tc("clearAll")}
           <X size={16} className="ms-1" />
         </Button>
       </div>
 
-      <div className="mt-4">
+      <div className="mt-4 min-w-0 lg:col-start-2 lg:row-start-1 lg:mt-0">
         <div className="flex flex-wrap justify-between items-center">
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-accent-purple/60" />
-            <span className="font-mono text-sm font-semibold text-accent-purple">
+            <span className="text-sm font-semibold text-fg-primary">
               {tc("encodedText")}
             </span>
           </div>
@@ -253,10 +251,10 @@ function Conversion() {
           <StyledTextarea
             id="encodedContentTextarea"
             placeholder={t("encodedOutput")}
-            rows={6}
+            rows={8}
             value={encodedContent}
             onChange={(e) => setEncodedContent(e.target.value)}
-            className="font-mono text-sm"
+            className="font-mono text-sm pe-9"
           />
           <CopyButton getContent={() => encodedContent} className="absolute end-2 top-2" />
         </div>
@@ -363,8 +361,8 @@ export default function UrlencoderPage() {
         <PrivacyBanner />
 
         <Conversion />
-        <Description />
         <RelatedTools currentTool="urlencoder" />
+        <Description />
       </div>
     </Layout>
   );

@@ -219,7 +219,7 @@ function DiffPageBody() {
           label={t("textA")}
           placeholder={t("textAPlaceholder")}
           accent="cyan"
-          containerHeight={effectiveLayoutMode === "vertical" ? "25vh" : "35vh"}
+          containerHeight={effectiveLayoutMode === "vertical" ? "clamp(8rem, 20dvh, 15rem)" : "clamp(12rem, 30dvh, 24rem)"}
         />
         <DiffInput
           value={modified}
@@ -227,7 +227,7 @@ function DiffPageBody() {
           label={t("textB")}
           placeholder={t("textBPlaceholder")}
           accent="purple"
-          containerHeight={effectiveLayoutMode === "vertical" ? "25vh" : "35vh"}
+          containerHeight={effectiveLayoutMode === "vertical" ? "clamp(8rem, 20dvh, 15rem)" : "clamp(12rem, 30dvh, 24rem)"}
         />
       </div>
 
@@ -260,8 +260,8 @@ export default function DiffPage() {
         <PrivacyBanner />
 
         <DiffPageBody />
-        <DescriptionSection namespace="diff" />
         <RelatedTools currentTool="diff" />
+        <DescriptionSection namespace="diff" />
       </div>
     </Layout>
   );

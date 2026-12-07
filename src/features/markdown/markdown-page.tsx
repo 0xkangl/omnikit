@@ -284,7 +284,6 @@ function MarkdownPageBody() {
         scrollRef={editorRef}
         onScroll={onEditorScroll}
       />
-      <div className="absolute top-3 right-3 z-10">{modeToolbarEl}</div>
     </div>
   );
 
@@ -296,7 +295,6 @@ function MarkdownPageBody() {
         emptyMessage={pendingLargeRender ? t("renderTooLarge") : t("emptyPreview")}
         onScroll={onPreviewScroll}
       />
-      <div className="absolute top-3 right-3 z-10">{modeToolbarEl}</div>
     </div>
   );
 
@@ -351,8 +349,8 @@ function MarkdownPageBody() {
         </div>
       )}
 
-      <div className="flex flex-wrap items-center gap-2 my-3">
-        {/* Actions */}
+      <div className="flex flex-wrap items-center gap-2 border-b border-border-default py-3 mb-3">
+        {modeToolbarEl}
         <input
           ref={fileInputRef}
           type="file"
@@ -368,7 +366,7 @@ function MarkdownPageBody() {
           <Download size={14} />
           {t("downloadFile")}
         </Button>
-        <CopyButton getContent={() => renderedHtml} alwaysShow label={tc("copy")} />
+        <CopyButton getContent={() => renderedHtml} alwaysShow label={t("copyHtml")} />
         <Button
           variant="primary"
           size="sm"
@@ -419,8 +417,8 @@ export default function MarkdownPage() {
     <Layout>
       <div className="container mx-auto px-4 pt-3 pb-6">
         <MarkdownPageBody />
-        <DescriptionSection namespace="markdown" />
         <RelatedTools currentTool="markdown" />
+        <DescriptionSection namespace="markdown" />
       </div>
     </Layout>
   );

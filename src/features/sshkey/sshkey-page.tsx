@@ -158,7 +158,7 @@ function GeneratePanel() {
       </div>
 
       {result && (
-        <div className="space-y-4">
+        <div className="grid min-w-0 gap-4 lg:grid-cols-2 [&>*]:min-w-0">
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="text-sm font-medium text-fg-primary">{t("privateKey")}</span>
@@ -195,7 +195,7 @@ function GeneratePanel() {
               <StyledTextarea
                 value={result.publicKey}
                 readOnly
-                className="font-mono text-xs h-[15vh] resize-none"
+                className="font-mono text-xs h-[15vh] lg:h-[30vh] resize-none"
               />
               <CopyButton getContent={() => result.publicKey} className="absolute end-2 top-2" />
             </div>
@@ -205,11 +205,11 @@ function GeneratePanel() {
             <span className="text-sm font-medium text-fg-primary">{t("fingerprint")}</span>
             <div className="mt-1 space-y-1">
               <div className="flex items-center gap-2">
-                <code className="text-xs text-fg-secondary">{result.fingerprintSha256}</code>
+                <code className="break-all text-xs text-fg-secondary">{result.fingerprintSha256}</code>
                 <CopyButton getContent={() => result.fingerprintSha256} />
               </div>
               <div className="flex items-center gap-2">
-                <code className="text-xs text-fg-secondary">{result.fingerprintMd5}</code>
+                <code className="break-all text-xs text-fg-secondary">{result.fingerprintMd5}</code>
                 <CopyButton getContent={() => result.fingerprintMd5} />
               </div>
             </div>
@@ -328,7 +328,7 @@ function InspectPanel() {
           onChange={(e) => handleInput(e.target.value)}
           aria-label={t("tabInspect")}
           placeholder={t("inspectPlaceholder")}
-          className="font-mono text-sm h-[15vh] resize-none"
+          className="font-mono text-sm h-[15vh] lg:h-[30vh] resize-none"
           spellCheck={false}
         />
       </div>
@@ -344,7 +344,7 @@ function InspectPanel() {
 
       {info && (
         <div className="space-y-3">
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             <div>
               <span className="text-xs text-fg-muted">{t("inspectKeyType")}</span>
               <p className="text-sm font-medium text-fg-primary">{info.type}</p>
@@ -363,11 +363,11 @@ function InspectPanel() {
             <span className="text-sm font-medium text-fg-primary">{t("fingerprint")}</span>
             <div className="mt-1 space-y-1">
               <div className="flex items-center gap-2">
-                <code className="text-xs text-fg-secondary">{info.fingerprintSha256}</code>
+                <code className="break-all text-xs text-fg-secondary">{info.fingerprintSha256}</code>
                 <CopyButton getContent={() => info.fingerprintSha256} />
               </div>
               <div className="flex items-center gap-2">
-                <code className="text-xs text-fg-secondary">{info.fingerprintMd5}</code>
+                <code className="break-all text-xs text-fg-secondary">{info.fingerprintMd5}</code>
                 <CopyButton getContent={() => info.fingerprintMd5} />
               </div>
             </div>
@@ -400,8 +400,8 @@ export default function SshKeyPage() {
             ]}
           />
           <div className="w-full h-px bg-border-default mt-8" />
-          <DescriptionSection namespace="sshkey" howToStepCount={4} faqCount={4} />
           <RelatedTools currentTool="sshkey" />
+          <DescriptionSection namespace="sshkey" howToStepCount={4} faqCount={4} />
         </div>
       </div>
     </Layout>

@@ -372,156 +372,158 @@ function FileCalculator() {
   ];
 
   return (
-    <section id="calculator" className="mt-4 relative">
-      {calculating && (
-        <div className="absolute inset-0 z-10 bg-bg-base/75 rounded-xl flex flex-col items-center justify-center gap-4">
-          <div className="w-8 h-8 border-2 border-accent-cyan border-t-transparent rounded-full animate-spin" />
-          <span className="text-fg-secondary text-sm">
-            {tc("calculating")} · {formatElapsed(elapsed)}
-          </span>
-          <Button
-            variant="danger"
-            size="md"
-            onClick={cancelCalculation}
-            className="rounded-full uppercase font-bold px-10"
-          >
-            <X size={14} className="me-1" />
-            {tc("cancel")}
-          </Button>
-        </div>
-      )}
-      <div
-        ref={dropZoneRef}
-        className="relative text-xl rounded-lg border-2 border-dashed border-accent-cyan/30 bg-accent-cyan-dim/10 text-accent-cyan"
-        style={{ width: "100%", height: "10rem" }}
-      >
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center w-full w-lg-3/4 justify-center px-4 pointer-events-none">
-          {selectedFiles && selectedFiles.length > 0 ? (
-            <span className="truncate">{filenames(selectedFiles)}</span>
-          ) : (
-            <>
-              <Plus size={20} className="me-1" />
-              <span className="font-bold">{t("dropFilesHere")}</span>
-            </>
-          )}
-        </div>
-        <input
-          ref={fileRef}
-          type="file"
-          id="fileSelector"
-          className="opacity-0 absolute inset-0 w-full h-full cursor-pointer"
-          onClick={() => {
-            if (fileRef.current) {
-              fileRef.current.value = "";
-            }
-          }}
-          onChange={(e) => {
-            if (e.target.files && e.target.files.length > 0) {
-              const files: File[] = [];
-              for (var i = 0; i < e.target.files?.length; i++) {
-                files.push(e.target.files.item(i)!);
-              }
-              setSelectedFiles(files);
-              showToast(
-                t("selectedFiles", {
-                  count: files.length,
-                  files: files.length > 1 ? " files" : " file",
-                }),
-                "info",
-                3000
-              );
-            } else {
-              setSelectedFiles([]);
-            }
-          }}
-          multiple={true}
-        />
-      </div>
-      <div className="flex flex-col-reverse sm:flex-row sm:items-center gap-3 mt-4">
-        <div className="flex items-center gap-2 sm:w-1/2">
-          <label className="font-mono text-xs font-medium text-fg-muted uppercase tracking-wider whitespace-nowrap">
-            {tc("storageUnit")}
-          </label>
-          <div className="flex-1">
-            <StyledSelect
-              aria-label="Storage Unit"
-              value={storageUnit}
-              onChange={(e) => {
-                setStorageUnit(parseInt(e.target.value) as 1000 | 1024);
-              }}
-              className="appearance-none rounded-full font-bold text-center w-full"
+    <section id="calculator" className="relative grid min-w-0 items-start gap-x-6 lg:grid-cols-2">
+      <div className="min-w-0">
+        {calculating && (
+          <div className="absolute inset-0 z-10 bg-bg-base/75 rounded-xl flex flex-col items-center justify-center gap-4">
+            <div className="w-8 h-8 border-2 border-accent-cyan border-t-transparent rounded-full animate-spin" />
+            <span className="text-fg-secondary text-sm">
+              {tc("calculating")} · {formatElapsed(elapsed)}
+            </span>
+            <Button
+              variant="danger"
+              size="md"
+              onClick={cancelCalculation}
+              className="rounded-full uppercase font-bold px-10"
             >
-              <option value="1000">{tc("storageUnit1000")}</option>
-              <option value="1024">{tc("storageUnit1024")}</option>
-            </StyledSelect>
+              <X size={14} className="me-1" />
+              {tc("cancel")}
+            </Button>
+          </div>
+        )}
+        <div
+          ref={dropZoneRef}
+          className="relative text-xl rounded-lg border-2 border-dashed border-accent-cyan/30 bg-accent-cyan-dim/10 text-accent-cyan"
+          style={{ width: "100%", height: "10rem" }}
+        >
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center w-full w-lg-3/4 justify-center px-4 pointer-events-none">
+            {selectedFiles && selectedFiles.length > 0 ? (
+              <span className="truncate">{filenames(selectedFiles)}</span>
+            ) : (
+              <>
+                <Plus size={20} className="me-1" />
+                <span className="font-bold">{t("dropFilesHere")}</span>
+              </>
+            )}
+          </div>
+          <input
+            ref={fileRef}
+            type="file"
+            id="fileSelector"
+            className="opacity-0 absolute inset-0 w-full h-full cursor-pointer"
+            onClick={() => {
+              if (fileRef.current) {
+                fileRef.current.value = "";
+              }
+            }}
+            onChange={(e) => {
+              if (e.target.files && e.target.files.length > 0) {
+                const files: File[] = [];
+                for (var i = 0; i < e.target.files?.length; i++) {
+                  files.push(e.target.files.item(i)!);
+                }
+                setSelectedFiles(files);
+                showToast(
+                  t("selectedFiles", {
+                    count: files.length,
+                    files: files.length > 1 ? " files" : " file",
+                  }),
+                  "info",
+                  3000
+                );
+              } else {
+                setSelectedFiles([]);
+              }
+            }}
+            multiple={true}
+          />
+        </div>
+        <div className="flex flex-col-reverse sm:flex-row sm:items-center gap-3 mt-4">
+          <div className="flex items-center gap-2 sm:flex-1">
+            <label className="font-mono text-xs font-medium text-fg-muted uppercase tracking-wider whitespace-nowrap">
+              {tc("storageUnit")}
+            </label>
+            <div className="flex-1">
+              <StyledSelect
+                aria-label="Storage Unit"
+                value={storageUnit}
+                onChange={(e) => {
+                  setStorageUnit(parseInt(e.target.value) as 1000 | 1024);
+                }}
+                className="appearance-none rounded-full font-bold text-center w-full"
+              >
+                <option value="1000">{tc("storageUnit1000")}</option>
+                <option value="1024">{tc("storageUnit1024")}</option>
+              </StyledSelect>
+            </div>
           </div>
         </div>
-      </div>
-      <div className="mt-4">
-        <div className="flex items-center gap-2 mb-3">
-          <span className="w-1.5 h-4 rounded-full bg-accent-cyan" />
-          <span className="font-mono text-xs font-semibold text-fg-muted uppercase tracking-wider">
-            Algorithms
-          </span>
+        <div className="mt-4">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="w-1.5 h-4 rounded-full bg-accent-cyan" />
+            <span className="font-mono text-xs font-semibold text-fg-muted uppercase tracking-wider">
+              Algorithms
+            </span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-2">
+            {hashTypeOptions.map((opt) => (
+              <StyledCheckbox
+                key={opt.id}
+                label={opt.label}
+                value={opt.value}
+                id={opt.id}
+                checked={types.includes(opt.value)}
+                onChange={onToggleCheck}
+              />
+            ))}
+          </div>
+          <p className="text-xs text-fg-muted/70 mt-2.5 flex items-center gap-1.5">
+            <span className="inline-block w-3 h-3 rounded-full border border-current" />
+            {t("algoTip")}
+          </p>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-2">
-          {hashTypeOptions.map((opt) => (
-            <StyledCheckbox
-              key={opt.id}
-              label={opt.label}
-              value={opt.value}
-              id={opt.id}
-              checked={types.includes(opt.value)}
-              onChange={onToggleCheck}
-            />
-          ))}
+        <div className="flex flex-col sm:flex-row gap-2 mt-4 sm:flex-1">
+          <Button
+            variant="primary"
+            size="lg"
+            disabled={selectedFiles.length == 0 || calculating || types.length === 0}
+            onClick={handleCalculate}
+            className="rounded-full uppercase font-bold flex-1"
+          >
+            <Play size={16} className="me-1" />
+            {t("calculate")}
+          </Button>
+          <Button
+            variant="danger"
+            size="lg"
+            disabled={selectedFiles.length == 0 || calculating}
+            onClick={() => {
+              setSelectedFiles([]);
+              setHashResList([]);
+              setCalculating(false);
+              if (fileRef.current) {
+                fileRef.current.value = "";
+              }
+              showToast(tc("deselected"), "danger", 2000);
+            }}
+            className="rounded-full uppercase font-bold flex-1"
+          >
+            <X size={14} className="me-1" />
+            {selectedFiles.length > 0
+              ? t("deselect", { count: selectedFiles.length })
+              : t("noFileChosen")}
+          </Button>
         </div>
-        <p className="text-xs text-fg-muted/70 mt-2.5 flex items-center gap-1.5">
-          <span className="inline-block w-3 h-3 rounded-full border border-current" />
-          {t("algoTip")}
-        </p>
-      </div>
-      <div className="flex flex-col sm:flex-row gap-2 mt-4 sm:w-1/2">
-        <Button
-          variant="primary"
-          size="lg"
-          disabled={selectedFiles.length == 0 || calculating || types.length === 0}
-          onClick={handleCalculate}
-          className="rounded-full uppercase font-bold flex-1"
-        >
-          <Play size={16} className="me-1" />
-          {t("calculate")}
-        </Button>
-        <Button
-          variant="danger"
-          size="lg"
-          disabled={selectedFiles.length == 0 || calculating}
-          onClick={() => {
-            setSelectedFiles([]);
-            setHashResList([]);
-            setCalculating(false);
-            if (fileRef.current) {
-              fileRef.current.value = "";
-            }
-            showToast(tc("deselected"), "danger", 2000);
-          }}
-          className="rounded-full uppercase font-bold flex-1"
-        >
-          <X size={14} className="me-1" />
-          {selectedFiles.length > 0
-            ? t("deselect", { count: selectedFiles.length })
-            : t("noFileChosen")}
-        </Button>
       </div>
       {hashResList.length == 0 ? (
         <div
-          className="border border-border-default rounded-xl w-full flex justify-center items-center mt-4 text-lg text-fg-muted font-bold bg-bg-surface"
+          className="border border-border-default rounded-xl w-full flex justify-center items-center mt-4 text-lg text-fg-muted font-medium lg:mt-0 bg-bg-surface"
           style={{ height: "8rem" }}
         >
           {t("checksumOutput")}
         </div>
       ) : (
-        <div className="mt-4">
+        <div className="min-w-0 mt-4 lg:mt-0">
           <Accordion
             items={hashResList.map((data, index) => ({
               title: <span className="text-sm font-mono">{data.title}</span>,
@@ -547,8 +549,8 @@ export default function ChecksumPage() {
           </span>
         </div>
         <FileCalculator />
-        <DescriptionSection namespace="checksum" />
         <RelatedTools currentTool="checksum" />
+        <DescriptionSection namespace="checksum" />
       </div>
     </Layout>
   );
