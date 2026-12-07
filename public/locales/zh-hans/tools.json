@@ -204,12 +204,6 @@
     "description": "生成 BIP39 助记词，并为 EVM、Bitcoin、Solana、Tron、Cosmos 等多条区块链派生加密货币地址，方便学习钱包原理、验证派生路径与开发测试。免费在线 HD 钱包工具，100% 客户端运行，助记词不会离开你的浏览器，无需注册账号，打开即可安全使用。工具永久免费，值得收藏备用。",
     "searchTerms": "hdqianbao hdqb zhujici paisheng duolian"
   },
-  "bip39": {
-    "title": "BIP39 单词表 - 完整助记词参考",
-    "shortTitle": "BIP39 单词表",
-    "description": "BIP39 助记词单词表完整参考，收录标准英文词表全部 2048 个单词，支持按索引编号或子字符串即时搜索，方便核对助记词拼写、恢复钱包时确认单词与开发调试派生逻辑。免费在线查询工具，100% 在浏览器本地运行，无需注册账号，打开浏览器即可随时查询单词。所有结果即时呈现，永久免费，帮你在日常工作中节省大量重复操作时间。",
-    "searchTerms": "bip39dancibiao bip39dcb zhujici zhuci cibiao"
-  },
   "recipe": {
     "title": "Recipe - 数据配方构建器",
     "shortTitle": "Recipe 配方",

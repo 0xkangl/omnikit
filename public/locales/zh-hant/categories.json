@@ -54,10 +54,10 @@
   "reference": {
     "title": "參考與查詢工具 - HTTP 狀態碼、ASCII、HTML 實體",
     "shortTitle": "參考與查詢",
-    "description": "免費的線上參考與查詢工具，專為開發者設計。HTTP 狀態碼、ASCII 對照表、HTML 實體、BIP39 單字表、HTTP 用戶端，涵蓋開發與除錯時常用的查詢需求。",
-    "intro": "5 款參考與查詢工具，用於快速查詢開發者常用資訊。瀏覽 HTTP 狀態碼及 RFC 參考、查詢 ASCII 字元代碼、編碼 HTML 實體、以 HTTP 用戶端測試 REST API、搜尋 BIP39 助記詞單字表。HTTP 用戶端會向你輸入的網址傳送請求。",
+    "description": "免費的線上參考與查詢工具，專為開發者設計。HTTP 狀態碼、ASCII 對照表、HTML 實體、HTTP 用戶端，涵蓋開發與除錯時常用的查詢需求。",
+    "intro": "4 款參考與查詢工具，用於快速查詢開發者常用資訊。瀏覽 HTTP 狀態碼及 RFC 參考、查詢 ASCII 字元代碼、編碼 HTML 實體、以 HTTP 用戶端測試 REST API。HTTP 用戶端會向你輸入的網址傳送請求。",
     "faq1Q": "OmniKit 提供哪些參考工具？",
-    "faq1A": "OmniKit 提供 5 款參考工具：HTTP 狀態碼參考、HTTP 用戶端（API 測試）、ASCII 表、HTML 實體編碼器、BIP39 單字表。"
+    "faq1A": "OmniKit 提供 4 款參考工具：HTTP 狀態碼參考、HTTP 用戶端（API 測試）、ASCII 表、HTML 實體編碼器。"
   },
   "workflows": {
     "title": "資料管線與工作流工具 - Recipe 建構器, 批次處理器",

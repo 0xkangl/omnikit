@@ -1,7 +1,6 @@
 ascii
 base64
 batch
-bip39
 checksum
 cipher
 color

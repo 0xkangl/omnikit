@@ -34,7 +34,6 @@ import {
   Terminal,
   Send,
   Wallet,
-  BookOpen,
   FlaskConical,
   Layers,
   Droplets,
@@ -119,7 +118,7 @@ export const TOOL_CATEGORIES: CategoryGroup[] = [
   },
   {
     key: "reference",
-    tools: ["httpstatus", "httpclient", "ascii", "htmlcode", "bip39"],
+    tools: ["httpstatus", "httpclient", "ascii", "htmlcode"],
   },
   { key: "workflows", tools: ["recipe", "batch"] },
 ];
@@ -139,8 +138,8 @@ export const TOOL_RELATIONS: Record<string, string[]> = {
   unixtime: ["cron", "uuid"],
   diff: ["json", "regex", "folder-diff", "markdown"],
   "folder-diff": ["diff", "checksum", "hashing"],
-  password: ["jwt", "sshkey", "uuid", "wallet", "bip39"],
-  wallet: ["sshkey", "password", "jwt", "bip39"],
+  password: ["jwt", "sshkey", "uuid", "wallet"],
+  wallet: ["sshkey", "password", "jwt"],
   sshkey: ["password", "jwt", "wallet"],
   color: ["numbase", "image-watermark"],
   cron: ["unixtime", "regex"],
@@ -183,7 +182,6 @@ export const TOOL_RELATIONS: Record<string, string[]> = {
   htmlcode: ["ascii", "httpstatus", "markdown"],
   ascii: ["htmlcode", "numbase", "httpstatus"],
   httpclient: ["httpstatus", "urlencoder"],
-  bip39: ["wallet", "password"],
   recipe: ["json", "base64", "batch", "textcase", "sqlformat"],
   batch: ["recipe", "base64"],
 };
@@ -391,13 +389,6 @@ export const TOOLS: ToolEntry[] = [
     icon: Wallet,
     emoji: "👛",
     references: ["https://en.wikipedia.org/wiki/Cryptocurrency_wallet"],
-  },
-  {
-    key: "bip39",
-    path: "/bip39",
-    icon: BookOpen,
-    emoji: "📖",
-    references: ["https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki"],
   },
   {
     key: "recipe",

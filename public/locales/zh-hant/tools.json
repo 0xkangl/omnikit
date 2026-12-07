@@ -204,12 +204,6 @@
     "description": "產生 BIP39 助記詞，並為 EVM、Bitcoin、Solana、Tron 與 Cosmos 等多條鏈衍生加密貨幣地址，支援自訂衍生路徑檢視。適合開發測試、學習 HD 錢包原理與離線產生地址等情境。免費線上 HD 錢包工具，100% 在瀏覽器本機執行，助記詞與金鑰不會離開你的裝置，無需註冊即可使用。",
     "searchTerms": "hdaqianbaoshengchengqi hdqbzhujici paisheng"
   },
-  "bip39": {
-    "title": "BIP39 單字表 - 完整助記詞參考",
-    "shortTitle": "BIP39 單字表",
-    "description": "完整的 BIP39 助記詞單字表參考，收錄標準英文清單全部 2048 個單字，可依索引編號或子字串即時搜尋，快速定位所需單字。適合核對助記詞拼寫、開發錢包功能與學習 BIP39 標準等情境。免費線上查詢工具，100% 在瀏覽器中執行，查詢內容不會上傳到任何伺服器，無需註冊即可使用，開啟網頁即可立即操作。",
-    "searchTerms": "bip39danzibiao bip39dzb zhujici cibiao"
-  },
   "recipe": {
     "title": "Recipe - 資料配方建構工具",
     "shortTitle": "Recipe 配方",

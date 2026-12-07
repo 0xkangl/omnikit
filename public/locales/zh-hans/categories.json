@@ -55,9 +55,9 @@
     "title": "参考查询工具 - HTTP 状态码、ASCII、HTML 实体",
     "shortTitle": "参考查询",
     "description": "面向开发者的免费在线参考查询工具集：HTTP 状态码参考、ASCII 字符表、HTML 实体对照、HTTP 客户端等。",
-    "intro": "5 个参考查询工具，方便开发者快速查找。浏览 HTTP 状态码及 RFC 参考、查询 ASCII 字符编码、编码 HTML 实体、使用 HTTP 客户端测试 REST API、搜索 BIP39 助记词列表。HTTP 客户端会向你填写的地址发送请求。",
+    "intro": "4 个参考查询工具，方便开发者快速查找。浏览 HTTP 状态码及 RFC 参考、查询 ASCII 字符编码、编码 HTML 实体、使用 HTTP 客户端测试 REST API。HTTP 客户端会向你填写的地址发送请求。",
     "faq1Q": "OmniKit 提供哪些参考工具？",
-    "faq1A": "OmniKit 提供 5 个参考工具：HTTP 状态码参考、HTTP 客户端（API 测试）、ASCII 表、HTML 实体编码器、BIP39 助记词列表。"
+    "faq1A": "OmniKit 提供 4 个参考工具：HTTP 状态码参考、HTTP 客户端（API 测试）、ASCII 表、HTML 实体编码器。"
   },
   "workflows": {
     "title": "数据流水线与工作流工具 - Recipe 构建器, 批量处理器",

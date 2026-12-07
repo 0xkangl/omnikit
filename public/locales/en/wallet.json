@@ -68,6 +68,5 @@
     "useCasesP1": "Generate test wallets for smart contract development without exposing real funds.",
     "useCasesDesc2": "Understanding HD wallets",
     "useCasesP2": "Learn how BIP32/BIP39/BIP44 key derivation works by experimenting with different paths and chains."
-  },
-  "viewWordList": "View complete BIP39 word list →"
+  }
 }

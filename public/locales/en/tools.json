@@ -170,11 +170,6 @@
     "shortTitle": "HD Wallet",
     "description": "Generate BIP39 mnemonic phrases and derive cryptocurrency addresses for EVM, Bitcoin, Solana, Tron, and Cosmos chains. Free online HD wallet tool — 100% client-side."
   },
-  "bip39": {
-    "title": "BIP39 Word List - Complete Mnemonic Word Reference",
-    "shortTitle": "BIP39 Word List",
-    "description": "BIP39 mnemonic word list reference with all 2048 words in the standard English list, searchable by index or substring. Free lookup tool, 100% in your browser."
-  },
   "recipe": {
     "title": "Recipe - Data Recipe Builder",
     "shortTitle": "Recipe",
