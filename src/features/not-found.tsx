@@ -1,6 +1,6 @@
-import common from "../../public/locales/en/common.json";
+type CommonMessages = { nav: { brand: string }; notFound: { title: string; findTool: string } };
 
-export function NotFound() {
+export function NotFound({ common }: { common: CommonMessages }) {
   return (
     <main className="container mx-auto px-4 py-12 text-fg-primary">
       <a href="/" className="font-display text-xl font-semibold">{common.nav.brand}</a>

@@ -30,7 +30,9 @@ async function start() {
   const state: PageState | null = embedded ? JSON.parse(embedded.textContent!) : await loadDevState();
   if (!state) {
     root.inert = false;
-    createRoot(root).render(<NotFound />);
+    const response = await fetch(`/locales/${DEFAULT_LOCALE}/common.json`);
+    if (!response.ok) throw new Error(`Unable to load ${response.url}`);
+    createRoot(root).render(<NotFound common={await response.json()} />);
     return;
   }
   const content = await renderPage(state);

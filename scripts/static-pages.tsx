@@ -65,9 +65,10 @@ export async function generate(outDir: string) {
     await mkdir(dirname(file), { recursive: true });
     await writeFile(file, html);
   }
+  const common = JSON.parse(await readFile(join(outDir, "locales", DEFAULT_LOCALE, "common.json"), "utf8"));
   await writeFile(
     join(outDir, "404.html"),
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>404 | OmniKit</title>${template.match(/<link\b[^>]*rel="stylesheet"[^>]*>/g)?.join("") ?? ""}</head><body>${renderToStaticMarkup(<NotFound />)}</body></html>`,
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>404 | OmniKit</title>${template.match(/<link\b[^>]*rel="stylesheet"[^>]*>/g)?.join("") ?? ""}</head><body>${renderToStaticMarkup(<NotFound common={common} />)}</body></html>`,
   );
   await writeSearchFiles(outDir);
 }
