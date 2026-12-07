@@ -4,7 +4,6 @@ export const STORAGE_KEYS = {
   markdown: "okrun:md",
   cron: "okrun:cron",
   qrcode: "okrun:qrcode",
-  color: "okrun:color:history",
   floatingToolbarPosition: "okrun:ftp",
   recentTools: "okrun:recent-tools",
   homeViewMode: "okrun:home-view",
@@ -13,8 +12,6 @@ export const STORAGE_KEYS = {
   httpclientSessionHistory: "okrun:httpclient:session-history",
   httpclientSavedHistoryPrefix: "okrun:httpclient:saved-history:",
   onboardingClearClipboard: "okrun:onboarding:clear-clipboard",
-  recipeList: "okrun:recipe:list",
-  recipeDraft: "okrun:recipe:draft",
 } as const;
 
 export const COOKIE_KEYS = {

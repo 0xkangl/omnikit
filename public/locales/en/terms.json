@@ -17,8 +17,7 @@
     "Text Encrypt/Decrypt — Encrypt and decrypt text using AES, DES, Triple DES, Rabbit, RC4, and other algorithms",
     "File Checksum — Compute file checksums with support for unlimited file sizes",
     "ASCII Table — Complete ASCII reference with conversions for hex, octal, HTML, and decimal",
-    "HTML Code — HTML special characters and entity reference",
-    "Storage Unit Conversion — Convert between byte, kilobyte, megabyte, terabyte, petabyte, and more"
+    "HTML Code — HTML special characters and entity reference"
   ],
   "servicesP2": "We may add, modify, or remove tools at any time without prior notice.",
   "conductTitle": "User Conduct",

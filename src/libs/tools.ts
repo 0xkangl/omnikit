@@ -14,28 +14,18 @@ import {
   Hash,
   KeyRound,
   CaseSensitive,
-  Crop,
   Lock,
   Clock,
   Timer,
   FileText,
   FileCheck,
-  HardDrive,
   Type,
   Code,
   Globe,
-  Palette,
   Binary,
   FileSpreadsheet,
-  Scaling,
-  FileDown,
-  RefreshCw,
-  RotateCw,
   Terminal,
   Send,
-  FlaskConical,
-  Layers,
-  Droplets,
 } from "lucide-react";
 
 export interface ToolCard {
@@ -56,8 +46,7 @@ export interface ToolEntry {
   references?: string[];
 }
 
-export type ToolCategory =
-  "text" | "encoding" | "security" | "generators" | "visual" | "reference" | "workflows";
+export type ToolCategory = "text" | "encoding" | "security" | "generators" | "reference";
 
 export interface CategoryGroup {
   key: ToolCategory;
@@ -69,9 +58,7 @@ export const CATEGORY_SLUGS: Record<ToolCategory, string> = {
   encoding: "encoding-conversion",
   security: "security-crypto",
   generators: "generators",
-  visual: "visual-media",
   reference: "reference-lookup",
-  workflows: "workflows",
 };
 
 export const TOOL_CATEGORIES: CategoryGroup[] = [
@@ -89,14 +76,7 @@ export const TOOL_CATEGORIES: CategoryGroup[] = [
   },
   {
     key: "encoding",
-    tools: [
-      "base64",
-      "urlencoder",
-      "csv",
-      "numbase",
-      "yaml",
-      "storageunit",
-    ],
+    tools: ["base64", "urlencoder", "csv", "numbase", "yaml"],
   },
   {
     key: "security",
@@ -104,84 +84,41 @@ export const TOOL_CATEGORIES: CategoryGroup[] = [
   },
   { key: "generators", tools: ["uuid", "cron", "unixtime", "qrcode"] },
   {
-    key: "visual",
-    tools: [
-      "color",
-      "image-resize",
-      "image-compress",
-      "image-convert",
-      "image-watermark",
-      "image-crop",
-      "image-rotate",
-    ],
-  },
-  {
     key: "reference",
     tools: ["httpstatus", "httpclient", "ascii", "htmlcode"],
   },
-  { key: "workflows", tools: ["recipe", "batch"] },
 ];
 
 export const QUICK_ACCESS_DEFAULT: string[] = ["json", "base64", "jwt", "regex", "diff", "hashing"];
 
 // TODO(claude): review this tradeoff — reordering related tools changes which links users see first.
 export const TOOL_RELATIONS: Record<string, string[]> = {
-  json: ["csv", "yaml", "diff", "recipe"],
-  sqlformat: ["yaml", "recipe"],
-  base64: ["urlencoder", "hashing", "cipher", "recipe", "batch"],
+  json: ["csv", "yaml", "diff", "sqlformat"],
+  sqlformat: ["yaml", "json"],
+  base64: ["urlencoder", "hashing", "cipher"],
   jwt: ["hashing", "password", "sshkey"],
   regex: ["textcase", "diff", "cron"],
   uuid: ["password", "qrcode", "unixtime"],
   hashing: ["checksum", "cipher", "base64", "jwt", "folder-diff"],
   urlencoder: ["base64", "numbase", "httpstatus", "httpclient", "qrcode"],
   unixtime: ["cron", "uuid"],
-  diff: ["json", "regex", "folder-diff", "markdown"],
+  diff: ["json", "regex", "folder-diff", "markdown", "textcase"],
   "folder-diff": ["diff", "checksum", "hashing"],
   password: ["jwt", "sshkey", "uuid"],
   sshkey: ["password", "jwt"],
-  color: ["numbase", "image-watermark"],
   cron: ["unixtime", "regex"],
   markdown: ["diff", "htmlcode"],
   qrcode: ["uuid", "urlencoder"],
-  textcase: ["regex", "recipe"],
+  textcase: ["regex", "diff"],
   csv: ["json", "yaml"],
   cipher: ["hashing", "base64", "checksum"],
-  numbase: ["color", "storageunit", "ascii", "urlencoder"],
+  numbase: ["ascii", "urlencoder"],
   checksum: ["hashing", "cipher", "folder-diff"],
-  storageunit: ["numbase", "image-compress"],
   httpstatus: ["httpclient", "urlencoder", "htmlcode", "ascii"],
   yaml: ["json", "csv", "sqlformat"],
-  "image-crop": ["image-resize", "image-convert", "image-rotate"],
-  "image-resize": [
-    "image-compress",
-    "image-crop",
-    "image-rotate",
-    "image-watermark",
-  ],
-  "image-compress": [
-    "image-resize",
-    "image-rotate",
-    "image-convert",
-    "storageunit",
-  ],
-  "image-convert": ["image-crop", "image-rotate", "image-compress"],
-  "image-rotate": [
-    "image-resize",
-    "image-compress",
-    "image-convert",
-    "image-crop",
-    "image-watermark",
-  ],
-  "image-watermark": [
-    "image-resize",
-    "image-rotate",
-    "color",
-  ],
   htmlcode: ["ascii", "httpstatus", "markdown"],
   ascii: ["htmlcode", "numbase", "httpstatus"],
   httpclient: ["httpstatus", "urlencoder"],
-  recipe: ["json", "base64", "batch", "textcase", "sqlformat"],
-  batch: ["recipe", "base64"],
 };
 
 const PALETTE_SIZE = 20;
@@ -299,13 +236,6 @@ export const TOOLS: ToolEntry[] = [
     references: ["https://datatracker.ietf.org/doc/html/rfc4251"],
   },
   {
-    key: "color",
-    path: "/color",
-    icon: Palette,
-    emoji: "🎨",
-    references: ["https://www.w3.org/TR/css-color-4/"],
-  },
-  {
     key: "cron",
     path: "/cron",
     icon: Clock,
@@ -352,7 +282,6 @@ export const TOOLS: ToolEntry[] = [
     emoji: "✅",
     references: ["https://en.wikipedia.org/wiki/Checksum"],
   },
-  { key: "storageunit", path: "/storageunit", icon: HardDrive, emoji: "💾" },
   {
     key: "httpstatus",
     path: "/httpstatus",
@@ -367,11 +296,6 @@ export const TOOLS: ToolEntry[] = [
     emoji: "📄",
     references: ["https://yaml.org/spec/"],
   },
-  { key: "image-resize", path: "/image-resize", icon: Scaling, emoji: "📐" },
-  { key: "image-compress", path: "/image-compress", icon: FileDown, emoji: "🗜️" },
-  { key: "image-convert", path: "/image-convert", icon: RefreshCw, emoji: "🔄" },
-  { key: "image-crop", path: "/image-crop", icon: Crop, emoji: "✂️" },
-  { key: "image-rotate", path: "/image-rotate", icon: RotateCw, emoji: "🔃" },
   { key: "htmlcode", path: "/htmlcode", icon: Code, emoji: "🔖" },
   {
     key: "ascii",
@@ -381,26 +305,6 @@ export const TOOLS: ToolEntry[] = [
     references: ["https://en.wikipedia.org/wiki/ASCII"],
   },
   { key: "httpclient", path: "/httpclient", icon: Send, emoji: "📡" },
-  {
-    key: "recipe",
-    path: "/recipe",
-    icon: FlaskConical,
-    emoji: "🧪",
-    references: ["https://gchq.github.io/CyberChef/"],
-  },
-  {
-    key: "batch",
-    path: "/batch",
-    icon: Layers,
-    emoji: "📦",
-    references: ["https://en.wikipedia.org/wiki/Batch_processing"],
-  },
-  {
-    key: "image-watermark",
-    path: "/image-watermark",
-    icon: Droplets,
-    emoji: "💧",
-  },
 ];
 
 export const TOOL_PATHS = new Set(TOOLS.map((t) => t.path));

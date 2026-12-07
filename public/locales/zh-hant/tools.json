@@ -48,12 +48,6 @@
     "description": "使用 AES、DES、Triple DES、Rabbit、RC4 與 RC4Drop 演算法加密與解密文字，可自行設定區塊模式等參數。適合學習密碼學、測試加密流程與保護敏感文字內容。免費線上加解密工具，100% 在瀏覽器本機執行，文字不會離開你的瀏覽器，也不會上傳到任何伺服器，無需註冊即可使用，快速。",
     "searchTerms": "wenzijiamijiemi wzjmjm"
   },
-  "storageunit": {
-    "title": "儲存單位轉換器 - 位元組到 TB",
-    "shortTitle": "儲存單位轉換",
-    "description": "在位元組、KB、MB、GB、TB、PB 等儲存單位之間即時換算，同時支援 SI（十進位）與 IEC（二進位）兩種標準，換算結果一目瞭然。適合容量規劃、硬碟採購評估與雲端儲存費用估算等情境。免費線上儲存單位轉換工具，100% 在瀏覽器中執行，無需註冊即可使用，是開發者與系統管理員的實用幫手，快速又方便。",
-    "searchTerms": "chucundanweizhuanhuan cdwzh zijie"
-  },
   "uuid": {
     "title": "UUID 產生器 - v4, v7 隨機 UUID",
     "shortTitle": "UUID 產生器",
@@ -132,12 +126,6 @@
     "description": "在 camelCase、PascalCase、snake_case、kebab-case、dot.case、Title Case 等多種命名格式之間即時互轉，支援多行批次處理，一鍵複製結果。適合重構變數命名與整理資料欄位等情境。免費線上命名轉換工具，100% 在瀏覽器本機處理，文字不會上傳到任何伺服器，無需註冊即可使用。",
     "searchTerms": "wenzidaxiaoxiezhuanhuan wzdxxzh"
   },
-  "color": {
-    "title": "顏色轉換與選色器 - HEX, RGB, HSL, OKLCH",
-    "shortTitle": "顏色轉換",
-    "description": "在 HEX、RGB、HSL、HSV、CMYK、LAB、OKLCH 色彩格式之間互轉，提供視覺化選色器、螢幕滴管、調色板產生、圖片取色、WCAG 與 APCA 對比檢查以及色覺模擬預覽。適合 UI 設計與無障礙檢測等情境。免費線上色彩工具，100% 在瀏覽器本機處理，圖片不會上傳到伺服器，無需註冊即可使用。",
-    "searchTerms": "yansezhuanhuan yszh quse peise"
-  },
   "regex": {
     "title": "正規表示式線上測試工具 - 即時匹配高亮",
     "shortTitle": "正規測試器",
@@ -156,36 +144,6 @@
     "description": "在二進位、八進位、十進位、十六進位之間即時同步轉換數字，支援 8/16/32/64 位元二進位補數與視覺化位元編輯器。免費線上進位轉換工具，適合嵌入式開發、演算法除錯與位元運算學習，所有計算完全在瀏覽器本機執行，不會將任何資料傳送到伺服器，無需註冊即可免費使用，適合工程師與資訊科系學生日常查詢換算。",
     "searchTerms": "jinweizhuanhuan jwzh erjinwei"
   },
-  "image-resize": {
-    "title": "圖片縮放 - 線上調整圖片尺寸",
-    "shortTitle": "圖片縮放",
-    "description": "按百分比或自訂寬高尺寸縮放圖片，支援 PNG、JPG、WebP 輸入，即時預覽輸出結果。免費線上圖片縮放工具，適合準備社群貼文、網頁素材與電子郵件附件等各種尺寸需求，所有處理完全在瀏覽器本機完成，圖片不會上傳到任何伺服器，無需註冊或安裝即可免費使用，電腦與手機開啟網頁即可操作，安全又快速，方便又省時。",
-    "searchTerms": "tupiansuofang tpsf suofang chicun daxiao"
-  },
-  "image-compress": {
-    "title": "圖片壓縮 - 壓縮 PNG、JPG、WebP",
-    "shortTitle": "圖片壓縮",
-    "description": "壓縮圖片並自由調整品質，提供拖曳滑桿的前後對比預覽，支援 PNG、JPG 與 WebP 格式，在縮小檔案的同時保留畫質。適合網站最佳化、加快載入速度與節省儲存空間等需求。免費線上圖片壓縮工具，100% 在瀏覽器本機處理，圖片不會離開你的瀏覽器，無需註冊或安裝任何軟體即可使用，開啟網頁即可操作，安全又快速。",
-    "searchTerms": "tupianyasuo tpyz yasuo webp zhiliang"
-  },
-  "image-convert": {
-    "title": "圖片格式轉換 - PNG、JPG、WebP",
-    "shortTitle": "圖片格式轉換",
-    "description": "在 PNG、JPG 與 WebP 格式之間快速轉換圖片，幾秒鐘即可完成，操作簡單直覺，轉換後立即下載。適合網頁最佳化、社群發文與相容性調整等各種日常需求。免費線上圖片轉檔工具，所有處理完全在瀏覽器本機執行，圖片不會上傳到任何伺服器，無需註冊或安裝任何軟體即可使用，安全又快速，電腦與手機開啟網頁皆可操作。",
-    "searchTerms": "tupiangeshi tpgs geshi webp png jpg"
-  },
-  "image-crop": {
-    "title": "圖片裁剪 - 線上裁剪圖片",
-    "shortTitle": "圖片裁剪",
-    "description": "裁剪圖片，支援自由選取、預設長寬比例或精確像素尺寸三種方式，並支援 PNG、JPG 與 WebP 格式，即時預覽裁切結果。適合製作大頭貼、社群封面與網頁素材等各種用途。免費線上圖片裁剪工具，所有處理完全在瀏覽器本機完成，圖片不會離開你的瀏覽器，無需註冊或安裝任何軟體即可使用，開啟網頁即可操作，安全又快速。",
-    "searchTerms": "tupiancaijian tpccj caijian xuanqu qiege"
-  },
-  "image-rotate": {
-    "title": "圖片旋轉 - 線上旋轉和翻轉圖片",
-    "shortTitle": "圖片旋轉",
-    "description": "將圖片旋轉 90°、180° 或 270°，並可水平或垂直翻轉，支援 PNG、JPG 與 WebP 格式，即時預覽結果並立即下載。適合修正拍攝方向、調整掃描文件與整理相片等日常需求。免費線上圖片旋轉工具，所有處理完全在瀏覽器本機完成，圖片不會上傳到任何伺服器，無需註冊或安裝任何軟體即可使用，安全快速。",
-    "searchTerms": "tupianxuanzhuan tpxz 90du 180du fanzhuan"
-  },
   "sshkey": {
     "title": "SSH 金鑰產生器 - 線上產生 RSA 和 Ed25519 金鑰對",
     "shortTitle": "SSH 金鑰產生",
@@ -198,31 +156,11 @@
     "description": "直接在瀏覽器中傳送 HTTP 請求並測試 REST API，支援 GET、POST、PUT、DELETE 方法，可自訂請求標頭、請求主體與認證方式，回應內容即時呈現。適合 API 開發、介接除錯與快速驗證端點等情境。免費線上 HTTP 用戶端，100% 在瀏覽器中執行，無需安裝任何軟體，無需註冊即可使用。",
     "searchTerms": "httpkehuduan hkt rest api"
   },
-  "recipe": {
-    "title": "Recipe - 資料配方建構工具",
-    "shortTitle": "Recipe 配方",
-    "description": "將多個操作串聯成可重複使用的配方，以 CyberChef 風格自由組合文字與圖片處理步驟，建構專屬的資料處理流程並隨時再次執行。適合批次轉換、編碼鏈處理與日常自動化等情境。免費線上工作流程工具，所有資料 100% 在瀏覽器本機處理，不會上傳到任何伺服器，無需註冊即可使用，開啟網頁即可操作，安全又快速。",
-    "searchTerms": "recipe peifang chuli buzhou liushui"
-  },
-  "batch": {
-    "shortTitle": "批次處理器",
-    "title": "批次處理器 - 批次操作工具 | OmniKit",
-    "description": "將單一操作同時套用到多個輸入，批次編碼、雜湊、壓縮與轉換檔案及文字，一次處理大量資料，省去逐一操作的時間。適合批量產生雜湊、整理檔案與大量文字轉換等情境。免費線上批次處理工具，100% 在瀏覽器本機執行，檔案與文字不會上傳到任何伺服器，無需註冊即可立即使用，電腦與手機開啟網頁即可立即操作，安全又快速。",
-    "searchTerms": "picichuliqi pccq pici hash bianma yasuo"
-  },
-  "image-watermark": {
-    "title": "圖片浮水印 - 新增文字或 Logo 浮水印",
-    "shortTitle": "圖片浮水印",
-    "description": "為圖片新增文字或 Logo 浮水印，可自訂位置、透明度、旋轉角度與拼貼模式，支援 PNG、JPG、WebP 格式，即時預覽效果。免費線上圖片浮水印工具，適合保護作品版權與標註品牌識別，所有處理完全在瀏覽器本機完成，圖片不會上傳到任何伺服器，無需註冊或安裝即可免費使用，個人創作與商業用途皆可放心使用。",
-    "searchTerms": "tupianfushuiyin tpfyy fushuiyin yinji banquan"
-  },
   "categories": {
     "text": "文字處理",
     "encoding": "編碼轉換",
     "security": "安全加密",
     "generators": "產生器",
-    "visual": "視覺媒體",
-    "reference": "參考速查",
-    "workflows": "工作流"
+    "reference": "參考速查"
   }
 }

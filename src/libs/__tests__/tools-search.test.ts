@@ -51,11 +51,11 @@ const TOOLS = [
     description: "Preview, edit, and convert spreadsheet data.",
   }),
   makeCard({
-    path: "/color",
-    title: "Color Converter",
-    key: "color",
-    description: "Convert HEX, RGB, HSL. Visual picker with eyedropper.",
-    searchTerms: "yansezhuanhuan yszh",
+    path: "/numbase",
+    title: "Number Base Converter",
+    key: "numbase",
+    description: "Convert between binary, octal, decimal, and hexadecimal.",
+    searchTerms: "jinzhizhuanhuan jzzh",
   }),
 ];
 
@@ -87,9 +87,9 @@ describe("searchTools", () => {
   });
 
   it("finds tools by searchTerms", () => {
-    const results = searchTools("yanse", TOOLS);
+    const results = searchTools("jinzhi", TOOLS);
     const paths = results.map((r) => r.path);
-    expect(paths).toContain("/color");
+    expect(paths).toContain("/numbase");
   });
 
   it("title match ranks higher than description match", () => {

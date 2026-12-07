@@ -78,7 +78,7 @@ export const StyledSelect = forwardRef<
         >
           {children}
         </select>
-        <span className="recipe-select-arrow text-fg-muted pointer-events-none">
+        <span className="select-arrow text-fg-muted pointer-events-none">
           <ChevronDown size={14} />
         </span>
       </div>

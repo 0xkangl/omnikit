@@ -2,8 +2,6 @@ import { CATEGORY_SLUGS } from "../libs/tools";
 
 const categories = new Set(Object.values(CATEGORY_SLUGS));
 const shared: Record<string, string> = {
-  batch: "recipe",
-  textcase: "recipe",
   "folder-diff": "diff",
 };
 

@@ -1,5 +1,4 @@
 @import "tailwindcss" source("../");
-@import "react-image-crop/dist/ReactCrop.css";
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/jetbrains-mono";
 @import "@fontsource-variable/space-grotesk";
@@ -554,7 +553,7 @@
   margin-right: 0.4rem;
 }
 
-/* ===== Recipe Step Slider (rc-slider) ===== */
+/* ===== Slider (rc-slider) ===== */
 .rc-slider-handle {
   transition:
     box-shadow 0.2s,
@@ -571,21 +570,15 @@
   box-shadow: 0 0 8px var(--accent-cyan) !important;
 }
 
-/* ===== Recipe Step Toggle (checkbox) ===== */
-.recipe-toggle:focus-visible {
-  outline: 2px solid var(--accent-cyan);
-  outline-offset: 2px;
-}
-
 /* ===== Custom Select Arrow ===== */
-.recipe-select-arrow {
+.select-arrow {
   pointer-events: none;
   position: absolute;
   right: 0.75rem;
   top: 50%;
   transform: translateY(-50%);
 }
-.recipe-select-arrow svg {
+.select-arrow svg {
   display: block;
 }
 
@@ -595,15 +588,4 @@
 
 .w-rjv-ellipsis {
   color: var(--fg-muted);
-}
-
-/* ===== react-image-crop Theme Overrides ===== */
-.ReactCrop {
-  --rc-border-color: #06d6a0;
-  --rc-drag-handle-bg-colour: #06d6a0;
-}
-
-.ReactCrop__rule-of-thirds-hz::before,
-.ReactCrop__rule-of-thirds-vt::before {
-  background-color: rgba(6, 214, 160, 0.3);
 }

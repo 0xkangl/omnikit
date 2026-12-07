@@ -48,12 +48,6 @@
     "description": "使用 AES、DES、Triple DES、Rabbit、RC4、RC4Drop 算法在线加密和解密文本，支持配置分组模式，满足数据保护、密文调试与算法验证等需求。免费在线加密解密工具，明文与密钥全程不离开你的浏览器，无需安装任何软件，也无需注册账号，打开即可安全使用。永久免费，无任何付费门槛，值得收藏备用。",
     "searchTerms": "wenbenjiamijiemi wbjmjm"
   },
-  "storageunit": {
-    "title": "存储单位转换器 - 字节到 TB",
-    "shortTitle": "存储单位转换",
-    "description": "在字节、KB、MB、GB、TB、PB 等存储单位之间即时换算，输入数值立即得到结果。同时支持 SI（十进制）与 IEC（二进制）两套标准，轻松分清 GB 与 GiB 的差异，是容量规划、磁盘估算与带宽计算的理想工具。免费在线使用，无需注册账号，打开浏览器即可换算。无论工作还是学习场景，都能帮你快速完成任务，省时省力。",
-    "searchTerms": "cunchudanweizhuanhuan ccdwzh zijie"
-  },
   "uuid": {
     "title": "UUID 生成器 - v4, v7 随机 UUID",
     "shortTitle": "UUID 生成器",
@@ -132,12 +126,6 @@
     "description": "在 camelCase、PascalCase、snake_case、kebab-case、dot.case、Title Case 等命名格式之间即时批量转换，适合重构变量名、整理常量与统一代码风格。免费在线大小写转换工具，100% 在浏览器本地运行，无需注册，打开即用。工具永久免费，随时打开随时使用，高效又省心。",
     "searchTerms": "wenbendaxiaoxiezhuanhuan wbdxxzh"
   },
-  "color": {
-    "title": "颜色转换器与选择器 - HEX, RGB, HSL, OKLCH",
-    "shortTitle": "颜色转换",
-    "description": "在 HEX、RGB、HSL、HSV、CMYK、LAB、OKLCH 色彩空间之间转换。提供可视化取色器与屏幕吸管、配色方案生成、图像调色板提取、WCAG + APCA 对比度检查和色盲模拟预览，是设计与前端开发的全能颜色工具。免费在线使用，无需注册账号，打开浏览器即可取色。工具永久免费，值得收藏备用。",
-    "searchTerms": "yansezhuanhuan yszh quse peise"
-  },
   "regex": {
     "title": "正则表达式在线测试工具 - 实时匹配高亮",
     "shortTitle": "正则测试器",
@@ -156,36 +144,6 @@
     "description": "在二进制、八进制、十进制、十六进制之间实时同步转换数字，修改任一进制其余立即更新。支持 8/16/32/64 位二进制补码运算，并提供可视化位编辑器逐位查看与翻转，是调试底层数据、位运算与嵌入式开发的理想工具。免费在线使用，无需注册账号，打开浏览器即可转换。无论工作还是学习场景，都能帮你快速完成任务，省时省力。",
     "searchTerms": "jinzhizhuanhuan jzzh erjinzhi"
   },
-  "image-resize": {
-    "title": "图片缩放 - 在线调整图片尺寸",
-    "shortTitle": "图片缩放",
-    "description": "按百分比或自定义宽高在线缩放图片，轻松生成适配社交媒体、网页素材和邮件的合适尺寸。支持 PNG、JPG、WebP 格式输入，操作简单、即调即得。免费图片缩放工具，所有处理均在浏览器本地完成，图片不会上传到任何服务器，无需安装软件，也无需注册账号，打开即可使用。结果即时呈现，操作简单直观，新手也能快速上手使用。",
-    "searchTerms": "tupiansuofang tpsf suofang chicun daxiao"
-  },
-  "image-compress": {
-    "title": "图片压缩 - 压缩 PNG、JPG、WebP",
-    "shortTitle": "图片压缩",
-    "description": "在线压缩图片，质量可调，并提供拖拽对比预览，直观查看压缩前后的画质差异。支持 PNG、JPG、WebP 格式，适合优化网页加载速度、缩小附件体积。免费图片压缩工具，所有处理均在浏览器本地完成，图片不会上传到任何服务器，无需安装软件，也无需注册账号，打开即可使用。工具永久免费，随时打开随时使用，高效又省心。",
-    "searchTerms": "tupianyasuo tpyz yasuo webp zhiliang"
-  },
-  "image-convert": {
-    "title": "图片格式转换 - PNG、JPG、WebP",
-    "shortTitle": "图片格式转换",
-    "description": "在 PNG、JPG、WebP 图片格式之间快速转换，几秒即可完成，轻松解决格式兼容问题、优化网页图片体积或满足上传格式要求。免费在线图片格式转换器，所有处理均在浏览器本地完成，无需上传文件，图片不会发送到任何服务器，无需安装软件，也无需注册账号，打开即可转换。永久免费，无任何付费门槛，值得收藏备用。",
-    "searchTerms": "tupiangeshi tpgs webp png jpg"
-  },
-  "image-crop": {
-    "title": "图片裁剪 - 在线裁剪图片",
-    "shortTitle": "图片裁剪",
-    "description": "在线裁剪图片：支持自由框选、预设宽高比或精确像素尺寸三种方式，轻松裁出头像、封面与社交媒体所需的构图。支持 PNG、JPG、WebP 格式。免费图片裁剪工具，所有处理均在浏览器本地完成，图片不会上传到任何服务器，无需安装软件，也无需注册账号，打开浏览器即可使用。在工作与学习中随时调用，帮你节省大量重复操作时间。",
-    "searchTerms": "tupiancaijian tpcj bili xuanqu qiege"
-  },
-  "image-rotate": {
-    "title": "图片旋转 - 在线旋转和翻转图片",
-    "shortTitle": "图片旋转",
-    "description": "在线旋转图片，支持 90°、180°、270° 旋转以及水平或垂直翻转，快速修正拍摄方向、制作镜像效果。支持 PNG、JPG、WebP 格式，操作即点即得。免费旋转翻转工具，所有处理均在浏览器本地完成，图片不会上传到任何服务器，无需注册账号，打开浏览器即可使用。永久免费，无付费墙与功能限制，放心长期使用。",
-    "searchTerms": "tupianxuanzhuan tpxz 90du 180du fanzhuan"
-  },
   "sshkey": {
     "title": "SSH 密钥生成器 - 在线生成 RSA 和 Ed25519 密钥对",
     "shortTitle": "SSH 密钥生成",
@@ -198,31 +156,11 @@
     "description": "在浏览器中直接发送 HTTP 请求并测试 REST API，支持 GET、POST、PUT、DELETE 方法，可自定义请求头、请求体与认证方式，无需安装桌面客户端即可完成接口调试、联调验证与快速排错。免费在线 HTTP 客户端，即开即用，无需注册账号，打开浏览器即可发起请求。工具永久免费，值得收藏备用。",
     "searchTerms": "httpkehuduan hkt rest api"
   },
-  "recipe": {
-    "title": "Recipe - 数据配方构建器",
-    "shortTitle": "Recipe 配方",
-    "description": "将多个操作串联成可复用的配方，以 CyberChef 风格自由组合文本和图像处理步骤，一次配置即可重复执行编码、转换、哈希等连续操作，打造属于自己的数据处理流水线。免费工作流工具，所有数据均在浏览器本地处理，不会上传服务器，无需注册账号，打开浏览器即可搭建流程。结果即时呈现，操作简单直观，新手也能快速上手使用。",
-    "searchTerms": "recipe peifang liushuixian chuli buzhou"
-  },
-  "batch": {
-    "shortTitle": "批量处理器",
-    "title": "批量处理器 - 批量操作工具 | OmniKit",
-    "description": "将单个操作同时应用于多个输入：批量编码、批量哈希、批量压缩与批量转换文件和文本，一次操作即可处理全部内容，大幅节省逐个处理的重复劳动，适合日常数据批处理场景。免费批量处理器，100% 在浏览器本地运行，数据不会上传服务器，无需注册账号，打开即可使用。工具永久免费，操作简单直观，是开发者工具箱中值得收藏的常备利器。",
-    "searchTerms": "piliangchuliqi plcq hash bianma yasuo"
-  },
-  "image-watermark": {
-    "title": "图片水印 - 添加文字或 Logo 水印",
-    "shortTitle": "图片水印",
-    "description": "为图片添加文字或 Logo 水印，可自定义位置、透明度、旋转角度和平铺方式，轻松声明版权、保护原创作品或为素材打上品牌标识。支持 PNG、JPG、WebP 格式。免费在线水印工具，所有处理均在浏览器本地完成，图片不会上传，无需注册账号，打开浏览器即可添加水印。工具永久免费，随时打开随时使用，高效又省心。",
-    "searchTerms": "tupianshuiyin tpsy shuiyin yinji banquan"
-  },
   "categories": {
     "text": "文本处理",
     "encoding": "编码转换",
     "security": "安全加密",
     "generators": "生成器",
-    "visual": "视觉媒体",
-    "reference": "参考速查",
-    "workflows": "工作流"
+    "reference": "参考速查"
   }
 }

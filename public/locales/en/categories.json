@@ -15,9 +15,9 @@
     "title": "Encoding & Conversion Tools - Base64, URL, CSV, YAML",
     "shortTitle": "Encoding & Conversion",
     "description": "Free online encoding and conversion tools for developers. Base64 encode/decode, URL encode/decode, CSV conversion, YAML conversion, number base conversion, and more. 100% client-side.",
-    "intro": "6 encoding and conversion tools that cover the most common data transformation needs. Encode and decode Base64 strings, URL-encode parameters, convert between JSON and CSV or YAML, transform number bases, and convert storage units. Every operation runs locally in your browser — no server uploads.",
+    "intro": "5 encoding and conversion tools that cover the most common data transformation needs. Encode and decode Base64 strings, URL-encode parameters, convert JSON to and from CSV or YAML, and convert numbers between bases. Every operation runs locally in your browser — no server uploads.",
     "faq1Q": "What encoding tools does OmniKit provide?",
-    "faq1A": "OmniKit offers 6 encoding and conversion tools: Base64 Encoder/Decoder, URL Encoder/Decoder, JSON/CSV Converter, Number Base Converter, JSON/YAML Converter, and Storage Unit Converter.",
+    "faq1A": "OmniKit offers 5 encoding and conversion tools: Base64 Encoder/Decoder, URL Encoder/Decoder, JSON/CSV Converter, Number Base Converter, and JSON/YAML Converter.",
     "faq2Q": "Are the encoding conversions accurate?",
     "faq2A": "Yes. All conversions follow their respective RFC specifications (RFC 4648 for Base64, RFC 3986 for URL encoding) and produce standards-compliant output."
   },
@@ -41,16 +41,6 @@
     "faq2Q": "Are the generated UUIDs unique?",
     "faq2A": "It depends on the version. With v3 or v5, the same namespace and name always give the same UUID for that version. Version 4 uses cryptographically secure randomness, and v1 and v7 are time-based. These methods make accidental collisions unlikely but do not guarantee uniqueness."
   },
-  "visual": {
-    "title": "Visual & Media Tools - Color and Image Tools",
-    "shortTitle": "Visual & Media",
-    "description": "Free online tools to convert colors and to resize, compress, convert, crop, rotate, and watermark images. All processing runs locally in your browser.",
-    "intro": "7 visual and media tools for design and image editing. The Color Converter handles 7 color spaces with palette extraction and contrast checking. The image tools resize, compress, convert, crop, rotate, and add watermarks.",
-    "faq1Q": "What color spaces are supported?",
-    "faq1A": "The Color Converter supports HEX, RGB, HSL, HSV, CMYK, LAB, and OKLCH with bidirectional conversion and visual comparison.",
-    "faq2Q": "Is there a file size limit for image compression?",
-    "faq2A": "No. Image compression runs entirely in your browser using Canvas API, so there is no server-side file size limit. Very large images may be slower to process."
-  },
   "reference": {
     "title": "Reference & Lookup Tools - HTTP Status, ASCII, HTML Codes",
     "shortTitle": "Reference & Lookup",
@@ -58,15 +48,5 @@
     "intro": "4 reference and lookup tools for quick developer lookups. Browse HTTP status codes with RFC references, look up ASCII character codes, encode HTML entities, and test REST APIs with the HTTP client. The HTTP client sends requests to the address you enter.",
     "faq1Q": "What reference tools does OmniKit provide?",
     "faq1A": "OmniKit offers 4 reference tools: HTTP Status Codes reference, HTTP Client for API testing, ASCII Table, and HTML Entity Encoder."
-  },
-  "workflows": {
-    "title": "Data Pipeline & Workflow Tools - Recipe Builder, Batch Processor",
-    "shortTitle": "Workflows",
-    "description": "Free online data pipeline and workflow tools for developers. Chain operations into recipes, or apply a single step to multiple inputs with Batch Processor. 100% client-side.",
-    "intro": "2 workflow tools: Recipe chains multiple operations into a data processing pipeline, and Batch Processor applies a single operation to many inputs at once. Both run entirely in your browser.",
-    "faq1Q": "What is the Recipe tool?",
-    "faq1A": "Recipe is a data pipeline builder that lets you chain multiple operations together. For example, you can Base64-encode text, then hash the result, then convert to uppercase — all in one flow.",
-    "faq2Q": "What is Batch Processor?",
-    "faq2A": "Batch Processor applies a single processing step — like hashing, encoding, or compression — to multiple inputs simultaneously. Paste text or drop files, pick a step, and get all results instantly."
   }
 }

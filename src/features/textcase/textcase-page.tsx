@@ -5,7 +5,6 @@ import { StyledInput } from "../../components/ui/input";
 import { CopyButton } from "../../components/ui/copy-btn";
 import { clipInput, detectFormats, convertAll } from "../../libs/textcase/main";
 import RelatedTools from "../../components/related-tools";
-import SendToRecipe from "../../components/recipe/send-to-recipe";
 import PrivacyBanner from "../../components/privacy-banner";
 import DescriptionSection from "../../components/description-section";
 const REFERENCE_ROWS: { key: string; example: string }[] = [
@@ -97,18 +96,10 @@ function Conversion() {
                     </th>
                     <td className="py-2.5 px-4 font-mono text-sm break-all">{r.output}</td>
                     <td className="py-2.5 px-2 align-middle">
-                      <div className="flex items-center gap-1">
-                        <CopyButton
-                          getContent={() => r.output}
-                          className="opacity-60 hover:opacity-100 transition-opacity"
-                        />
-                        <SendToRecipe
-                          getInput={() => input}
-                          toolState={{ format: r.key }}
-                          hiddenTitle
-                          hiddenBorder
-                        />
-                      </div>
+                      <CopyButton
+                        getContent={() => r.output}
+                        className="opacity-60 hover:opacity-100 transition-opacity"
+                      />
                     </td>
                   </tr>
                 );
