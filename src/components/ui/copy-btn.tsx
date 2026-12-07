@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Clipboard, ClipboardCheck } from "lucide-react";
 import { useTranslations } from "use-intl";
 import { showToast } from "../../libs/toast";
@@ -24,6 +24,17 @@ export function CopyButton({
   label,
 }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
+  const resetTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined,
+  );
+  const latestAttempt = useRef(0);
+  useEffect(
+    () => () => {
+      latestAttempt.current++;
+      clearTimeout(resetTimer.current);
+    },
+    [],
+  );
   const tc = useTranslations("common");
   const content = getContent();
 
@@ -31,13 +42,20 @@ export function CopyButton({
 
   const disabled = alwaysShow && !content;
 
-  function handleCopy() {
+  async function handleCopy() {
     if (disabled) return;
-    navigator.clipboard.writeText(content);
-    setCopied(true);
-    setTimeout(() => setCopied(false), timeout);
-    if (toast) {
-      showToast("Copied", "success", timeout);
+    const attempt = ++latestAttempt.current;
+    clearTimeout(resetTimer.current);
+    try {
+      await navigator.clipboard.writeText(content);
+      if (attempt !== latestAttempt.current) return;
+      setCopied(true);
+      resetTimer.current = setTimeout(() => setCopied(false), timeout);
+      if (toast) showToast(tc("copied"), "success", timeout);
+    } catch {
+      if (attempt !== latestAttempt.current) return;
+      setCopied(false);
+      showToast(tc("copyFailed"), "danger", timeout);
     }
   }
 
@@ -57,7 +75,7 @@ export function CopyButton({
         className={className}
       >
         {icon}
-        {label}
+        {copied ? tc("copied") : label}
       </Button>
     );
   }

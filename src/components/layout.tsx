@@ -32,6 +32,7 @@ const LayoutContext: Context<LayoutSettings> = createContext<LayoutSettings>({
 
 export default function Layout({
   children,
+  masthead,
   headerPosition,
   footerPosition,
   hidden,
@@ -42,6 +43,7 @@ export default function Layout({
   hideToolsButton,
 }: {
   children: ReactNode;
+  masthead?: ReactNode;
   headerPosition?: HeaderPosition;
   footerPosition?: FooterPosition;
   hidden?: boolean;
@@ -124,7 +126,7 @@ export default function Layout({
           className={`flex-1 ${isInFullscreen ? "w-full" : "mb-6"} ${className || ""}`}
           style={style}
         >
-          {!isInFullscreen && <ToolMasthead />}
+          {!isInFullscreen && (masthead ?? <ToolMasthead />)}
           {children}
         </main>
 
