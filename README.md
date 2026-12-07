@@ -11,3 +11,5 @@ Vite 在构建时生成英文 HTML，客户端接管交互。页面沿用无语�
 [Cloudflare Pages 部署与回滚](docs/deployment.md) · [项目规范](AGENTS.md) · [迁移设计](docs/specs/static-pages.md)
 
 首页支持按工具名或用途查找。使用 ⌘ K（Windows/Linux 为 Ctrl K）进入搜索，上下键选择，Enter 打开。工具页的 Tools 入口可直接切换工具。JSON 页支持并排或上下查看输入和结果，保留 JSON5、键排序、缩进、压缩和树形查看。
+
+导航栏右侧提供清空系统剪贴板、全屏和主题切换。剪贴板与全屏按钮按浏览器能力显示。首次可用时会显示剪贴板提示，关闭后记住选择。

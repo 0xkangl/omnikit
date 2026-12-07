@@ -47,6 +47,7 @@ export function OnboardingPopover({
   useEffect(() => {
     if (!show) return;
     const frame = requestAnimationFrame(() => {
+      if (document.activeElement !== document.body) return;
       const btn = dialogRef.current?.querySelector<HTMLElement>("[data-onboarding-dismiss]");
       btn?.focus();
     });
