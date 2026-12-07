@@ -18,7 +18,7 @@ RETIRED_SLUGS = (
     "batch", "bip39", "color", "dbviewer", "image-compress", "image-convert",
     "image-crop", "image-resize", "image-rotate", "image-to-pdf", "image-watermark",
     "pdf-compress", "pdf-merge", "pdf-split", "pdf-to-image", "pdf-watermark",
-    "recipe", "storageunit", "visual-media", "wallet", "workflows",
+    "recipe", "sqlformat", "storageunit", "visual-media", "wallet", "workflows",
 )
 RETIRED_URL = re.compile(
     r"/(?:" + "|".join(map(re.escape, RETIRED_SLUGS)) + r""")(?:[./"'?#<)\s]|$)"""

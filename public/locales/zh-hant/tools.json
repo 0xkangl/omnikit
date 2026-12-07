@@ -90,12 +90,6 @@
     "description": "線上格式化、壓縮與驗證 JSON，可自訂縮排美化輸出、壓縮為單行，也支援 JSON5 寬鬆語法解析，錯誤位置即時提示。適合 API 除錯、設定檔整理與資料檢查等日常開發工作。免費線上 JSON 工具，100% 在瀏覽器本機處理，資料不會離開你的瀏覽器，無需註冊即可使用，安全又快速，開啟網頁即可立即操作。",
     "searchTerms": "jsongeshihua jsgsh yanzheng yasuo"
   },
-  "sqlformat": {
-    "title": "SQL 格式化工具 - 線上格式化和壓縮 SQL",
-    "shortTitle": "SQL 格式化",
-    "description": "格式化與壓縮 SQL 查詢，內建語法高亮，支援 MySQL、PostgreSQL、Oracle、SQL Server 等多種方言。將複雜查詢排版得更清晰易讀，也可壓縮為單行以便嵌入程式碼。免費線上 SQL 美化工具，所有處理完全在瀏覽器本機完成，查詢內容不會上傳到任何伺服器，無需安裝、無需註冊，開啟即用。",
-    "searchTerms": "sqlgeshihua sqlgsh yasuo geshi"
-  },
   "jwt": {
     "title": "JWT 除錯器 - 編碼、解碼與驗證",
     "shortTitle": "JWT",

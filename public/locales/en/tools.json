@@ -75,11 +75,6 @@
     "shortTitle": "JSON Format / Compress",
     "description": "Format, compress, and validate JSON online. Pretty-print with configurable indentation, minify to a single line, or parse JSON5. Your data never leaves the browser."
   },
-  "sqlformat": {
-    "title": "SQL Formatter - Format & Minify SQL Online",
-    "shortTitle": "SQL Formatter",
-    "description": "Format and minify SQL queries with syntax highlighting. Supports MySQL, PostgreSQL, Oracle, SQL Server and more. Free SQL beautifier, 100% in your browser."
-  },
   "jwt": {
     "title": "JWT Debugger - Encode, Decode & Verify",
     "shortTitle": "JWT",

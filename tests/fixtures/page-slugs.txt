@@ -21,7 +21,6 @@ qrcode
 reference-lookup
 regex
 security-crypto
-sqlformat
 sshkey
 text-processing
 textcase

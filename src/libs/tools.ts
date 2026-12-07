@@ -64,15 +64,7 @@ export const CATEGORY_SLUGS: Record<ToolCategory, string> = {
 export const TOOL_CATEGORIES: CategoryGroup[] = [
   {
     key: "text",
-    tools: [
-      "json",
-      "sqlformat",
-      "regex",
-      "diff",
-      "folder-diff",
-      "markdown",
-      "textcase",
-    ],
+    tools: ["json", "regex", "diff", "folder-diff", "markdown", "textcase"],
   },
   {
     key: "encoding",
@@ -93,8 +85,7 @@ export const QUICK_ACCESS_DEFAULT: string[] = ["json", "base64", "jwt", "regex",
 
 // TODO(claude): review this tradeoff — reordering related tools changes which links users see first.
 export const TOOL_RELATIONS: Record<string, string[]> = {
-  json: ["csv", "yaml", "diff", "sqlformat"],
-  sqlformat: ["yaml", "json"],
+  json: ["csv", "yaml", "diff"],
   base64: ["urlencoder", "hashing", "cipher"],
   jwt: ["hashing", "password", "sshkey"],
   regex: ["textcase", "diff", "cron"],
@@ -115,7 +106,7 @@ export const TOOL_RELATIONS: Record<string, string[]> = {
   numbase: ["ascii", "urlencoder"],
   checksum: ["hashing", "cipher", "folder-diff"],
   httpstatus: ["httpclient", "urlencoder", "htmlcode", "ascii"],
-  yaml: ["json", "csv", "sqlformat"],
+  yaml: ["json", "csv"],
   htmlcode: ["ascii", "httpstatus", "markdown"],
   ascii: ["htmlcode", "numbase", "httpstatus"],
   httpclient: ["httpstatus", "urlencoder"],
@@ -144,13 +135,6 @@ export const TOOLS: ToolEntry[] = [
     icon: FileJson,
     emoji: "{}",
     references: ["https://www.json.org", "https://datatracker.ietf.org/doc/html/rfc8259"],
-  },
-  {
-    key: "sqlformat",
-    path: "/sqlformat",
-    icon: FileCode,
-    emoji: "🗃️",
-    references: ["https://en.wikipedia.org/wiki/SQL"],
   },
   {
     key: "base64",

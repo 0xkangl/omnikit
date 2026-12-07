@@ -90,12 +90,6 @@
     "description": "在线格式化、压缩和验证 JSON：按自定义缩进美化输出、压缩为单行，或以 JSON5 宽松语法解析注释与尾逗号。适合调试接口返回、整理配置文件与排查语法错误。免费 JSON 工具，数据全程不离开浏览器，无论前端还是后端开发都能随时派上用场，打开浏览器即可使用。永久免费，无付费墙与功能限制，放心长期使用。",
     "searchTerms": "jsongeshihua jsgsh yanzheng yasuo"
   },
-  "sqlformat": {
-    "title": "SQL 格式化工具 - 在线格式化和压缩 SQL",
-    "shortTitle": "SQL 格式化",
-    "description": "在线格式化和压缩 SQL 查询语句，自动缩进、关键字对齐并提供语法高亮，让复杂查询清晰易读。支持 MySQL、PostgreSQL、Oracle、SQL Server 等多种数据库方言。免费 SQL 美化工具，100% 在浏览器本地运行，无需注册账号，打开浏览器即可使用。工具永久免费，值得收藏备用。",
-    "searchTerms": "sqlgeshihua sqlgsh yasuo fangyan"
-  },
   "jwt": {
     "title": "JWT 调试器 - 编码、解码与验证",
     "shortTitle": "JWT",
