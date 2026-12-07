@@ -1,0 +1,115 @@
+// @vitest-environment jsdom
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { IntlProvider } from "use-intl";
+import { afterAll, afterEach, beforeAll, expect, it, vi } from "vitest";
+import common from "../../public/locales/en/common.json";
+import home from "../../public/locales/en/home.json";
+import json from "../../public/locales/en/json.json";
+import tools from "../../public/locales/en/tools.json";
+import { PathProvider } from "../i18n/navigation";
+import { STORAGE_KEYS } from "../libs/storage-keys";
+import { TOOL_PATHS } from "../libs/tools";
+import HomePage from "./home-page";
+import JsonPage from "./json/json-page";
+
+function renderPage(path: "/" | "/json") {
+  render(
+    <IntlProvider locale="en" messages={{ common, home, json, tools }}>
+      <PathProvider path={path}>
+        {path === "/" ? <HomePage /> : <JsonPage />}
+      </PathProvider>
+    </IntlProvider>,
+  );
+}
+
+// JSDOM 缺少布局和滚动；箭头键的原生文本选择仍由 user-event 模拟。
+beforeAll(() => {
+  Object.defineProperty(HTMLElement.prototype, "scrollIntoView", {
+    configurable: true,
+    value: vi.fn(),
+  });
+});
+
+afterAll(() => Reflect.deleteProperty(HTMLElement.prototype, "scrollIntoView"));
+
+afterEach(() => {
+  cleanup();
+  localStorage.clear();
+});
+
+it("offers a native link to every registered tool in the home directory", () => {
+  renderPage("/");
+  const paths = screen
+    .getAllByRole("link")
+    .map((link) => link.getAttribute("href"));
+  expect(paths).toEqual(expect.arrayContaining([...TOOL_PATHS]));
+});
+
+it("opens the first search result on Enter and leaves IME confirmation alone", async () => {
+  const user = userEvent.setup();
+  renderPage("/");
+  const input = screen.getByRole("combobox");
+  await user.type(input, "json");
+  fireEvent.keyDown(input, { key: "Enter", isComposing: true });
+  expect(localStorage.getItem(STORAGE_KEYS.recentTools)).toBeNull();
+
+  await user.keyboard("{Enter}");
+  expect(
+    JSON.parse(localStorage.getItem(STORAGE_KEYS.recentTools) ?? "[]")[0],
+  ).toBe("json");
+});
+
+it("preserves native left and right caret movement while editing a query", async () => {
+  const user = userEvent.setup();
+  renderPage("/");
+  const input = screen.getByRole<HTMLInputElement>("combobox");
+  await user.type(input, "json");
+  await user.keyboard("{ArrowLeft}");
+  expect(input.selectionStart).toBe(3);
+  await user.keyboard("{ArrowRight}");
+  expect(input.selectionStart).toBe(4);
+});
+
+it("offers the global Tools entry by name on the home page", () => {
+  renderPage("/");
+  expect(screen.getByRole("button", { name: /^tools$/i })).toHaveTextContent(
+    /tools/i,
+  );
+});
+
+it("copies pretty-printed and minified JSON while retaining the original input", async () => {
+  const user = userEvent.setup();
+  renderPage("/json");
+  const input = screen.getByRole("textbox", { name: /input/i });
+  const source = '{"active":false,"count":0}';
+  fireEvent.change(input, { target: { value: source } });
+  await user.click(screen.getByRole("button", { name: /^format json$/i }));
+  await user.click(screen.getByRole("button", { name: /^copy json$/i }));
+  expect(await navigator.clipboard.readText()).toBe(
+    JSON.stringify(JSON.parse(source), null, 2),
+  );
+  expect(screen.getByRole("button", { name: /^copied$/i })).toBeVisible();
+  await user.click(screen.getByRole("button", { name: /^minify( json)?$/i }));
+  await user.click(
+    screen.getByRole("button", { name: /^copy json$|^copied$/i }),
+  );
+  expect(await navigator.clipboard.readText()).toBe(source);
+  expect(input).toHaveValue(source);
+});
+
+it("shows a top-level null in the output instead of an empty object", async () => {
+  const user = userEvent.setup();
+  renderPage("/json");
+  const input = screen.getByRole("textbox", { name: /input/i });
+  fireEvent.change(input, { target: { value: "null" } });
+  await user.click(screen.getByRole("button", { name: /^format json$/i }));
+  const output = within(screen.getByRole("region", { name: /output/i }));
+  expect(output.getByText("null")).toBeVisible();
+});
