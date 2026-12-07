@@ -165,11 +165,6 @@
     "shortTitle": "HTTP Client",
     "description": "Send HTTP requests and test REST APIs directly in your browser. Supports GET, POST, PUT, DELETE with custom headers, request body, and authentication."
   },
-  "wallet": {
-    "title": "HD Wallet Generator - BIP39 Mnemonic & Multi-Chain Address Derivation",
-    "shortTitle": "HD Wallet",
-    "description": "Generate BIP39 mnemonic phrases and derive cryptocurrency addresses for EVM, Bitcoin, Solana, Tron, and Cosmos chains. Free online HD wallet tool — 100% client-side."
-  },
   "recipe": {
     "title": "Recipe - Data Recipe Builder",
     "shortTitle": "Recipe",

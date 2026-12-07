@@ -198,12 +198,6 @@
     "description": "在浏览器中直接发送 HTTP 请求并测试 REST API，支持 GET、POST、PUT、DELETE 方法，可自定义请求头、请求体与认证方式，无需安装桌面客户端即可完成接口调试、联调验证与快速排错。免费在线 HTTP 客户端，即开即用，无需注册账号，打开浏览器即可发起请求。工具永久免费，值得收藏备用。",
     "searchTerms": "httpkehuduan hkt rest api"
   },
-  "wallet": {
-    "title": "HD 钱包生成器 - BIP39 助记词 & 多链地址派生",
-    "shortTitle": "HD 钱包",
-    "description": "生成 BIP39 助记词，并为 EVM、Bitcoin、Solana、Tron、Cosmos 等多条区块链派生加密货币地址，方便学习钱包原理、验证派生路径与开发测试。免费在线 HD 钱包工具，100% 客户端运行，助记词不会离开你的浏览器，无需注册账号，打开即可安全使用。工具永久免费，值得收藏备用。",
-    "searchTerms": "hdqianbao hdqb zhujici paisheng duolian"
-  },
   "recipe": {
     "title": "Recipe - 数据配方构建器",
     "shortTitle": "Recipe 配方",

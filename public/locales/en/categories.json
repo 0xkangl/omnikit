@@ -24,8 +24,8 @@
   "security": {
     "title": "Security & Cryptography Tools - JWT, Hashing, Encryption",
     "shortTitle": "Security & Crypto",
-    "description": "Free online security and cryptography tools for developers. Debug JWT tokens, generate hashes, create secure passwords, generate SSH keys, manage HD wallets, encrypt text, and calculate file checksums. 100% client-side.",
-    "intro": "7 security and cryptography tools for developers. Debug and verify JWT tokens, generate MD5/SHA hashes, create cryptographically secure passwords, generate SSH key pairs, manage HD cryptocurrency wallets with multi-chain address derivation, encrypt and decrypt text with AES/DES/RC4, and calculate file checksums. All cryptographic operations run entirely in your browser — your data never leaves your device.",
+    "description": "Free online security and cryptography tools for developers. Debug JWT tokens, generate hashes, create secure passwords, generate SSH keys, encrypt text, and calculate file checksums. 100% client-side.",
+    "intro": "6 security and cryptography tools for developers. Debug and verify JWT tokens, generate MD5/SHA hashes, create cryptographically secure passwords, generate SSH key pairs, encrypt and decrypt text with AES/DES/RC4, and calculate file checksums. All cryptographic operations run entirely in your browser — your data never leaves your device.",
     "faq1Q": "Are the security tools safe to use with sensitive data?",
     "faq1A": "Yes. All security tools run 100% client-side using JavaScript cryptographic libraries. No data is ever transmitted to any server. You can verify this yourself in your browser's developer tools by watching the network tab.",
     "faq2Q": "What encryption algorithms are supported?",

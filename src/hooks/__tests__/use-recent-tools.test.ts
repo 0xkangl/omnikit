@@ -87,7 +87,7 @@ it("drops the retired SQLite Viewer from stored recent tools", () => {
   expect(result.current.recentTools).toEqual(["uuid", "json"]);
 });
 
-it("filters retired PDF tools from history and saves only valid tools on next use", () => {
+it("filters retired tools from history and saves only valid tools on next use", () => {
   localStorage.setItem(
     STORAGE_KEYS.recentTools,
     JSON.stringify([
@@ -99,6 +99,7 @@ it("filters retired PDF tools from history and saves only valid tools on next us
       "pdf-split",
       "pdf-to-image",
       "pdf-watermark",
+      "wallet",
     ])
   );
 

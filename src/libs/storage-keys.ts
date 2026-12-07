@@ -12,7 +12,6 @@ export const STORAGE_KEYS = {
   httpclientHistory: "okrun:httpclient:history",
   httpclientSessionHistory: "okrun:httpclient:session-history",
   httpclientSavedHistoryPrefix: "okrun:httpclient:saved-history:",
-  walletSelectedChains: "okrun:wallet:chains",
   onboardingClearClipboard: "okrun:onboarding:clear-clipboard",
   recipeList: "okrun:recipe:list",
   recipeDraft: "okrun:recipe:draft",

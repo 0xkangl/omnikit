@@ -198,12 +198,6 @@
     "description": "直接在瀏覽器中傳送 HTTP 請求並測試 REST API，支援 GET、POST、PUT、DELETE 方法，可自訂請求標頭、請求主體與認證方式，回應內容即時呈現。適合 API 開發、介接除錯與快速驗證端點等情境。免費線上 HTTP 用戶端，100% 在瀏覽器中執行，無需安裝任何軟體，無需註冊即可使用。",
     "searchTerms": "httpkehuduan hkt rest api"
   },
-  "wallet": {
-    "title": "HD 錢包產生器 - BIP39 助記詞 & 多鏈地址衍生",
-    "shortTitle": "HD 錢包",
-    "description": "產生 BIP39 助記詞，並為 EVM、Bitcoin、Solana、Tron 與 Cosmos 等多條鏈衍生加密貨幣地址，支援自訂衍生路徑檢視。適合開發測試、學習 HD 錢包原理與離線產生地址等情境。免費線上 HD 錢包工具，100% 在瀏覽器本機執行，助記詞與金鑰不會離開你的裝置，無需註冊即可使用。",
-    "searchTerms": "hdaqianbaoshengchengqi hdqbzhujici paisheng"
-  },
   "recipe": {
     "title": "Recipe - 資料配方建構工具",
     "shortTitle": "Recipe 配方",

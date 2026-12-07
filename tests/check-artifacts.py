@@ -16,7 +16,7 @@ SLUGS = ["", "tnc/terms", "tnc/privacy", *INVENTORY]
 VOID = set("area base br col embed hr img input link meta param source track wbr".split())
 RETIRED_SLUGS = (
     "bip39", "dbviewer", "image-to-pdf", "pdf-compress", "pdf-merge", "pdf-split",
-    "pdf-to-image", "pdf-watermark",
+    "pdf-to-image", "pdf-watermark", "wallet",
 )
 RETIRED_URL = re.compile(
     r"/(?:" + "|".join(map(re.escape, RETIRED_SLUGS)) + r""")(?:[./"'?#<)\s]|$)"""

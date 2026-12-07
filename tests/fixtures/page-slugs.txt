@@ -39,6 +39,5 @@ unixtime
 urlencoder
 uuid
 visual-media
-wallet
 workflows
 yaml
