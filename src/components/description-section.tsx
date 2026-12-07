@@ -73,7 +73,7 @@ export default function DescriptionSection({
   }
 
   return (
-    <section id="description" className="mt-8 max-w-prose">
+    <section id="description" className="mt-8">
       <div className="h-px bg-border-default mb-6" aria-hidden="true" />
       {hasAeoDefinition && (
         <div className="border-l-2 border-accent-cyan/40 pl-4 py-2.5 mb-4">

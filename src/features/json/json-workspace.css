@@ -143,7 +143,6 @@
   font-weight: 600;
 }
 .json-guide #description {
-  max-inline-size: 72ch;
   margin-block-start: 1rem;
 }
 @media (min-width: 52rem) {
