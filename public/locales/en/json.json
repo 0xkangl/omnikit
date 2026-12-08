@@ -52,7 +52,6 @@
   "copyInput": "Copy input",
   "copyOutput": "Copy JSON",
   "openFile": "Open file",
-  "localNote": "Processed in your browser.",
   "emptyOutput": "Your result will appear here.",
   "fileError": "Could not read that file."
 }

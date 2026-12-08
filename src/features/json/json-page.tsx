@@ -11,6 +11,7 @@ import { useTranslations } from "use-intl";
 import DescriptionSection from "../../components/description-section";
 
 import Layout from "../../components/layout";
+import PrivacyBanner from "../../components/privacy-banner";
 import { CopyButton } from "../../components/ui/copy-btn";
 import { showToast } from "../../libs/toast";
 import { omniKitJsonTheme } from "../../libs/json-view-theme";
@@ -449,7 +450,6 @@ function Conversion() {
         </div>
       </section>
       <div className="json-workspace-foot">
-        <span>{t("localNote")}</span>
         <button
           type="button"
           className="json-text-button"
@@ -514,6 +514,7 @@ export default function JsonPage() {
   return (
     <Layout masthead={masthead}>
       <div className="container mx-auto px-4 pb-8">
+        <PrivacyBanner />
         <Conversion />
         <RelatedTools currentTool="json" />
         <Description />
