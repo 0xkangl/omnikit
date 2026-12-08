@@ -516,10 +516,7 @@ export default function JsonPage() {
       <div className="container mx-auto px-4 pb-8">
         <Conversion />
         <RelatedTools currentTool="json" />
-        <details className="json-guide">
-          <summary>{t("guide")}</summary>
-          <Description />
-        </details>
+        <Description />
       </div>
     </Layout>
   );

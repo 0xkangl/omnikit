@@ -62,8 +62,7 @@
 .json-result {
   overflow: auto;
 }
-.json-workspace :focus-visible,
-.json-guide summary:focus-visible {
+.json-workspace :focus-visible {
   outline: 2px solid var(--accent-cyan);
   outline-offset: 2px;
 }
@@ -132,18 +131,6 @@
   padding-block: 0.35rem;
   color: var(--fg-secondary);
   font-size: 0.84rem;
-}
-.json-guide {
-  margin-block-start: 1.5rem;
-  padding-block: 1rem;
-  border-block-start: 1px solid var(--border-default);
-}
-.json-guide summary {
-  cursor: pointer;
-  font-weight: 600;
-}
-.json-guide #description {
-  margin-block-start: 1rem;
 }
 @media (min-width: 52rem) {
   .json-workspace {

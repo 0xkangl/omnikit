@@ -65,9 +65,22 @@ it("preserves native left and right caret movement while editing a query", async
   expect(input.selectionStart).toBe(4);
 });
 
-it("offers the global Tools entry by name on the home page", () => {
+it("uses the directory search without a second Tools entry in the home navigation", () => {
   renderPage("/");
-  expect(screen.getByRole("button", { name: /^tools$/i })).toHaveTextContent(/tools/i);
+  const nav = within(
+    screen.getByRole("navigation", { name: common.nav.mainNavigation }),
+  );
+  expect(screen.getByRole("combobox", { name: home.searchPlaceholder })).toBeVisible();
+  expect(nav.queryByRole("button", { name: common.nav.tools })).not.toBeInTheDocument();
+});
+
+it("shows JSON help immediately without a collapsible guide", () => {
+  renderPage("/json");
+
+  const definition = screen.getByText(json.descriptions.aeoDefinition);
+  expect(definition).toBeVisible();
+  expect(definition.closest("details")).toBeNull();
+  expect(screen.getByRole("heading", { name: json.descriptions.whatIsTitle })).toBeVisible();
 });
 
 it("copies pretty-printed and minified JSON while retaining the original input", async () => {

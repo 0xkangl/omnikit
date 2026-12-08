@@ -167,17 +167,6 @@
     outline-offset: 2px;
     border-radius: 2px;
   }
-
-  .dark ::-webkit-scrollbar {
-    width: 8px;
-  }
-  .dark ::-webkit-scrollbar-track {
-    background: var(--bg-base);
-  }
-  .dark ::-webkit-scrollbar-thumb {
-    background: var(--border-subtle);
-    border-radius: 4px;
-  }
 }
 
 /* Hide scrollbar for password display while keeping scroll functionality */
@@ -432,6 +421,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .nav-btn-flip,
+  .nav-btn-clear {
+    animation-duration: 0.01ms;
+  }
+
   .animate-drawer-right,
   .animate-drawer-up,
   .animate-backdrop,
@@ -578,6 +572,7 @@
   height: 2.5rem;
   border-radius: .45rem;
   color: var(--fg-secondary);
+  transition: color 150ms ease, background-color 150ms ease;
 }
 .nav-shortcut:hover, .nav-shortcut:focus-visible {
   background: var(--bg-elevated);

@@ -24,9 +24,11 @@ export default function Header({ position }: { position: HeaderPosition }) {
   const { theme, toggleTheme } = useTheme();
   const t = useTranslations("common");
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [clipAnimating, setClipAnimating] = useState(false);
+  const [themeAnimating, setThemeAnimating] = useState(false);
   const fullscreen = useFullscreen();
   const shortcut = useSearchShortcut();
-  const path = usePathname();
+  const showTools = usePathname() !== "/";
   const clipboardButton = useRef<HTMLButtonElement>(null);
   const { shouldShow, dismiss } = useOnboarding(
     STORAGE_KEYS.onboardingClearClipboard,
@@ -41,7 +43,7 @@ export default function Header({ position }: { position: HeaderPosition }) {
   );
 
   useEffect(() => {
-    if (path === "/" || position === "hidden") return;
+    if (!showTools || position === "hidden") return;
     function handleKeyDown(event: KeyboardEvent) {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
@@ -50,9 +52,10 @@ export default function Header({ position }: { position: HeaderPosition }) {
     }
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [path, position]);
+  }, [showTools, position]);
 
   async function clearClipboard() {
+    setClipAnimating(true);
     try {
       await navigator.clipboard.writeText("");
       showToast(t("clearedClipboard"), "success");
@@ -77,34 +80,35 @@ export default function Header({ position }: { position: HeaderPosition }) {
           {t("nav.brand")}
         </a>
         <div className="flex items-center gap-1 sm:gap-2">
-          <button
-            type="button"
-            aria-haspopup="dialog"
-            aria-expanded={drawerOpen}
-            aria-label={t("nav.tools")}
-            onClick={() => setDrawerOpen(true)}
-            className="flex min-h-10 items-center gap-2 rounded-md border border-border-default bg-bg-surface px-3 text-sm font-medium hover:border-accent-cyan"
-          >
-            <Search size={15} />
-            {t("nav.tools")}
-            {path !== "/" && (
+          {showTools && (
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              aria-expanded={drawerOpen}
+              aria-label={t("nav.tools")}
+              onClick={() => setDrawerOpen(true)}
+              className="flex min-h-10 items-center gap-2 rounded-md border border-border-default bg-bg-surface px-3 text-sm font-medium hover:border-accent-cyan"
+            >
+              <Search size={15} />
+              {t("nav.tools")}
               <kbd
                 aria-hidden="true"
                 className="hidden text-xs text-fg-muted sm:inline"
               >
                 {shortcut}
               </kbd>
-            )}
-          </button>
+            </button>
+          )}
           {clipboardSupported && (
             <>
               <button
                 ref={clipboardButton}
                 type="button"
-                className="nav-shortcut"
+                className={`nav-shortcut ${clipAnimating ? "nav-btn-clear" : ""}`}
                 title={t("nav.clearClipboard")}
                 aria-label={t("nav.clearClipboard")}
                 onClick={clearClipboard}
+                onAnimationEnd={() => setClipAnimating(false)}
               >
                 <ClipboardX size={16} />
               </button>
@@ -132,16 +136,22 @@ export default function Header({ position }: { position: HeaderPosition }) {
           )}
           <button
             type="button"
-            className="nav-shortcut"
+            className={`nav-shortcut ${themeAnimating ? "nav-btn-flip" : ""}`}
             title={themeLabel}
             aria-label={themeLabel}
-            onClick={toggleTheme}
+            onClick={() => {
+              setThemeAnimating(true);
+              toggleTheme();
+            }}
+            onAnimationEnd={() => setThemeAnimating(false)}
           >
             {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
           </button>
         </div>
       </div>
-      {drawerOpen && <ToolsDrawer open onClose={() => setDrawerOpen(false)} />}
+      {showTools && drawerOpen && (
+        <ToolsDrawer open onClose={() => setDrawerOpen(false)} />
+      )}
     </nav>
   );
 }

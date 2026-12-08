@@ -54,6 +54,5 @@
   "openFile": "Open file",
   "localNote": "Processed in your browser.",
   "emptyOutput": "Your result will appear here.",
-  "guide": "JSON guide",
   "fileError": "Could not read that file."
 }
