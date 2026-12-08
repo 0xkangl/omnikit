@@ -25,9 +25,8 @@ build: ## 生成静态站点和索引
 check: typecheck test build ## 检查代码、测试、生产构建及产物
 	node --test tests/static-artifacts.test.mjs
 
-deploy: ## 将已验证的 dist 上传到生产 Pages 项目
-	@test -n "$$CLOUDFLARE_PAGES_PROJECT" || { echo 'Set CLOUDFLARE_PAGES_PROJECT'; exit 1; }
-	pnpm dlx wrangler@4 pages deploy dist --project-name="$$CLOUDFLARE_PAGES_PROJECT" --branch=main
+deploy: ## 将已验证的 dist 发布到生产 Worker
+	pnpm dlx wrangler@4.171.0 deploy
 
 indexnow: ## 从线上 sitemap 读取 URL 并提交
 	node scripts/submit-indexnow.mjs

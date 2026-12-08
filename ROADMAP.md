@@ -28,4 +28,4 @@
 
 ## Open Questions
 
-- 首次线上发布取决于 GitHub 仓库和 Cloudflare Pages 项目的配置。操作及回滚见[部署指南](docs/deployment.md)。
+- 首次线上发布取决于 GitHub 仓库和 Cloudflare Workers 的发布凭据及生产域名绑定。操作及回滚见[部署指南](docs/deployment.md)。

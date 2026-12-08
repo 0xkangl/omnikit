@@ -4,7 +4,7 @@ Keep code, contracts and conventions in this single-repository project.
 
 ## Web application
 
-React、TypeScript、Vite、pnpm。生产站点为 Cloudflare Pages 静态文件，发布流程见[部署指南](docs/deployment.md)。
+React、TypeScript、Vite、pnpm。生产站点为 Cloudflare Workers 静态文件，发布流程见[部署指南](docs/deployment.md)。
 
 ## Development Workflow
 

@@ -36,7 +36,7 @@ src/app 管理路由与启动，src/features 按工具组织专属 UI 和算法�
 
 sitemap.xml 按页面清单为每个规范页面列出一个英文 URL。robots.txt 指向站点地图，llms.txt 按工具分组生成。HTML 与 sitemap 均省略语言交替声明。保留 IndexNow 密钥文件。保留提交脚本读取线上 sitemap、提取 loc、生成请求、逐端点提交及 dry-run 写报告的行为。功能测试使用受控响应，避免触发真实提交。
 
-GitHub Actions 通过 pnpm 锁文件安装，执行质量检查、测试、构建和产物核验；生产分支通过检查后上传 dist 到 Cloudflare Pages。部署凭据只进入部署步骤。Makefile 提供安装、开发、检查、测试、构建、预览、部署和索引入口。README 与部署指南记录配置、验证和回滚。
+GitHub Actions 通过 pnpm 锁文件安装，执行质量检查、测试、构建和产物核验；生产分支通过检查后将同一份 dist 发布到 Cloudflare Workers Static Assets。无尾斜杠的工具路径直接返回预渲染页面，未知路径返回 404.html 和 HTTP 404。部署凭据只进入部署步骤。Makefile 提供安装、开发、检查、测试、构建、预览、部署和索引入口。README 与部署指南记录配置、验证和回滚。
 
 ## 验收
 

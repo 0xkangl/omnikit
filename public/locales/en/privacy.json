@@ -8,7 +8,7 @@
   "infoCollectTitle": "Information We Collect",
   "infoCollectP1": "The following operational data may be processed when you visit the Site.",
   "infoCollectList1": [
-    "Cloudflare Pages hosts the Site and processes the requests needed to serve it."
+    "Cloudflare Workers hosts the Site and processes the requests needed to serve it."
   ],
   "infoCollectP2": "Formatting, encoding and hashing run in your browser. Markdown previews load remote images only when you enable them.",
   "infoUseTitle": "How We Use Your Information",
@@ -25,7 +25,7 @@
   ],
   "cookiesP2": "You can manage your cookie preferences through your browser settings. Please note that disabling certain cookies may affect your experience on the Site. For more information about cookies, visit www.allaboutcookies.org.",
   "hostingTitle": "Hosting and Request Processing",
-  "hostingP1": "Cloudflare Pages hosts the Site and processes the requests needed to serve it.",
+  "hostingP1": "Cloudflare Workers hosts the Site and processes the requests needed to serve it.",
   "thirdPartyTitle": "Third-Party Services",
   "thirdPartyP2": "Markdown previews load remote images only when you enable them.",
   "dataSecurityTitle": "Data Security",
