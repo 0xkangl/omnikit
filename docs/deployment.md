@@ -1,6 +1,6 @@
 # Cloudflare Workers 发布
 
-OmniKit 将构建生成的 `dist/` 发布到名为 `omnikit` 的 Worker。Wrangler 从仓库根目录读取 `wrangler.jsonc`。首次发布前，确认目标账户已启用 workers.dev 子域，且同名 Worker 可用于本站。首次部署会创建 Worker，以后发布会更新它。
+OmniKit 将构建生成的 `dist/` 发布到名为 `omnikit-run` 的 Worker。Wrangler 从仓库根目录读取 `wrangler.jsonc`。首次发布前，确认目标账户已启用 workers.dev 子域，且同名 Worker 可用于本站。首次部署会创建 Worker，以后发布会更新它。
 
 ## 发布入口
 
