@@ -1,5 +1,4 @@
-import { Tab } from "@headlessui/react";
-import { ReactNode, Fragment } from "react";
+import { ReactNode, useId, useState, type KeyboardEvent } from "react";
 
 interface TabItem {
   label: ReactNode;
@@ -13,32 +12,92 @@ interface NeonTabsProps {
   onChange?: (index: number) => void;
 }
 
-export function NeonTabs({ tabs, className = "", selectedIndex, onChange }: NeonTabsProps) {
-  const groupProps = selectedIndex !== undefined ? { selectedIndex, onChange } : {};
+export function NeonTabs({
+  tabs,
+  className = "",
+  selectedIndex,
+  onChange,
+}: NeonTabsProps) {
+  const [internalIndex, setInternalIndex] = useState(0);
+  const baseId = useId();
+  const activeIndex = selectedIndex ?? internalIndex;
+
+  function select(next: number) {
+    if (selectedIndex === undefined) setInternalIndex(next);
+    onChange?.(next);
+  }
+
+  function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      const next = (index + 1) % tabs.length;
+      select(next);
+      document.getElementById(`${baseId}-tab-${next}`)?.focus();
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      const next = (index - 1 + tabs.length) % tabs.length;
+      select(next);
+      document.getElementById(`${baseId}-tab-${next}`)?.focus();
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      select(0);
+      document.getElementById(`${baseId}-tab-0`)?.focus();
+    } else if (event.key === "End") {
+      event.preventDefault();
+      const last = tabs.length - 1;
+      select(last);
+      document.getElementById(`${baseId}-tab-${last}`)?.focus();
+    }
+  }
+
   return (
-    <Tab.Group {...groupProps}>
-      <div className="overflow-x-auto scrollbar-none -mx-4 px-4">
-        <Tab.List className={`flex border-b border-border-default min-w-max ${className}`}>
-          {tabs.map((tab, index) => (
-            <Tab key={index} as={Fragment}>
-              {({ selected }) => (
-                <button
-                  className={`px-4 py-2.5 text-sm font-medium transition-colors duration-200 border-b-2 -mb-px outline-none whitespace-nowrap ${selected ? "text-accent-cyan border-accent-cyan" : "text-fg-muted border-transparent hover:text-fg-secondary"}`}
-                >
-                  {tab.label}
-                </button>
-              )}
-            </Tab>
-          ))}
-        </Tab.List>
+    <div>
+      <div className="overflow-x-auto scrollbar-none">
+        <div
+          role="tablist"
+          className={`inline-flex min-w-max items-stretch border border-border-grid bg-bg-rail rounded-[3px] p-0.5 ${className}`}
+        >
+          {tabs.map((tab, index) => {
+            const selected = index === activeIndex;
+            return (
+              <button
+                key={index}
+                id={`${baseId}-tab-${index}`}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                aria-controls={`${baseId}-panel-${index}`}
+                tabIndex={selected ? 0 : -1}
+                onClick={() => select(index)}
+                onKeyDown={(event) => handleKeyDown(event, index)}
+                className={`min-h-[2rem] rounded-[2px] border-t-2 px-3.5 py-1 text-[0.8125rem] font-medium whitespace-nowrap transition-[background-color,color,border-color] duration-100 cursor-pointer ${
+                  selected
+                    ? "border-signal-accent bg-bg-plate text-fg-primary bevel-cap"
+                    : "border-transparent text-fg-secondary hover:text-fg-primary"
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
       </div>
-      <Tab.Panels className="mt-4">
-        {tabs.map((tab, index) => (
-          <Tab.Panel key={index} unmount={false}>
-            {tab.content}
-          </Tab.Panel>
-        ))}
-      </Tab.Panels>
-    </Tab.Group>
+      <div className="mt-3">
+        {tabs.map((tab, index) => {
+          const selected = index === activeIndex;
+          return (
+            <div
+              key={index}
+              id={`${baseId}-panel-${index}`}
+              role="tabpanel"
+              aria-labelledby={`${baseId}-tab-${index}`}
+              hidden={!selected}
+            >
+              {tab.content}
+            </div>
+          );
+        })}
+      </div>
+    </div>
   );
 }

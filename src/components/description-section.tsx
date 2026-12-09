@@ -1,6 +1,5 @@
 import { type ReactNode } from "react";
 import { useTranslations } from "use-intl";
-import { CircleHelp } from "lucide-react";
 import { Accordion } from "./ui/accordion";
 
 export type DescriptionSectionProps = {
@@ -39,9 +38,14 @@ export default function DescriptionSection({
   if (showHowTo) {
     for (let i = 1; i <= howToStepCount; i++) {
       if (t.has(`${ns}.step${i}Title`)) {
+        const textKey = t.has(`${ns}.step${i}Text`)
+          ? `${ns}.step${i}Text`
+          : t.has(`${ns}.step${i}Desc`)
+            ? `${ns}.step${i}Desc`
+            : null;
         steps.push({
           title: t(`${ns}.step${i}Title`),
-          text: t.has(`${ns}.step${i}Text`) ? t(`${ns}.step${i}Text`) : "",
+          text: textKey ? t(textKey) : "",
         });
       }
     }
@@ -73,102 +77,119 @@ export default function DescriptionSection({
   }
 
   return (
-    <section id="description" className="mt-8">
-      <div className="h-px bg-border-default mb-6" aria-hidden="true" />
-      {hasAeoDefinition && (
-        <div className="border-l-2 border-accent-cyan/40 pl-4 py-2.5 mb-4">
-          <p className="text-fg-secondary text-sm leading-relaxed">{t(`${ns}.aeoDefinition`)}</p>
-        </div>
-      )}
+    <section
+      id="description"
+      className="deferred-section mt-8 border-t border-border-grid pt-6"
+    >
+      <div className="max-w-[65ch] space-y-6">
+        {hasAeoDefinition && (
+          <p className="border-l-2 border-signal-accent pl-3.5 text-[0.9375rem] leading-relaxed text-fg-secondary">
+            {t(`${ns}.aeoDefinition`)}
+          </p>
+        )}
 
-      {showWhatIs && hasWhatIsMulti && (
-        <div className="mb-4">
-          {t.has(`${ns}.whatIsTitle`) && (
-            <h2 className="font-semibold text-fg-primary text-base">{t(`${ns}.whatIsTitle`)}</h2>
-          )}
-          <div className="mt-1 space-y-1.5 text-fg-secondary text-sm leading-relaxed">
-            {[1, 2, 3, 4, 5].map(
-              (i) => t.has(`${ns}.whatIsP${i}`) && <p key={i}>{t(`${ns}.whatIsP${i}`)}</p>
+        {showWhatIs && hasWhatIsMulti && (
+          <div>
+            {t.has(`${ns}.whatIsTitle`) && (
+              <h2 className="text-[1rem] font-semibold tracking-[-0.015em] text-fg-primary">
+                {t(`${ns}.whatIsTitle`)}
+              </h2>
             )}
+            <div className="mt-2 space-y-2 text-[0.9375rem] leading-relaxed text-fg-secondary">
+              {[1, 2, 3, 4, 5].map(
+                (i) => t.has(`${ns}.whatIsP${i}`) && <p key={i}>{t(`${ns}.whatIsP${i}`)}</p>,
+              )}
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {showWhatIs && !hasWhatIsMulti && hasWhatIsSingle && (
-        <div className="mb-4">
-          {t.has(`${ns}.whatIsTitle`) && (
-            <h2 className="font-semibold text-fg-primary text-base">{t(`${ns}.whatIsTitle`)}</h2>
-          )}
-          <p className="text-fg-secondary text-sm mt-1 leading-relaxed">{t(`${ns}.whatIs`)}</p>
-        </div>
-      )}
+        {showWhatIs && !hasWhatIsMulti && hasWhatIsSingle && (
+          <div>
+            {t.has(`${ns}.whatIsTitle`) && (
+              <h2 className="text-[1rem] font-semibold tracking-[-0.015em] text-fg-primary">
+                {t(`${ns}.whatIsTitle`)}
+              </h2>
+            )}
+            <p className="mt-2 text-[0.9375rem] leading-relaxed text-fg-secondary">
+              {t(`${ns}.whatIs`)}
+            </p>
+          </div>
+        )}
 
-      {showUseCases && hasUseCasesMulti && (
-        <div className="mb-4">
-          {t.has(`${ns}.useCasesTitle`) && (
-            <h2 className="font-semibold text-fg-primary text-base">{t(`${ns}.useCasesTitle`)}</h2>
-          )}
-          <div className="mt-1 space-y-3 text-fg-secondary text-sm leading-relaxed">
-            {[1, 2, 3, 4, 5].map(
-              (i) =>
-                t.has(`${ns}.useCasesP${i}`) && (
-                  <div key={i}>
-                    <p className="font-medium text-fg-primary">{t(`${ns}.useCasesDesc${i}`)}</p>
-                    <p className="mt-0.5">{t(`${ns}.useCasesP${i}`)}</p>
+        {showUseCases && hasUseCasesMulti && (
+          <div>
+            {t.has(`${ns}.useCasesTitle`) && (
+              <h2 className="text-[1rem] font-semibold tracking-[-0.015em] text-fg-primary">
+                {t(`${ns}.useCasesTitle`)}
+              </h2>
+            )}
+            <div className="mt-2 space-y-3 text-[0.9375rem] leading-relaxed text-fg-secondary">
+              {[1, 2, 3, 4, 5].map(
+                (i) =>
+                  t.has(`${ns}.useCasesP${i}`) && (
+                    <div key={i}>
+                      <p className="font-medium text-fg-primary">{t(`${ns}.useCasesDesc${i}`)}</p>
+                      <p className="mt-0.5">{t(`${ns}.useCasesP${i}`)}</p>
+                    </div>
+                  ),
+              )}
+            </div>
+          </div>
+        )}
+
+        {showUseCases && !hasUseCasesMulti && hasUseCasesPlain && (
+          <div>
+            {t.has(`${ns}.useCasesTitle`) && (
+              <h2 className="text-[1rem] font-semibold tracking-[-0.015em] text-fg-primary">
+                {t(`${ns}.useCasesTitle`)}
+              </h2>
+            )}
+            <div className="mt-2 space-y-2 text-[0.9375rem] leading-relaxed text-fg-secondary">
+              {[1, 2, 3, 4, 5].map(
+                (i) => t.has(`${ns}.useCasesP${i}`) && <p key={i}>{t(`${ns}.useCasesP${i}`)}</p>,
+              )}
+            </div>
+          </div>
+        )}
+
+        {steps.length > 0 && (
+          <div>
+            {t.has(`${ns}.stepsTitle`) && (
+              <h2 className="text-[1rem] font-semibold tracking-[-0.015em] text-fg-primary">
+                {t(`${ns}.stepsTitle`)}
+              </h2>
+            )}
+            <ol className="mt-2.5 space-y-2.5">
+              {steps.map((step, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] border border-border-grid bg-bg-plate font-mono text-[0.8125rem] font-semibold text-fg-primary">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <p className="text-[0.9375rem] font-medium text-fg-primary">{step.title}</p>
+                    {step.text && (
+                      <p className="mt-0.5 text-[0.9375rem] leading-relaxed text-fg-secondary">
+                        {step.text}
+                      </p>
+                    )}
                   </div>
-                )
-            )}
+                </li>
+              ))}
+            </ol>
           </div>
-        </div>
-      )}
+        )}
 
-      {showUseCases && !hasUseCasesMulti && hasUseCasesPlain && (
-        <div className="mb-4">
-          {t.has(`${ns}.useCasesTitle`) && (
-            <h2 className="font-semibold text-fg-primary text-base">{t(`${ns}.useCasesTitle`)}</h2>
-          )}
-          <div className="mt-1 space-y-1.5 text-fg-secondary text-sm leading-relaxed">
-            {[1, 2, 3, 4, 5].map(
-              (i) => t.has(`${ns}.useCasesP${i}`) && <p key={i}>{t(`${ns}.useCasesP${i}`)}</p>
-            )}
-          </div>
-        </div>
-      )}
+        {extraSections}
 
-      {steps.length > 0 && (
-        <div className="mb-4">
-          {t.has(`${ns}.stepsTitle`) && (
-            <h2 className="font-semibold text-fg-primary text-base">{t(`${ns}.stepsTitle`)}</h2>
-          )}
-          <ol className="mt-2 space-y-2">
-            {steps.map((step, i) => (
-              <li key={i} className="flex items-start gap-3">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent-cyan/20 text-xs font-semibold text-accent-cyan">
-                  {i + 1}
-                </span>
-                <div>
-                  <p className="font-medium text-fg-primary text-sm">{step.title}</p>
-                  {step.text && <p className="text-fg-secondary text-sm mt-0.5">{step.text}</p>}
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      )}
-
-      {extraSections}
-
-      {faqItems.length > 0 && (
-        <div className="mt-8">
-          <div className="flex items-center gap-2 mb-4">
-            <CircleHelp size={16} className="text-accent-cyan shrink-0" aria-hidden="true" />
-            <h2 className="font-semibold text-fg-primary text-base text-pretty">
+        {faqItems.length > 0 && (
+          <div className="pt-2">
+            <h2 className="mb-3 text-[1rem] font-semibold tracking-[-0.015em] text-fg-primary">
               {tc("descriptions.faqTitle")}
             </h2>
+            <Accordion items={faqItems} />
           </div>
-          <Accordion items={faqItems} />
-        </div>
-      )}
+        )}
+      </div>
     </section>
   );
 }

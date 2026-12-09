@@ -7,7 +7,8 @@ type ButtonVariant =
   | "outline"
   | "outline-blue"
   | "outline-cyan"
-  | "outline-purple";
+  | "outline-purple"
+  | "ghost";
 type ButtonSize = "sm" | "md" | "lg";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -16,38 +17,37 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variantStyles: Record<ButtonVariant, string> = {
-  primary: "bg-accent-cyan text-bg-base hover:brightness-110 focus:shadow-glow active:scale-95",
+  primary:
+    "bg-cta-bg text-cta-fg border border-cta-bg hover:opacity-90",
   secondary:
-    "border border-accent-purple text-accent-purple hover:bg-accent-purple-dim active:scale-95",
-  danger: "border border-danger text-danger hover:bg-danger/10 active:scale-95",
+    "bg-bg-plate text-fg-primary border border-border-control bevel-cap hover:bg-bg-rail",
+  danger:
+    "bg-bg-plate text-danger border border-danger/60 hover:border-danger hover:bg-bg-rail",
   outline:
-    "border border-fg-muted text-fg-muted hover:border-fg-secondary hover:text-fg-secondary active:scale-95",
-  "outline-blue": "border border-info text-info hover:bg-info/10 active:scale-95",
+    "bg-bg-plate text-fg-primary border border-border-control hover:bg-bg-rail",
+  "outline-blue":
+    "bg-bg-plate text-fg-primary border border-border-control hover:bg-bg-rail",
   "outline-cyan":
-    "border border-accent-cyan text-accent-cyan hover:bg-accent-cyan-dim active:scale-95",
+    "bg-bg-plate text-fg-primary border border-border-control hover:border-signal-accent hover:bg-bg-rail",
   "outline-purple":
-    "border border-accent-purple text-accent-purple hover:bg-accent-purple-dim active:scale-95",
+    "bg-bg-plate text-fg-primary border border-border-control hover:bg-bg-rail",
+  ghost:
+    "bg-transparent text-fg-secondary border border-transparent hover:border-border-grid hover:bg-bg-rail hover:text-fg-primary",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
-  sm: "px-3 py-1 text-sm rounded-lg",
-  md: "px-4 py-2 text-sm rounded-lg",
-  lg: "px-6 py-3 text-base rounded-lg",
+  sm: "min-h-[1.875rem] px-2.5 py-1 text-[0.8125rem] rounded-[3px]",
+  md: "min-h-[2.125rem] px-3.5 py-1.5 text-[0.875rem] rounded-[3px]",
+  lg: "min-h-[2.375rem] px-4 py-2 text-[0.875rem] rounded-[3px]",
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ variant = "primary", size = "md", className = "", disabled, children, ...props }, ref) => {
+  ({ variant = "primary", size = "md", type = "button", className = "", disabled, children, ...props }, ref) => {
     return (
       <button
         ref={ref}
-        className={`
-          inline-flex items-center justify-center gap-1.5 font-medium
-          transition-all duration-200 cursor-pointer
-          disabled:opacity-40 disabled:pointer-events-none
-          ${variantStyles[variant]}
-          ${sizeStyles[size]}
-          ${className}
-        `}
+        type={type}
+        className={`inline-flex items-center justify-center gap-1.5 font-medium whitespace-nowrap transition-[background-color,border-color,color,opacity] duration-100 cursor-pointer disabled:opacity-40 disabled:pointer-events-none ${variantStyles[variant]} ${sizeStyles[size]} ${className}`}
         disabled={disabled}
         {...props}
       >

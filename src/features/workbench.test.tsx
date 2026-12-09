@@ -13,6 +13,15 @@ import { TOOL_PATHS } from "../libs/tools";
 import HomePage from "./home-page";
 import JsonPage from "./json/json-page";
 
+const PINNED_TOOL_PATHS = [
+  "/json",
+  "/base64",
+  "/jwt",
+  "/diff",
+  "/hashing",
+  "/uuid",
+] as const;
+
 function renderPage(path: "/" | "/json") {
   render(
     <IntlProvider locale="en" messages={{ common, home, json, tools }}>
@@ -65,13 +74,25 @@ it("preserves native left and right caret movement while editing a query", async
   expect(input.selectionStart).toBe(4);
 });
 
-it("uses the directory search without a second Tools entry in the home navigation", () => {
+it("uses the directory search without a duplicate command switcher in home navigation while exposing brand and quick-switch links", () => {
   renderPage("/");
   const nav = within(
     screen.getByRole("navigation", { name: common.nav.mainNavigation }),
   );
   expect(screen.getByRole("combobox", { name: home.searchPlaceholder })).toBeVisible();
-  expect(nav.queryByRole("button", { name: common.nav.tools })).not.toBeInTheDocument();
+  const switcher = nav
+    .queryAllByRole("button")
+    .find((button) => button.getAttribute("aria-haspopup") === "dialog");
+  expect(switcher).toBeUndefined();
+  expect(nav.getByRole("link", { name: common.nav.brand })).toHaveAttribute("href", "/");
+  const navHrefs = nav.getAllByRole("link").map((link) => link.getAttribute("href"));
+  expect(navHrefs).toEqual(expect.arrayContaining([...PINNED_TOOL_PATHS]));
+});
+
+it("renders the home directory without Grouped or All view-mode toggle buttons", () => {
+  renderPage("/");
+  expect(screen.queryByRole("button", { name: /^grouped$/i })).not.toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: /^all$/i })).not.toBeInTheDocument();
 });
 
 it("shows JSON help immediately without a collapsible guide", () => {
@@ -109,18 +130,14 @@ it("shows a top-level null in the output instead of an empty object", async () =
   expect(output.getByText("null")).toBeVisible();
 });
 
-it("offers Back to top in the tab order only while scrolled down", () => {
+it("does not render a Back to top button even while scrolled down", () => {
   renderPage("/");
-  const back = () => screen.queryByRole<HTMLButtonElement>("button", { name: "Back to top" });
-  const focusable = () => Boolean(back() && !back()!.disabled && back()!.tabIndex >= 0);
-  expect.soft(focusable()).toBe(false);
+  expect(screen.queryByRole("button", { name: /back to top/i })).not.toBeInTheDocument();
   vi.stubGlobal("scrollY", 650);
   try {
     fireEvent.scroll(window);
-    expect(focusable()).toBe(true);
+    expect(screen.queryByRole("button", { name: /back to top/i })).not.toBeInTheDocument();
   } finally {
     vi.unstubAllGlobals();
   }
-  fireEvent.scroll(window);
-  expect(focusable()).toBe(false);
 });

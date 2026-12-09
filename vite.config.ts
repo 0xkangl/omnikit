@@ -13,7 +13,7 @@ export default defineConfig(({ mode, isPreview }) => {
         process.env.SITE_URL ?? env.SITE_URL ?? "",
       ),
     },
-    ssr: { noExternal: ["rc-slider", "prismjs"] },
+    ssr: { noExternal: ["prismjs"] },
     worker: { format: "es" },
   };
 });

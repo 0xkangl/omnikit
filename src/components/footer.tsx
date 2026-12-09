@@ -1,46 +1,35 @@
 import { useTranslations } from "use-intl";
+import { CONTACT_EMAIL } from "../libs/site";
 
-export type FooterPosition = "sticky" | "fixed" | "none" | "hidden";
+export type FooterPosition = "none" | "hidden";
 
-export default function Footer({ position }: { position: FooterPosition }) {
+export default function Footer({ position = "none" }: { position?: FooterPosition }) {
   const t = useTranslations("common");
 
-  if (position === "hidden") {
-    return <></>;
-  }
-
-  const positionClass = (() => {
-    switch (position) {
-      case "fixed":
-        return "fixed bottom-0 left-0 right-0";
-      case "sticky":
-        return "sticky bottom-0";
-      case "none":
-        return "";
-    }
-  })();
+  if (position === "hidden") return null;
 
   return (
-    <footer className={`bg-bg-surface border-t border-border-default py-2 px-4 ${positionClass}`}>
-      <div className="flex flex-col items-center justify-between gap-1 sm:flex-row">
-        <p className="text-fg-muted text-xs">
-          © {t("footer.copyright", { year: new Date().getFullYear() })}
-        </p>
-        <nav className="flex items-center gap-3">
-          <a href="/" className="text-fg-muted text-xs hover:text-accent-cyan transition-colors">
-            {t("footer.home")}
-          </a>
+    <footer className="border-t border-border-grid bg-bg-plate">
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-3 text-[0.8125rem] text-fg-muted sm:flex-row">
+        <p>© {t("footer.copyright", { year: new Date().getFullYear() })}</p>
+        <nav aria-label="Legal and contact" className="flex flex-wrap items-center gap-4">
           <a
             href="/tnc/terms"
-            className="text-fg-muted text-xs hover:text-accent-cyan transition-colors"
+            className="transition-colors duration-100 hover:text-signal-accent"
           >
             {t("footer.terms")}
           </a>
           <a
             href="/tnc/privacy"
-            className="text-fg-muted text-xs hover:text-accent-cyan transition-colors"
+            className="transition-colors duration-100 hover:text-signal-accent"
           >
             {t("footer.privacy")}
+          </a>
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className="font-mono transition-colors duration-100 hover:text-signal-accent"
+          >
+            {CONTACT_EMAIL}
           </a>
         </nav>
       </div>

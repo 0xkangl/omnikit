@@ -17,14 +17,14 @@ export const StyledInput = forwardRef<
   return (
     <div>
       {label && (
-        <label htmlFor={id} className="block text-sm font-medium text-fg-secondary mb-1">
+        <label htmlFor={id} className="block text-[0.8125rem] font-medium text-fg-secondary mb-1">
           {label}
         </label>
       )}
       <input
         ref={ref}
         id={id}
-        className={`w-full bg-bg-input border border-border-default rounded-lg px-3 py-2 text-fg-primary placeholder:text-fg-muted focus:outline-none focus:border-accent-cyan focus:shadow-input-focus transition-all duration-200 ${className}`}
+        className={`w-full rounded-[3px] border border-border-control bg-bg-readout px-3 py-1.5 text-[0.875rem] text-fg-primary placeholder:text-fg-muted buffer-well transition-[border-color,box-shadow] duration-100 focus:border-signal-accent focus:shadow-input-focus focus:outline-none ${className}`}
         {...props}
       />
     </div>
@@ -41,14 +41,14 @@ export const StyledTextarea = forwardRef<
   return (
     <div>
       {label && (
-        <label htmlFor={id} className="block text-sm font-medium text-fg-secondary mb-1">
+        <label htmlFor={id} className="block text-[0.8125rem] font-medium text-fg-secondary mb-1">
           {label}
         </label>
       )}
       <textarea
         ref={ref}
         id={id}
-        className={`w-full bg-bg-input border border-border-default rounded-lg px-3 py-2 text-fg-primary placeholder:text-fg-muted focus:outline-none focus:border-accent-cyan focus:shadow-input-focus transition-all duration-200 resize-y ${className}`}
+        className={`w-full rounded-[3px] border border-border-control bg-bg-readout px-3 py-2 text-[0.875rem] text-fg-primary placeholder:text-fg-muted buffer-well transition-[border-color,box-shadow] duration-100 focus:border-signal-accent focus:shadow-input-focus focus:outline-none resize-y ${className}`}
         {...props}
       />
     </div>
@@ -65,7 +65,7 @@ export const StyledSelect = forwardRef<
   return (
     <div className="w-full">
       {label && (
-        <label htmlFor={id} className="block text-sm font-medium text-fg-secondary mb-1">
+        <label htmlFor={id} className="block text-[0.8125rem] font-medium text-fg-secondary mb-1">
           {label}
         </label>
       )}
@@ -73,13 +73,13 @@ export const StyledSelect = forwardRef<
         <select
           ref={ref}
           id={id}
-          className={`w-full appearance-none bg-bg-input border border-border-default rounded-lg px-3 py-2 pr-8 text-fg-primary focus:outline-none focus:border-accent-cyan focus:shadow-input-focus hover:border-fg-muted transition-all duration-200 ${className}`}
+          className={`w-full appearance-none rounded-[3px] border border-border-control bg-bg-plate px-3 py-1.5 pr-8 text-[0.875rem] text-fg-primary bevel-cap transition-[border-color,box-shadow] duration-100 focus:border-signal-accent focus:shadow-input-focus focus:outline-none ${className}`}
           {...props}
         >
           {children}
         </select>
         <span className="select-arrow text-fg-muted pointer-events-none">
-          <ChevronDown size={14} />
+          <ChevronDown size={14} aria-hidden="true" />
         </span>
       </div>
     </div>
@@ -93,13 +93,13 @@ interface StyledCheckboxProps extends InputHTMLAttributes<HTMLInputElement> {
 
 export function StyledCheckbox({ label, className = "", ...props }: StyledCheckboxProps) {
   return (
-    <label className={`flex items-center gap-2 cursor-pointer ${className}`}>
+    <label className={`inline-flex items-center gap-2 cursor-pointer select-none ${className}`}>
       <input
         type="checkbox"
-        className="w-4 h-4 rounded accent-accent-cyan bg-bg-input border-border-default cursor-pointer"
+        className="h-4 w-4 rounded-[2px] border-border-control bg-bg-readout cursor-pointer"
         {...props}
       />
-      <span className="text-fg-secondary text-sm">{label}</span>
+      <span className="text-[0.8125rem] text-fg-secondary">{label}</span>
     </label>
   );
 }

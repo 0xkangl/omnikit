@@ -1,44 +1,51 @@
-import { useState, useEffect, useRef, useSyncExternalStore } from "react";
-import { OnboardingPopover } from "./ui/onboarding-popover";
-import { useOnboarding } from "../hooks/use-onboarding";
-import { STORAGE_KEYS } from "../libs/storage-keys";
-import {
-  Search,
-  Sun,
-  Moon,
-  ClipboardX,
-  Maximize,
-  ShieldCheck,
-} from "lucide-react";
+import { useState, useEffect, useId, useSyncExternalStore } from "react";
+import { Search, Sun, Moon, ClipboardX } from "lucide-react";
 import { useTranslations } from "use-intl";
 import { usePathname } from "../i18n/navigation";
 import { useSearchShortcut } from "../hooks/use-search-shortcut";
 import { useTheme } from "../libs/theme";
-import { useFullscreen } from "../hooks/use-fullscreen";
 import { showToast } from "../libs/toast";
+import { QUICK_ACCESS_DEFAULT } from "../libs/tools";
+import { pathTrim } from "../utils/path";
 import ToolsDrawer from "./tools-drawer";
 
-export type HeaderPosition = "sticky" | "none" | "hidden";
+export type HeaderPosition = "sticky" | "hidden";
 
-export default function Header({ position }: { position: HeaderPosition }) {
+const PINNED_SHORT_LABELS: Record<string, string> = {
+  json: "JSON",
+  base64: "Base64",
+  jwt: "JWT",
+  diff: "Diff",
+  hashing: "Hash",
+  uuid: "UUID",
+};
+
+function isEditableElement(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  const tag = target.tagName;
+  return (
+    tag === "INPUT" ||
+    tag === "TEXTAREA" ||
+    tag === "SELECT" ||
+    target.isContentEditable
+  );
+}
+
+export default function Header({ position = "sticky" }: { position?: HeaderPosition }) {
   const { theme, toggleTheme } = useTheme();
   const t = useTranslations("common");
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [clipAnimating, setClipAnimating] = useState(false);
-  const [themeAnimating, setThemeAnimating] = useState(false);
-  const fullscreen = useFullscreen();
   const shortcut = useSearchShortcut();
-  const showTools = usePathname() !== "/";
-  const clipboardButton = useRef<HTMLButtonElement>(null);
-  const { shouldShow, dismiss } = useOnboarding(
-    STORAGE_KEYS.onboardingClearClipboard,
-  );
+  const pathname = pathTrim(usePathname());
+  const showTools = pathname !== "/";
+  const dialogId = useId();
+
   const themeLabel = t(
     theme === "dark" ? "nav.switchToLight" : "nav.switchToDark",
   );
   const clipboardSupported = useSyncExternalStore(
     () => () => {},
-    () => !!navigator.clipboard,
+    () => typeof navigator !== "undefined" && !!navigator.clipboard,
     () => false,
   );
 
@@ -48,6 +55,15 @@ export default function Header({ position }: { position: HeaderPosition }) {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
         setDrawerOpen(true);
+      } else if (
+        event.key === "/" &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        !event.altKey &&
+        !isEditableElement(event.target)
+      ) {
+        event.preventDefault();
+        setDrawerOpen(true);
       }
     }
     document.addEventListener("keydown", handleKeyDown);
@@ -55,7 +71,6 @@ export default function Header({ position }: { position: HeaderPosition }) {
   }, [showTools, position]);
 
   async function clearClipboard() {
-    setClipAnimating(true);
     try {
       await navigator.clipboard.writeText("");
       showToast(t("clearedClipboard"), "success");
@@ -68,89 +83,96 @@ export default function Header({ position }: { position: HeaderPosition }) {
 
   return (
     <nav
-      className={`${position === "sticky" ? "sticky top-0 z-40" : "relative z-40"} border-b border-border-default bg-bg-base`}
+      className={`${position === "sticky" ? "sticky top-0 z-40" : "relative z-40"} border-b border-border-grid bg-bg-plate`}
       aria-label={t("nav.mainNavigation")}
     >
-      <div className="flex items-center justify-between gap-2 px-4 py-2 lg:px-6">
-        <a
-          href="/"
-          className="flex items-center gap-2 font-display text-xl font-bold tracking-tight text-fg-primary"
-        >
-          <img src="/favicon.svg" alt="" width={26} height={26} />
-          {t("nav.brand")}
-        </a>
-        <div className="flex items-center gap-1 sm:gap-2">
+      <div className="mx-auto flex min-h-[2.75rem] max-w-7xl items-stretch justify-between">
+        <div className="flex min-w-0 items-stretch">
+          <a
+            href="/"
+            className="flex shrink-0 items-center gap-2 border-r border-border-grid px-4 text-[0.9375rem] font-bold tracking-[-0.03em] text-fg-primary transition-colors duration-100 hover:bg-bg-readout"
+          >
+            <span
+              className="inline-block h-2 w-2 shrink-0 bg-signal-accent"
+              aria-hidden="true"
+            />
+            {t("nav.brand")}
+          </a>
+          <div className="flex items-stretch overflow-x-auto scrollbar-none">
+            {QUICK_ACCESS_DEFAULT.map((key) => {
+              const href = `/${key}`;
+              const active = pathname === href;
+              return (
+                <a
+                  key={key}
+                  href={href}
+                  aria-current={active ? "page" : undefined}
+                  className={`flex shrink-0 items-center border-r border-border-grid border-t-2 px-3 text-[0.8125rem] whitespace-nowrap transition-[background-color,color] duration-100 ${
+                    active
+                      ? "border-t-signal-accent bg-bg-readout font-semibold text-fg-primary"
+                      : "border-t-transparent font-medium text-fg-secondary hover:bg-bg-readout hover:text-fg-primary"
+                  }`}
+                >
+                  {PINNED_SHORT_LABELS[key] ?? key}
+                </a>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="flex shrink-0 items-center gap-1.5 px-3">
           {showTools && (
             <button
               type="button"
               aria-haspopup="dialog"
               aria-expanded={drawerOpen}
+              aria-controls={dialogId}
               aria-label={t("nav.tools")}
               onClick={() => setDrawerOpen(true)}
-              className="flex min-h-10 items-center gap-2 rounded-md border border-border-default bg-bg-surface px-3 text-sm font-medium hover:border-accent-cyan"
+              className="inline-flex min-h-[1.875rem] items-center gap-2 rounded-[3px] border border-border-grid bg-bg-readout px-2.5 text-[0.8125rem] font-medium text-fg-secondary buffer-well transition-[border-color,color] duration-100 hover:border-border-control hover:text-fg-primary cursor-pointer"
             >
-              <Search size={15} />
-              {t("nav.tools")}
-              <kbd
-                aria-hidden="true"
-                className="hidden text-xs text-fg-muted sm:inline"
-              >
-                {shortcut}
-              </kbd>
+              <Search size={14} aria-hidden="true" />
+              <span className="hidden sm:inline">{t("nav.tools")}</span>
+              {shortcut && (
+                <kbd aria-hidden="true" className="keycap hidden sm:inline-flex">
+                  {shortcut}
+                </kbd>
+              )}
             </button>
           )}
           {clipboardSupported && (
-            <>
-              <button
-                ref={clipboardButton}
-                type="button"
-                className={`nav-shortcut ${clipAnimating ? "nav-btn-clear" : ""}`}
-                title={t("nav.clearClipboard")}
-                aria-label={t("nav.clearClipboard")}
-                onClick={clearClipboard}
-                onAnimationEnd={() => setClipAnimating(false)}
-              >
-                <ClipboardX size={16} />
-              </button>
-              <OnboardingPopover
-                show={shouldShow && !drawerOpen}
-                onDismiss={dismiss}
-                targetRef={clipboardButton}
-                icon={<ShieldCheck size={16} />}
-                title={t("onboarding.clearClipboardTitle")}
-                description={t("onboarding.clearClipboardDesc")}
-                buttonLabel={t("onboarding.gotIt")}
-              />
-            </>
-          )}
-          {fullscreen.isSupported && (
             <button
               type="button"
-              className="nav-shortcut"
-              title={t("nav.fullscreen")}
-              aria-label={t("nav.fullscreen")}
-              onClick={fullscreen.toggle}
+              className="grid h-8 w-8 place-items-center rounded-[3px] border border-transparent text-fg-secondary transition-[background-color,border-color,color] duration-100 hover:border-border-grid hover:bg-bg-rail hover:text-fg-primary cursor-pointer"
+              title={t("nav.clearClipboard")}
+              aria-label={t("nav.clearClipboard")}
+              onClick={clearClipboard}
             >
-              <Maximize size={16} />
+              <ClipboardX size={15} aria-hidden="true" />
             </button>
           )}
           <button
             type="button"
-            className={`nav-shortcut ${themeAnimating ? "nav-btn-flip" : ""}`}
+            className="grid h-8 w-8 place-items-center rounded-[3px] border border-transparent text-fg-secondary transition-[background-color,border-color,color] duration-100 hover:border-border-grid hover:bg-bg-rail hover:text-fg-primary cursor-pointer"
             title={themeLabel}
             aria-label={themeLabel}
-            onClick={() => {
-              setThemeAnimating(true);
-              toggleTheme();
-            }}
-            onAnimationEnd={() => setThemeAnimating(false)}
+            onClick={toggleTheme}
           >
-            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+            {theme === "dark" ? (
+              <Sun size={15} aria-hidden="true" />
+            ) : (
+              <Moon size={15} aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
+
       {showTools && drawerOpen && (
-        <ToolsDrawer open onClose={() => setDrawerOpen(false)} />
+        <ToolsDrawer
+          id={dialogId}
+          open
+          onClose={() => setDrawerOpen(false)}
+        />
       )}
     </nav>
   );

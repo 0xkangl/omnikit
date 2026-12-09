@@ -1,4 +1,3 @@
-import { Disclosure, DisclosureButton, DisclosurePanel } from "@headlessui/react";
 import { ChevronDown } from "lucide-react";
 import { ReactNode } from "react";
 
@@ -16,25 +15,22 @@ interface AccordionProps {
 export function Accordion({ items, className = "" }: AccordionProps) {
   return (
     <div
-      className={`divide-y divide-border-default border border-border-default rounded-xl overflow-hidden ${className}`}
+      className={`divide-y divide-border-grid border border-border-grid rounded-[4px] bg-bg-plate overflow-hidden ${className}`}
     >
       {items.map((item, index) => (
-        <Disclosure key={index} defaultOpen={item.defaultOpen}>
-          {({ open }) => (
-            <>
-              <DisclosureButton className="flex w-full items-center justify-between px-4 py-3 text-left text-fg-primary font-semibold transition-colors hover:bg-bg-elevated/50">
-                <span>{item.title}</span>
-                <ChevronDown
-                  size={18}
-                  className={`text-fg-muted transition-transform duration-200 ${open ? "rotate-180" : ""}`}
-                />
-              </DisclosureButton>
-              <DisclosurePanel className="px-4 pb-3 pt-1 text-fg-secondary text-sm">
-                {item.content}
-              </DisclosurePanel>
-            </>
-          )}
-        </Disclosure>
+        <details key={index} open={item.defaultOpen} className="group">
+          <summary className="flex w-full list-none items-center justify-between gap-3 px-4 py-3 text-left text-[0.9375rem] font-medium text-fg-primary transition-[background-color] duration-100 hover:bg-bg-rail cursor-pointer [&::-webkit-details-marker]:hidden">
+            <span>{item.title}</span>
+            <ChevronDown
+              size={16}
+              aria-hidden="true"
+              className="shrink-0 text-fg-muted transition-transform duration-150 group-open:rotate-180"
+            />
+          </summary>
+          <div className="border-t border-border-grid bg-bg-readout px-4 py-3 text-[0.9375rem] leading-relaxed text-fg-secondary">
+            {item.content}
+          </div>
+        </details>
       ))}
     </div>
   );

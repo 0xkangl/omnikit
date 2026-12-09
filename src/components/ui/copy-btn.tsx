@@ -9,9 +9,7 @@ interface CopyButtonProps extends Pick<ComponentProps<typeof Button>, "variant" 
   className?: string;
   toast?: boolean;
   timeout?: number;
-  /** When true, always render the button — disabled state when content is empty */
   alwaysShow?: boolean;
-  /** When provided, renders as a labeled Button component matching toolbar style */
   label?: string;
 }
 
@@ -62,9 +60,9 @@ export function CopyButton({
   }
 
   const icon = copied ? (
-    <ClipboardCheck size={label ? 14 : 18} className="text-accent-cyan" />
+    <ClipboardCheck size={label ? 14 : 16} className="text-success" aria-hidden="true" />
   ) : (
-    <Clipboard size={label ? 14 : 18} />
+    <Clipboard size={label ? 14 : 16} aria-hidden="true" />
   );
 
   if (label) {
@@ -87,8 +85,8 @@ export function CopyButton({
       type="button"
       onClick={handleCopy}
       disabled={disabled}
-      className={`text-fg-muted hover:text-accent-cyan transition-colors duration-200 ${disabled ? "opacity-30 cursor-not-allowed" : ""} ${className}`}
-      title="Copy"
+      className={`inline-flex items-center justify-center rounded-[2px] p-1 text-fg-secondary transition-[color,background-color] duration-100 hover:bg-bg-rail hover:text-fg-primary cursor-pointer ${disabled ? "opacity-35 cursor-not-allowed" : ""} ${className}`}
+      title={tc("copy")}
       aria-label={tc("copy")}
     >
       {icon}

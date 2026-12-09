@@ -1,11 +1,10 @@
 import { startTransition, useEffect, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import { useTranslations } from "use-intl";
-import { ArrowUpRight, CornerDownLeft, Search, X } from "lucide-react";
+import { CornerDownLeft, X } from "lucide-react";
 import Layout from "../components/layout";
 import { useRecentTools } from "../hooks/use-recent-tools";
 import { useSearchShortcut } from "../hooks/use-search-shortcut";
-import { STORAGE_KEYS } from "../libs/storage-keys";
 import {
   getToolCardMap,
   getToolCardsByKeys,
@@ -14,11 +13,8 @@ import {
 } from "../libs/tools";
 import type { ToolCard } from "../libs/tools";
 import { searchTools } from "../libs/tools-search";
-import "./home-index.css";
 
-type ViewMode = "grouped" | "all";
-
-function ToolRow({
+function MatrixToolRow({
   tool,
   sample,
   selected,
@@ -29,24 +25,39 @@ function ToolRow({
   selected?: boolean;
   onVisit: (key: string) => void;
 }) {
+  const Icon = tool.icon;
   const option = selected !== undefined;
   return (
     <a
       href={tool.path}
       onClick={() => onVisit(tool.key)}
-      className="index-row"
       role={option ? "option" : undefined}
       aria-selected={selected}
       id={option ? `home-option-${tool.key}` : undefined}
       tabIndex={option ? -1 : undefined}
+      className={`group flex min-h-[2.375rem] items-center justify-between gap-2.5 border-b border-border-grid border-l-2 px-3 py-1.5 transition-[background-color,border-color] duration-75 last:border-b-0 ${
+        selected
+          ? "border-l-signal-accent bg-bg-readout"
+          : "border-l-transparent bg-bg-plate hover:border-l-signal-accent hover:bg-bg-readout"
+      }`}
     >
-      <strong>{tool.title}</strong>
-      <code aria-hidden="true">{sample}</code>
-      {selected ? (
-        <CornerDownLeft size={14} aria-hidden="true" />
-      ) : (
-        <ArrowUpRight size={14} aria-hidden="true" />
-      )}
+      <span className="flex min-w-0 items-center gap-2">
+        <Icon size={14} aria-hidden="true" className="shrink-0 text-fg-muted" />
+        <span className="truncate text-[0.875rem] font-medium text-fg-primary">
+          {tool.title}
+        </span>
+      </span>
+      <span className="flex shrink-0 items-center gap-2">
+        <code
+          aria-hidden="true"
+          className="font-mono text-[0.8125rem] text-fg-muted whitespace-nowrap"
+        >
+          {sample}
+        </code>
+        {selected && (
+          <CornerDownLeft size={13} aria-hidden="true" className="text-signal-accent" />
+        )}
+      </span>
     </a>
   );
 }
@@ -58,14 +69,14 @@ export default function HomeClient() {
   const { recentTools, trackUsage } = useRecentTools();
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
-  const [view, setView] = useState<ViewMode>("grouped");
   const input = useRef<HTMLInputElement>(null);
+
   const cardMap = getToolCardMap(t);
   const tools = Array.from(cardMap.values());
   const searching = Boolean(query.trim());
   const matches = searching ? searchTools(query, tools) : [];
   const current = matches[activeIndex];
-  const shortcuts = getToolCardsByKeys(
+  const recentOrQuick = getToolCardsByKeys(
     recentTools.length ? recentTools.slice(0, 6) : QUICK_ACCESS_DEFAULT,
     cardMap,
   );
@@ -73,21 +84,18 @@ export default function HomeClient() {
   useEffect(() => {
     const initialQuery = new URLSearchParams(window.location.search).get("q");
     if (initialQuery) startTransition(() => setQuery(initialQuery));
-    try {
-      const saved = localStorage.getItem(STORAGE_KEYS.homeViewMode);
-      if (saved === "grouped" || saved === "all")
-        startTransition(() => setView(saved));
-    } catch {
-      /* 浏览器可以禁用本地存储。 */
-    }
 
     function focusSearch(event: globalThis.KeyboardEvent) {
-      if (
-        document.fullscreenElement ||
-        document.querySelector('[role="dialog"][aria-modal="true"]')
-      )
-        return;
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        input.current?.focus();
+      } else if (
+        event.key === "/" &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        !event.altKey &&
+        document.activeElement !== input.current
+      ) {
         event.preventDefault();
         input.current?.focus();
       }
@@ -107,8 +115,9 @@ export default function HomeClient() {
   }
 
   function handleSearchKey(event: KeyboardEvent<HTMLInputElement>) {
-    if (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229)
+    if (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) {
       return;
+    }
     if (event.key === "Escape") {
       clearSearch();
       return;
@@ -129,140 +138,159 @@ export default function HomeClient() {
     }
   }
 
-  function changeView(next: ViewMode) {
-    setView(next);
-    try {
-      localStorage.setItem(STORAGE_KEYS.homeViewMode, next);
-    } catch {
-      /* 当前标签中的视图选择仍然生效。 */
-    }
-  }
-
-  function toolRow(tool: ToolCard, selected?: boolean) {
-    return (
-      <ToolRow
-        key={tool.key}
-        tool={tool}
-        sample={home.raw(`samples.${tool.key}`)}
-        selected={selected}
-        onVisit={trackUsage}
-      />
-    );
-  }
-
   const quickLabel = recentTools.length
     ? home("recentlyUsed")
     : home("quickAccess");
+
   return (
-    <Layout headerPosition="sticky">
-      <div className="tool-index container mx-auto px-4">
-        <h1 className="index-heading">{home("subtitle")}</h1>
-        <div className="index-search">
-          <Search size={19} aria-hidden="true" />
-          <input
-            ref={input}
-            role="combobox"
-            type="text"
-            enterKeyHint="go"
-            autoComplete="off"
-            value={query}
-            aria-label={home("searchPlaceholder")}
-            placeholder={home("searchPlaceholder")}
-            aria-autocomplete="list"
-            aria-controls={searching ? "home-search-results" : undefined}
-            aria-expanded={searching}
-            aria-activedescendant={
-              current ? `home-option-${current.key}` : undefined
-            }
-            onChange={(event) => changeQuery(event.target.value)}
-            onKeyDown={handleSearchKey}
-          />
-          {query && (
-            <button
-              type="button"
-              className="p-2"
-              onClick={clearSearch}
-              aria-label={home("clearSearch")}
+    <Layout masthead={null}>
+      <div className="mx-auto max-w-7xl px-4 pt-5 pb-6">
+        <header className="mb-3.5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+          <h1 className="text-[1.5rem] font-semibold leading-tight tracking-[-0.03em] text-fg-primary sm:text-[1.75rem]">
+            {home("subtitle")}
+          </h1>
+          <p className="font-mono text-[0.8125rem] text-fg-muted">
+            {home.has("lead")
+              ? home("lead")
+              : "21 browser-native tools · Zero server requests"}
+          </p>
+        </header>
+
+        <div className="machined-frame">
+          <div className="flex min-h-[2.75rem] items-center gap-2.5 border-b border-border-grid bg-bg-readout px-3.5 buffer-well focus-within:ring-1 focus-within:ring-inset focus-within:ring-signal-accent">
+            <span
+              aria-hidden="true"
+              className="font-mono text-[0.875rem] font-semibold text-signal-accent select-none"
             >
-              <X size={16} aria-hidden="true" />
-            </button>
-          )}
-          {shortcut && <kbd>{shortcut}</kbd>}
-        </div>
-        {searching ? (
-          <section className="index-matches">
-            <p className="index-status" role="status">
-              {matches.length
-                ? home("resultsCount", { count: matches.length })
-                : home("noResults", { query })}
-            </p>
-            <div
-              role="listbox"
-              id="home-search-results"
-              aria-label={home("allTools")}
-            >
-              {matches.map((tool, index) =>
-                toolRow(tool, activeIndex === index),
-              )}
-            </div>
-          </section>
-        ) : (
-          <>
-            <section className="index-quick">
-              <h2 id="quick-label">{quickLabel}</h2>
-              <nav aria-labelledby="quick-label">
-                {shortcuts.map((tool) => (
-                  <a
-                    key={tool.key}
-                    href={tool.path}
-                    title={tool.title}
-                    onClick={() => trackUsage(tool.key)}
-                  >
-                    <tool.icon size={14} aria-hidden="true" />
-                    {home.has(`quickNames.${tool.key}`)
-                      ? home(`quickNames.${tool.key}`)
-                      : tool.title}
-                  </a>
-                ))}
-              </nav>
-            </section>
-            <div className="index-directory-head">
-              <h2>{home("allTools")}</h2>
-              <div
-                className="index-view"
-                role="group"
-                aria-label={home("viewMode")}
+              &gt;_
+            </span>
+            <input
+              ref={input}
+              role="combobox"
+              type="text"
+              enterKeyHint="go"
+              autoComplete="off"
+              value={query}
+              aria-label={home("searchPlaceholder")}
+              placeholder={home("searchPlaceholder")}
+              aria-autocomplete="list"
+              aria-controls={searching ? "home-search-results" : undefined}
+              aria-expanded={searching}
+              aria-activedescendant={
+                current ? `home-option-${current.key}` : undefined
+              }
+              onChange={(event) => changeQuery(event.target.value)}
+              onKeyDown={handleSearchKey}
+              className="min-w-0 flex-1 bg-transparent py-2.5 text-[0.9375rem] text-fg-primary placeholder:text-fg-muted outline-none"
+            />
+            {query && (
+              <button
+                type="button"
+                className="grid h-7 w-7 place-items-center rounded-[2px] text-fg-secondary transition-colors duration-100 hover:bg-bg-rail hover:text-fg-primary cursor-pointer"
+                onClick={clearSearch}
+                aria-label={home("clearSearch")}
               >
-                {(["grouped", "all"] as const).map((mode) => (
-                  <button
-                    type="button"
-                    key={mode}
-                    aria-pressed={view === mode}
-                    onClick={() => changeView(mode)}
-                  >
-                    {home(mode === "grouped" ? "viewGrouped" : "viewAll")}
-                  </button>
-                ))}
-              </div>
-            </div>
-            {view === "grouped" ? (
-              <div className="index-groups">
-                {TOOL_CATEGORIES.map((category) => (
-                  <section key={category.key} className="index-group">
-                    <h3>{t(`categories.${category.key}`)}</h3>
-                    {getToolCardsByKeys(category.tools, cardMap).map((tool) =>
-                      toolRow(tool),
-                    )}
-                  </section>
-                ))}
-              </div>
-            ) : (
-              <div className="index-flat">
-                {tools.map((tool) => toolRow(tool))}
-              </div>
+                <X size={15} aria-hidden="true" />
+              </button>
             )}
-          </>
-        )}
+            <kbd aria-hidden="true" className="keycap hidden sm:inline-flex">
+              /
+            </kbd>
+            {shortcut && (
+              <kbd aria-hidden="true" className="keycap hidden sm:inline-flex">
+                {shortcut}
+              </kbd>
+            )}
+          </div>
+
+          {searching ? (
+            <section className="bg-bg-plate">
+              <p
+                role="status"
+                className="border-b border-border-grid bg-bg-rail px-3.5 py-1.5 font-mono text-[0.8125rem] text-fg-secondary"
+              >
+                {matches.length
+                  ? home("resultsCount", { count: matches.length })
+                  : home("noResults", { query })}
+              </p>
+              <div
+                role="listbox"
+                id="home-search-results"
+                aria-label={home("allTools")}
+              >
+                {matches.map((tool, index) => (
+                  <MatrixToolRow
+                    key={tool.key}
+                    tool={tool}
+                    sample={home.raw(`samples.${tool.key}`)}
+                    selected={activeIndex === index}
+                    onVisit={trackUsage}
+                  />
+                ))}
+              </div>
+            </section>
+          ) : (
+            <>
+              {recentTools.length > 0 && (
+                <section
+                  aria-labelledby="quick-label"
+                  className="flex flex-wrap items-center gap-x-2 gap-y-1.5 border-b border-border-grid bg-bg-rail px-3.5 py-2"
+                >
+                  <h2
+                    id="quick-label"
+                    className="mr-1 font-mono text-[0.8125rem] font-medium text-fg-muted"
+                  >
+                    {quickLabel}
+                  </h2>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {recentOrQuick.map((tool) => (
+                      <a
+                        key={tool.key}
+                        href={tool.path}
+                        onClick={() => trackUsage(tool.key)}
+                        className="inline-flex min-h-[1.75rem] items-center gap-1.5 rounded-[3px] border border-border-grid bg-bg-plate px-2.5 text-[0.8125rem] font-medium text-fg-primary bevel-cap transition-[border-color] duration-100 hover:border-signal-accent"
+                      >
+                        <tool.icon size={13} aria-hidden="true" className="text-fg-muted" />
+                        {home.has(`quickNames.${tool.key}`)
+                          ? home(`quickNames.${tool.key}`)
+                          : tool.title}
+                      </a>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              <div className="grid grid-cols-1 gap-px bg-border-grid md:grid-cols-2 lg:grid-cols-3">
+                {TOOL_CATEGORIES.map((category) => {
+                  const categoryTools = getToolCardsByKeys(category.tools, cardMap);
+                  return (
+                    <section
+                      key={category.key}
+                      className="flex flex-col bg-bg-plate"
+                    >
+                      <h2 className="flex items-center justify-between border-b border-border-grid bg-bg-rail px-3.5 py-2 text-[0.8125rem] font-semibold text-fg-secondary">
+                        <span>{t(`categories.${category.key}`)}</span>
+                        <span className="font-mono text-[0.8125rem] font-normal text-fg-muted">
+                          {categoryTools.length}
+                        </span>
+                      </h2>
+                      <div className="flex flex-1 flex-col">
+                        {categoryTools.map((tool) => (
+                          <MatrixToolRow
+                            key={tool.key}
+                            tool={tool}
+                            sample={home.raw(`samples.${tool.key}`)}
+                            onVisit={trackUsage}
+                          />
+                        ))}
+                      </div>
+                    </section>
+                  );
+                })}
+              </div>
+            </>
+          )}
+        </div>
       </div>
     </Layout>
   );

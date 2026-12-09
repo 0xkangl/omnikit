@@ -37,7 +37,8 @@ export interface ToolEntry {
   key: string;
   path: string;
   icon: LucideIcon;
-  emoji: string;
+  spec: string;
+  fileBased?: boolean;
   sameAs?: string[];
   references?: string[];
 }
@@ -46,7 +47,7 @@ export type ToolCategory = "text" | "encoding" | "security" | "generators" | "re
 
 export interface CategoryGroup {
   key: ToolCategory;
-  tools: string[]; // tool keys in display order
+  tools: string[];
 }
 
 export const TOOL_CATEGORIES: CategoryGroup[] = [
@@ -71,7 +72,6 @@ export const TOOL_CATEGORIES: CategoryGroup[] = [
 
 export const QUICK_ACCESS_DEFAULT: string[] = ["json", "base64", "jwt", "diff", "hashing", "uuid"];
 
-// TODO(claude): review this tradeoff — reordering related tools changes which links users see first.
 export const TOOL_RELATIONS: Record<string, string[]> = {
   json: ["csv", "yaml", "diff"],
   base64: ["urlencoder", "hashing", "cipher"],
@@ -96,42 +96,26 @@ export const TOOL_RELATIONS: Record<string, string[]> = {
   ascii: ["htmlcode", "numbase", "httpstatus"],
 };
 
-const PALETTE_SIZE = 20;
-
-function hashCode(str: string): number {
-  let h = 0;
-  for (let i = 0; i < str.length; i++) {
-    h = Math.imul(h ^ str.charCodeAt(i), 0x5bd1e995);
-    h ^= h >>> 15;
-  }
-  return Math.abs(h);
-}
-
-export function getToolIconColor(path: string): string {
-  const index = hashCode(path) % PALETTE_SIZE;
-  return `var(--tool-icon-${index})`;
-}
-
 export const TOOLS: ToolEntry[] = [
   {
     key: "json",
     path: "/json",
     icon: FileJson,
-    emoji: "{}",
+    spec: "RFC 8259 / JSON5",
     references: ["https://www.json.org", "https://datatracker.ietf.org/doc/html/rfc8259"],
   },
   {
     key: "base64",
     path: "/base64",
     icon: FileCode,
-    emoji: "🔢",
+    spec: "RFC 4648",
     references: ["https://datatracker.ietf.org/doc/html/rfc4648"],
   },
   {
     key: "jwt",
     path: "/jwt",
     icon: ShieldCheck,
-    emoji: "🔐",
+    spec: "RFC 7519",
     references: [
       "https://datatracker.ietf.org/doc/html/rfc7519",
       "https://en.wikipedia.org/wiki/JSON_Web_Token",
@@ -141,7 +125,7 @@ export const TOOLS: ToolEntry[] = [
     key: "uuid",
     path: "/uuid",
     icon: FingerprintPattern,
-    emoji: "🆔",
+    spec: "RFC 9562",
     references: [
       "https://datatracker.ietf.org/doc/html/rfc4122",
       "https://datatracker.ietf.org/doc/html/rfc9562",
@@ -151,63 +135,64 @@ export const TOOLS: ToolEntry[] = [
     key: "hashing",
     path: "/hashing",
     icon: Hash,
-    emoji: "#️⃣",
+    spec: "SHA-2 / SHA-3 / HMAC",
     references: ["https://en.wikipedia.org/wiki/Cryptographic_hash_function"],
   },
   {
     key: "urlencoder",
     path: "/urlencoder",
     icon: Percent,
-    emoji: "🔗",
+    spec: "RFC 3986",
     references: ["https://developer.mozilla.org/en-US/docs/Glossary/percent-encoding"],
   },
   {
     key: "unixtime",
     path: "/unixtime",
     icon: Timer,
-    emoji: "⏱️",
+    spec: "POSIX Epoch",
     references: ["https://en.wikipedia.org/wiki/Unix_time"],
   },
   {
     key: "diff",
     path: "/diff",
     icon: GitCompare,
-    emoji: "📄",
+    spec: "Myers Diff",
     references: ["https://en.wikipedia.org/wiki/Diff_utility"],
   },
   {
     key: "folder-diff",
     path: "/folder-diff",
     icon: FolderGit2,
-    emoji: "📁",
+    spec: "SHA-256 Tree",
+    fileBased: true,
     references: ["https://en.wikipedia.org/wiki/File_comparison"],
   },
   {
     key: "password",
     path: "/password",
     icon: KeyRound,
-    emoji: "🔑",
+    spec: "Web Crypto CSPRNG",
     references: ["https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"],
   },
   {
     key: "sshkey",
     path: "/sshkey",
     icon: Terminal,
-    emoji: "🖥️",
+    spec: "OpenSSH / RFC 4251",
     references: ["https://datatracker.ietf.org/doc/html/rfc4251"],
   },
   {
     key: "markdown",
     path: "/markdown",
     icon: FileText,
-    emoji: "📝",
+    spec: "GFM / Mermaid",
     references: ["https://commonmark.org/"],
   },
   {
     key: "qrcode",
     path: "/qrcode",
     icon: QrCode,
-    emoji: "📱",
+    spec: "ISO/IEC 18004",
     references: [
       "https://en.wikipedia.org/wiki/QR_code",
       "https://www.iso.org/standard/62021.html",
@@ -217,44 +202,45 @@ export const TOOLS: ToolEntry[] = [
     key: "csv",
     path: "/csv",
     icon: FileSpreadsheet,
-    emoji: "📊",
+    spec: "RFC 4180",
     references: ["https://datatracker.ietf.org/doc/html/rfc4180"],
   },
   {
     key: "cipher",
     path: "/cipher",
     icon: Lock,
-    emoji: "🔒",
+    spec: "AES / 3DES / RC4",
     references: ["https://en.wikipedia.org/wiki/Encryption"],
   },
-  { key: "numbase", path: "/numbase", icon: Binary, emoji: "🔢" },
+  { key: "numbase", path: "/numbase", icon: Binary, spec: "Base 2 / 8 / 10 / 16" },
   {
     key: "checksum",
     path: "/checksum",
     icon: FileCheck,
-    emoji: "✅",
+    spec: "Streaming File API",
+    fileBased: true,
     references: ["https://en.wikipedia.org/wiki/Checksum"],
   },
   {
     key: "httpstatus",
     path: "/httpstatus",
     icon: Globe,
-    emoji: "🌐",
+    spec: "RFC 9110 / IANA",
     references: ["https://developer.mozilla.org/en-US/docs/Web/HTTP/Status"],
   },
   {
     key: "yaml",
     path: "/yaml",
     icon: FileBraces,
-    emoji: "📄",
+    spec: "YAML 1.2",
     references: ["https://yaml.org/spec/"],
   },
-  { key: "htmlcode", path: "/htmlcode", icon: Code, emoji: "🔖" },
+  { key: "htmlcode", path: "/htmlcode", icon: Code, spec: "HTML5 Entities" },
   {
     key: "ascii",
     path: "/ascii",
     icon: Type,
-    emoji: "⌨️",
+    spec: "7-bit 0x00–0x7F",
     references: ["https://en.wikipedia.org/wiki/ASCII"],
   },
 ];

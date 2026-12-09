@@ -1,4 +1,5 @@
 import { useTranslations } from "use-intl";
+import { ArrowUpRight } from "lucide-react";
 import { TOOLS, TOOL_RELATIONS } from "../libs/tools";
 
 interface RelatedToolsProps {
@@ -16,31 +17,25 @@ export default function RelatedTools({ currentTool }: RelatedToolsProps) {
 
   if (relatedTools.length === 0) return null;
 
-
   return (
-    <section className="mt-10">
-      <div className="flex items-center gap-4 mb-4">
-        <h2 className="text-sm font-semibold text-fg-secondary whitespace-nowrap">
-          {t("relatedTools")}
-        </h2>
-        <div className="h-px flex-1 bg-border-default" aria-hidden="true" />
-      </div>
-      <div className="flex flex-wrap gap-2">
+    <section id="related-tools" className="deferred-section mt-8 border-t border-border-grid pt-5">
+      <h2 className="mb-3 text-[0.875rem] font-semibold text-fg-secondary">
+        {t("relatedTools")}
+      </h2>
+      <div className="machined-frame grid grid-cols-1 gap-px sm:grid-cols-2 lg:grid-cols-4">
         {relatedTools.map((tool) => {
           const Icon = tool.icon;
           return (
             <a
               key={tool.key}
               href={tool.path}
-              className="group flex items-center gap-2 rounded-lg border border-border-default bg-bg-surface px-3 py-2 text-sm text-fg-secondary transition-all hover:border-accent-cyan/40 hover:bg-bg-elevated hover:text-fg-primary"
+              className="group flex items-center justify-between gap-2 border-l-2 border-l-transparent bg-bg-plate px-3.5 py-2.5 text-[0.875rem] font-medium text-fg-primary transition-[background-color,border-color] duration-100 hover:border-l-signal-accent hover:bg-bg-readout"
             >
-              <Icon
-                size={14}
-
-                className="shrink-0 text-accent-cyan"
-                aria-hidden="true"
-              />
-              <span>{t(`${tool.key}.shortTitle`)}</span>
+              <span className="flex min-w-0 items-center gap-2">
+                <Icon size={14} className="shrink-0 text-fg-muted" aria-hidden="true" />
+                <span className="truncate">{t(`${tool.key}.shortTitle`)}</span>
+              </span>
+              <ArrowUpRight size={13} className="shrink-0 text-fg-muted" aria-hidden="true" />
             </a>
           );
         })}

@@ -53,15 +53,15 @@ export const LineNumberedTextarea = forwardRef<HTMLTextAreaElement, Props>(
 
     if (!showLineNumbers) {
       const taClass = autoGrow
-        ? `w-full bg-bg-input border border-border-default rounded-lg px-3 py-2 text-fg-primary placeholder:text-fg-muted focus:outline-none focus:border-accent-cyan focus:shadow-input-focus transition-all duration-200 resize-none scrollbar-thin ${className}`
-        : `w-full flex-1 min-h-0 bg-bg-input border border-border-default rounded-lg px-3 py-2 text-fg-primary placeholder:text-fg-muted focus:outline-none focus:border-accent-cyan focus:shadow-input-focus transition-all duration-200 resize-none scrollbar-thin ${className}`;
+        ? `w-full bg-bg-readout border border-border-control rounded-[3px] px-3 py-2 text-fg-primary placeholder:text-fg-muted buffer-well focus:outline-none focus:border-signal-accent focus:shadow-input-focus transition-[border-color,box-shadow] duration-100 resize-none scrollbar-thin ${className}`
+        : `w-full flex-1 min-h-0 bg-bg-readout border border-border-control rounded-[3px] px-3 py-2 text-fg-primary placeholder:text-fg-muted buffer-well focus:outline-none focus:border-signal-accent focus:shadow-input-focus transition-[border-color,box-shadow] duration-100 resize-none scrollbar-thin ${className}`;
 
       return (
         <div className={outerClass}>
           {label && (
             <label
               htmlFor={id}
-              className="block text-sm font-medium text-fg-secondary mb-1 flex-shrink-0"
+              className="block text-[0.8125rem] font-medium text-fg-secondary mb-1 shrink-0"
             >
               {label}
             </label>
@@ -89,23 +89,23 @@ export const LineNumberedTextarea = forwardRef<HTMLTextAreaElement, Props>(
     }
 
     const wrapperClass = autoGrow
-      ? "flex w-full bg-bg-input border border-border-default rounded-lg overflow-hidden focus-within:border-accent-cyan focus-within:shadow-input-focus transition-all duration-200"
-      : "flex w-full flex-1 min-h-0 bg-bg-input border border-border-default rounded-lg overflow-hidden focus-within:border-accent-cyan focus-within:shadow-input-focus transition-all duration-200";
+      ? "flex w-full bg-bg-readout border border-border-control rounded-[3px] overflow-hidden buffer-well focus-within:border-signal-accent focus-within:shadow-input-focus transition-[border-color,box-shadow] duration-100"
+      : "flex w-full flex-1 min-h-0 bg-bg-readout border border-border-control rounded-[3px] overflow-hidden buffer-well focus-within:border-signal-accent focus-within:shadow-input-focus transition-[border-color,box-shadow] duration-100";
 
     const taClass = autoGrow
-      ? `flex-1 min-w-0 bg-bg-input px-3 py-2 text-fg-primary placeholder:text-fg-muted focus:outline-none resize-none font-mono text-sm leading-5 overflow-auto scrollbar-thin ${className}`
-      : `flex-1 min-w-0 h-full bg-bg-input px-3 py-2 text-fg-primary placeholder:text-fg-muted focus:outline-none resize-none font-mono text-sm leading-5 overflow-auto scrollbar-thin ${className}`;
+      ? `flex-1 min-w-0 bg-transparent px-3 py-2 text-fg-primary placeholder:text-fg-muted focus:outline-none resize-none font-mono text-[0.875rem] leading-5 overflow-auto scrollbar-thin ${className}`
+      : `flex-1 min-w-0 h-full bg-transparent px-3 py-2 text-fg-primary placeholder:text-fg-muted focus:outline-none resize-none font-mono text-[0.875rem] leading-5 overflow-auto scrollbar-thin ${className}`;
 
     const gutterClass = autoGrow
-      ? "w-12 flex-shrink-0 border-r border-border-default text-end pr-2 pl-2 select-none text-fg-muted text-sm font-mono leading-5 py-2"
-      : "w-12 flex-shrink-0 h-full overflow-hidden border-r border-border-default text-end pr-2 pl-2 select-none text-fg-muted text-sm font-mono leading-5 py-2";
+      ? "w-11 shrink-0 border-r border-border-grid bg-bg-plate text-end pr-2 pl-2 select-none text-fg-muted text-[0.8125rem] font-mono leading-5 py-2"
+      : "w-11 shrink-0 h-full overflow-hidden border-r border-border-grid bg-bg-plate text-end pr-2 pl-2 select-none text-fg-muted text-[0.8125rem] font-mono leading-5 py-2";
 
     return (
       <div className={outerClass}>
         {label && (
           <label
             htmlFor={id}
-            className="block text-sm font-medium text-fg-secondary mb-1 flex-shrink-0"
+            className="block text-[0.8125rem] font-medium text-fg-secondary mb-1 shrink-0"
           >
             {label}
           </label>

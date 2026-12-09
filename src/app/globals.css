@@ -1,159 +1,229 @@
 @import "tailwindcss" source("../");
-@import "@fontsource-variable/inter";
-@import "@fontsource-variable/jetbrains-mono";
-@import "@fontsource-variable/space-grotesk";
 
-/* ===== Theme Variables ===== */
+/* ===== Latin-Only Variable Font Subsets (2 families: Inter + JetBrains Mono) ===== */
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2")
+    format("woff2-variations");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2")
+    format("woff2-variations");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ===== Machined Pocket Instrument Theme Tokens (OKLCH-calibrated sRGB hex) ===== */
 @layer base {
   :root {
-    /* 亮色 — 浅色纸面 */
+    color-scheme: light dark;
+
+    /* Light: Anodized Silver-Zinc Chassis + Optical White Buffer */
+    --bg-chassis: #eceff2;
+    --bg-readout: #ffffff;
+    --bg-plate: #f6f7f9;
+    --bg-rail: #e2e6eb;
+
+    --fg-primary: #121417;
+    --fg-secondary: #3f4650;
+    --fg-muted: #59616d; /* >= 4.9:1 on all light surfaces including rail */
+
+    --border-grid: #cfd5dc;
+    --border-control: #7d8592; /* >= 3.2:1 WCAG 1.4.11 */
+
+    --cta-bg: #16191d;
+    --cta-fg: #ffffff;
+    --signal-accent: #c93b17; /* Industrial Vermilion datum (>= 4.52:1 on chassis & white) */
+
+    --status-ok: #146c43;
+    --status-warn: #8f5100;
+    --status-err: #b81d33;
+    --status-info: #22548a;
+
+    --bevel-cap: 0 1px 1px rgba(18, 20, 23, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    --well-inset: none;
+    --body-weight: 400;
+
+    /* Semantic compatibility aliases */
+    --bg-base: var(--bg-chassis);
+    --bg-surface: var(--bg-readout);
+    --bg-elevated: var(--bg-rail);
+    --bg-input: var(--bg-readout);
+    --border-default: var(--border-grid);
+    --border-subtle: var(--border-grid);
+    --accent-cyan: var(--signal-accent);
+    --accent-purple: #5c4799;
+    --danger: var(--status-err);
+    --success: var(--status-ok);
+    --info: var(--status-info);
+    --signal: var(--status-warn);
+
+    /* Code & JSON syntax */
+    --json-brace: #3f4650;
+    --json-punctuation: #59616d;
+    --json-arrow: #59616d;
+    --json-key: #121417;
+
+    --scrollbar-track: #e2e6eb;
+    --scrollbar-thumb: #7d8592;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    accent-color: var(--signal-accent);
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="light"]) {
     color-scheme: light;
-    --info: #245996;
-    --success: #216441;
-    --bg-base: #f6f6ef;
-    --bg-surface: #fffefa;
-    --bg-elevated: #ecefe7;
-    --bg-input: #fffefa;
-    --fg-primary: #202a24;
-    --fg-secondary: #47594e;
-    --fg-muted: #5b695f; /* ≥4.5:1 对比度（含最暗的 bg-base #f6f6ef） */
-    --border-default: #c8cfc4;
-    --border-subtle: #dce1d6;
-    /* 强调色：青墨（白底可读的深蓝绿）+ 琥珀信号 */
-    --accent-cyan: #315944;
-    --accent-purple: #7041cf;
-    --danger: #b42336;
-    --signal: #884900;
-    --json-brace: #334155;
-    --json-punctuation: #64748b;
-    --json-arrow: #64748b;
-    --json-key: #35694e;
-    --tool-icon-0: #3b82f6;
-    --tool-icon-1: #10b981;
-    --tool-icon-2: #8b5cf6;
-    --tool-icon-3: #f59e0b;
-    --tool-icon-4: #ef4444;
-    --tool-icon-5: #06b6d4;
-    --tool-icon-6: #f97316;
-    --tool-icon-7: #ec4899;
-    --tool-icon-8: #14b8a6;
-    --tool-icon-9: #6366f1;
-    --tool-icon-10: #84cc16;
-    --tool-icon-11: #e879f9;
-    --tool-icon-12: #0ea5e9;
-    --tool-icon-13: #d946ef;
-    --tool-icon-14: #22c55e;
-    --tool-icon-15: #eab308;
-    --tool-icon-16: #f43f5e;
-    --tool-icon-17: #2dd4bf;
-    --tool-icon-18: #a855f7;
-    --tool-icon-19: #fb923c;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
   }
 
   .dark {
-    /* 暗色 — 深色工作区 */
     color-scheme: dark;
-    --info: #93c5fd;
-    --success: #78dba3;
-    --bg-base: #161d19;
-    --bg-surface: #202923;
-    --bg-elevated: #2a352d;
-    --bg-input: #19221d;
-    --fg-primary: #eaf0e8;
-    --fg-secondary: #b8c6b9;
-    --fg-muted: #99ad9e; /* ≥4.5:1 对比度（bg-base/surface/input） */
-    --border-default: #455348;
-    --border-subtle: #354138;
-    /* 强调色：青墨 + 琥珀信号 */
-    --accent-cyan: #a8cfb2;
-    --accent-purple: #bb9aff;
-    --danger: #ff8d94;
-    --signal: #f59e0b;
-    --json-brace: #e2e8f0;
-    --json-punctuation: #cbd5e1;
-    --json-arrow: #94a3b8;
-    --json-key: #2dd4bf;
-    --tool-icon-0: #60a5fa;
-    --tool-icon-1: #34d399;
-    --tool-icon-2: #a78bfa;
-    --tool-icon-3: #fbbf24;
-    --tool-icon-4: #f87171;
-    --tool-icon-5: #a8cfb2;
-    --tool-icon-6: #fb923c;
-    --tool-icon-7: #f472b6;
-    --tool-icon-8: #2dd4bf;
-    --tool-icon-9: #818cf8;
-    --tool-icon-10: #a3e635;
-    --tool-icon-11: #f0abfc;
-    --tool-icon-12: #38bdf8;
-    --tool-icon-13: #e879f9;
-    --tool-icon-14: #4ade80;
-    --tool-icon-15: #facc15;
-    --tool-icon-16: #fb7185;
-    --tool-icon-17: #5eead4;
-    --tool-icon-18: #c084fc;
-    --tool-icon-19: #fdba74;
+
+    /* Dark: PVD Tungsten Graphite Plate + Recessed Carbon Well */
+    --bg-chassis: #141619;
+    --bg-readout: #0c0e10;
+    --bg-plate: #181b1f;
+    --bg-rail: #20242a;
+
+    --fg-primary: #eceef2;
+    --fg-secondary: #a7afba;
+    --fg-muted: #848d9a; /* >= 4.62:1 on all dark surfaces including rail */
+
+    --border-grid: #282d34;
+    --border-control: #58606d; /* >= 3.15:1 WCAG 1.4.11 */
+
+    --cta-bg: #eceef2;
+    --cta-fg: #101214;
+    --signal-accent: #ff7340; /* Luminous Amber-Vermilion datum (>= 6.3:1 on chassis) */
+
+    --status-ok: #4cc38a;
+    --status-warn: #f5a623;
+    --status-err: #ff6369;
+    --status-info: #7ab8ff;
+
+    --bevel-cap: 0 1px 2px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --well-inset: inset 0 1px 2px rgba(0, 0, 0, 0.55);
+    --body-weight: 380;
+
+    --bg-base: var(--bg-chassis);
+    --bg-surface: var(--bg-plate);
+    --bg-elevated: var(--bg-rail);
+    --bg-input: var(--bg-readout);
+    --border-default: var(--border-grid);
+    --border-subtle: var(--border-grid);
+    --accent-cyan: var(--signal-accent);
+    --accent-purple: #b39eff;
+    --danger: var(--status-err);
+    --success: var(--status-ok);
+    --info: var(--status-info);
+    --signal: var(--status-warn);
+
+    --json-brace: #a7afba;
+    --json-punctuation: #848d9a;
+    --json-arrow: #848d9a;
+    --json-key: #eceef2;
+
+    --scrollbar-track: #181b1f;
+    --scrollbar-thumb: #58606d;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    accent-color: var(--signal-accent);
   }
 }
 
-/* ===== Tailwind Theme ===== */
+/* ===== Tailwind Theme Mapping ===== */
 @theme {
+  --color-bg-chassis: var(--bg-chassis);
+  --color-bg-readout: var(--bg-readout);
+  --color-bg-plate: var(--bg-plate);
+  --color-bg-rail: var(--bg-rail);
   --color-bg-base: var(--bg-base);
   --color-bg-surface: var(--bg-surface);
   --color-bg-elevated: var(--bg-elevated);
   --color-bg-input: var(--bg-input);
+
   --color-fg-primary: var(--fg-primary);
   --color-fg-secondary: var(--fg-secondary);
   --color-fg-muted: var(--fg-muted);
+
+  --color-border-grid: var(--border-grid);
+  --color-border-control: var(--border-control);
   --color-border-default: var(--border-default);
   --color-border-subtle: var(--border-subtle);
-  /* 青墨强调色随主题切换（亮:#315944 暗:#a8cfb2） */
+
+  --color-cta-bg: var(--cta-bg);
+  --color-cta-fg: var(--cta-fg);
+  --color-signal-accent: var(--signal-accent);
+
   --color-accent-cyan: var(--accent-cyan);
   --color-accent-purple: var(--accent-purple);
-  --color-accent-cyan-dim: color-mix(in oklab, var(--accent-cyan) 15%, transparent);
+  --color-accent-cyan-dim: color-mix(in oklab, var(--signal-accent) 12%, transparent);
   --color-accent-purple-dim: color-mix(in oklab, var(--accent-purple) 12%, transparent);
-  /* 琥珀信号色随主题切换（亮:#884900 暗:#f59e0b） */
-  --color-signal: var(--signal);
-  --color-warning: var(--signal);
-  --color-info: var(--info);
-  --color-success: var(--success);
-  --color-danger: var(--danger);
-  --color-diff-add-line: color-mix(in oklab, var(--accent-cyan) 12%, transparent);
-  --color-diff-add-word: color-mix(in oklab, var(--accent-cyan) 32%, transparent);
-  --color-diff-del-line: rgba(239, 68, 68, 0.1);
-  --color-diff-del-word: rgba(239, 68, 68, 0.3);
 
+  --color-signal: var(--status-warn);
+  --color-warning: var(--status-warn);
+  --color-info: var(--status-info);
+  --color-success: var(--status-ok);
+  --color-danger: var(--status-err);
 
-  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk Variable", var(--font-sans);
-  --font-family-mono: var(--font-mono);
+  --color-diff-add-line: color-mix(in oklab, var(--status-ok) 12%, transparent);
+  --color-diff-add-word: color-mix(in oklab, var(--status-ok) 28%, transparent);
+  --color-diff-del-line: color-mix(in oklab, var(--status-err) 11%, transparent);
+  --color-diff-del-word: color-mix(in oklab, var(--status-err) 28%, transparent);
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: var(--font-sans);
   --font-family-sans: var(--font-sans);
-  --font-family-display: var(--font-display);
+  --font-family-mono: var(--font-mono);
+  --font-family-display: var(--font-sans);
 
-  /* 蓝图制图卡片：发丝描边 + 短柔投影，非辉光 */
-  --shadow-card:
-    0 0 0 1px color-mix(in oklab, var(--accent-cyan) 8%, transparent),
-    0 1px 2px rgba(8, 20, 34, 0.06), 0 6px 16px rgba(8, 20, 34, 0.08);
-  --shadow-card-hover:
-    0 0 0 1px color-mix(in oklab, var(--accent-cyan) 45%, transparent),
-    0 2px 4px rgba(8, 20, 34, 0.08), 0 12px 28px rgba(8, 20, 34, 0.14);
-  --shadow-glow: 0 0 0 1px color-mix(in oklab, var(--accent-cyan) 40%, transparent);
-  --shadow-input-focus: 0 0 0 2px color-mix(in oklab, var(--accent-cyan) 55%, transparent);
+  --shadow-bevel: var(--bevel-cap);
+  --shadow-input-focus: 0 0 0 1px var(--signal-accent);
 }
 
-/* ===== Base Styles ===== */
+/* ===== Base & Typography Discipline (Strict 2 fonts, 3 body scales) ===== */
 @layer base {
   html {
-    font-family: var(--font-family-sans);
-    background-color: var(--bg-base);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv05" 1, "cv08" 1, "ss01" 1, "ss03" 1, "tnum" 1;
+    font-variant-numeric: tabular-nums;
+    font-size-adjust: from-font;
+    background-color: var(--bg-chassis);
     color: var(--fg-primary);
+    line-height: 1.5;
+    text-align: start;
   }
 
   body {
     min-height: 100vh;
+    font-weight: var(--body-weight);
     padding-top: env(safe-area-inset-top);
     padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  code,
+  pre,
+  kbd,
+  textarea.font-mono,
+  input.font-mono {
+    font-family: var(--font-mono);
+    font-size-adjust: from-font;
   }
 
   a {
@@ -161,15 +231,123 @@
     text-decoration: none;
   }
 
-  /* 统一键盘焦点环：青墨色 */
   :focus-visible {
-    outline: 2px solid var(--accent-cyan);
+    outline: 2px solid var(--signal-accent);
     outline-offset: 2px;
     border-radius: 2px;
   }
+
+  ::selection {
+    background: color-mix(in oklab, var(--signal-accent) 22%, transparent);
+    color: var(--fg-primary);
+  }
 }
 
-/* Hide scrollbar for password display while keeping scroll functionality */
+/* ===== Machined Instrument Structural Helpers ===== */
+.machined-frame {
+  border: 1px solid var(--border-control);
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: var(--border-grid);
+}
+
+.buffer-well {
+  background-color: var(--bg-readout);
+  box-shadow: var(--well-inset);
+}
+
+.bevel-cap {
+  box-shadow: var(--bevel-cap);
+}
+
+.keycap {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.35rem;
+  border-radius: 2px;
+  border: 1px solid var(--border-grid);
+  background-color: var(--bg-plate);
+  box-shadow: var(--bevel-cap);
+  color: var(--fg-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+/* ===== Native Modal Command Palette (<dialog>) ===== */
+dialog.command-dialog {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border-control);
+  border-radius: 4px;
+  background-color: var(--bg-plate);
+  color: var(--fg-primary);
+  width: min(calc(100vw - 1.5rem), 36rem);
+  max-height: min(76dvh, 34rem);
+  inset-inline: 0;
+  margin-inline: auto;
+  margin-block-start: min(14dvh, 6rem);
+  overflow: hidden;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+}
+
+dialog.command-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.command-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.command-dialog::backdrop {
+  background-color: rgba(12, 14, 16, 0.48);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.dark dialog.command-dialog::backdrop {
+  background-color: rgba(4, 5, 7, 0.68);
+}
+
+/* ===== Offscreen Documentation Deferral (Strict Below-The-Fold Only) ===== */
+.deferred-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 480px;
+}
+
+/* ===== Native Range Input (Replaces rc-slider) ===== */
+input[type="range"].instrument-range {
+  width: 100%;
+  height: 1.5rem;
+  accent-color: var(--signal-accent);
+  cursor: pointer;
+}
+
+@supports not (accent-color: #c93b17) {
+  input[type="range"].instrument-range {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+  }
+  input[type="range"].instrument-range::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--border-grid);
+  }
+  input[type="range"].instrument-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    margin-top: -5px;
+    border-radius: 2px;
+    background: var(--signal-accent);
+  }
+}
+
+/* ===== Scrollbar Utilities ===== */
 .scrollbar-none {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -178,286 +356,73 @@
   display: none;
 }
 
-/* Visible thin scrollbar for dropdowns and small scrollable areas */
 .scrollbar-thin {
   scrollbar-width: thin;
 }
-.scrollbar-thin::-webkit-scrollbar {
-  width: 6px;
-}
-.scrollbar-thin::-webkit-scrollbar-track {
-  background: transparent;
-}
-.scrollbar-thin::-webkit-scrollbar-thumb {
-  background: var(--border-subtle);
-  border-radius: 3px;
-}
-.scrollbar-thin::-webkit-scrollbar-thumb:hover {
-  background: var(--fg-muted);
-}
 
-/* ===== Utility Classes ===== */
-@utility font-display {
-  font-family: var(--font-family-display);
-}
-
-@utility text-shadow-glow {
-  text-shadow: 0 0 24px color-mix(in oklab, var(--accent-cyan) 28%, transparent);
-}
-
-@utility border-glow {
-  border-color: color-mix(in oklab, var(--accent-cyan) 45%, transparent);
-}
-
-@utility border-glow-strong {
-  border-color: color-mix(in oklab, var(--accent-cyan) 80%, transparent);
-}
-
-/* 蓝图网格：次级细线(24px) + 主级线(96px) */
-@utility bg-grid-pattern {
-  background-image:
-    linear-gradient(color-mix(in oklab, var(--accent-cyan) 7%, transparent) 1px, transparent 1px),
-    linear-gradient(
-      90deg,
-      color-mix(in oklab, var(--accent-cyan) 7%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(color-mix(in oklab, var(--accent-cyan) 3%, transparent) 1px, transparent 1px),
-    linear-gradient(
-      90deg,
-      color-mix(in oklab, var(--accent-cyan) 3%, transparent) 1px,
-      transparent 1px
-    );
-  background-size:
-    96px 96px,
-    96px 96px,
-    24px 24px,
-    24px 24px;
-}
-
-/* 比例尺分隔线:通栏发丝基线,仅起始一段(121px)带主次刻度(大刻度每40px/7px高,小刻度每8px/4px高),如图纸角落的比例尺图例 */
-@utility scale-bar {
-  height: 7px;
-  background-image:
-    linear-gradient(var(--color-border-default), var(--color-border-default)),
-    repeating-linear-gradient(
-      90deg,
-      color-mix(in oklab, var(--accent-cyan) 75%, transparent) 0,
-      color-mix(in oklab, var(--accent-cyan) 75%, transparent) 1px,
-      transparent 1px,
-      transparent 40px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      color-mix(in oklab, var(--accent-cyan) 45%, transparent) 0,
-      color-mix(in oklab, var(--accent-cyan) 45%, transparent) 1px,
-      transparent 1px,
-      transparent 8px
-    );
-  background-size:
-    100% 1px,
-    121px 7px,
-    121px 4px;
-  background-position:
-    left top,
-    left top,
-    left top;
-  background-repeat: no-repeat;
-}
-
-@layer utilities {
-  .paragraph p {
-    text-indent: 3rem;
-    line-height: 2rem;
+@supports not (scrollbar-color: auto) {
+  .scrollbar-thin {
+    scrollbar-width: auto;
   }
-
-  .sentence {
-    line-height: 2rem;
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: var(--border-control);
+    border-radius: 2px;
   }
 }
 
-/* ===== Fullscreen Layout Overrides ===== */
-:fullscreen .container,
-:-webkit-full-screen .container {
-  max-width: 100%;
+/* ===== Select Arrow & JSON Tree ===== */
+.select-arrow {
+  pointer-events: none;
+  position: absolute;
+  right: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.select-arrow svg {
+  display: block;
 }
 
-/* ===== Nav Button Click Effects ===== */
-@keyframes btn-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.w-rjv-object-key {
+  color: var(--json-key);
+  font-weight: 600;
 }
 
-@keyframes btn-flip {
-  0% {
-    transform: perspective(400px) rotateY(0deg);
-  }
-  100% {
-    transform: perspective(400px) rotateY(360deg);
-  }
+.w-rjv-ellipsis {
+  color: var(--fg-muted);
 }
 
-.nav-btn-spin {
-  animation: btn-spin 0.5s ease-in-out;
-}
-
-.nav-btn-flip {
-  animation: btn-flip 0.6s ease-in-out;
-}
-
-@keyframes btn-clear {
-  0% {
-    transform: scale(1) rotate(0deg);
-    opacity: 1;
-  }
-  10% {
-    transform: scale(1.1) rotate(-12deg);
-  }
-  20% {
-    transform: scale(1.1) rotate(12deg);
-  }
-  30% {
-    transform: scale(1.1) rotate(-10deg);
-  }
-  40% {
-    transform: scale(1.1) rotate(10deg);
-  }
-  50% {
-    transform: scale(1.1) rotate(0deg);
-  }
-  70% {
-    transform: scale(0.3) rotate(0deg);
-    opacity: 0.3;
-  }
-  85% {
-    transform: scale(1.15) rotate(0deg);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1) rotate(0deg);
-    opacity: 1;
-  }
-}
-
-.nav-btn-clear {
-  animation: btn-clear 0.6s ease-in-out;
-}
-
-@keyframes onboarding-pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(6, 214, 160, 0.6);
-  }
-  70% {
-    box-shadow: 0 0 0 10px rgba(6, 214, 160, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(6, 214, 160, 0);
-  }
-}
-
-.onboarding-pulse {
-  animation: onboarding-pulse 2s ease-out infinite;
-  background-color: rgba(6, 214, 160, 0.1);
-}
-
-/* ===== Tools Drawer Animations ===== */
-@keyframes drawer-slide-in-right {
-  from {
-    transform: translateX(100%);
-  }
-  to {
-    transform: translateX(0);
-  }
-}
-
-@keyframes drawer-slide-in-up {
-  from {
-    transform: translateY(100%);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-
-@keyframes backdrop-fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.animate-drawer-right {
-  animation: drawer-slide-in-right 200ms ease-out;
-}
-
-.animate-drawer-up {
-  animation: drawer-slide-in-up 200ms ease-out;
-}
-
-.animate-backdrop {
-  animation: backdrop-fade-in 200ms ease-out;
-}
-
-/* 首页 Hero 错峰淡入 */
-@keyframes hero-rise {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.hero-rise {
-  animation: hero-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nav-btn-flip,
-  .nav-btn-clear {
-    animation-duration: 0.01ms;
-  }
-
-  .animate-drawer-right,
-  .animate-drawer-up,
-  .animate-backdrop,
-  .onboarding-pulse,
-  .hero-rise {
-    animation: none !important;
-  }
-}
-
-/* Markdown rendered preview — minimal typography that respects OmniKit tokens. */
+/* ===== Markdown Preview Typography ===== */
 .prose-md {
   color: var(--fg-primary);
-  font-family: var(--font-sans, system-ui, sans-serif);
-  font-size: 0.95rem;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
   line-height: 1.65;
 }
 .prose-md h1 {
-  font-size: 1.75rem;
-  font-weight: 700;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
   margin: 1.25rem 0 0.75rem;
-  border-bottom: 1px solid var(--border-default);
+  border-bottom: 1px solid var(--border-grid);
   padding-bottom: 0.3rem;
 }
 .prose-md h2 {
-  font-size: 1.4rem;
-  font-weight: 700;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   margin: 1.1rem 0 0.6rem;
-  border-bottom: 1px solid var(--border-default);
+  border-bottom: 1px solid var(--border-grid);
   padding-bottom: 0.25rem;
 }
 .prose-md h3 {
-  font-size: 1.2rem;
+  font-size: 1.0625rem;
   font-weight: 600;
   margin: 1rem 0 0.5rem;
 }
@@ -471,11 +436,9 @@
   margin: 0.6rem 0;
 }
 .prose-md a {
-  color: var(--accent-cyan);
+  color: var(--signal-accent);
   text-decoration: underline;
-}
-.prose-md a:hover {
-  filter: brightness(1.15);
+  text-underline-offset: 2px;
 }
 .prose-md ul,
 .prose-md ol {
@@ -488,9 +451,9 @@
 .prose-md blockquote {
   margin: 0.75rem 0;
   padding: 0.5rem 0.9rem;
-  border-left: 3px solid var(--accent-purple);
+  border-left: 2px solid var(--signal-accent);
   color: var(--fg-secondary);
-  background: color-mix(in oklab, var(--accent-purple) 6%, transparent);
+  background: var(--bg-plate);
 }
 .prose-md table {
   border-collapse: collapse;
@@ -501,23 +464,23 @@
 }
 .prose-md th,
 .prose-md td {
-  border: 1px solid var(--border-default);
-  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--border-grid);
+  padding: 0.45rem 0.75rem;
 }
 .prose-md th {
-  background: var(--bg-elevated);
+  background: var(--bg-rail);
   font-weight: 600;
 }
 .prose-md hr {
   border: none;
-  border-top: 1px solid var(--border-default);
+  border-top: 1px solid var(--border-grid);
   margin: 1rem 0;
 }
 .prose-md code:not([class*="language-"]) {
-  background: var(--bg-elevated);
+  background: var(--bg-rail);
   padding: 0.1em 0.35em;
-  border-radius: 0.25rem;
-  font-family: var(--font-mono, ui-monospace, monospace);
+  border-radius: 2px;
+  font-family: var(--font-mono);
   font-size: 0.85em;
 }
 .prose-md img {
@@ -528,53 +491,24 @@
   margin-right: 0.4rem;
 }
 
-/* ===== Slider (rc-slider) ===== */
-.rc-slider-handle {
-  transition:
-    box-shadow 0.2s,
-    transform 0.2s,
-    border-color 0.2s;
-}
-.rc-slider-handle:hover {
-  box-shadow: 0 0 8px var(--accent-cyan) !important;
-  transform: scale(1.15);
-}
-.rc-slider-handle:focus-visible {
-  outline: 2px solid var(--accent-cyan);
-  outline-offset: 2px;
-  box-shadow: 0 0 8px var(--accent-cyan) !important;
+/* ===== Forced Colors Mode Accessibility ===== */
+@media (forced-colors: active) {
+  .machined-frame,
+  dialog.command-dialog,
+  .keycap {
+    border: 1px solid CanvasText;
+  }
+  :focus-visible {
+    outline: 2px solid Highlight;
+  }
 }
 
-/* ===== Custom Select Arrow ===== */
-.select-arrow {
-  pointer-events: none;
-  position: absolute;
-  right: 0.75rem;
-  top: 50%;
-  transform: translateY(-50%);
-}
-.select-arrow svg {
-  display: block;
-}
-
-.w-rjv-object-key {
-  color: var(--json-key);
-}
-
-.w-rjv-ellipsis {
-  color: var(--fg-muted);
-}
-
-.nav-shortcut {
-  display: grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.5rem;
-  border-radius: .45rem;
-  color: var(--fg-secondary);
-  transition: color 150ms ease, background-color 150ms ease;
-}
-.nav-shortcut:hover, .nav-shortcut:focus-visible {
-  background: var(--bg-elevated);
-  color: var(--accent-cyan);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

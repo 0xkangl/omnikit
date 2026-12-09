@@ -1,11 +1,10 @@
-/* Custom Prism theme using OmniKit CSS variables.
-   Works with both light and dark themes via existing var indirection in app/globals.css. */
+/* Prism theme aligned with OmniKit Machined Pocket Instrument tokens. */
 
 pre[class*="language-"],
 code[class*="language-"] {
   color: var(--fg-primary);
-  background: var(--bg-input);
-  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  background: var(--bg-readout);
+  font-family: var(--font-mono);
   font-size: 0.875rem;
   line-height: 1.6;
   text-shadow: none;
@@ -16,23 +15,23 @@ code[class*="language-"] {
   word-wrap: normal;
   tab-size: 2;
   hyphens: none;
+  forced-color-adjust: none;
 }
 
 pre[class*="language-"] {
-  padding: 0.9rem 1rem;
+  padding: 0.85rem 1rem;
   margin: 0.75rem 0;
-  border: 1px solid var(--border-default);
-  border-radius: 0.5rem;
+  border: 1px solid var(--border-grid);
+  border-radius: 3px;
   overflow: auto;
 }
 
 :not(pre) > code[class*="language-"] {
   padding: 0.15em 0.4em;
-  border-radius: 0.25rem;
-  border: 1px solid var(--border-default);
+  border-radius: 2px;
+  border: 1px solid var(--border-grid);
 }
 
-/* Tokens */
 .token.comment,
 .token.prolog,
 .token.doctype,
@@ -46,7 +45,7 @@ pre[class*="language-"] {
 }
 
 .token.namespace {
-  opacity: 0.7;
+  opacity: 0.75;
 }
 
 .token.property,
@@ -54,12 +53,12 @@ pre[class*="language-"] {
 .token.constant,
 .token.symbol,
 .token.deleted {
-  color: var(--accent-purple);
+  color: var(--status-err);
 }
 
 .token.boolean,
 .token.number {
-  color: var(--accent-cyan);
+  color: var(--signal-accent);
 }
 
 .token.selector,
@@ -68,7 +67,7 @@ pre[class*="language-"] {
 .token.char,
 .token.builtin,
 .token.inserted {
-  color: var(--accent-cyan);
+  color: var(--status-ok);
 }
 
 .token.operator,
@@ -83,17 +82,18 @@ pre[class*="language-"] {
 .token.atrule,
 .token.attr-value,
 .token.keyword {
-  color: var(--accent-purple);
+  color: var(--status-info);
 }
 
 .token.function,
 .token.class-name {
-  color: var(--accent-cyan);
+  color: var(--fg-primary);
+  font-weight: 600;
 }
 
 .token.regex,
 .token.important {
-  color: var(--danger);
+  color: var(--signal-accent);
 }
 
 .token.important,

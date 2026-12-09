@@ -171,3 +171,98 @@ export { renderMarkdown } from ${JSON.stringify(resolve("src/libs/markdown/rende
     await rm(directory, { recursive: true, force: true });
   }
 });
+
+test("dist/404.html includes theme bootstrap, favicon, and quick-launch tool links", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { JSDOM } = await import("jsdom");
+  const html = await readFile("dist/404.html", "utf8");
+  const dom = new JSDOM(html);
+  try {
+    const { document } = dom.window;
+    const colorScheme = document.querySelector(
+      'meta[name="color-scheme"][content="light dark"]',
+    );
+    assert.ok(
+      colorScheme,
+      '404.html must include <meta name="color-scheme" content="light dark">',
+    );
+
+    const hasThemeBootstrap = [...document.querySelectorAll("script")].some(
+      (script) => !script.src && script.textContent.includes("okrun:th"),
+    );
+    assert.ok(
+      hasThemeBootstrap,
+      "404.html must include an inline theme bootstrap script checking okrun:th",
+    );
+
+    const hasFavicon = Boolean(
+      document.querySelector('link[href="/favicon.svg"], img[src="/favicon.svg"]'),
+    );
+    assert.ok(hasFavicon, "404.html must reference /favicon.svg");
+
+    const hrefs = new Set(
+      [...document.querySelectorAll("a[href]")].map((link) =>
+        link.getAttribute("href"),
+      ),
+    );
+    for (const path of ["/json", "/base64", "/jwt", "/diff", "/hashing", "/uuid"]) {
+      assert.ok(
+        hrefs.has(path),
+        `404.html must include a quick-launch link to ${path}`,
+      );
+    }
+  } finally {
+    dom.window.close();
+  }
+});
+
+test("legal pages omit retired ad-network and language-cookie claims while documenting okrun:th", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const termsHtml = await readFile("dist/tnc/terms.html", "utf8");
+  const privacyHtml = await readFile("dist/tnc/privacy.html", "utf8");
+
+  assert.doesNotMatch(
+    termsHtml,
+    /third-party ad networks|advertising partners/i,
+    "dist/tnc/terms.html must not mention third-party ad networks or advertising partners",
+  );
+  assert.ok(
+    !privacyHtml.includes("Language preferences may be stored in a cookie"),
+    "dist/tnc/privacy.html must not mention retired language cookies",
+  );
+  assert.ok(
+    privacyHtml.includes("okrun:th"),
+    "dist/tnc/privacy.html must document the okrun:th theme cookie",
+  );
+});
+
+test("dist/index.html preloads Latin Inter woff2 and ships no space-grotesk font files", async () => {
+  const { readdir, readFile } = await import("node:fs/promises");
+  const { JSDOM } = await import("jsdom");
+  const html = await readFile("dist/index.html", "utf8");
+  const dom = new JSDOM(html);
+  try {
+    const preloads = [
+      ...dom.window.document.querySelectorAll('link[rel="preload"][as="font"]'),
+    ];
+    const interPreload = preloads.find((link) =>
+      /inter.*latin.*\.woff2$/i.test(link.getAttribute("href") ?? ""),
+    );
+    assert.ok(
+      interPreload,
+      "dist/index.html must preload a Latin Inter .woff2 font",
+    );
+  } finally {
+    dom.window.close();
+  }
+
+  const assets = await readdir("dist/assets");
+  const spaceGroteskFiles = assets.filter((name) =>
+    /space-grotesk/i.test(name),
+  );
+  assert.deepEqual(
+    spaceGroteskFiles,
+    [],
+    "dist/assets/ must not contain any space-grotesk font files",
+  );
+});

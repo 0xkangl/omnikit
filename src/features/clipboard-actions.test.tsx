@@ -77,12 +77,10 @@ async function getAction(tool: keyof typeof pages) {
     return button;
   }
   if (tool === "uuid-row") {
-    fireEvent.keyDown(screen.getByRole("slider"), {
-      key: "ArrowRight",
-      keyCode: 39,
-      which: 39,
-    });
-    return screen.getAllByRole("button", { name: common.copy })[0];
+    fireEvent.change(screen.getByRole("slider"), { target: { value: "2" } });
+    const buttons = screen.getAllByRole("button", { name: common.copy });
+    expect(buttons.length).toBeGreaterThanOrEqual(3);
+    return buttons[0];
   }
   return screen.getByText(common.copy, { selector: "button" });
 }
