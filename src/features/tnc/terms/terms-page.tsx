@@ -71,7 +71,7 @@ export default function TermsPage() {
           </aside>
 
           <article className="bg-bg-readout px-5 py-6 sm:px-8">
-            <div className="max-w-[65ch] divide-y divide-border-grid">
+            <div className="divide-y divide-border-grid">
               <section id="overview" className="scroll-mt-16 pb-6">
                 <h2 className="text-[1rem] font-semibold tracking-[-0.015em] text-fg-primary">
                   {t("overviewTitle")}
