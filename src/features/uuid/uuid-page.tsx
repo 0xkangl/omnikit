@@ -1,10 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { RefreshCw, Download, Info } from "lucide-react";
+import { RefreshCw, Download } from "lucide-react";
 import { useTranslations } from "use-intl";
-import "rc-slider/assets/index.css";
-
-import Slider from "rc-slider";
-
 import {
   generate,
   formatUuid,
@@ -18,8 +14,14 @@ import {
 import { CopyButton } from "../../components/ui/copy-btn";
 import Layout from "../../components/layout";
 import { Button } from "../../components/ui/button";
+import { StyledCheckbox, StyledInput, StyledSelect } from "../../components/ui/input";
+import {
+  ControlDeck,
+  RangeNumberInput,
+  SwitchTrack,
+  WorkbenchFrame,
+} from "../../components/workbench";
 import RelatedTools from "../../components/related-tools";
-import PrivacyBanner from "../../components/privacy-banner";
 import DescriptionSection from "../../components/description-section";
 
 const VERSIONS: UuidVersion[] = ["v1", "v3", "v4", "v5", "v7"];
@@ -47,6 +49,7 @@ export default function UuidPage() {
 
   const nsValue = nsChoice === "Custom" ? customNs : NAMESPACES[nsChoice];
   const nsValid = nsChoice !== "Custom" || isValidUuid(customNs);
+  const isDeterministic = version === "v3" || version === "v5";
 
   useEffect(() => {
     return () => {
@@ -58,7 +61,7 @@ export default function UuidPage() {
     v: UuidVersion = version,
     n: number = count,
     ns: string = nsValue,
-    name: string = nameInput
+    name: string = nameInput,
   ) {
     if (v === "v3" || v === "v5") {
       if (!isValidUuid(ns) || name.length === 0) {
@@ -158,315 +161,187 @@ export default function UuidPage() {
     }
   });
 
-  const displayed = bytesList.length > 0 ? formatUuid(bytesList[0], format, upper) : "";
+  const formattedList = formatAll();
+  const displayed = formattedList.length > 0 ? formattedList[0] : "";
 
   return (
     <Layout>
-      <div className="container mx-auto px-4 pt-3 pb-6">
-        <PrivacyBanner />
-
-        <div className="relative mt-2 rounded-md border border-border-default bg-bg-surface">
-          {bytesList.length > 1 ? (
-            <div className="max-h-[30vh] overflow-y-auto border border-border-default rounded-lg divide-y divide-border-default">
-              {formatAll().map((s, i) => (
-                <div key={i} className="flex items-center gap-3 px-3 py-2 hover:bg-bg-elevated/40">
-                  <span className="font-mono text-sm flex-1 truncate">{s}</span>
-                  <CopyButton getContent={() => s} timeout={TOAST_MS} className="p-1" />
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="flex items-center relative py-4 sm:py-5 px-4 sm:px-5">
-              <div className="min-w-0 flex-1 break-all text-lg sm:text-2xl font-mono leading-normal">
-                {displayed || (
-                  <span className="text-fg-muted text-base">{t("waitingForName")}</span>
-                )}
-              </div>
-              <div className="flex shrink-0 items-center gap-1 border-l border-border-default pl-3">
-                <CopyButton getContent={() => displayed} alwaysShow timeout={TOAST_MS} className="p-2" />
-              </div>
-            </div>
-          )}
-        </div>
-        <div className="my-4 flex flex-wrap gap-2">
-          {version !== "v3" && version !== "v5" && (
-            <Button
-              variant="primary"
-              size="lg"
-              onClick={() => runGenerate()}
-              className="rounded-md"
-            >
-              <RefreshCw size={16} />
-              {tc("generate")}
-            </Button>
-          )}
-          <div className="flex flex-wrap gap-2">
-            <CopyButton
-              getContent={() => formatAll().join("\n")}
-              label={tc("copy")}
-              alwaysShow
-              variant="outline"
-              size="lg"
-              className="rounded-md"
-              timeout={TOAST_MS}
-            />
-            <Button
-              variant="outline"
-              size="lg"
-              onClick={downloadTxt}
-              disabled={!displayed}
-              className="rounded-md"
-            >
-              <Download size={16} />
-              {tc("download")}
-            </Button>
-          </div>
-        </div>
-
-        <div className="mt-6 px-1">
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-2">
-              <span className="w-1.5 h-4 rounded-full bg-accent-purple" />
-              <span className="font-mono text-xs font-semibold text-fg-muted uppercase tracking-wider">
-                {t("version")}
-              </span>
-            </div>
-            <div className="flex items-center rounded-full border border-border-default p-0.5 text-xs font-mono font-semibold">
-              {VERSIONS.map((v) => (
-                <button
-                  key={v}
-                  type="button"
-                  className={`px-3 py-1 rounded-full transition-all duration-200 cursor-pointer ${
-                    version === v
-                      ? "bg-accent-cyan text-bg-base shadow-glow"
-                      : "text-fg-muted hover:text-fg-secondary"
-                  }`}
-                  onClick={() => onChangeVersion(v)}
-                >
-                  {v}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="w-full h-px bg-border-default" />
-        </div>
-
-        {(version === "v3" || version === "v5") && (
-          <div className="mt-4 px-1">
-            <div className="flex items-center gap-2 mb-3">
-              <span className="font-mono text-sm font-medium text-fg-secondary">
-                {t("namespace")}
-              </span>
-              <select
-                value={nsChoice}
-                onChange={(e) => onNamespaceChoiceChange(e.target.value as NamespaceChoice)}
-                className="font-mono text-sm bg-bg-elevated border border-border-default rounded-lg px-2 py-1 text-fg-primary focus:outline-none focus:border-accent-cyan"
-              >
-                {NAMESPACE_CHOICES.map((ns) => (
-                  <option key={ns} value={ns}>
-                    {ns === "Custom" ? ns : t(`namespace${ns}`)}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="mb-3">
-              <input
-                type="text"
-                value={
-                  nsChoice === "Custom" ? customNs : NAMESPACES[nsChoice as keyof typeof NAMESPACES]
-                }
-                readOnly={nsChoice !== "Custom"}
-                onChange={(e) => nsChoice === "Custom" && onCustomNsChange(e.target.value)}
-                placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-                className="w-full font-mono text-sm bg-bg-elevated border rounded-lg px-3 py-2 text-fg-primary focus:outline-none focus:border-accent-cyan placeholder:text-fg-muted"
-                style={{
-                  borderColor:
-                    nsChoice === "Custom" && customNs.length > 0 && !nsValid
-                      ? "var(--danger)"
-                      : undefined,
-                }}
+      <div className="mx-auto max-w-7xl px-4 pb-6">
+        <WorkbenchFrame>
+          {/* Top Control Deck */}
+          <ControlDeck>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="text-[0.8125rem] font-medium text-fg-secondary">{t("version")}</span>
+              <SwitchTrack<UuidVersion>
+                role="group"
+                ariaLabel={t("version")}
+                value={version}
+                onChange={onChangeVersion}
+                options={VERSIONS.map((v) => ({ value: v, label: v }))}
               />
-              {nsChoice === "Custom" && customNs.length > 0 && !nsValid && (
-                <span className="text-xs text-danger mt-1 block">{t("invalidNamespace")}</span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {!isDeterministic && (
+                <Button variant="primary" size="sm" onClick={() => runGenerate()}>
+                  <RefreshCw size={14} aria-hidden="true" />
+                  {tc("generate")}
+                </Button>
               )}
+              <CopyButton
+                getContent={() => formattedList.join("\n")}
+                label={tc("copy")}
+                alwaysShow
+                variant="secondary"
+                size="sm"
+                timeout={TOAST_MS}
+              />
+              <Button variant="secondary" size="sm" onClick={downloadTxt} disabled={!displayed}>
+                <Download size={14} aria-hidden="true" />
+                {tc("download")}
+              </Button>
             </div>
-            <div>
-              <input
-                type="text"
-                value={nameInput}
-                onChange={(e) => onNameChange(e.target.value)}
-                placeholder={t("namePlaceholder")}
-                className="w-full font-mono text-sm bg-bg-elevated border border-border-default rounded-lg px-3 py-2 text-fg-primary focus:outline-none focus:border-accent-cyan placeholder:text-fg-muted"
+          </ControlDeck>
+
+          {/* Format & Spec Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-grid bg-bg-plate px-3 py-2">
+            <span className="font-mono text-[0.8125rem] text-fg-secondary">
+              {t(`${version}.name`)}
+            </span>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="flex items-center gap-2">
+                <span className="text-[0.8125rem] font-medium text-fg-secondary">
+                  {t("format")}
+                </span>
+                <SwitchTrack<UuidFormat>
+                  role="group"
+                  ariaLabel={t("format")}
+                  value={format}
+                  onChange={setFormat}
+                  options={FORMATS.map((f) => ({
+                    value: f,
+                    label: t(
+                      f === "standard"
+                        ? "formatStandard"
+                        : f === "no-hyphens"
+                          ? "formatNoHyphens"
+                          : "formatBraces",
+                    ),
+                  }))}
+                />
+              </div>
+              <StyledCheckbox
+                label={t("uppercase")}
+                checked={upper}
+                onChange={(e) => setUpper(e.target.checked)}
               />
             </div>
-            <div className="text-xs text-fg-muted mt-3 leading-relaxed border-l-2 border-accent-purple/40 pl-3">
-              {t("namespaceDesc")}
-            </div>
           </div>
-        )}
 
-        {version !== "v3" && version !== "v5" && (
-          <div className="mt-4 px-1">
-            <div className="flex items-center justify-between px-2">
-              <label className="font-mono text-sm font-medium text-fg-secondary">
-                {t("quantity")}
-              </label>
-              <span className="font-mono text-sm font-bold text-accent-cyan">{count}</span>
-            </div>
-            <div className="mt-2 px-2">
-              <Slider
+          {/* Monospace Readout Stage */}
+          <div className="bg-bg-readout buffer-well">
+            {formattedList.length > 1 ? (
+              <div className="max-h-[22rem] overflow-y-auto scrollbar-thin divide-y divide-border-grid">
+                {formattedList.map((s, i) => (
+                  <div
+                    key={i}
+                    className="flex items-center gap-3 px-4 py-2 hover:bg-bg-plate transition-[background-color] duration-100"
+                  >
+                    <span className="w-8 shrink-0 text-right font-mono text-[0.8125rem] text-fg-muted tabular-nums select-none">
+                      {i + 1}
+                    </span>
+                    <span className="min-w-0 flex-1 truncate font-mono text-[0.875rem] text-fg-primary">
+                      {s}
+                    </span>
+                    <CopyButton getContent={() => s} timeout={TOAST_MS} />
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="px-4 py-6 sm:px-5 sm:py-7">
+                <div className="break-all font-mono text-[1.25rem] sm:text-[1.625rem] font-medium leading-snug text-fg-primary">
+                  {displayed || (
+                    <span className="text-[0.9375rem] font-normal text-fg-muted">
+                      {t("waitingForName")}
+                    </span>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Parameters Rail */}
+          <div className="border-t border-border-grid bg-bg-plate px-4 py-3.5">
+            {isDeterministic ? (
+              <div className="space-y-3">
+                <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+                  <StyledSelect
+                    label={t("namespace")}
+                    value={nsChoice}
+                    onChange={(e) => onNamespaceChoiceChange(e.target.value as NamespaceChoice)}
+                  >
+                    {NAMESPACE_CHOICES.map((ns) => (
+                      <option key={ns} value={ns}>
+                        {ns === "Custom" ? t("namespaceCustom") : t(`namespace${ns}`)}
+                      </option>
+                    ))}
+                  </StyledSelect>
+
+                  <div>
+                    <StyledInput
+                      label={`${t("namespace")} UUID`}
+                      type="text"
+                      value={
+                        nsChoice === "Custom"
+                          ? customNs
+                          : NAMESPACES[nsChoice as keyof typeof NAMESPACES]
+                      }
+                      readOnly={nsChoice !== "Custom"}
+                      onChange={(e) => nsChoice === "Custom" && onCustomNsChange(e.target.value)}
+                      placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+                      className={`font-mono ${
+                        nsChoice === "Custom" && customNs.length > 0 && !nsValid
+                          ? "border-danger focus:border-danger"
+                          : ""
+                      }`}
+                    />
+                    {nsChoice === "Custom" && customNs.length > 0 && !nsValid && (
+                      <span className="mt-1 block text-[0.8125rem] text-danger">
+                        {t("invalidNamespace")}
+                      </span>
+                    )}
+                  </div>
+
+                  <StyledInput
+                    label={t("name")}
+                    type="text"
+                    value={nameInput}
+                    onChange={(e) => onNameChange(e.target.value)}
+                    placeholder={t("namePlaceholder")}
+                    className="font-mono"
+                  />
+                </div>
+                <p className="border-l-2 border-border-control pl-3 text-[0.8125rem] leading-relaxed text-fg-muted">
+                  {t("namespaceDesc")}
+                </p>
+              </div>
+            ) : (
+              <RangeNumberInput
+                label={t("quantity")}
                 min={1}
                 max={100}
                 step={1}
                 value={count}
-                railStyle={{ backgroundColor: "var(--color-bg-elevated)", height: "6px" }}
-                trackStyle={{ backgroundColor: "var(--color-accent-cyan)", height: "6px" }}
-                handleStyle={{
-                  backgroundColor: "var(--color-accent-cyan)",
-                  height: "30px",
-                  width: "30px",
-                  marginTop: "-12px",
-                  marginLeft: "-12px",
-                  border: "0",
-                  transform: "none",
-                  opacity: "100",
-                }}
-                onChange={(value) => {
-                  const n = value as number;
+                onChange={(n) => {
                   setCount(n);
                   runGenerate(version, n);
                 }}
               />
-            </div>
-            <div className="flex justify-between mt-1 px-2">
-              <span className="font-mono text-xs text-fg-muted">1</span>
-              <span className="font-mono text-xs text-fg-muted">100</span>
-            </div>
+            )}
           </div>
-        )}
+        </WorkbenchFrame>
 
-        <div className="mt-5 flex flex-wrap items-center gap-4 px-1">
-          <div className="flex items-center gap-2">
-            <span className="font-mono text-sm font-medium text-fg-secondary">{t("format")}</span>
-            <div className="flex items-center rounded-full border border-border-default p-0.5 text-xs font-mono font-semibold">
-              {FORMATS.map((f) => (
-                <button
-                  key={f}
-                  type="button"
-                  className={`px-3 py-1 rounded-full transition-all duration-200 cursor-pointer ${
-                    format === f
-                      ? "bg-accent-cyan text-bg-base shadow-glow"
-                      : "text-fg-muted hover:text-fg-secondary"
-                  }`}
-                  onClick={() => setFormat(f)}
-                >
-                  {t(
-                    f === "standard"
-                      ? "formatStandard"
-                      : f === "no-hyphens"
-                        ? "formatNoHyphens"
-                        : "formatBraces"
-                  )}
-                </button>
-              ))}
-            </div>
-          </div>
-          <label className="flex items-center gap-2 cursor-pointer">
-            <input
-              type="checkbox"
-              className="w-4 h-4 rounded accent-accent-cyan bg-bg-input border-border-default cursor-pointer"
-              checked={upper}
-              onChange={(e) => setUpper(e.target.checked)}
-            />
-            <span className="text-fg-secondary text-sm">{t("uppercase")}</span>
-          </label>
-        </div>
-
-                {/* UUID Explanation Section */}
-        <div className="mt-8 space-y-6">
-          {/* What is UUID */}
-          <div className="flex items-start gap-2 border-l-2 border-accent-purple bg-accent-purple-dim/30 rounded-r-lg p-4">
-            <Info size={18} className="text-accent-purple mt-0.5 shrink-0" />
-            <div className="space-y-2">
-              <h3 className="text-sm font-semibold text-fg-primary">{t("whatIsUuid")}</h3>
-              <p className="text-sm text-fg-secondary leading-relaxed">{t("uuidDesc")}</p>
-              <p className="text-sm text-fg-secondary leading-relaxed">
-                <span className="font-medium text-fg-primary">{t("uuidStructure")}: </span>
-                {t("uuidStructureDesc")}
-              </p>
-            </div>
-          </div>
-
-          {/* Version Comparison */}
-          <div>
-            <div className="flex items-center gap-2 mb-3">
-              <span className="w-1.5 h-4 rounded-full bg-accent-cyan" />
-              <span className="font-mono text-xs font-semibold text-fg-muted uppercase tracking-wider">
-                {t("versionCompare")}
-              </span>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              {VERSIONS.map((key) => {
-                const active = version === key;
-                return (
-                  <button
-                    key={key}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => onChangeVersion(key)}
-                    className={`text-left rounded-lg border p-3 transition-all duration-200 cursor-pointer ${
-                      active
-                        ? "border-accent-cyan bg-accent-cyan/5"
-                        : "border-border-default bg-bg-elevated/30 hover:bg-bg-elevated/60"
-                    }`}
-                  >
-                    <div
-                      className={`text-sm font-mono font-bold ${active ? "text-accent-cyan" : "text-fg-primary"}`}
-                    >
-                      {t(`${key}.name`)}
-                    </div>
-                    <div className="text-xs text-fg-secondary mt-1 leading-relaxed">
-                      {t(`${key}.desc`)}
-                    </div>
-                    <div className="mt-2 space-y-1">
-                      <div className="text-xs text-success">
-                        +{" "}
-                        {t(`${key}.pros`)}
-                      </div>
-                      <div className="text-xs text-danger">
-                        −{" "}
-                        {t(`${key}.cons`)}
-                      </div>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Use Cases */}
-          <div className="flex items-start gap-2 border-l-2 border-accent-cyan bg-accent-cyan-dim/30 rounded-r-lg p-4">
-            <div className="space-y-2">
-              <h3 className="text-sm font-semibold text-fg-primary">{t("useCases")}</h3>
-              <div className="flex flex-wrap gap-2">
-                {[
-                  { key: "useCaseDb", icon: "🗄" },
-                  { key: "useCaseDist", icon: "🌐" },
-                  { key: "useCaseWeb", icon: "🌏" },
-                  { key: "useCaseMq", icon: "📨" },
-                  { key: "useCaseTest", icon: "🧪" },
-                ].map(({ key, icon }) => (
-                  <span
-                    key={key}
-                    className="text-sm text-fg-secondary bg-bg-elevated/50 rounded-full px-3 py-1"
-                  >
-                    {icon} {t(key)}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
         <DescriptionSection namespace="uuid" />
         <RelatedTools currentTool="uuid" />
       </div>

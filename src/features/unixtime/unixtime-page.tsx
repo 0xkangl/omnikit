@@ -3,8 +3,15 @@ import { useTranslations, useLocale } from "use-intl";
 import { ChevronDown, Clock, Eraser, Globe, Pause, Play, RotateCcw, Zap } from "lucide-react";
 import Layout from "../../components/layout";
 import { CopyButton } from "../../components/ui/copy-btn";
-import { StyledInput } from "../../components/ui/input";
+import { StyledInput, StyledSelect } from "../../components/ui/input";
 import { Button } from "../../components/ui/button";
+import {
+  ControlDeck,
+  MicroButton,
+  PaneFrame,
+  SwitchTrack,
+  WorkbenchFrame,
+} from "../../components/workbench";
 import {
   parseTimestamp,
   formatRelative,
@@ -20,6 +27,7 @@ import {
 } from "../../libs/unixtime/main";
 import { showToast } from "../../libs/toast";
 import RelatedTools from "../../components/related-tools";
+import DescriptionSection from "../../components/description-section";
 
 const emptySubscribe = () => () => {};
 
@@ -27,7 +35,7 @@ function useCurrentTimestampSeconds(): string {
   return useSyncExternalStore(
     emptySubscribe,
     () => Math.trunc(Date.now() / 1000).toString(),
-    () => ""
+    () => "",
   );
 }
 
@@ -46,22 +54,30 @@ function useNowParts(): { date: string; time: string; ms: number } | null {
       }
       return _partsCache;
     },
-    () => null
+    () => null,
   );
 }
 
-function LiveClock() {
+function pad2(n: number): string {
+  return n.toString().padStart(2, "0");
+}
+
+function LiveClockStrip() {
   const t = useTranslations("unixtime");
   const [now, setNow] = useState<Date | null>(null);
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     if (paused) return;
+    /* eslint-disable react-hooks/set-state-in-effect -- sync client clock immediately on mount/resume */
+    setNow(new Date());
+    /* eslint-enable react-hooks/set-state-in-effect */
     const id = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(id);
   }, [paused]);
 
-  const timestamp = now ? Math.trunc(now.getTime() / 1000) : 0;
+  const timestampSec = now ? Math.trunc(now.getTime() / 1000).toString() : "";
+  const timestampMs = now ? now.getTime().toString() : "";
   const tzName = now ? Intl.DateTimeFormat().resolvedOptions().timeZone : "";
   const tzOffset = now ? formatTimezoneOffset(now.getTimezoneOffset()) : "";
   const localStr = now
@@ -69,57 +85,82 @@ function LiveClock() {
     : "";
 
   return (
-    <section
-      className="min-w-0 rounded-md border border-border-default bg-bg-surface p-4"
-      suppressHydrationWarning
-    >
-      <div className="flex items-center justify-between mb-3">
-        <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-accent-cyan/60" />
-          <span className="font-mono text-sm font-semibold text-accent-cyan">
+    <div suppressHydrationWarning>
+      <ControlDeck>
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+          <span className="text-[0.875rem] font-semibold text-fg-primary">
             {t("liveClock.title")}
           </span>
+          {now && (
+            <span className="font-mono text-[0.8125rem] text-fg-muted">
+              {t("liveClock.localLabel")} · {tzName} ({tzOffset})
+            </span>
+          )}
         </div>
-        <button
-          type="button"
+
+        <Button
+          variant="secondary"
+          size="sm"
           onClick={() => {
             setPaused((p) => !p);
             showToast(paused ? t("toast.resumed") : t("toast.paused"), "info", 1500);
           }}
           aria-pressed={paused}
           aria-label={paused ? t("liveClock.resume") : t("liveClock.pause")}
-          className={`transition-colors duration-200 ${paused ? "text-accent-cyan" : "text-fg-muted hover:text-fg-secondary"}`}
         >
-          {paused ? <Play size={18} /> : <Pause size={18} />}
-        </button>
-      </div>
-      <div className="flex items-center justify-between gap-3 my-2">
-        <span className="font-mono text-3xl font-bold tabular-nums" aria-live="off">
-          {now ? timestamp : "\u00A0"}
-        </span>
-        {now && <CopyButton getContent={() => timestamp.toString()} />}
-      </div>
-      <div className="space-y-1 mt-3 text-sm font-mono">
-        {now && (
-          <>
-            <div className="flex items-center justify-between">
-              <span className="text-fg-muted">
-                {t("liveClock.localLabel")} ({tzName}, {tzOffset})
-              </span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span>{localStr}</span>
-              <CopyButton getContent={() => localStr} />
-            </div>
-          </>
-        )}
-      </div>
-    </section>
-  );
-}
+          {paused ? (
+            <Play size={14} aria-hidden="true" />
+          ) : (
+            <Pause size={14} aria-hidden="true" />
+          )}
+          <span>{paused ? t("liveClock.resume") : t("liveClock.pause")}</span>
+        </Button>
+      </ControlDeck>
 
-function pad2(n: number): string {
-  return n.toString().padStart(2, "0");
+      <div className="grid grid-cols-1 gap-px border-b border-border-grid bg-border-grid md:grid-cols-3">
+        <div className="flex items-center justify-between gap-3 bg-bg-readout px-4 py-3.5 buffer-well">
+          <div className="min-w-0">
+            <div className="text-[0.8125rem] text-fg-muted">{t("dateToTs.rows.seconds")}</div>
+            <div
+              className="mt-0.5 font-mono text-[1.5rem] font-semibold leading-tight text-fg-primary tabular-nums"
+              aria-live="off"
+            >
+              {timestampSec || "\u00A0"}
+            </div>
+          </div>
+          {timestampSec && <CopyButton getContent={() => timestampSec} />}
+        </div>
+
+        <div className="flex items-center justify-between gap-3 bg-bg-readout px-4 py-3.5 buffer-well">
+          <div className="min-w-0">
+            <div className="text-[0.8125rem] text-fg-muted">
+              {t("dateToTs.rows.milliseconds")}
+            </div>
+            <div
+              className="mt-0.5 font-mono text-[1.25rem] font-medium leading-tight text-fg-primary tabular-nums"
+              aria-live="off"
+            >
+              {timestampMs || "\u00A0"}
+            </div>
+          </div>
+          {timestampMs && <CopyButton getContent={() => timestampMs} />}
+        </div>
+
+        <div className="flex items-center justify-between gap-3 bg-bg-readout px-4 py-3.5 buffer-well">
+          <div className="min-w-0">
+            <div className="text-[0.8125rem] text-fg-muted">{t("liveClock.localLabel")}</div>
+            <div
+              className="mt-0.5 truncate font-mono text-[1.125rem] font-medium leading-tight text-fg-primary tabular-nums"
+              aria-live="off"
+            >
+              {localStr || "\u00A0"}
+            </div>
+          </div>
+          {localStr && <CopyButton getContent={() => localStr} />}
+        </div>
+      </div>
+    </div>
+  );
 }
 
 const COMMON_TIMEZONES = [
@@ -157,15 +198,10 @@ function RelativeTime({ date, locale }: { date: Date; locale: string }) {
   const text = formatRelative(date, now, locale);
 
   return (
-    <>
-      {text || "\u00A0"}
-      {text && (
-        <CopyButton
-          getContent={() => formatRelative(date, new Date(), locale)}
-          className="ms-1.5 opacity-60 hover:opacity-100"
-        />
-      )}
-    </>
+    <div className="flex items-center justify-between gap-2">
+      <span className="min-w-0 break-all">{text || "\u00A0"}</span>
+      {text && <CopyButton getContent={() => formatRelative(date, new Date(), locale)} />}
+    </div>
   );
 }
 
@@ -197,25 +233,12 @@ function TimestampToDate() {
     : { iso: "", rfc: "" };
 
   return (
-    <section
-      className="min-w-0 rounded-md border border-border-default bg-bg-surface p-4"
-      suppressHydrationWarning
-    >
-      <div className="flex items-center gap-2 mb-3">
-        <span className="w-2.5 h-2.5 rounded-full bg-accent-cyan/60" />
-        <span className="font-mono text-sm font-semibold text-accent-cyan">
-          {t("tsToDate.title")}
-        </span>
-      </div>
-
-      <fieldset className="mb-3">
-        <legend className="block text-sm font-medium text-fg-secondary mb-1">
-          {t("tsToDate.quickLegend")}
-        </legend>
-        <div className="flex flex-wrap gap-2">
-          <Button
-            variant="outline-cyan"
-            size="sm"
+    <PaneFrame
+      label={t("tsToDate.title")}
+      variant="output"
+      actions={
+        <>
+          <MicroButton
             onClick={() => {
               const ts = Math.trunc(Date.now() / 1000);
               setRaw(ts.toString());
@@ -223,12 +246,10 @@ function TimestampToDate() {
               showToast(t("toast.applied"), "success", 1500);
             }}
           >
-            <Zap size={14} />
-            {t("tsToDate.now")}
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
+            <Zap size={13} aria-hidden="true" />
+            <span>{t("tsToDate.now")}</span>
+          </MicroButton>
+          <MicroButton
             onClick={() => {
               const d = new Date();
               d.setHours(0, 0, 0, 0);
@@ -237,195 +258,176 @@ function TimestampToDate() {
               showToast(t("toast.applied"), "success", 1500);
             }}
           >
-            <Clock size={14} />
-            {t("tsToDate.todayLocal")}
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
+            <Clock size={13} aria-hidden="true" />
+            <span>{t("tsToDate.todayLocal")}</span>
+          </MicroButton>
+          <MicroButton
             onClick={() => {
               const now = new Date();
               const utcMidnight = Date.UTC(
                 now.getUTCFullYear(),
                 now.getUTCMonth(),
-                now.getUTCDate()
+                now.getUTCDate(),
               );
               setRaw(Math.trunc(utcMidnight / 1000).toString());
               if (mode === "milliseconds") setMode("auto");
               showToast(t("toast.applied"), "success", 1500);
             }}
           >
-            <Globe size={14} />
-            {t("tsToDate.todayUtc")}
-          </Button>
-        </div>
-      </fieldset>
+            <Globe size={13} aria-hidden="true" />
+            <span>{t("tsToDate.todayUtc")}</span>
+          </MicroButton>
+        </>
+      }
+    >
+      <div className="flex flex-col flex-1" suppressHydrationWarning>
+        <div className="space-y-3 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[0.8125rem] font-medium text-fg-secondary">
+              {t("tsToDate.unitLegend")}
+            </span>
+            <SwitchTrack<UnitMode>
+              role="group"
+              ariaLabel={t("tsToDate.unitLegend")}
+              value={mode}
+              onChange={setMode}
+              options={[
+                { value: "auto", label: t("tsToDate.unitAuto") },
+                { value: "seconds", label: t("tsToDate.unitSeconds") },
+                { value: "milliseconds", label: t("tsToDate.unitMilliseconds") },
+              ]}
+            />
+          </div>
 
-      <fieldset className="mb-3">
-        <legend className="block text-sm font-medium text-fg-secondary mb-1">
-          {t("tsToDate.unitLegend")}
-        </legend>
-        <div className="flex gap-3 text-sm">
-          {(["auto", "seconds", "milliseconds"] as UnitMode[]).map((m) => (
-            <label key={m} className="flex items-center gap-1.5 cursor-pointer">
-              <input
-                type="radio"
-                name="unit-mode"
-                value={m}
-                checked={mode === m}
-                onChange={() => setMode(m)}
-                className="accent-accent-cyan"
+          <div className="flex items-center gap-2">
+            <div className="flex-1">
+              <StyledInput
+                type="text"
+                inputMode="numeric"
+                pattern="[0-9]*"
+                aria-label={t("tsToDate.inputLabel")}
+                placeholder={t("tsToDate.inputPlaceholder")}
+                value={currentRaw}
+                onChange={(e) => setRaw(e.target.value)}
+                className="font-mono tabular-nums"
               />
-              <span className="text-fg-secondary">
-                {m === "auto"
-                  ? t("tsToDate.unitAuto")
-                  : m === "seconds"
-                    ? t("tsToDate.unitSeconds")
-                    : t("tsToDate.unitMilliseconds")}
-              </span>
-            </label>
-          ))}
+            </div>
+            <MicroButton
+              onClick={() => {
+                setRaw("");
+                showToast(tc("cleared"), "info", 1500);
+              }}
+              disabled={!currentRaw}
+              danger
+              ariaLabel={t("tsToDate.clear")}
+              title={t("tsToDate.clear")}
+            >
+              <Eraser size={15} aria-hidden="true" />
+            </MicroButton>
+          </div>
+
+          {parsed.error && (
+            <p className="text-[0.875rem] text-danger">{t(`errors.${parsed.error}` as const)}</p>
+          )}
         </div>
-      </fieldset>
 
-      <div className="flex items-center gap-2 mb-2">
-        <div className="flex-1">
-          <StyledInput
-            type="text"
-            inputMode="numeric"
-            pattern="[0-9]*"
-            aria-label={t("tsToDate.inputLabel")}
-            placeholder={t("tsToDate.inputPlaceholder")}
-            value={currentRaw}
-            onChange={(e) => setRaw(e.target.value)}
-            className="font-mono"
-          />
-        </div>
-        <button
-          type="button"
-          onClick={() => {
-            setRaw("");
-            showToast(tc("cleared"), "info", 1500);
-          }}
-          aria-label={t("tsToDate.clear")}
-          className="text-fg-muted hover:text-danger transition-colors duration-200"
-        >
-          <Eraser size={18} />
-        </button>
-      </div>
-
-      {parsed.error && (
-        <p className="text-danger text-sm mb-2">{t(`errors.${parsed.error}` as const)}</p>
-      )}
-
-      {date && (
-        <div className="space-y-3 mt-3">
-          <div className="rounded-lg border border-border-default overflow-hidden">
-            <table className="w-full">
-              <tbody>
-                <tr className="border-b border-border-default last:border-b-0">
+        {date && (
+          <div className="mt-auto border-t border-border-grid bg-bg-readout buffer-well">
+            <table className="w-full border-collapse">
+              <tbody className="divide-y divide-border-grid">
+                <tr>
                   <th
                     scope="row"
-                    className="py-2 px-3 w-32 text-left text-fg-muted text-xs font-mono uppercase tracking-wider"
+                    className="w-36 bg-bg-plate px-3.5 py-2 text-left text-[0.8125rem] font-medium text-fg-secondary border-r border-border-grid"
                   >
                     {t("tsToDate.rows.local")}
                   </th>
-                  <td className="py-2 px-3 font-mono text-sm break-all">
-                    {localStr}
-                    <CopyButton
-                      getContent={() => localStr}
-                      className="ms-1.5 opacity-60 hover:opacity-100"
-                    />
-                  </td>
-                </tr>
-                <tr className="border-b border-border-default last:border-b-0">
-                  <th
-                    scope="row"
-                    className="py-2 px-3 w-32 text-left text-fg-muted text-xs font-mono uppercase tracking-wider"
-                  >
-                    {t("tsToDate.rows.dayWeek")}
-                  </th>
-                  <td className="py-2 px-3 font-mono text-sm break-all">
-                    {dayWeek}
-                    <CopyButton
-                      getContent={() => dayWeek}
-                      className="ms-1.5 opacity-60 hover:opacity-100"
-                    />
+                  <td className="px-3.5 py-2 font-mono text-[0.875rem] text-fg-primary tabular-nums">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="min-w-0 break-all">{localStr}</span>
+                      <CopyButton getContent={() => localStr} />
+                    </div>
                   </td>
                 </tr>
                 <tr>
                   <th
                     scope="row"
-                    className="py-2 px-3 w-32 text-left text-fg-muted text-xs font-mono uppercase tracking-wider"
+                    className="w-36 bg-bg-plate px-3.5 py-2 text-left text-[0.8125rem] font-medium text-fg-secondary border-r border-border-grid"
+                  >
+                    {t("tsToDate.rows.dayWeek")}
+                  </th>
+                  <td className="px-3.5 py-2 font-mono text-[0.875rem] text-fg-primary">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="min-w-0 break-all">{dayWeek}</span>
+                      <CopyButton getContent={() => dayWeek} />
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                    className="w-36 bg-bg-plate px-3.5 py-2 text-left text-[0.8125rem] font-medium text-fg-secondary border-r border-border-grid"
                   >
                     {t("tsToDate.rows.relative")}
                   </th>
-                  <td className="py-2 px-3 font-mono text-sm break-all">
+                  <td className="px-3.5 py-2 font-mono text-[0.875rem] text-fg-primary">
                     <RelativeTime date={date} locale={locale} />
                   </td>
                 </tr>
-              </tbody>
-            </table>
-          </div>
-          <div className="rounded-lg border border-border-default overflow-hidden">
-            <table className="w-full">
-              <tbody>
-                <tr className="border-b border-border-default last:border-b-0">
+                <tr>
                   <th
                     scope="row"
-                    className="relative py-2 px-3 w-32 text-left text-fg-muted text-xs font-mono uppercase tracking-wider"
+                    className="relative w-36 bg-bg-plate px-3.5 py-2 text-left text-[0.8125rem] font-medium text-fg-secondary border-r border-border-grid"
                   >
-                    <select
-                      value={tz}
-                      onChange={(e) => setTz(e.target.value)}
-                      aria-label={t("tsToDate.rows.timezone")}
-                      className="w-full cursor-pointer appearance-none bg-transparent outline-none border-none p-0 text-inherit font-inherit tracking-inherit uppercase"
-                    >
-                      {COMMON_TIMEZONES.map((z) => (
-                        <option key={z} value={z}>
-                          {z.replace(/_/g, " ")}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown
-                      size={10}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-fg-muted"
-                    />
+                    <div className="relative pr-4">
+                      <select
+                        value={tz}
+                        onChange={(e) => setTz(e.target.value)}
+                        aria-label={t("tsToDate.rows.timezone")}
+                        className="w-full cursor-pointer appearance-none bg-transparent text-[0.8125rem] font-medium text-fg-primary focus:outline-none"
+                      >
+                        {COMMON_TIMEZONES.map((z) => (
+                          <option key={z} value={z}>
+                            {z.replace(/_/g, " ")}
+                          </option>
+                        ))}
+                      </select>
+                      <ChevronDown
+                        size={12}
+                        aria-hidden="true"
+                        className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-fg-muted"
+                      />
+                    </div>
                   </th>
-                  <td className="py-2 px-3 font-mono text-sm break-all">
-                    {tzTimeStr}
-                    <CopyButton
-                      getContent={() => tzTimeStr}
-                      className="ms-1.5 opacity-60 hover:opacity-100"
-                    />
+                  <td className="px-3.5 py-2 font-mono text-[0.875rem] text-fg-primary tabular-nums">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="min-w-0 break-all">{tzTimeStr}</span>
+                      <CopyButton getContent={() => tzTimeStr} />
+                    </div>
                   </td>
                 </tr>
-                {ROW_KEYS.map((k, i) => (
-                  <tr
-                    key={k}
-                    className={i < ROW_KEYS.length - 1 ? "border-b border-border-default" : ""}
-                  >
+                {ROW_KEYS.map((k) => (
+                  <tr key={k}>
                     <th
                       scope="row"
-                      className="py-2 px-3 w-32 text-left text-fg-muted text-xs font-mono uppercase tracking-wider"
+                      className="w-36 bg-bg-plate px-3.5 py-2 text-left text-[0.8125rem] font-medium text-fg-secondary border-r border-border-grid"
                     >
                       {t(`tsToDate.rows.${k}` as const)}
                     </th>
-                    <td className="py-2 px-3 font-mono text-sm break-all">
-                      {rows[k]}
-                      <CopyButton
-                        getContent={() => rows[k]}
-                        className="ms-1.5 opacity-60 hover:opacity-100"
-                      />
+                    <td className="px-3.5 py-2 font-mono text-[0.875rem] text-fg-primary tabular-nums">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="min-w-0 break-all">{rows[k]}</span>
+                        <CopyButton getContent={() => rows[k]} />
+                      </div>
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-        </div>
-      )}
-    </section>
+        )}
+      </div>
+    </PaneFrame>
   );
 }
 
@@ -470,216 +472,196 @@ function DateToTimestamp() {
   }
 
   return (
-    <section
-      className="min-w-0 rounded-md border border-border-default bg-bg-surface p-4"
-      suppressHydrationWarning
-    >
-      <div className="flex items-center gap-2 mb-3">
-        <span className="w-2.5 h-2.5 rounded-full bg-accent-purple/60" />
-        <span className="font-mono text-sm font-semibold text-accent-purple">
-          {t("dateToTs.title")}
-        </span>
-      </div>
-
-      <fieldset className="mb-3">
-        <legend className="block text-sm font-medium text-fg-secondary mb-1">
-          {t("dateToTs.quickLegend")}
-        </legend>
-        <div className="flex flex-wrap gap-2">
-          <Button
-            variant="outline-purple"
-            size="sm"
+    <PaneFrame
+      label={t("dateToTs.title")}
+      variant="output"
+      actions={
+        <>
+          <MicroButton
             onClick={() => {
               applyPreset("now");
               showToast(t("toast.applied"), "success", 1500);
             }}
           >
-            <Zap size={14} />
-            {t("dateToTs.now")}
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
+            <Zap size={13} aria-hidden="true" />
+            <span>{t("dateToTs.now")}</span>
+          </MicroButton>
+          <MicroButton
             onClick={() => {
               applyPreset("todayMidnightLocal");
               showToast(t("toast.applied"), "success", 1500);
             }}
           >
-            <Clock size={14} />
-            {t("dateToTs.todayLocal")}
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
+            <Clock size={13} aria-hidden="true" />
+            <span>{t("dateToTs.todayLocal")}</span>
+          </MicroButton>
+          <MicroButton
             onClick={() => {
               applyPreset("todayMidnightUtc");
               showToast(t("toast.applied"), "success", 1500);
             }}
           >
-            <Globe size={14} />
-            {t("dateToTs.todayUtc")}
-          </Button>
-        </div>
-      </fieldset>
-
-      <div className="grid grid-cols-2 gap-2 mb-2">
-        <StyledInput
-          type="date"
-          aria-label={t("dateToTs.dateLabel")}
-          value={currentDate}
-          onChange={(e) => setDate(e.target.value)}
-          min="1970-01-01"
-          max="9999-12-31"
-        />
-        <StyledInput
-          type="time"
-          step={1}
-          aria-label={t("dateToTs.timeLabel")}
-          value={currentTime}
-          onChange={(e) => setTime(e.target.value)}
-        />
-      </div>
-
-      <div className="mb-2">
-        <label className="block text-sm font-medium text-fg-secondary mb-1">
-          {t("dateToTs.msLabel")}
-        </label>
-        <div className="flex items-center gap-2">
-          <div className="flex-1">
-            <input
-              type="text"
-              inputMode="numeric"
-              pattern="[0-9]*"
-              aria-label={t("dateToTs.msLabel")}
-              placeholder="0~999"
-              value={currentMs}
-              onChange={(e) => setMs(e.target.value.replace(/[^0-9]/g, "").slice(0, 3))}
-              className="w-full bg-bg-input border border-border-default rounded-lg px-3 py-2 text-fg-primary placeholder:text-fg-muted focus:outline-none focus:border-accent-cyan focus:shadow-input-focus transition-all duration-200 font-mono"
+            <Globe size={13} aria-hidden="true" />
+            <span>{t("dateToTs.todayUtc")}</span>
+          </MicroButton>
+        </>
+      }
+    >
+      <div className="flex flex-col flex-1" suppressHydrationWarning>
+        <div className="space-y-3 p-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <StyledInput
+              label={t("dateToTs.dateLabel")}
+              type="date"
+              aria-label={t("dateToTs.dateLabel")}
+              value={currentDate}
+              onChange={(e) => setDate(e.target.value)}
+              min="1970-01-01"
+              max="9999-12-31"
+              className="font-mono"
+            />
+            <StyledInput
+              label={t("dateToTs.timeLabel")}
+              type="time"
+              step={1}
+              aria-label={t("dateToTs.timeLabel")}
+              value={currentTime}
+              onChange={(e) => setTime(e.target.value)}
+              className="font-mono"
             />
           </div>
-          <button
-            type="button"
-            onClick={() => {
-              setMs("0");
-              showToast(tc("reset"), "info", 1500);
-            }}
-            aria-label={t("dateToTs.msLabel")}
-            className="text-fg-muted hover:text-fg-secondary transition-colors duration-200 shrink-0"
-          >
-            <RotateCcw size={18} />
-          </button>
-        </div>
-      </div>
 
-      <div className="mb-2">
-        <div className="relative">
-          <select
-            value={tz}
-            onChange={(e) => setTz(e.target.value)}
-            aria-label={t("dateToTs.tzLegend")}
-            className="w-full cursor-pointer appearance-none rounded-lg border border-border-default bg-bg-input px-3 py-2 pr-8 text-sm font-mono text-fg-primary outline-none focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan"
-          >
-            <option value="local">{t("dateToTs.tzLocal")}</option>
-            {COMMON_TIMEZONES.map((z) => (
-              <option key={z} value={z}>
-                {z.replace(/_/g, " ")}
-              </option>
-            ))}
-          </select>
-          <ChevronDown
-            size={14}
-            className="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-fg-muted"
-          />
-        </div>
-      </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div>
+              <label
+                htmlFor="unixtime-ms-input"
+                className="mb-1 block text-[0.8125rem] font-medium text-fg-secondary"
+              >
+                {t("dateToTs.msLabel")}
+              </label>
+              <div className="flex items-center gap-1.5">
+                <input
+                  id="unixtime-ms-input"
+                  type="text"
+                  inputMode="numeric"
+                  pattern="[0-9]*"
+                  aria-label={t("dateToTs.msLabel")}
+                  placeholder="0~999"
+                  value={currentMs}
+                  onChange={(e) => setMs(e.target.value.replace(/[^0-9]/g, "").slice(0, 3))}
+                  className="w-full rounded-[3px] border border-border-control bg-bg-readout px-3 py-1.5 font-mono text-[0.875rem] text-fg-primary placeholder:text-fg-muted buffer-well transition-[border-color,box-shadow] duration-100 focus:border-signal-accent focus:shadow-input-focus focus:outline-none tabular-nums"
+                />
+                <MicroButton
+                  onClick={() => {
+                    setMs("0");
+                    showToast(tc("reset"), "info", 1500);
+                  }}
+                  ariaLabel={tc("reset")}
+                  title={tc("reset")}
+                >
+                  <RotateCcw size={14} aria-hidden="true" />
+                </MicroButton>
+              </div>
+            </div>
 
-      {built && (
-        <div className="rounded-lg border border-border-default overflow-hidden">
-          <table className="w-full">
-            <tbody>
-              <tr className="border-b border-border-default">
-                <th
-                  scope="row"
-                  className="py-2 px-3 w-40 text-left text-fg-muted text-xs font-mono uppercase tracking-wider"
-                >
-                  {t("dateToTs.rows.seconds")}
-                </th>
-                <td className="py-2 px-3 font-mono text-sm">
-                  {seconds}
-                  <CopyButton
-                    getContent={() => seconds}
-                    className="ms-1.5 opacity-60 hover:opacity-100"
-                  />
-                </td>
-              </tr>
-              <tr>
-                <th
-                  scope="row"
-                  className="py-2 px-3 w-40 text-left text-fg-muted text-xs font-mono uppercase tracking-wider"
-                >
-                  {t("dateToTs.rows.milliseconds")}
-                </th>
-                <td className="py-2 px-3 font-mono text-sm">
-                  {milliseconds}
-                  <CopyButton
-                    getContent={() => milliseconds}
-                    className="ms-1.5 opacity-60 hover:opacity-100"
-                  />
-                </td>
-              </tr>
-            </tbody>
-          </table>
+            <StyledSelect
+              label={t("dateToTs.tzLegend")}
+              value={tz}
+              onChange={(e) => setTz(e.target.value)}
+              aria-label={t("dateToTs.tzLegend")}
+              className="font-mono"
+            >
+              <option value="local">{t("dateToTs.tzLocal")}</option>
+              {COMMON_TIMEZONES.map((z) => (
+                <option key={z} value={z}>
+                  {z.replace(/_/g, " ")}
+                </option>
+              ))}
+            </StyledSelect>
+          </div>
         </div>
-      )}
-    </section>
+
+        {built && (
+          <div className="mt-auto border-t border-border-grid bg-bg-readout buffer-well">
+            <table className="w-full border-collapse">
+              <tbody className="divide-y divide-border-grid">
+                <tr>
+                  <th
+                    scope="row"
+                    className="w-36 bg-bg-plate px-3.5 py-2.5 text-left text-[0.8125rem] font-medium text-fg-secondary border-r border-border-grid"
+                  >
+                    {t("dateToTs.rows.seconds")}
+                  </th>
+                  <td className="px-3.5 py-2.5 font-mono text-[0.9375rem] font-medium text-fg-primary tabular-nums">
+                    <div className="flex items-center justify-between gap-2">
+                      <span>{seconds}</span>
+                      <CopyButton getContent={() => seconds} />
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                    className="w-36 bg-bg-plate px-3.5 py-2.5 text-left text-[0.8125rem] font-medium text-fg-secondary border-r border-border-grid"
+                  >
+                    {t("dateToTs.rows.milliseconds")}
+                  </th>
+                  <td className="px-3.5 py-2.5 font-mono text-[0.9375rem] font-medium text-fg-primary tabular-nums">
+                    <div className="flex items-center justify-between gap-2">
+                      <span>{milliseconds}</span>
+                      <CopyButton getContent={() => milliseconds} />
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </PaneFrame>
   );
 }
 
-function Description() {
+function UnixtimeTechnicalNotes() {
   const t = useTranslations("unixtime");
-
-  const items: {
-    titleKey:
-      | "descriptions.whatIsTitle"
-      | "descriptions.secMsTitle"
-      | "descriptions.y2k38Title"
-      | "descriptions.tzTitle";
-    bodyKey:
-      "descriptions.whatIs" | "descriptions.secMs" | "descriptions.y2k38" | "descriptions.tz";
-  }[] = [
-    { titleKey: "descriptions.whatIsTitle", bodyKey: "descriptions.whatIs" },
+  const items = [
     { titleKey: "descriptions.secMsTitle", bodyKey: "descriptions.secMs" },
     { titleKey: "descriptions.y2k38Title", bodyKey: "descriptions.y2k38" },
     { titleKey: "descriptions.tzTitle", bodyKey: "descriptions.tz" },
-  ];
+  ] as const;
 
   return (
-    <section className="min-w-0 rounded-md border border-border-default bg-bg-surface p-4 space-y-3">
-      <div className="border-l-2 border-accent-cyan/40 pl-4 py-2.5 mb-4">
-        <p className="text-fg-secondary text-sm leading-relaxed">
-          {t("descriptions.aeoDefinition")}
-        </p>
-      </div>
+    <div className="space-y-4">
       {items.map(({ titleKey, bodyKey }) => (
         <div key={titleKey}>
-          <h3 className="font-mono text-sm font-semibold text-accent-cyan mb-1">{t(titleKey)}</h3>
-          <p className="text-sm text-fg-secondary leading-relaxed">{t(bodyKey)}</p>
+          <h2 className="text-[1rem] font-semibold tracking-[-0.015em] text-fg-primary">
+            {t(titleKey)}
+          </h2>
+          <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-fg-secondary">
+            {t(bodyKey)}
+          </p>
         </div>
       ))}
-    </section>
+    </div>
   );
 }
 
 export default function UnixtimePage() {
   return (
     <Layout>
-      <div className="container mx-auto px-4 pt-3 pb-6 space-y-4">
-        <div className="grid items-start gap-4 lg:grid-cols-[minmax(15rem,0.8fr)_repeat(2,minmax(0,1fr))]">
-          <LiveClock />
-          <TimestampToDate />
-          <DateToTimestamp />
-        </div>
-        <Description />
+      <div className="mx-auto max-w-7xl px-4 pb-6">
+        <WorkbenchFrame>
+          <LiveClockStrip />
+          <div className="grid grid-cols-1 gap-px bg-border-grid lg:grid-cols-2">
+            <TimestampToDate />
+            <DateToTimestamp />
+          </div>
+        </WorkbenchFrame>
+
+        <DescriptionSection
+          namespace="unixtime"
+          extraSections={<UnixtimeTechnicalNotes />}
+        />
         <RelatedTools currentTool="unixtime" />
       </div>
     </Layout>

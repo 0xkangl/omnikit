@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ChangeEvent, type DragEvent } from "react";
 import { useTranslations } from "use-intl";
-import { FolderOpen } from "lucide-react";
+import { FolderOpen, X } from "lucide-react";
+import { PaneFrame, MicroButton } from "../../../components/workbench";
 import { showToast } from "../../../libs/toast";
 import {
   collectFromEntry,
@@ -11,13 +12,12 @@ import type { ScanResult } from "../../../libs/folder-diff/types";
 
 export interface FolderPickerProps {
   label: string;
-  accent: "cyan" | "purple";
   scan: ScanResult | null;
   onScan: (scan: ScanResult | null) => void;
   includeIgnored: boolean;
 }
 
-export function FolderPicker({ label, accent, scan, onScan, includeIgnored }: FolderPickerProps) {
+export function FolderPicker({ label, scan, onScan, includeIgnored }: FolderPickerProps) {
   const t = useTranslations("folder-diff");
   const tc = useTranslations("common");
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -29,9 +29,6 @@ export function FolderPicker({ label, accent, scan, onScan, includeIgnored }: Fo
     },
     [includeIgnored]
   );
-
-  const dotClass = accent === "cyan" ? "bg-accent-cyan/60" : "bg-accent-purple/60";
-  const labelClass = accent === "cyan" ? "text-accent-cyan" : "text-accent-purple";
 
   function applyScan(fn: () => ScanResult | Promise<ScanResult>) {
     const request = ++revision.current;
@@ -67,58 +64,64 @@ export function FolderPicker({ label, accent, scan, onScan, includeIgnored }: Fo
   }
 
   return (
-    <div className="flex flex-col gap-1">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <span className={`w-2.5 h-2.5 rounded-full ${dotClass}`} />
-          <span className={`font-mono text-sm font-semibold ${labelClass}`}>{label}</span>
-        </div>
-        {scan && (
-          <button
-            type="button"
-            className="text-danger text-xs hover:underline transition-colors cursor-pointer"
+    <PaneFrame
+      label={label}
+      variant="input"
+      active={Boolean(scan)}
+      meta={scan ? `${scan.files.length} files` : undefined}
+      actions={
+        scan ? (
+          <MicroButton
+            danger
             onClick={() => {
               revision.current++;
               onScan(null);
             }}
           >
+            <X size={14} aria-hidden="true" />
             {tc("clear")}
-          </button>
-        )}
-      </div>
-      {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events -- 拖拽区，键盘路径走内部 button */}
-      <div
-        onDrop={onDrop}
-        onDragOver={(ev) => ev.preventDefault()}
-        onClick={() => inputRef.current?.click()}
-        className="flex flex-col items-center justify-center gap-2 h-32 border border-dashed border-border-default rounded-lg bg-bg-elevated hover:border-glow transition-colors cursor-pointer"
-      >
-        <FolderOpen size={20} className="text-fg-muted" />
-        {scan ? (
-          <>
-            <span className="font-mono text-sm text-fg-primary">
-              {t("scanSummary", { name: scan.folderName, count: scan.files.length })}
-            </span>
-            {scan.ignoredCount > 0 && (
-              <span className="text-xs text-fg-muted">
-                {t("ignoredNote", { count: scan.ignoredCount })}
+          </MicroButton>
+        ) : undefined
+      }
+    >
+      <div className="p-3">
+        {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events -- 拖拽区，键盘路径走内部 button */}
+        <div
+          onDrop={onDrop}
+          onDragOver={(ev) => ev.preventDefault()}
+          onClick={() => inputRef.current?.click()}
+          className="flex h-32 cursor-pointer flex-col items-center justify-center gap-2 rounded-[3px] border border-dashed border-border-control bg-bg-plate px-4 text-center transition-colors duration-100 hover:border-signal-accent"
+        >
+          <FolderOpen size={20} className="text-fg-muted" aria-hidden="true" />
+          {scan ? (
+            <>
+              <span className="font-mono text-[0.875rem] text-fg-primary">
+                {t("scanSummary", { name: scan.folderName, count: scan.files.length })}
               </span>
-            )}
-          </>
-        ) : (
-          <button type="button" className="text-xs text-fg-secondary cursor-pointer">
-            {t("dropHint")}
-          </button>
-        )}
+              {scan.ignoredCount > 0 && (
+                <span className="text-[0.8125rem] text-fg-muted">
+                  {t("ignoredNote", { count: scan.ignoredCount })}
+                </span>
+              )}
+            </>
+          ) : (
+            <button
+              type="button"
+              className="cursor-pointer text-[0.875rem] text-fg-secondary hover:text-fg-primary"
+            >
+              {t("dropHint")}
+            </button>
+          )}
+        </div>
+        <input
+          ref={inputRef}
+          type="file"
+          className="hidden"
+          onChange={onPick}
+          aria-label={t("selectFolder")}
+          {...({ webkitdirectory: "" } as Record<string, string>)}
+        />
       </div>
-      <input
-        ref={inputRef}
-        type="file"
-        className="hidden"
-        onChange={onPick}
-        aria-label={t("selectFolder")}
-        {...({ webkitdirectory: "" } as Record<string, string>)}
-      />
-    </div>
+    </PaneFrame>
   );
 }

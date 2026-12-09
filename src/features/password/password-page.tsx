@@ -1,7 +1,4 @@
-import "rc-slider/assets/index.css";
-
-import Slider from "rc-slider";
-import { ChangeEvent, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { ChangeEvent, useEffect, useRef, useState } from "react";
 import {
   memorable_capitalize_checked,
   memorable_full_words_checked,
@@ -19,298 +16,111 @@ import {
   symbols_common_2,
   defaultCharacters,
   defaultLength,
-  SavedRecord,
   PasswordLength,
   PasswordType,
 } from "../../libs/password/main";
-
 import { showToast } from "../../libs/toast";
-import { STORAGE_KEYS } from "../../libs/storage-keys";
 import Layout from "../../components/layout";
 import { useTranslations } from "use-intl";
 import { CopyButton } from "../../components/ui/copy-btn";
 import { Button } from "../../components/ui/button";
 import { StyledCheckbox } from "../../components/ui/input";
 import { NeonTabs } from "../../components/ui/tabs";
+import {
+  ControlDeck,
+  MicroButton,
+  PaneFrame,
+  RangeNumberInput,
+  SwitchTrack,
+  WorkbenchFrame,
+} from "../../components/workbench";
 import { analyzeStrength } from "../../libs/password/strength";
 import type { StrengthResult } from "../../libs/password/strength";
-
-import {
-  RefreshCw,
-  Trash2,
-  BookmarkPlus,
-  Eye,
-  EyeOff,
-  KeyRound,
-  ShieldCheck,
-} from "lucide-react";
-import PrivacyBanner from "../../components/privacy-banner";
+import { RefreshCw, Trash2, Eye, EyeOff, ShieldCheck } from "lucide-react";
 import RelatedTools from "../../components/related-tools";
 import DescriptionSection from "../../components/description-section";
-const default_type = "Random";
 
-const alert_copy_timeout = 2000;
-const alert_del_timeout = 2000;
-const alert_gen_timeout = 1000;
-const alert_saved_timeout = 1000;
-const saved_password_auto_hide_ms = 5000;
+const DEFAULT_TYPE: PasswordType = "Random";
+const ALERT_COPY_TIMEOUT = 2000;
+const ALERT_GEN_TIMEOUT = 1000;
 
 function getScoreStyle(score: 0 | 1 | 2 | 3 | 4) {
   const styles = [
-    { width: "20%", color: "var(--color-danger)", label: "strengthVeryWeak" },
-    { width: "40%", color: "var(--color-danger)", label: "strengthWeak" },
-    { width: "60%", color: "var(--signal)", label: "strengthFair" },
-    { width: "80%", color: "var(--color-accent-cyan)", label: "strengthStrong" },
-    { width: "100%", color: "var(--color-accent-cyan)", label: "strengthVeryStrong" },
+    { width: "20%", color: "var(--status-err)", textClass: "text-danger", label: "strengthVeryWeak" },
+    { width: "40%", color: "var(--status-err)", textClass: "text-danger", label: "strengthWeak" },
+    { width: "60%", color: "var(--status-warn)", textClass: "text-warning", label: "strengthFair" },
+    { width: "80%", color: "var(--status-ok)", textClass: "text-success", label: "strengthStrong" },
+    { width: "100%", color: "var(--status-ok)", textClass: "text-success", label: "strengthVeryStrong" },
   ];
   return styles[score];
 }
 
-function SavedCardStrengthBar({ password }: { password: string }) {
-  const [result, setResult] = useState<StrengthResult | null>(null);
-
-  useEffect(() => {
-    if (!password) return;
-    analyzeStrength(password).then(setResult);
-  }, [password]);
-
-  if (!result) {
-    return <div className="h-1 bg-bg-elevated" />;
+function formatCrackTime(
+  result: StrengthResult,
+  t: ReturnType<typeof useTranslations<"password">>,
+): string {
+  if (result.crackTimeUnit === "instant") {
+    return t("crackTimeInstant");
   }
-
-  const style = getScoreStyle(result.score);
-  return (
-    <div className="h-1 bg-bg-elevated">
-      <div
-        className="h-full transition-all"
-        style={{ width: style.width, backgroundColor: style.color }}
-      />
-    </div>
-  );
+  const unitKey = `crackTime${result.crackTimeUnit.charAt(0).toUpperCase()}${result.crackTimeUnit.slice(1)}`;
+  return t(unitKey, { n: result.crackTimeValue });
 }
 
-function SavedPasswords({
-  list,
-  delCallback,
-  clearAll,
+function StrengthMeter({
+  password,
+  precomputed,
 }: {
-  list: Array<SavedRecord>;
-  delCallback: (index: number) => boolean;
-  clearAll: () => boolean;
+  password: string;
+  precomputed?: StrengthResult | null;
 }) {
   const t = useTranslations("password");
-  const tc = useTranslations("common");
-  const [visibleMap, setVisibleMap] = useState<Record<string, boolean>>({});
-  const hideTimersRef = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
-
-  function clearHideTimer(rid: string) {
-    const timer = hideTimersRef.current[rid];
-    if (timer) {
-      clearTimeout(timer);
-      delete hideTimersRef.current[rid];
-    }
-  }
-
-  function scheduleHide(rid: string) {
-    clearHideTimer(rid);
-    hideTimersRef.current[rid] = setTimeout(() => {
-      setVisibleMap((prev) => ({ ...prev, [rid]: false }));
-      delete hideTimersRef.current[rid];
-    }, saved_password_auto_hide_ms);
-  }
+  const [analyzed, setAnalyzed] = useState<StrengthResult | null>(null);
 
   useEffect(() => {
-    const timers = hideTimersRef.current;
-    return () => {
-      Object.values(timers).forEach(clearTimeout);
-    };
-  }, []);
-
-  function passwordHash(pw: string[], type: string): string {
-    const str = type + ":" + pw.join("");
-    let hash = 0;
-    for (let i = 0; i < str.length; i++) {
-      hash = ((hash << 5) - hash + str.charCodeAt(i)) | 0;
-    }
-    return "h_" + Math.abs(hash).toString(36);
-  }
-
-  function setRecordVisibility(rid: string, next: boolean) {
-    setVisibleMap((prev) => ({ ...prev, [rid]: next }));
-    if (next) {
-      scheduleHide(rid);
-    } else {
-      clearHideTimer(rid);
-    }
-  }
-
-  function onDel(index: number) {
-    if (delCallback(index)) showToast(tc("deleted"), "danger", alert_del_timeout);
-  }
-
-  function onClearAll() {
-    if (clearAll()) showToast(tc("cleared"), "danger", alert_del_timeout);
-  }
-
-  function toggleAllVisibility() {
-    const rids = list.map((r) => passwordHash(r.password, r.type));
-    const allVisible = rids.every((rid) => visibleMap[rid] === true);
-    const nextVisible = !allVisible;
-    const newMap = { ...visibleMap };
-    rids.forEach((rid) => {
-      newMap[rid] = nextVisible;
-      if (nextVisible) {
-        scheduleHide(rid);
-      } else {
-        clearHideTimer(rid);
-      }
-    });
-    setVisibleMap(newMap);
-  }
-
-  return (
-    <div className="mt-6" hidden={list.length == 0}>
-      <div className="flex items-center justify-between mb-3">
-        <div className="flex items-center gap-2">
-          <span className="w-1.5 h-4 rounded-full bg-accent-cyan" />
-          <span className="font-mono text-xs font-semibold text-fg-muted uppercase tracking-wider">
-            {t("savedTitle")}
-          </span>
-          <button
-            type="button"
-            className="text-fg-muted hover:text-accent-cyan bg-fg-muted/10 hover:bg-accent-cyan/10 transition-colors cursor-pointer ml-1 rounded p-1"
-            aria-label={
-              list.every((r) => visibleMap[passwordHash(r.password, r.type)] === true)
-                ? t("hidePassword")
-                : t("showPassword")
-            }
-            onClick={toggleAllVisibility}
-          >
-            {list.every((r) => visibleMap[passwordHash(r.password, r.type)] === true) ? (
-              <EyeOff size={14} aria-hidden="true" />
-            ) : (
-              <Eye size={14} aria-hidden="true" />
-            )}
-          </button>
-        </div>
-        <button
-          className="text-danger text-xs hover:underline transition-colors cursor-pointer"
-          onClick={onClearAll}
-        >
-          {t("clearAllWithCount", { count: list.length })}
-        </button>
-      </div>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-2">
-        {list.map((record, index) => {
-          const datetime = new Date(record.timestamp).toLocaleString();
-          const rid = passwordHash(record.password, record.type);
-          const isRecordVisible = visibleMap[rid] ?? false;
-          return (
-            <div key={rid} className="border border-border-default rounded-lg overflow-hidden">
-              <div className="flex items-center justify-between px-3 py-2">
-                <span className="font-mono text-xs text-fg-muted">{datetime}</span>
-                <div className="flex items-center gap-0.5">
-                  <button
-                    type="button"
-                    className="text-fg-muted hover:text-accent-cyan transition-colors cursor-pointer p-1"
-                    aria-label={isRecordVisible ? t("hidePassword") : t("showPassword")}
-                    onClick={() => setRecordVisibility(rid, !isRecordVisible)}
-                  >
-                    {isRecordVisible ? (
-                      <EyeOff size={14} aria-hidden="true" />
-                    ) : (
-                      <Eye size={14} aria-hidden="true" />
-                    )}
-                  </button>
-                  <CopyButton getContent={() => copyPassword(record.type, record.password)} />
-                  <button
-                    type="button"
-                    className="text-fg-muted hover:text-danger transition-colors cursor-pointer p-1"
-                    aria-label={tc("delete")}
-                    onClick={() => onDel(index)}
-                  >
-                    <Trash2 size={14} aria-hidden="true" />
-                  </button>
-                </div>
-              </div>
-              <div className="flex items-center gap-3 px-3 py-2">
-                <div
-                  className="flex-1 text-center whitespace-nowrap overflow-x-auto scrollbar-none text-lg sm:text-xl font-mono"
-                  dangerouslySetInnerHTML={{
-                    __html: isRecordVisible
-                      ? printPassword(record.type, record.password)
-                      : maskPassword(record.type, record.password),
-                  }}
-                />
-              </div>
-              <SavedCardStrengthBar password={copyPassword(record.type, record.password)} />
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
-function StrengthBar({ password }: { password: string }) {
-  const t = useTranslations("password");
-  const [result, setResult] = useState<StrengthResult | null>(null);
-
-  useEffect(() => {
+    if (precomputed !== undefined) return;
     if (!password) return;
-    analyzeStrength(password).then(setResult);
-  }, [password]);
+    let cancelled = false;
+    analyzeStrength(password).then((res) => {
+      if (!cancelled) setAnalyzed(res);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [password, precomputed]);
+
+  const result = precomputed !== undefined ? precomputed : password ? analyzed : null;
 
   if (!password || !result) {
-    return <div className="h-2 w-full bg-bg-elevated overflow-hidden rounded-full" />;
+    return (
+      <div className="border-t border-border-grid bg-bg-plate">
+        <div className="h-1.5 w-full bg-bg-rail" />
+        <div className="flex min-h-[2.25rem] items-center justify-between px-4 py-1.5 text-[0.8125rem] font-mono text-fg-muted">
+          <span>—</span>
+          <span className="tabular-nums">0 / 4</span>
+        </div>
+      </div>
+    );
   }
 
   const style = getScoreStyle(result.score);
+  const crackTime = formatCrackTime(result, t);
 
   return (
-    <>
-      <div className="h-2 w-full bg-bg-elevated overflow-hidden">
+    <div className="border-t border-border-grid bg-bg-plate">
+      <div className="h-1.5 w-full bg-bg-rail overflow-hidden">
         <div
-          className="h-full rounded-full transition-all duration-500"
+          className="h-full transition-[width,background-color] duration-200"
           style={{ width: style.width, backgroundColor: style.color }}
         />
       </div>
-      <div className="flex justify-between items-center mt-2.5 px-3 pb-1">
-        <div className="flex items-center gap-2">
-          <span
-            className="w-2 h-2 rounded-full shrink-0"
-            style={{ backgroundColor: style.color }}
-          />
-          <span className="text-sm font-semibold" style={{ color: style.color }}>
-            {t(style.label)}
-          </span>
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2 text-[0.8125rem]">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+          <span className={`font-semibold ${style.textClass}`}>{t(style.label)}</span>
+          <span className="font-mono text-fg-primary font-medium">{crackTime}</span>
+          <span className="text-fg-muted">{t("crackTimeLabel")}</span>
         </div>
-        <div className="flex items-center gap-2">
-          <span className="text-sm text-fg-muted tabular-nums">{result.score} / 4</span>
-        </div>
+        <span className="font-mono text-fg-muted tabular-nums">{result.score} / 4</span>
       </div>
-    </>
-  );
-}
-
-function CrackTimeDisplay({ result }: { result: StrengthResult }) {
-  const t = useTranslations("password");
-
-  let timeText: string;
-  if (result.crackTimeUnit === "instant") {
-    timeText = t("crackTimeInstant");
-  } else {
-    const unitKey =
-      `crackTime${result.crackTimeUnit.charAt(0).toUpperCase()}${result.crackTimeUnit.slice(1)}` as string;
-    timeText = t(unitKey, { n: result.crackTimeValue });
-  }
-
-  return (
-    <div className="mt-3 px-3">
-      <span className="text-xl font-bold" style={{ color: getScoreStyle(result.score).color }}>
-        {timeText}
-      </span>
-      <span className="text-sm text-fg-muted ml-2">{t("crackTimeLabel")}</span>
     </div>
   );
 }
@@ -330,23 +140,53 @@ function Checker({ initialInput }: { initialInput: string }) {
 
   useEffect(() => {
     if (!input) return;
+    let cancelled = false;
     if (debounceRef.current) clearTimeout(debounceRef.current);
     debounceRef.current = setTimeout(() => {
-      analyzeStrength(input).then(setResult);
+      analyzeStrength(input).then((res) => {
+        if (!cancelled) setResult(res);
+      });
     }, 300);
     return () => {
+      cancelled = true;
       if (debounceRef.current) clearTimeout(debounceRef.current);
     };
   }, [input]);
 
-  const style = result ? getScoreStyle(result.score) : null;
   const activeResult = input ? result : null;
-  const activeStyle = activeResult ? style : null;
 
   return (
-    <section>
-      <div className="relative mt-2 rounded-md border border-border-default bg-bg-surface">
-        <div className="flex items-center relative py-3 px-4">
+    <WorkbenchFrame>
+      <PaneFrame
+        label={t("tabChecker")}
+        variant="input"
+        actions={
+          <>
+            <MicroButton
+              onClick={() => setVisible(!visible)}
+              ariaLabel={visible ? t("hidePassword") : t("showPassword")}
+              active={visible}
+            >
+              {visible ? (
+                <EyeOff size={14} aria-hidden="true" />
+              ) : (
+                <Eye size={14} aria-hidden="true" />
+              )}
+              <span>{visible ? t("hidePassword") : t("showPassword")}</span>
+            </MicroButton>
+            <MicroButton
+              onClick={() => setInput("")}
+              disabled={!input}
+              danger
+              ariaLabel={tc("clear")}
+            >
+              <Trash2 size={14} aria-hidden="true" />
+              <span>{tc("clear")}</span>
+            </MicroButton>
+          </>
+        }
+      >
+        <div className="bg-bg-readout buffer-well px-4 py-5">
           <input
             type={visible ? "text" : "password"}
             value={input}
@@ -355,106 +195,53 @@ function Checker({ initialInput }: { initialInput: string }) {
             aria-label={t("enterPassword")}
             autoComplete="off"
             spellCheck={false}
-            className="w-full text-xl font-mono bg-transparent outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan/50 rounded text-fg-primary placeholder:text-fg-muted pr-20"
+            className="w-full bg-transparent font-mono text-[1.125rem] sm:text-[1.375rem] text-fg-primary placeholder:text-fg-muted focus:outline-none"
           />
-          <div className="flex items-center gap-1">
-            {input && (
-              <button
-                type="button"
-                className="text-fg-muted hover:text-danger transition-colors cursor-pointer p-1"
-                aria-label={tc("clear")}
-                onClick={() => {
-                  setInput("");
-                }}
-              >
-                <Trash2 size={16} aria-hidden="true" />
-              </button>
-            )}
-            <button
-              type="button"
-              className="text-fg-muted hover:text-accent-cyan transition-colors cursor-pointer p-1"
-              aria-label={visible ? t("hidePassword") : t("showPassword")}
-              onClick={() => setVisible(!visible)}
-            >
-              {visible ? (
-                <EyeOff size={18} aria-hidden="true" />
-              ) : (
-                <Eye size={18} aria-hidden="true" />
-              )}
-            </button>
-          </div>
         </div>
 
-        {activeResult && activeStyle && (
-          <>
-            <div className="h-2 w-full bg-bg-elevated overflow-hidden">
-              <div
-                className="h-full rounded-full transition-all duration-500"
-                style={{ width: activeStyle.width, backgroundColor: activeStyle.color }}
-              />
-            </div>
-            <div className="flex justify-between items-center mt-2.5 px-3 pb-1">
-              <div className="flex items-center gap-2">
-                <span
-                  className="w-2 h-2 rounded-full shrink-0"
-                  style={{ backgroundColor: activeStyle.color }}
-                />
-                <span className="text-sm font-semibold" style={{ color: activeStyle.color }}>
-                  {t(activeStyle.label)}
-                </span>
-              </div>
-              <span className="text-sm text-fg-muted tabular-nums">{activeResult.score} / 4</span>
-            </div>
-            <CrackTimeDisplay result={activeResult} />
+        <StrengthMeter password={input} precomputed={activeResult} />
 
+        {activeResult && (activeResult.warningKey || activeResult.suggestionKeys.length > 0) && (
+          <div className="border-t border-border-grid bg-bg-plate p-4 space-y-3">
             {activeResult.warningKey && (
-              <div className="mt-4 mx-3 flex items-start gap-2 border-l-2 border-danger bg-danger/10 rounded-r-lg p-3">
-                <span className="text-sm text-danger leading-relaxed">
-                  {t.has(activeResult.warningKey)
-                    ? t(activeResult.warningKey)
-                    : activeResult.warningKey}
-                </span>
+              <div className="border-l-2 border-danger bg-bg-readout px-3.5 py-2.5 text-[0.875rem] text-danger">
+                {t.has(activeResult.warningKey)
+                  ? t(activeResult.warningKey)
+                  : activeResult.warningKey}
               </div>
             )}
 
             {activeResult.suggestionKeys.length > 0 && (
-              <ul className="mt-3 mx-3 space-y-1">
+              <ul className="space-y-1.5 text-[0.875rem] text-fg-secondary">
                 {activeResult.suggestionKeys.map((key, i) => (
-                  <li key={i} className="text-sm text-fg-muted flex items-start gap-2">
-                    <span className="mt-1.5 w-1 h-1 rounded-full bg-fg-muted shrink-0" />
+                  <li key={i} className="flex items-start gap-2">
+                    <span className="font-mono text-fg-muted select-none" aria-hidden="true">
+                      —
+                    </span>
                     <span>{t.has(key) ? t(key) : key}</span>
                   </li>
                 ))}
               </ul>
             )}
-          </>
+          </div>
         )}
-
-        {!activeResult && input && (
-          <div className="h-2 w-full bg-bg-elevated overflow-hidden rounded-full" />
-        )}
-      </div>
-    </section>
+      </PaneFrame>
+    </WorkbenchFrame>
   );
 }
 
 function Generator({
-  saved,
-  setSaved,
   onCheckPassword,
 }: {
-  saved: SavedRecord[];
-  setSaved: (records: SavedRecord[]) => boolean;
   onCheckPassword: (password: string) => void;
 }) {
   const t = useTranslations("password");
   const tc = useTranslations("common");
-  const [passwordType, setPasswordType] = useState<PasswordType>(default_type);
-  const [characters, setCharacters] = useState<number>(defaultCharacters(default_type));
+  const [passwordType, setPasswordType] = useState<PasswordType>(DEFAULT_TYPE);
+  const [characters, setCharacters] = useState<number>(defaultCharacters(DEFAULT_TYPE));
   const [selectedSymbols, setSelectedSymbols] = useState<string>(characters_symbols);
-  const [passwordLength, setPasswordLength] = useState<PasswordLength>(defaultLength(default_type));
+  const [passwordLength, setPasswordLength] = useState<PasswordLength>(defaultLength(DEFAULT_TYPE));
   const [visible, setVisible] = useState<boolean>(true);
-
   const [password, setPassword] = useState<string[]>([]);
 
   const didInit = useRef(false);
@@ -462,34 +249,28 @@ function Generator({
     if (!didInit.current) {
       didInit.current = true;
       setPassword(
-        generate(default_type, defaultCharacters(default_type), defaultLength(default_type).current)
+        generate(DEFAULT_TYPE, defaultCharacters(DEFAULT_TYPE), defaultLength(DEFAULT_TYPE).current),
       );
     }
   }, []);
 
-  function onTypeChange(event: ChangeEvent<HTMLInputElement>) {
-    let type: PasswordType = event.target.checked ? "Memorable" : "Random";
-    const newChars = defaultCharacters(type);
-    const newLength = defaultLength(type);
+  function onTypeChange(nextType: PasswordType) {
+    if (nextType === passwordType) return;
+    const newChars = defaultCharacters(nextType);
+    const newLength = defaultLength(nextType);
 
-    setPasswordType(type);
+    setPasswordType(nextType);
     setCharacters(newChars);
     setPasswordLength(newLength);
-    setPassword(generate(type, newChars, newLength.current, selectedSymbols));
+    setPassword(generate(nextType, newChars, newLength.current, selectedSymbols));
   }
 
   function bitOperate(currentValue: number, checked: boolean, checkedValue: number) {
-    if (checked) {
-      return currentValue | checkedValue;
-    } else {
-      return currentValue & ~checkedValue;
-    }
+    return checked ? currentValue | checkedValue : currentValue & ~checkedValue;
   }
 
   function onCheckBoxChange(event: ChangeEvent<HTMLInputElement>) {
-    const name = event.target.name;
-    const checked = event.target.checked;
-
+    const { name, checked } = event.target;
     let chars = characters;
     switch (name) {
       case "uppercase":
@@ -514,10 +295,9 @@ function Generator({
         chars = bitOperate(chars, checked, memorable_full_words_checked);
         break;
       default:
-        console.error("Invalid checkbox name: " + name);
         return;
     }
-    if (passwordType == "Memorable" || (chars != 0 && chars != random_avoid_amibugous_checked)) {
+    if (passwordType === "Memorable" || (chars !== 0 && chars !== random_avoid_amibugous_checked)) {
       setCharacters(chars);
       setPassword(generate(passwordType, chars, passwordLength.current, selectedSymbols));
     }
@@ -530,14 +310,12 @@ function Generator({
 
   function onSymbolToggle(symbol: string) {
     const isSelected = selectedSymbols.includes(symbol);
-    // 不允许清空符号集(与"至少勾选一类字符"的守卫一致)
-    if (isSelected && selectedSymbols.length == 1) {
+    if (isSelected && selectedSymbols.length === 1) {
       return;
     }
-    // 按全集顺序规范化,保证与预设常量可直接字符串比较
     const next = characters_symbols
       .split("")
-      .filter((ch) => (ch == symbol ? !isSelected : selectedSymbols.includes(ch)))
+      .filter((ch) => (ch === symbol ? !isSelected : selectedSymbols.includes(ch)))
       .join("");
     applySymbols(next);
   }
@@ -545,9 +323,9 @@ function Generator({
   const passwordText = password.length ? copyPassword(passwordType, password) : "";
 
   function generateAction() {
-    const password = generate(passwordType, characters, passwordLength.current, selectedSymbols);
-    setPassword(password);
-    showToast(tc("generated"), "info", alert_gen_timeout, "generatedAlert");
+    const next = generate(passwordType, characters, passwordLength.current, selectedSymbols);
+    setPassword(next);
+    showToast(tc("generated"), "info", ALERT_GEN_TIMEOUT, "generatedAlert");
   }
 
   function setLength(length: number) {
@@ -559,357 +337,217 @@ function Generator({
     setPassword(generate(passwordType, characters, length, selectedSymbols));
   }
 
-  function addToSavedAction() {
-    if (saved.length == 0 || saved[0].password != password) {
-      const savedTemp = [
-        {
-          type: passwordType,
-          password: password,
-          characters: characters,
-          timestamp: new Date().getTime(),
-        },
-      ];
-      savedTemp.push(...saved);
-      if (setSaved(savedTemp)) showToast(t("savedToBrowser"), "success", alert_saved_timeout);
-    }
-  }
-
   return (
     <section id="generator">
-      <div className="relative mt-2 rounded-md border border-border-default bg-bg-surface">
-        <div className="flex items-center relative py-4 sm:py-5 px-4 sm:px-5">
-          <div
-            className="min-w-0 flex-1 break-all text-lg sm:text-2xl font-mono leading-normal"
-            dangerouslySetInnerHTML={{
-              __html:
-                password.length > 0
-                  ? visible
-                    ? printPassword(passwordType, password)
-                    : maskPassword(passwordType, password)
-                  : "",
-            }}
-          />
-          <div className="flex shrink-0 items-center gap-1 border-l border-border-default pl-3">
-            <button
-              type="button"
-              className="text-fg-muted hover:text-accent-cyan transition-colors cursor-pointer p-2"
-              onClick={() => setVisible(!visible)}
-              aria-label={visible ? t("hidePassword") : t("showPassword")}
-            >
-              {visible ? (
-                <EyeOff size={18} aria-hidden="true" />
-              ) : (
-                <Eye size={18} aria-hidden="true" />
-              )}
-            </button>
-            <CopyButton getContent={() => passwordText} alwaysShow timeout={alert_copy_timeout} className="p-2" />
-          </div>
-        </div>
-        <StrengthBar password={passwordText} />
-      </div>
-      <div className="my-4 flex flex-wrap gap-2">
-        <Button
-          variant="primary"
-          size="lg"
-          onClick={generateAction}
-          className="rounded-md"
-        >
-          <RefreshCw size={16} />
-          {t("generatePassword")}
-        </Button>
-        <div className="flex flex-wrap gap-2">
-          <CopyButton
-            getContent={() => passwordText}
-            label={t("copyPassword")}
-            variant="outline"
-            size="lg"
-            className="rounded-md"
-            timeout={alert_copy_timeout}
-            alwaysShow
-          />
-          <Button
-            variant="outline"
-            size="lg"
-            onClick={addToSavedAction}
-            className="rounded-md"
-          >
-            <BookmarkPlus size={16} />
-            {t("bookmarkPassword")}
-          </Button>
-          <Button
-            variant="outline-cyan"
-            size="lg"
-            onClick={() => onCheckPassword(copyPassword(passwordType, password))}
-            className="rounded-md"
-          >
-            <ShieldCheck size={16} />
-            {t("checkThisPassword")}
-          </Button>
-        </div>
-      </div>
-      <div className="mt-6 px-1">
-        <div className="flex items-center justify-between mb-4">
-          <div className="flex items-center gap-2">
-            <span className="w-1.5 h-4 rounded-full bg-accent-purple" />
-            <span className="font-mono text-xs font-semibold text-fg-muted uppercase tracking-wider">
-              {t("customizeYourPassword")}
-            </span>
-          </div>
-          <div className="flex items-center rounded-full border border-border-default p-0.5 text-xs font-mono font-semibold">
-            <button
-              type="button"
-              className={`px-3 py-1 rounded-full transition-all duration-200 cursor-pointer ${
-                passwordType == "Random"
-                  ? "bg-accent-cyan text-bg-base shadow-glow"
-                  : "text-fg-muted hover:text-fg-secondary"
-              }`}
-              onClick={() => {
-                if (passwordType != "Random")
-                  onTypeChange({ target: { checked: false } } as ChangeEvent<HTMLInputElement>);
+      <WorkbenchFrame>
+        {/* Hero Readout Stage */}
+        <div className="bg-bg-readout buffer-well">
+          <div className="flex items-center gap-3 px-4 py-6 sm:px-5 sm:py-7">
+            <div
+              className="min-w-0 flex-1 break-all font-mono text-[1.25rem] sm:text-[1.625rem] font-medium leading-snug text-fg-primary"
+              dangerouslySetInnerHTML={{
+                __html:
+                  password.length > 0
+                    ? visible
+                      ? printPassword(passwordType, password)
+                      : maskPassword(passwordType, password)
+                    : "",
               }}
-            >
-              {t("random")}
-            </button>
-            <button
-              type="button"
-              className={`px-3 py-1 rounded-full transition-all duration-200 cursor-pointer ${
-                passwordType == "Memorable"
-                  ? "bg-accent-cyan text-bg-base shadow-glow"
-                  : "text-fg-muted hover:text-fg-secondary"
-              }`}
-              onClick={() => {
-                if (passwordType != "Memorable")
-                  onTypeChange({ target: { checked: true } } as ChangeEvent<HTMLInputElement>);
-              }}
-            >
-              {t("memorable")}
-            </button>
-          </div>
-        </div>
-        <div className="w-full h-px bg-border-default" />
-        <div className="flex flex-wrap px-3">
-          <div className="w-full lg:w-1/2 mt-4">
-            <div className="flex items-center justify-between px-2">
-              <label className="font-mono text-sm font-medium text-fg-secondary">
-                {t("passwordLength")}
-              </label>
-              <span className="font-mono text-sm font-bold text-accent-cyan">
-                {passwordLength.current}
-              </span>
+            />
+            <div className="flex shrink-0 items-center border-l border-border-grid pl-3">
+              <MicroButton
+                onClick={() => setVisible(!visible)}
+                ariaLabel={visible ? t("hidePassword") : t("showPassword")}
+                active={!visible}
+              >
+                {visible ? (
+                  <EyeOff size={15} aria-hidden="true" />
+                ) : (
+                  <Eye size={15} aria-hidden="true" />
+                )}
+                <span className="hidden sm:inline">
+                  {visible ? t("hidePassword") : t("showPassword")}
+                </span>
+              </MicroButton>
             </div>
-            <div className="mt-2 px-2">
-              <Slider
+          </div>
+          <StrengthMeter password={passwordText} />
+        </div>
+
+        {/* Control Deck */}
+        <ControlDeck className="border-t border-border-grid">
+          <div className="flex flex-wrap items-center gap-2">
+            <Button variant="primary" size="md" onClick={generateAction}>
+              <RefreshCw size={15} aria-hidden="true" />
+              {t("generatePassword")}
+            </Button>
+            <CopyButton
+              getContent={() => passwordText}
+              label={t("copyPassword")}
+              variant="secondary"
+              size="md"
+              timeout={ALERT_COPY_TIMEOUT}
+              alwaysShow
+            />
+            <Button
+              variant="outline"
+              size="md"
+              onClick={() => onCheckPassword(copyPassword(passwordType, password))}
+            >
+              <ShieldCheck size={15} aria-hidden="true" />
+              {t("checkThisPassword")}
+            </Button>
+          </div>
+
+          <SwitchTrack<PasswordType>
+            role="group"
+            ariaLabel={t("customizeYourPassword")}
+            value={passwordType}
+            onChange={onTypeChange}
+            options={[
+              { value: "Random", label: t("random") },
+              { value: "Memorable", label: t("memorable") },
+            ]}
+          />
+        </ControlDeck>
+
+        {/* Flush Split Settings Panel */}
+        <div className="grid grid-cols-1 gap-px bg-border-grid lg:grid-cols-2">
+          <PaneFrame label={t("passwordLength")} variant="output">
+            <div className="p-4 space-y-2.5">
+              <RangeNumberInput
+                label={t("passwordLength")}
                 min={passwordLength.min}
                 max={passwordLength.max}
                 step={1}
                 value={passwordLength.current}
-                railStyle={{ backgroundColor: "var(--color-bg-elevated)", height: "6px" }}
-                trackStyle={{ backgroundColor: "var(--color-accent-cyan)", height: "6px" }}
-                handleStyle={{
-                  backgroundColor: "var(--color-accent-cyan)",
-                  height: "30px",
-                  width: "30px",
-                  marginTop: "-12px",
-                  marginLeft: "-12px",
-                  border: "0",
-                  transform: "none",
-                  opacity: "100",
-                }}
-                onChange={(value) => {
-                  setLength(value as number);
-                }}
+                onChange={setLength}
               />
-            </div>
-            <div className="flex justify-between mt-1 px-2">
-              <span className="font-mono text-xs text-fg-muted">{passwordLength.min}</span>
-              <span className="font-mono text-xs text-fg-muted">{passwordLength.max}</span>
-            </div>
-          </div>
-          <div className="w-full lg:w-1/2 mt-3 lg:pl-6">
-            {passwordType == "Random" && (
-              <div className="flex flex-wrap">
-                <div className="w-1/2">
-                  <StyledCheckbox
-                    label={t("uppercase")}
-                    checked={(characters & random_uppercase_checked) != 0}
-                    id="uppercaseCheck"
-                    name="uppercase"
-                    onChange={onCheckBoxChange}
-                    className="py-2"
-                  />
-                </div>
-                <div className="w-1/2">
-                  <StyledCheckbox
-                    label={t("lowercase")}
-                    checked={(characters & random_lowercase_checked) != 0}
-                    id="lowercaseCheck"
-                    name="lowercase"
-                    onChange={onCheckBoxChange}
-                    className="py-2"
-                  />
-                </div>
-                <div className="w-1/2">
-                  <StyledCheckbox
-                    label={t("numbers")}
-                    checked={(characters & random_numbers_checked) != 0}
-                    id="numbersCheck"
-                    name="numbers"
-                    onChange={onCheckBoxChange}
-                    className="py-2"
-                  />
-                </div>
-                <div className="w-1/2">
-                  <StyledCheckbox
-                    label={t("symbols")}
-                    checked={(characters & random_symbols_checked) != 0}
-                    id="symoblsCheck"
-                    name="symbols"
-                    onChange={onCheckBoxChange}
-                    className="py-2"
-                  />
-                </div>
-                <div className="w-auto">
-                  <StyledCheckbox
-                    label={t("avoidAmbiguous")}
-                    checked={(characters & random_avoid_amibugous_checked) != 0}
-                    id="avoidAmibugousCheck"
-                    name="avoidAmibugous"
-                    onChange={onCheckBoxChange}
-                    className="py-2"
-                  />
-                </div>
-                {(characters & random_symbols_checked) != 0 && (
-                  <div className="w-full mt-2">
-                    <div className="flex flex-wrap gap-2 mb-2">
-                      {[
-                        { label: t("symbolsCommon1"), value: symbols_common_1 },
-                        { label: t("symbolsCommon2"), value: symbols_common_2 },
-                        { label: t("symbolsAll"), value: characters_symbols },
-                      ].map((preset) => (
-                        <Button
-                          key={preset.value}
-                          size="sm"
-                          variant={selectedSymbols == preset.value ? "outline-cyan" : "outline"}
-                          onClick={() => applySymbols(preset.value)}
-                        >
-                          {preset.label}
-                        </Button>
-                      ))}
-                    </div>
-                    <div className="flex flex-wrap gap-1">
-                      {characters_symbols.split("").map((symbol) => {
-                        const isSelected = selectedSymbols.includes(symbol);
-                        return (
-                          <button
-                            key={symbol}
-                            type="button"
-                            aria-pressed={isSelected}
-                            onClick={() => onSymbolToggle(symbol)}
-                            className={`w-8 h-8 font-mono text-sm rounded-md border transition-colors cursor-pointer ${
-                              isSelected
-                                ? "border-accent-cyan text-accent-cyan bg-accent-cyan-dim"
-                                : "border-border-default text-fg-muted hover:border-fg-secondary hover:text-fg-secondary"
-                            }`}
-                          >
-                            {symbol}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
+              <div className="flex items-center justify-between font-mono text-[0.8125rem] text-fg-muted tabular-nums">
+                <span>{passwordLength.min}</span>
+                <span>{passwordLength.max}</span>
               </div>
-            )}
-            {passwordType == "Memorable" && (
-              <div className="flex flex-wrap">
-                <div className="w-1/2">
+            </div>
+          </PaneFrame>
+
+          <PaneFrame label={t("customizeYourPassword")} variant="output">
+            <div className="p-4">
+              {passwordType === "Random" ? (
+                <div className="space-y-3">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    <StyledCheckbox
+                      label={t("uppercase")}
+                      checked={(characters & random_uppercase_checked) !== 0}
+                      id="uppercaseCheck"
+                      name="uppercase"
+                      onChange={onCheckBoxChange}
+                    />
+                    <StyledCheckbox
+                      label={t("lowercase")}
+                      checked={(characters & random_lowercase_checked) !== 0}
+                      id="lowercaseCheck"
+                      name="lowercase"
+                      onChange={onCheckBoxChange}
+                    />
+                    <StyledCheckbox
+                      label={t("numbers")}
+                      checked={(characters & random_numbers_checked) !== 0}
+                      id="numbersCheck"
+                      name="numbers"
+                      onChange={onCheckBoxChange}
+                    />
+                    <StyledCheckbox
+                      label={t("symbols")}
+                      checked={(characters & random_symbols_checked) !== 0}
+                      id="symoblsCheck"
+                      name="symbols"
+                      onChange={onCheckBoxChange}
+                    />
+                  </div>
+                  <div className="border-t border-border-grid pt-2.5">
+                    <StyledCheckbox
+                      label={t("avoidAmbiguous")}
+                      checked={(characters & random_avoid_amibugous_checked) !== 0}
+                      id="avoidAmibugousCheck"
+                      name="avoidAmibugous"
+                      onChange={onCheckBoxChange}
+                    />
+                  </div>
+
+                  {(characters & random_symbols_checked) !== 0 && (
+                    <div className="border-t border-border-grid pt-3 space-y-2.5">
+                      <div className="flex flex-wrap gap-1.5">
+                        {[
+                          { label: t("symbolsCommon1"), value: symbols_common_1 },
+                          { label: t("symbolsCommon2"), value: symbols_common_2 },
+                          { label: t("symbolsAll"), value: characters_symbols },
+                        ].map((preset) => (
+                          <MicroButton
+                            key={preset.value}
+                            active={selectedSymbols === preset.value}
+                            onClick={() => applySymbols(preset.value)}
+                          >
+                            {preset.label}
+                          </MicroButton>
+                        ))}
+                      </div>
+                      <div className="flex flex-wrap gap-1">
+                        {characters_symbols.split("").map((symbol) => {
+                          const isSelected = selectedSymbols.includes(symbol);
+                          return (
+                            <button
+                              key={symbol}
+                              type="button"
+                              aria-pressed={isSelected}
+                              onClick={() => onSymbolToggle(symbol)}
+                              className={`h-8 w-8 rounded-[2px] border font-mono text-[0.8125rem] font-medium transition-[background-color,border-color,color] duration-100 cursor-pointer ${
+                                isSelected
+                                  ? "border-signal-accent bg-bg-readout text-fg-primary bevel-cap"
+                                  : "border-border-grid bg-bg-chassis text-fg-muted hover:border-border-control hover:text-fg-primary"
+                              }`}
+                            >
+                              {symbol}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   <StyledCheckbox
                     label={t("capitalize")}
-                    checked={(characters & memorable_capitalize_checked) != 0}
+                    checked={(characters & memorable_capitalize_checked) !== 0}
                     id="capitalizeCheck"
                     name="capitalize"
                     onChange={onCheckBoxChange}
-                    className="py-2"
                   />
-                </div>
-                <div className="w-1/2">
                   <StyledCheckbox
                     label={t("fullWords")}
-                    checked={(characters & memorable_full_words_checked) != 0}
+                    checked={(characters & memorable_full_words_checked) !== 0}
                     id="fullwordsCheck"
                     name="fullwords"
                     onChange={onCheckBoxChange}
-                    className="py-2"
                   />
                 </div>
-              </div>
-            )}
-          </div>
+              )}
+            </div>
+          </PaneFrame>
         </div>
-      </div>
-          </section>
+      </WorkbenchFrame>
+    </section>
   );
-}
-
-const SAVED_PASSWORDS_KEY = STORAGE_KEYS.savedPasswords;
-
-function subscribeToSavedPasswords(callback: () => void) {
-  window.addEventListener("storage", callback);
-  return () => window.removeEventListener("storage", callback);
-}
-
-function getSnapshot(): string {
-  try {
-    return localStorage.getItem(SAVED_PASSWORDS_KEY) ?? "[]";
-  } catch {
-    return "[]";
-  }
-}
-
-function getServerSnapshot(): string {
-  return "[]";
-}
-
-function parseSavedPasswords(raw: string): SavedRecord[] {
-  try {
-    const records: unknown = JSON.parse(raw);
-    if (!Array.isArray(records)) return [];
-    return records.filter((record): record is SavedRecord =>
-      record !== null && typeof record === "object" &&
-      (record.type === "Random" || record.type === "Memorable") &&
-      Array.isArray(record.password) && record.password.length > 0 &&
-      record.password.every((part: unknown) => typeof part === "string") &&
-      Number.isFinite(record.characters) && Number.isFinite(record.timestamp)
-    );
-  } catch {
-    return [];
-  }
 }
 
 export default function PasswordPage() {
   const t = useTranslations("password");
-
   const [activeTab, setActiveTab] = useState(0);
   const [checkerInput, setCheckerInput] = useState("");
 
-  const rawSaved = useSyncExternalStore(subscribeToSavedPasswords, getSnapshot, getServerSnapshot);
-  const saved = parseSavedPasswords(rawSaved);
-
-  function setSaved(records: SavedRecord[]): boolean {
-    try {
-      localStorage.setItem(SAVED_PASSWORDS_KEY, JSON.stringify(records));
-    } catch {
-      showToast(t("storageFailed"), "danger");
-      return false;
-    }
-    window.dispatchEvent(new StorageEvent("storage", { key: SAVED_PASSWORDS_KEY }));
-    return true;
-  }
-
   return (
     <Layout>
-      <div className="container mx-auto px-4 pt-3 pb-6">
-        <PrivacyBanner />
+      <div className="mx-auto max-w-7xl px-4 pb-6">
         <NeonTabs
           selectedIndex={activeTab}
           onChange={setActiveTab}
@@ -918,8 +556,6 @@ export default function PasswordPage() {
               label: t("tabGenerator"),
               content: (
                 <Generator
-                  saved={saved}
-                  setSaved={setSaved}
                   onCheckPassword={(pw) => {
                     setCheckerInput(pw);
                     setActiveTab(1);
@@ -932,27 +568,6 @@ export default function PasswordPage() {
               content: <Checker initialInput={checkerInput} />,
             },
           ]}
-        />
-        <div className="mt-8 flex flex-col gap-3">
-          <div className="flex items-start gap-2 border-l-2 border-accent-cyan bg-accent-cyan-dim/30 rounded-r-lg p-3">
-            <KeyRound size={18} className="text-accent-cyan mt-0.5 shrink-0" />
-            <span className="text-sm text-fg-secondary leading-relaxed">{t("securityTip")}</span>
-          </div>
-          <div className="flex items-start gap-2 border-l-2 border-accent-purple bg-accent-purple-dim/30 rounded-r-lg p-3">
-            <ShieldCheck size={16} className="text-accent-purple mt-0.5 shrink-0" />
-            <span className="text-sm text-fg-secondary leading-relaxed">
-              {t("strengthInfoDesc")}
-            </span>
-          </div>
-        </div>
-        <SavedPasswords
-          list={saved}
-          delCallback={(index) => {
-            const temp = saved.slice(0, index);
-            temp.push(...saved.slice(index + 1));
-            return setSaved(temp);
-          }}
-          clearAll={() => setSaved([])}
         />
         <DescriptionSection namespace="password" howToStepCount={5} faqCount={3} />
         <RelatedTools currentTool="password" />

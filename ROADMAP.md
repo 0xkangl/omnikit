@@ -1,5 +1,9 @@
 # OmniKit 进度
 
+## In Progress
+
+- 2026-12-09：全站“精密掌中仪器（Machined Pocket Instrument）”视觉与交互重构。统一设计令牌、工具抬头（RFC 规范与本地执行说明）、首页分组矩阵与原生 `<dialog>` 命令面板；为 Base64、URL Encoder 与 HTML Entities 增加实时双向编解码；移除全屏按钮、剪贴板首次引导、明文保存密码、冗余存储单位选择器及旧广告/语言 Cookie 条款文案；同步更新全部 26 份英文文案与项目文档，待各分支合并并通过完整 `make check` 及视觉验收后归档至 Done。
+
 ## Done
 
 - 2026-12-08：[前端审查修复](docs/plans/2026-12-08-frontend-regressions.md)通过 make check 和本地生产预览。覆盖剪贴板拒绝、存储禁用、CSV 前导零、过期 Markdown 导出、静态链接、键盘导航、主题对比度和联系邮箱。

@@ -1,7 +1,6 @@
 {
-  "printableCharacters": "Printable Characters",
-  "controlCodeCharts": "Control Code Charts",
-
+  "printableCharacters": "Printable characters",
+  "controlCodeCharts": "Control codes",
   "tableHeaders": {
     "decimal": "Decimal",
     "binary": "Binary",
@@ -9,29 +8,29 @@
     "hex": "Hex",
     "abbr": "Abbr",
     "desc": "Desc",
-    "html": "Html",
+    "html": "HTML",
     "glyph": "Glyph"
   },
-  "tip": "💡 Hover over any row for details. Use the search bar to quickly find characters by decimal, hex, or glyph.",
-  "searchPlaceholder": "Search by decimal, hex, or character...",
+  "tip": "Use the search bar to filter characters by decimal, hex, binary, abbreviation, or glyph.",
+  "searchPlaceholder": "Search by decimal, hex, or character…",
   "descriptions": {
-    "text": "ASCII stands for American Standard Code for Information Interchange. Computers can only understand numbers, so an ASCII code is the numerical representation of a character such as 'a' or '@' or an action of some sort. ASCII was developed a long time ago and now the non-printing characters are rarely used for their original purpose. Below is the ASCII character table and this includes descriptions of the first 32 non-printing characters. ASCII was actually designed for use with teletypes and so the descriptions are somewhat obscure. If someone says they want your CV however in ASCII format, all this means is they want 'plain' text with no formatting such as tabs, bold or underscoring - the raw format that any computer can understand. This is usually so they can easily import the file into their own applications without issues. Notepad.exe creates ASCII text, or in MS Word you can save a file as 'text only'",
-    "whatIsTitle": "What is the ASCII Table?",
-    "aeoDefinition": "ASCII Table is a free online reference for ASCII characters with hex, octal, decimal, and HTML codes. Includes search, filtering, and conversion tools. Runs entirely in your browser.",
-    "whatIsP1": "ASCII (American Standard Code for Information Interchange) is a character encoding standard that assigns numeric values to letters, digits, punctuation, and control codes. It covers 128 characters from 0 to 127. See [HTML entities](/htmlcode) for web-safe characters, or [Number Base converter](/numbase) for hex/binary conversions.",
-    "whatIsP2": "This tool provides a complete interactive ASCII reference table with search, character-to-code conversion, and categorized sections for printable characters and control codes.",
+    "text": "ASCII (American Standard Code for Information Interchange) maps 128 seven-bit values (0x00–0x7F) to control codes and printable characters. Values 0–31 and 127 define non-printing control codes originally designed for teletypes and still used across terminals, network protocols, and text formats (such as NUL, TAB, LF, CR, and ESC). Values 32–126 represent printable spaces, punctuation, digits, and Latin letters — matching the exact first 128 code points of UTF-8 and Unicode.",
+    "whatIsTitle": "What is the ASCII table?",
+    "aeoDefinition": "Complete 7-bit ASCII reference table (0–127) with decimal, binary, octal, hexadecimal, and HTML entity codes. Search and filter locally in your browser.",
+    "whatIsP1": "ASCII (American Standard Code for Information Interchange) is a 7-bit character encoding standard assigning numeric values 0 through 127 to control codes, digits, Latin letters, and punctuation. See [HTML Entities](/htmlcode) for web character escapes or [Number Base](/numbase) for binary and hex conversions.",
+    "whatIsP2": "This reference displays both printable characters (32–126) and control codes (0–31 and 127) with instant filtering across decimal, binary, octal, hexadecimal, HTML code, and glyph columns.",
     "faq1Q": "What control characters are included?",
-    "faq1A": "All 33 control codes (0-31 and 127) including NUL, TAB, LF, CR, ESC, and DEL, with descriptions of their original teletype functions.",
+    "faq1A": "All 33 control codes (0–31 and 127) including NUL, TAB, LF, CR, ESC, and DEL, with their standard abbreviations and descriptions.",
     "faq2Q": "How is ASCII different from Unicode?",
-    "faq2A": "ASCII covers 128 characters for English. Unicode extends this to over 140,000 characters covering virtually all writing systems. ASCII is a subset of Unicode (the first 128 code points match).",
-    "stepsTitle": "How to Use the ASCII Table",
+    "faq2A": "ASCII defines 128 characters for basic Latin text and control signals. Unicode covers over 140,000 characters across global scripts, and its first 128 code points (U+0000–U+007F) are identical to ASCII.",
+    "stepsTitle": "How to use the ASCII table",
     "step1Title": "Search for a character",
-    "step1Text": "Type a character, decimal number, or hex value in the search bar. The table filters in real time.",
-    "step2Title": "Browse by category",
-    "step2Text": "Switch between Printable Characters and Control Code Charts tabs to explore different ASCII ranges.",
-    "step3Title": "Look up conversions",
-    "step3Text": "Each row shows decimal, binary, octal, hex, HTML code, and glyph — hover for details.",
+    "step1Text": "Type a character, decimal value, or hex code in the search bar to filter the table immediately.",
+    "step2Title": "Switch character ranges",
+    "step2Text": "Toggle between Printable characters (32–126) and Control codes (0–31, 127) to inspect each range.",
+    "step3Title": "Read all encodings side by side",
+    "step3Text": "Each row lists decimal, binary, octal, hexadecimal, HTML code, and glyph together for direct lookup.",
     "faq3Q": "What is the difference between ASCII and UTF-8?",
-    "faq3A": "ASCII is a 7-bit encoding (0-127). UTF-8 is a variable-length encoding that is backward-compatible with ASCII — the first 128 code points are identical. UTF-8 extends to cover all Unicode characters."
+    "faq3A": "ASCII is a fixed 7-bit encoding covering 0–127. UTF-8 is a variable-length Unicode encoding that is byte-for-byte compatible with ASCII for code points 0–127."
   }
 }
