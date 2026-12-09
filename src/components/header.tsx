@@ -14,9 +14,9 @@ export type HeaderPosition = "sticky" | "hidden";
 const PINNED_SHORT_LABELS: Record<string, string> = {
   json: "JSON",
   base64: "Base64",
+  password: "Password",
   jwt: "JWT",
   diff: "Diff",
-  hashing: "Hash",
   uuid: "UUID",
 };
 

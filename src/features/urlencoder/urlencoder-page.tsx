@@ -327,7 +327,7 @@ function Description() {
       id="description"
       className="deferred-section mt-8 border-t border-border-grid pt-6"
     >
-      <div className="max-w-[65ch] space-y-6">
+      <div className="space-y-6">
         <p className="border-l-2 border-signal-accent pl-3.5 text-[0.9375rem] leading-relaxed text-fg-secondary">
           {t("descriptions.aeoDefinition")}
         </p>

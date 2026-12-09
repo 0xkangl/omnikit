@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslations } from "use-intl";
 import { Search, X } from "lucide-react";
 import Layout from "../../components/layout";
@@ -9,6 +9,7 @@ import {
   ControlDeck,
   SwitchTrack,
   MicroButton,
+  scrollElementBelowHeader,
 } from "../../components/workbench";
 import { showToast } from "../../libs/toast";
 import RelatedTools from "../../components/related-tools";
@@ -86,6 +87,22 @@ function AsciiTableWorkbench() {
   const [group, setGroup] = useState<AsciiGroup>("printable");
   const [charFilter, setCharFilter] = useState<PrintableCategory>("all");
   const [search, setSearch] = useState("");
+  const frameRef = useRef<HTMLDivElement>(null);
+
+  function updateSearch(next: string) {
+    setSearch(next);
+    scrollElementBelowHeader(frameRef.current);
+  }
+
+  function updateGroup(next: AsciiGroup) {
+    setGroup(next);
+    scrollElementBelowHeader(frameRef.current);
+  }
+
+  function updateCharFilter(next: PrintableCategory) {
+    setCharFilter(next);
+    scrollElementBelowHeader(frameRef.current);
+  }
 
   const q = search.trim().toLowerCase();
 
@@ -126,13 +143,13 @@ function AsciiTableWorkbench() {
     group === "printable" ? printableCharacters.length : controlCodes.length;
 
   return (
-    <WorkbenchFrame className="!overflow-clip">
-      <ControlDeck className="sticky top-12 z-10">
+    <WorkbenchFrame ref={frameRef} className="!overflow-clip">
+      <ControlDeck className="sticky top-[2.75rem] z-10">
         <div className="flex flex-wrap items-center gap-2">
           <SwitchTrack
             ariaLabel={t("printableCharacters")}
             value={group}
-            onChange={setGroup}
+            onChange={updateGroup}
             options={[
               { value: "printable", label: t("printableCharacters") },
               { value: "control", label: t("controlCodeCharts") },
@@ -143,7 +160,7 @@ function AsciiTableWorkbench() {
             <SwitchTrack
               ariaLabel="Character type"
               value={charFilter}
-              onChange={setCharFilter}
+              onChange={updateCharFilter}
               options={[
                 { value: "all", label: "All" },
                 { value: "digit", label: "0–9" },
@@ -167,13 +184,13 @@ function AsciiTableWorkbench() {
               aria-label={t("searchPlaceholder")}
               placeholder={t("searchPlaceholder")}
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => updateSearch(e.target.value)}
               className="w-full rounded-[3px] border border-border-control bg-bg-readout py-1 pr-8 pl-8 text-[0.875rem] text-fg-primary placeholder:text-fg-muted buffer-well transition-[border-color,box-shadow] duration-100 focus:border-signal-accent focus:shadow-input-focus focus:outline-none"
             />
             {search && (
               <button
                 type="button"
-                onClick={() => setSearch("")}
+                onClick={() => updateSearch("")}
                 aria-label={tc("clear")}
                 className="absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer text-fg-muted hover:text-fg-primary"
               >

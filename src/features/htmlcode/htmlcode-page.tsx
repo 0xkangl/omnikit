@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { useTranslations } from "use-intl";
 import { Search, X } from "lucide-react";
 import Layout from "../../components/layout";
@@ -21,6 +21,7 @@ import {
   ControlDeck,
   PaneFrame,
   MicroButton,
+  scrollElementBelowHeader,
 } from "../../components/workbench";
 import { showToast } from "../../libs/toast";
 import RelatedTools from "../../components/related-tools";
@@ -153,6 +154,12 @@ function PronunciationTable({ list }: { list: PronunciationCharacterData[] }) {
   const t = useTranslations("htmlcode");
   const tc = useTranslations("common");
   const [search, setSearch] = useState("");
+  const frameRef = useRef<HTMLDivElement>(null);
+
+  function updateSearch(next: string) {
+    setSearch(next);
+    scrollElementBelowHeader(frameRef.current);
+  }
 
   const q = search.trim().toLowerCase();
   const filtered = !q
@@ -163,8 +170,8 @@ function PronunciationTable({ list }: { list: PronunciationCharacterData[] }) {
       });
 
   return (
-    <WorkbenchFrame className="!overflow-clip">
-      <ControlDeck className="sticky top-12 z-10">
+    <WorkbenchFrame ref={frameRef} className="!overflow-clip">
+      <ControlDeck className="sticky top-[2.75rem] z-10">
         <div className="relative min-w-[14rem] flex-1 max-w-md">
           <Search
             className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-fg-muted"
@@ -176,13 +183,13 @@ function PronunciationTable({ list }: { list: PronunciationCharacterData[] }) {
             aria-label={t("searchPlaceholder")}
             placeholder={t("searchPlaceholder")}
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => updateSearch(e.target.value)}
             className="w-full rounded-[3px] border border-border-control bg-bg-readout py-1 pr-8 pl-8 text-[0.875rem] text-fg-primary placeholder:text-fg-muted buffer-well transition-[border-color,box-shadow] duration-100 focus:border-signal-accent focus:shadow-input-focus focus:outline-none"
           />
           {search && (
             <button
               type="button"
-              onClick={() => setSearch("")}
+              onClick={() => updateSearch("")}
               aria-label={tc("clear")}
               className="absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer text-fg-muted hover:text-fg-primary"
             >
@@ -292,6 +299,12 @@ function CharacterTable({ list }: { list: CharacterData[] }) {
   const t = useTranslations("htmlcode");
   const tc = useTranslations("common");
   const [search, setSearch] = useState("");
+  const frameRef = useRef<HTMLDivElement>(null);
+
+  function updateSearch(next: string) {
+    setSearch(next);
+    scrollElementBelowHeader(frameRef.current);
+  }
 
   const q = search.trim().toLowerCase();
   const filtered = !q
@@ -310,8 +323,8 @@ function CharacterTable({ list }: { list: CharacterData[] }) {
       });
 
   return (
-    <WorkbenchFrame className="!overflow-clip">
-      <ControlDeck className="sticky top-12 z-10">
+    <WorkbenchFrame ref={frameRef} className="!overflow-clip">
+      <ControlDeck className="sticky top-[2.75rem] z-10">
         <div className="relative min-w-[14rem] flex-1 max-w-md">
           <Search
             className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-fg-muted"
@@ -323,13 +336,13 @@ function CharacterTable({ list }: { list: CharacterData[] }) {
             aria-label={t("searchPlaceholder")}
             placeholder={t("searchPlaceholder")}
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => updateSearch(e.target.value)}
             className="w-full rounded-[3px] border border-border-control bg-bg-readout py-1 pr-8 pl-8 text-[0.875rem] text-fg-primary placeholder:text-fg-muted buffer-well transition-[border-color,box-shadow] duration-100 focus:border-signal-accent focus:shadow-input-focus focus:outline-none"
           />
           {search && (
             <button
               type="button"
-              onClick={() => setSearch("")}
+              onClick={() => updateSearch("")}
               aria-label={tc("clear")}
               className="absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer text-fg-muted hover:text-fg-primary"
             >

@@ -9,10 +9,10 @@ type CommonMessages = {
 const QUICK_LAUNCH = [
   { path: "/json", title: "JSON Formatter", sample: '{"id":7}' },
   { path: "/base64", title: "Base64", sample: "hi → aGk=" },
-  { path: "/jwt", title: "JWT Debugger", sample: "eyJ…" },
-  { path: "/diff", title: "Text Diff", sample: "−old +new" },
-  { path: "/hashing", title: "Hash & HMAC", sample: "SHA-256" },
-  { path: "/uuid", title: "UUID Generator", sample: "v4 / v7" },
+  { path: "/password", title: "Password Generator", sample: "••••••••••" },
+  { path: "/jwt", title: "JWT Debugger", sample: "eyJ… . … . …" },
+  { path: "/diff", title: "Text Diff", sample: "− old  + new" },
+  { path: "/uuid", title: "UUID Generator", sample: "019…-7…" },
 ] as const;
 
 export function NotFound({ common }: { common: CommonMessages }) {

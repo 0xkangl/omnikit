@@ -16,9 +16,9 @@ import JsonPage from "./json/json-page";
 const PINNED_TOOL_PATHS = [
   "/json",
   "/base64",
+  "/password",
   "/jwt",
   "/diff",
-  "/hashing",
   "/uuid",
 ] as const;
 
@@ -85,8 +85,34 @@ it("uses the directory search without a duplicate command switcher in home navig
     .find((button) => button.getAttribute("aria-haspopup") === "dialog");
   expect(switcher).toBeUndefined();
   expect(nav.getByRole("link", { name: common.nav.brand })).toHaveAttribute("href", "/");
-  const navHrefs = nav.getAllByRole("link").map((link) => link.getAttribute("href"));
-  expect(navHrefs).toEqual(expect.arrayContaining([...PINNED_TOOL_PATHS]));
+  const pinnedHrefs = nav
+    .getAllByRole("link")
+    .map((link) => link.getAttribute("href"))
+    .filter((href) => href !== "/");
+  expect(pinnedHrefs).toEqual([...PINNED_TOOL_PATHS]);
+  expect(pinnedHrefs.indexOf("/password")).toBeLessThan(
+    pinnedHrefs.indexOf("/jwt"),
+  );
+  expect(pinnedHrefs).not.toContain("/hashing");
+});
+
+it("lists Password Generator before JWT Debugger in the home Security & Crypto category", () => {
+  renderPage("/");
+  const securityHeading = screen.getByRole("heading", {
+    level: 2,
+    name: new RegExp(tools.categories.security),
+  });
+  const securitySection = securityHeading.closest("section");
+  expect(securitySection).not.toBeNull();
+
+  const securityHrefs = within(securitySection!)
+    .getAllByRole("link")
+    .map((link) => link.getAttribute("href"));
+  expect(securityHrefs).toContain("/password");
+  expect(securityHrefs).toContain("/jwt");
+  expect(securityHrefs.indexOf("/password")).toBeLessThan(
+    securityHrefs.indexOf("/jwt"),
+  );
 });
 
 it("renders the home directory without Grouped or All view-mode toggle buttons", () => {

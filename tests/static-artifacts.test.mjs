@@ -200,17 +200,31 @@ test("dist/404.html includes theme bootstrap, favicon, and quick-launch tool lin
     );
     assert.ok(hasFavicon, "404.html must reference /favicon.svg");
 
-    const hrefs = new Set(
-      [...document.querySelectorAll("a[href]")].map((link) =>
-        link.getAttribute("href"),
-      ),
+    const hrefList = [...document.querySelectorAll("a[href]")].map((link) =>
+      link.getAttribute("href"),
     );
-    for (const path of ["/json", "/base64", "/jwt", "/diff", "/hashing", "/uuid"]) {
+    const expectedQuickLaunch = [
+      "/json",
+      "/base64",
+      "/password",
+      "/jwt",
+      "/diff",
+      "/uuid",
+    ];
+    for (const path of expectedQuickLaunch) {
       assert.ok(
-        hrefs.has(path),
+        hrefList.includes(path),
         `404.html must include a quick-launch link to ${path}`,
       );
     }
+    assert.ok(
+      hrefList.indexOf("/password") < hrefList.indexOf("/jwt"),
+      "404.html must list /password before /jwt",
+    );
+    assert.ok(
+      !hrefList.includes("/hashing"),
+      "404.html must replace /hashing in quick-launch links",
+    );
   } finally {
     dom.window.close();
   }

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslations } from "use-intl";
 import { Search, X } from "lucide-react";
 import Layout from "../../components/layout";
@@ -8,6 +8,7 @@ import {
   ControlDeck,
   SwitchTrack,
   MicroButton,
+  scrollElementBelowHeader,
 } from "../../components/workbench";
 import { useIsMobile } from "../../hooks/use-is-mobile";
 import { getCategory, getStatusCodes } from "../../libs/httpstatus";
@@ -45,7 +46,18 @@ function StatusCodeTable() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState<CategoryFilter>("all");
   const [expandedCode, setExpandedCode] = useState<number | null>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
+
+  function updateSearch(next: string) {
+    setSearch(next);
+    scrollElementBelowHeader(frameRef.current);
+  }
+
+  function updateCategory(next: CategoryFilter) {
+    setCategory(next);
+    scrollElementBelowHeader(frameRef.current);
+  }
 
   const byCategory =
     category === "all" ? statusCodes : statusCodes.filter((c) => getCategory(c) === category);
@@ -89,8 +101,8 @@ function StatusCodeTable() {
   }
 
   return (
-    <WorkbenchFrame className="!overflow-clip">
-      <ControlDeck className="sticky top-12 z-10">
+    <WorkbenchFrame ref={frameRef} className="!overflow-clip">
+      <ControlDeck className="sticky top-[2.75rem] z-10">
         <div className="relative min-w-[14rem] flex-1 max-w-md">
           <Search
             className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-fg-muted"
@@ -102,13 +114,13 @@ function StatusCodeTable() {
             aria-label={t("searchPlaceholder")}
             placeholder={t("searchPlaceholder")}
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => updateSearch(e.target.value)}
             className="w-full rounded-[3px] border border-border-control bg-bg-readout py-1 pr-8 pl-8 text-[0.875rem] text-fg-primary placeholder:text-fg-muted buffer-well transition-[border-color,box-shadow] duration-100 focus:border-signal-accent focus:shadow-input-focus focus:outline-none"
           />
           {search && (
             <button
               type="button"
-              onClick={() => setSearch("")}
+              onClick={() => updateSearch("")}
               aria-label={tc("clear")}
               className="absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer text-fg-muted hover:text-fg-primary"
             >
@@ -121,7 +133,7 @@ function StatusCodeTable() {
           <SwitchTrack
             ariaLabel={t("categories.all")}
             value={category}
-            onChange={setCategory}
+            onChange={updateCategory}
             options={CATEGORIES.map((cat) => ({
               value: cat,
               label: t(`categories.${cat}`),

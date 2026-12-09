@@ -1,13 +1,32 @@
-import { type ReactNode, useId } from "react";
+import { type ReactNode, type Ref, useId } from "react";
+
+const STICKY_HEADER_HEIGHT = 44;
+
+export function scrollElementBelowHeader(el: HTMLElement | null) {
+  if (!el || typeof window === "undefined") return;
+  const rect = el.getBoundingClientRect();
+  if (rect.top < STICKY_HEADER_HEIGHT) {
+    window.scrollTo({
+      top: Math.max(0, window.scrollY + rect.top - STICKY_HEADER_HEIGHT),
+      behavior: "instant",
+    });
+  }
+}
 
 export function WorkbenchFrame({
   children,
   className = "",
+  ref,
 }: {
   children: ReactNode;
   className?: string;
+  ref?: Ref<HTMLDivElement>;
 }) {
-  return <div className={`machined-frame ${className}`}>{children}</div>;
+  return (
+    <div ref={ref} className={`machined-frame ${className}`}>
+      {children}
+    </div>
+  );
 }
 
 export function ControlDeck({

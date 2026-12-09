@@ -18,9 +18,9 @@ import Header from "../header";
 const PINNED_TOOL_PATHS = [
   "/json",
   "/base64",
+  "/password",
   "/jwt",
   "/diff",
-  "/hashing",
   "/uuid",
 ] as const;
 
@@ -108,10 +108,15 @@ it("renders brand link, pinned quick-switch links, command switcher, clear clipb
     "/",
   );
 
-  const navHrefs = nav
+  const pinnedHrefs = nav
     .getAllByRole("link")
-    .map((link) => link.getAttribute("href"));
-  expect(navHrefs).toEqual(expect.arrayContaining([...PINNED_TOOL_PATHS]));
+    .map((link) => link.getAttribute("href"))
+    .filter((href) => href !== "/");
+  expect(pinnedHrefs).toEqual([...PINNED_TOOL_PATHS]);
+  expect(pinnedHrefs.indexOf("/password")).toBeLessThan(
+    pinnedHrefs.indexOf("/jwt"),
+  );
+  expect(pinnedHrefs).not.toContain("/hashing");
 
   const switcher = findCommandSwitcher(nav);
   expect(switcher).toBeDefined();
@@ -198,4 +203,34 @@ it("omits Clear clipboard when clipboard API is unavailable while keeping theme 
   expect(switcher).toBeVisible();
   expect(switcher).toHaveAccessibleName(/tools|switch/i);
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+});
+
+it("displays homepage-style monospace sample previews instead of raw route paths in the command palette", () => {
+  renderHeader("/json");
+  const nav = within(screen.getByRole("navigation"));
+  const switcher = findCommandSwitcher(nav);
+  expect(switcher).toBeDefined();
+  fireEvent.click(switcher!);
+
+  const dialog = within(screen.getByRole("dialog"));
+  const expectations = [
+    { path: "/json", sample: home.samples.json },
+    { path: "/base64", sample: home.samples.base64 },
+    { path: "/password", sample: home.samples.password },
+  ] as const;
+
+  for (const { path, sample } of expectations) {
+    const matchingOptions = dialog
+      .getAllByRole("option")
+      .filter((option) => option.getAttribute("href") === path);
+    expect(matchingOptions.length).toBeGreaterThan(0);
+
+    for (const option of matchingOptions) {
+      const sampleEl = within(option).getByText(sample);
+      expect(sampleEl).toBeVisible();
+      expect(sampleEl.tagName).toBe("CODE");
+      expect(within(option).queryByText(path)).not.toBeInTheDocument();
+    }
+    expect(dialog.queryByText(path)).not.toBeInTheDocument();
+  }
 });

@@ -24,9 +24,34 @@ function renderHtmlCodePage() {
 
 afterEach(() => {
   cleanup();
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
   vi.clearAllMocks();
   Reflect.deleteProperty(navigator, "clipboard");
 });
+
+function createRect(top: number): DOMRect {
+  return {
+    x: 0,
+    y: top,
+    top,
+    bottom: top + 900,
+    left: 0,
+    right: 1000,
+    width: 1000,
+    height: 900,
+    toJSON: () => ({}),
+  };
+}
+
+function getScrollTargetTop(call: unknown[]): number | undefined {
+  const [first, second] = call;
+  if (typeof first === "number" && typeof second === "number") return second;
+  if (first && typeof first === "object" && "top" in first) {
+    return typeof first.top === "number" ? first.top : undefined;
+  }
+  return undefined;
+}
 
 it("encodes HTML characters and decodes HTML entities in the compact encoder/decoder bar", () => {
   renderHtmlCodePage();
@@ -79,4 +104,42 @@ it("copies the entity string to clipboard when clicking a copyable entity code c
 
   fireEvent.click(activePanel.getByText("&Ntilde;"));
   expect(writeText).toHaveBeenCalledWith("&Ntilde;");
+});
+
+it("scrolls the window back below the sticky header when searching after scrolling past the table top", () => {
+  const scrollToSpy = vi.fn();
+  vi.stubGlobal("scrollY", 600);
+  vi.stubGlobal("scrollTo", scrollToSpy);
+  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(
+    createRect(-320),
+  );
+
+  renderHtmlCodePage();
+  const activePanel = within(screen.getByRole("tabpanel"));
+  const search = activePanel.getByPlaceholderText(htmlcode.searchPlaceholder);
+  fireEvent.change(search, { target: { value: "N-tilde" } });
+
+  expect(activePanel.getByText("&Ntilde;")).toBeVisible();
+  expect(scrollToSpy).toHaveBeenCalled();
+  const targetTop = getScrollTargetTop(scrollToSpy.mock.calls.at(-1) ?? []);
+  expect(targetTop).toBeDefined();
+  expect(targetTop!).toBeGreaterThanOrEqual(0);
+  expect(targetTop!).toBeLessThanOrEqual(600 + -320 - 44);
+});
+
+it("does not scroll the window when the table top is already below the sticky header", () => {
+  const scrollToSpy = vi.fn();
+  vi.stubGlobal("scrollY", 0);
+  vi.stubGlobal("scrollTo", scrollToSpy);
+  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(
+    createRect(160),
+  );
+
+  renderHtmlCodePage();
+  const activePanel = within(screen.getByRole("tabpanel"));
+  const search = activePanel.getByPlaceholderText(htmlcode.searchPlaceholder);
+  fireEvent.change(search, { target: { value: "N-tilde" } });
+
+  expect(activePanel.getByText("&Ntilde;")).toBeVisible();
+  expect(scrollToSpy).not.toHaveBeenCalled();
 });

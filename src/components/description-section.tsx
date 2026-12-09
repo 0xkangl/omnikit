@@ -1,6 +1,7 @@
 import { type ReactNode } from "react";
 import { useTranslations } from "use-intl";
 import { Accordion } from "./ui/accordion";
+import { renderLinkedText } from "../utils/linked-text";
 
 export type DescriptionSectionProps = {
   namespace: string;
@@ -81,7 +82,7 @@ export default function DescriptionSection({
       id="description"
       className="deferred-section mt-8 border-t border-border-grid pt-6"
     >
-      <div className="max-w-[65ch] space-y-6">
+      <div className="space-y-6">
         {hasAeoDefinition && (
           <p className="border-l-2 border-signal-accent pl-3.5 text-[0.9375rem] leading-relaxed text-fg-secondary">
             {t(`${ns}.aeoDefinition`)}
@@ -97,7 +98,10 @@ export default function DescriptionSection({
             )}
             <div className="mt-2 space-y-2 text-[0.9375rem] leading-relaxed text-fg-secondary">
               {[1, 2, 3, 4, 5].map(
-                (i) => t.has(`${ns}.whatIsP${i}`) && <p key={i}>{t(`${ns}.whatIsP${i}`)}</p>,
+                (i) =>
+                  t.has(`${ns}.whatIsP${i}`) && (
+                    <p key={i}>{renderLinkedText(t(`${ns}.whatIsP${i}`))}</p>
+                  ),
               )}
             </div>
           </div>
@@ -111,7 +115,7 @@ export default function DescriptionSection({
               </h2>
             )}
             <p className="mt-2 text-[0.9375rem] leading-relaxed text-fg-secondary">
-              {t(`${ns}.whatIs`)}
+              {renderLinkedText(t(`${ns}.whatIs`))}
             </p>
           </div>
         )}
@@ -129,7 +133,7 @@ export default function DescriptionSection({
                   t.has(`${ns}.useCasesP${i}`) && (
                     <div key={i}>
                       <p className="font-medium text-fg-primary">{t(`${ns}.useCasesDesc${i}`)}</p>
-                      <p className="mt-0.5">{t(`${ns}.useCasesP${i}`)}</p>
+                      <p className="mt-0.5">{renderLinkedText(t(`${ns}.useCasesP${i}`))}</p>
                     </div>
                   ),
               )}
@@ -146,7 +150,10 @@ export default function DescriptionSection({
             )}
             <div className="mt-2 space-y-2 text-[0.9375rem] leading-relaxed text-fg-secondary">
               {[1, 2, 3, 4, 5].map(
-                (i) => t.has(`${ns}.useCasesP${i}`) && <p key={i}>{t(`${ns}.useCasesP${i}`)}</p>,
+                (i) =>
+                  t.has(`${ns}.useCasesP${i}`) && (
+                    <p key={i}>{renderLinkedText(t(`${ns}.useCasesP${i}`))}</p>
+                  ),
               )}
             </div>
           </div>

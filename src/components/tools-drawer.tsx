@@ -148,7 +148,7 @@ export default function ToolsDrawer({
       >
         <Icon size={15} aria-hidden="true" className="shrink-0 text-fg-muted" />
         <span className="flex-1 truncate">{tool.title}</span>
-        <code className="font-mono text-[0.8125rem] text-fg-muted">{tool.path}</code>
+        <code className="shrink-0 font-mono text-[0.8125rem] text-fg-muted">{tool.sample}</code>
         {isSelected && (
           <CornerDownLeft size={13} aria-hidden="true" className="shrink-0 text-signal-accent" />
         )}

@@ -29,6 +29,7 @@ export interface ToolCard {
   path: string;
   title: string;
   description: string;
+  sample: string;
   icon: LucideIcon;
   searchTerms: string;
 }
@@ -38,6 +39,7 @@ export interface ToolEntry {
   path: string;
   icon: LucideIcon;
   spec: string;
+  sample: string;
   fileBased?: boolean;
   sameAs?: string[];
   references?: string[];
@@ -61,7 +63,7 @@ export const TOOL_CATEGORIES: CategoryGroup[] = [
   },
   {
     key: "security",
-    tools: ["jwt", "hashing", "password", "sshkey", "cipher", "checksum"],
+    tools: ["password", "jwt", "hashing", "sshkey", "cipher", "checksum"],
   },
   { key: "generators", tools: ["uuid", "unixtime", "qrcode"] },
   {
@@ -70,7 +72,14 @@ export const TOOL_CATEGORIES: CategoryGroup[] = [
   },
 ];
 
-export const QUICK_ACCESS_DEFAULT: string[] = ["json", "base64", "jwt", "diff", "hashing", "uuid"];
+export const QUICK_ACCESS_DEFAULT: string[] = [
+  "json",
+  "base64",
+  "password",
+  "jwt",
+  "diff",
+  "uuid",
+];
 
 export const TOOL_RELATIONS: Record<string, string[]> = {
   json: ["csv", "yaml", "diff"],
@@ -102,6 +111,7 @@ export const TOOLS: ToolEntry[] = [
     path: "/json",
     icon: FileJson,
     spec: "RFC 8259 / JSON5",
+    sample: '{"id":7}',
     references: ["https://www.json.org", "https://datatracker.ietf.org/doc/html/rfc8259"],
   },
   {
@@ -109,13 +119,23 @@ export const TOOLS: ToolEntry[] = [
     path: "/base64",
     icon: FileCode,
     spec: "RFC 4648",
+    sample: "hi → aGk=",
     references: ["https://datatracker.ietf.org/doc/html/rfc4648"],
+  },
+  {
+    key: "password",
+    path: "/password",
+    icon: KeyRound,
+    spec: "Web Crypto CSPRNG",
+    sample: "••••••••••",
+    references: ["https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"],
   },
   {
     key: "jwt",
     path: "/jwt",
     icon: ShieldCheck,
     spec: "RFC 7519",
+    sample: "eyJ… . … . …",
     references: [
       "https://datatracker.ietf.org/doc/html/rfc7519",
       "https://en.wikipedia.org/wiki/JSON_Web_Token",
@@ -126,6 +146,7 @@ export const TOOLS: ToolEntry[] = [
     path: "/uuid",
     icon: FingerprintPattern,
     spec: "RFC 9562",
+    sample: "019…-7…",
     references: [
       "https://datatracker.ietf.org/doc/html/rfc4122",
       "https://datatracker.ietf.org/doc/html/rfc9562",
@@ -136,6 +157,7 @@ export const TOOLS: ToolEntry[] = [
     path: "/hashing",
     icon: Hash,
     spec: "SHA-2 / SHA-3 / HMAC",
+    sample: "SHA-256",
     references: ["https://en.wikipedia.org/wiki/Cryptographic_hash_function"],
   },
   {
@@ -143,6 +165,7 @@ export const TOOLS: ToolEntry[] = [
     path: "/urlencoder",
     icon: Percent,
     spec: "RFC 3986",
+    sample: "/ → %2F",
     references: ["https://developer.mozilla.org/en-US/docs/Glossary/percent-encoding"],
   },
   {
@@ -150,6 +173,7 @@ export const TOOLS: ToolEntry[] = [
     path: "/unixtime",
     icon: Timer,
     spec: "POSIX Epoch",
+    sample: "1704067200",
     references: ["https://en.wikipedia.org/wiki/Unix_time"],
   },
   {
@@ -157,6 +181,7 @@ export const TOOLS: ToolEntry[] = [
     path: "/diff",
     icon: GitCompare,
     spec: "Myers Diff",
+    sample: "− old  + new",
     references: ["https://en.wikipedia.org/wiki/Diff_utility"],
   },
   {
@@ -164,21 +189,16 @@ export const TOOLS: ToolEntry[] = [
     path: "/folder-diff",
     icon: FolderGit2,
     spec: "SHA-256 Tree",
+    sample: "src/ ↔ dist/",
     fileBased: true,
     references: ["https://en.wikipedia.org/wiki/File_comparison"],
-  },
-  {
-    key: "password",
-    path: "/password",
-    icon: KeyRound,
-    spec: "Web Crypto CSPRNG",
-    references: ["https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"],
   },
   {
     key: "sshkey",
     path: "/sshkey",
     icon: Terminal,
     spec: "OpenSSH / RFC 4251",
+    sample: "ssh-ed25519",
     references: ["https://datatracker.ietf.org/doc/html/rfc4251"],
   },
   {
@@ -186,6 +206,7 @@ export const TOOLS: ToolEntry[] = [
     path: "/markdown",
     icon: FileText,
     spec: "GFM / Mermaid",
+    sample: "## Heading",
     references: ["https://commonmark.org/"],
   },
   {
@@ -193,6 +214,7 @@ export const TOOLS: ToolEntry[] = [
     path: "/qrcode",
     icon: QrCode,
     spec: "ISO/IEC 18004",
+    sample: "SVG · PNG",
     references: [
       "https://en.wikipedia.org/wiki/QR_code",
       "https://www.iso.org/standard/62021.html",
@@ -203,6 +225,7 @@ export const TOOLS: ToolEntry[] = [
     path: "/csv",
     icon: FileSpreadsheet,
     spec: "RFC 4180",
+    sample: "id,name",
     references: ["https://datatracker.ietf.org/doc/html/rfc4180"],
   },
   {
@@ -210,14 +233,22 @@ export const TOOLS: ToolEntry[] = [
     path: "/cipher",
     icon: Lock,
     spec: "AES / 3DES / RC4",
+    sample: "AES",
     references: ["https://en.wikipedia.org/wiki/Encryption"],
   },
-  { key: "numbase", path: "/numbase", icon: Binary, spec: "Base 2 / 8 / 10 / 16" },
+  {
+    key: "numbase",
+    path: "/numbase",
+    icon: Binary,
+    spec: "Base 2 / 8 / 10 / 16",
+    sample: "255 → FF",
+  },
   {
     key: "checksum",
     path: "/checksum",
     icon: FileCheck,
     spec: "Streaming File API",
+    sample: "SHA-512",
     fileBased: true,
     references: ["https://en.wikipedia.org/wiki/Checksum"],
   },
@@ -226,6 +257,7 @@ export const TOOLS: ToolEntry[] = [
     path: "/httpstatus",
     icon: Globe,
     spec: "RFC 9110 / IANA",
+    sample: "204 No Content",
     references: ["https://developer.mozilla.org/en-US/docs/Web/HTTP/Status"],
   },
   {
@@ -233,14 +265,22 @@ export const TOOLS: ToolEntry[] = [
     path: "/yaml",
     icon: FileBraces,
     spec: "YAML 1.2",
+    sample: "id: 7",
     references: ["https://yaml.org/spec/"],
   },
-  { key: "htmlcode", path: "/htmlcode", icon: Code, spec: "HTML5 Entities" },
+  {
+    key: "htmlcode",
+    path: "/htmlcode",
+    icon: Code,
+    spec: "HTML5 Entities",
+    sample: "&amp; → &",
+  },
   {
     key: "ascii",
     path: "/ascii",
     icon: Type,
     spec: "7-bit 0x00–0x7F",
+    sample: "65 → A",
     references: ["https://en.wikipedia.org/wiki/ASCII"],
   },
 ];
@@ -253,6 +293,7 @@ export function getToolCards(t: ReturnType<typeof useTranslations>): ToolCard[] 
     path: tool.path,
     title: t(`${tool.key}.shortTitle`),
     description: t(`${tool.key}.description`),
+    sample: tool.sample,
     icon: tool.icon,
     searchTerms: t.has(`${tool.key}.searchTerms`) ? t(`${tool.key}.searchTerms`) : "",
   }));
