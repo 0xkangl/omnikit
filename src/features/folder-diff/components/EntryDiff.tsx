@@ -55,19 +55,25 @@ export function EntryDiff({ a, b }: EntryDiffProps) {
 
   if (state.kind === "loading") {
     return (
-      <div className="py-4 text-center text-xs text-fg-muted">
+      <div className="py-4 text-center text-[0.8125rem] text-fg-muted">
         {t("comparing", { done: "…", total: "…" })}
       </div>
     );
   }
   if (state.kind === "tooLarge") {
-    return <div className="py-4 text-center text-xs text-fg-muted">{t("drillTooLarge")}</div>;
+    return (
+      <div className="py-4 text-center text-[0.8125rem] text-fg-muted">{t("drillTooLarge")}</div>
+    );
   }
   if (state.kind === "binary") {
-    return <div className="py-4 text-center text-xs text-fg-muted">{t("binaryChanged")}</div>;
+    return (
+      <div className="py-4 text-center text-[0.8125rem] text-fg-muted">{t("binaryChanged")}</div>
+    );
   }
   if (state.kind === "error") {
-    return <div className="py-4 text-center text-xs text-danger">{t("drillLoadFailed")}</div>;
+    return (
+      <div className="py-4 text-center text-[0.8125rem] text-danger">{t("drillLoadFailed")}</div>
+    );
   }
 
   // 哈希判定为 modified 但规范化后无行差异（如仅换行符不同）→ DiffViewer 的 equal 态

@@ -1,375 +1,387 @@
 import { useState } from "react";
 import { useTranslations } from "use-intl";
-import { Search, ChevronDown, ChevronUp } from "lucide-react";
+import { Search, X } from "lucide-react";
 import Layout from "../../components/layout";
 import { ControlCode, getControlCodes, getPrintableCharacters } from "../../libs/ascii";
-import { NeonTabs } from "../../components/ui/tabs";
 import { Badge } from "../../components/ui/badge";
-import { renderLinkedText } from "../../utils/linked-text";
-import { StyledInput } from "../../components/ui/input";
+import {
+  WorkbenchFrame,
+  ControlDeck,
+  SwitchTrack,
+  MicroButton,
+} from "../../components/workbench";
+import { showToast } from "../../libs/toast";
 import RelatedTools from "../../components/related-tools";
-import { Accordion } from "../../components/ui/accordion";
-import { CircleHelp } from "lucide-react";
+import DescriptionSection from "../../components/description-section";
 
 const printableCharacters = getPrintableCharacters();
 const controlCodes = getControlCodes();
 
-function beautyPrint(
-  code: number,
-  radix: number,
-  perLen: number,
-  minLen: number,
-  fillChar: string
-) {
-  let str = code.toString(radix);
-  const fillCount = str.length % perLen;
-  if (fillCount > 0) {
-    let prefix = "";
-    for (let i = 0; i < perLen - fillCount; i++) {
-      prefix += fillChar;
-    }
-    str = prefix + str;
-  }
-  if (str.length < minLen) {
-    for (let i = 0; i < minLen - str.length; i++) {
-      str = fillChar + str;
-    }
-  }
-  const divided = str.length / perLen;
-  if (divided == 1) {
-    return str;
-  } else {
-    const result: string[] = [];
-    for (let i = 0; i < divided; i++) {
-      const start = i * perLen;
-      result.push(str.substring(start, start + perLen));
-    }
-    return (
-      <>
-        {result.map((data, index) => {
-          if (index == result.length - 1) {
-            return (
-              <span key={code + "_" + radix + "_" + index} className="text-accent-cyan">
-                {data}
-              </span>
-            );
-          } else {
-            return <span key={code + "_" + radix + "_" + index}>{data}&nbsp;&nbsp;</span>;
-          }
-        })}
-      </>
-    );
-  }
+type AsciiGroup = "printable" | "control";
+type PrintableCategory = "all" | "digit" | "upper" | "lower" | "special";
+
+function formatRadixPadded(code: number, radix: number, minLen: number): string {
+  return code.toString(radix).toUpperCase().padStart(minLen, "0");
 }
 
-function ControlCodeChart({ list }: { list: ControlCode[] }) {
-  const t = useTranslations("ascii");
-  return (
-    <div className="rounded-lg border border-border-default overflow-hidden">
-      <div className="overflow-x-auto overscroll-x-contain">
-        <table className="w-full text-center">
-          <thead className="bg-bg-elevated/40">
-            <tr className="border-b border-border-default">
-              <th className="py-2.5 px-4 text-fg-muted text-xs font-mono font-medium uppercase tracking-wider">
-                {t("tableHeaders.decimal")}
-              </th>
-              <th className="py-2.5 px-4 text-fg-muted text-xs font-mono font-medium uppercase tracking-wider">
-                {t("tableHeaders.binary")}
-              </th>
-              <th className="py-2.5 px-4 text-fg-muted text-xs font-mono font-medium uppercase tracking-wider">
-                {t("tableHeaders.oct")}
-              </th>
-              <th className="py-2.5 px-4 text-fg-muted text-xs font-mono font-medium uppercase tracking-wider">
-                {t("tableHeaders.hex")}
-              </th>
-              <th className="py-2.5 px-4 text-fg-muted text-xs font-mono font-medium uppercase tracking-wider">
-                {t("tableHeaders.abbr")}
-              </th>
-              <th className="py-2.5 px-4 text-fg-muted text-xs font-mono font-medium uppercase tracking-wider">
-                {t("tableHeaders.desc")}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {list.map((data, idx) => {
-              const isLast = idx === list.length - 1;
-              return (
-                <tr
-                  key={data.code}
-                  className={`border-b border-border-default transition-colors duration-150 hover:bg-bg-elevated/60 ${isLast ? "border-b-0" : ""}`}
-                >
-                  <td className="py-2.5 px-4 text-sm text-fg-secondary">{data.code}</td>
-                  <td className="py-2.5 px-4 text-sm font-mono">
-                    {beautyPrint(data.code, 2, 4, 8, "0")}
-                  </td>
-                  <td className="py-2.5 px-4 text-sm font-mono">
-                    {beautyPrint(data.code, 8, 3, 3, "0")}
-                  </td>
-                  <td className="py-2.5 px-4 text-sm font-mono uppercase">
-                    {beautyPrint(data.code, 16, 2, 2, "0")}
-                  </td>
-                  <td className="py-2.5 px-4 text-sm uppercase">
-                    {data.popular ? <Badge variant="danger">{data.abbr}</Badge> : data.abbr}
-                  </td>
-                  <td className="py-2.5 px-4 text-sm">
-                    {data.popular ? (
-                      <span className="text-danger font-medium">{data.desc}</span>
-                    ) : (
-                      <span className="text-fg-secondary">{data.desc}</span>
-                    )}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  );
+function formatBinaryGrouped(code: number): string {
+  const bin = code.toString(2).padStart(8, "0");
+  return `${bin.slice(0, 4)} ${bin.slice(4)}`;
 }
 
-function getCharCategory(code: number): "digit" | "upper" | "lower" | "special" {
+function getCharCategory(code: number): Exclude<PrintableCategory, "all"> {
   if (code >= 48 && code <= 57) return "digit";
   if (code >= 65 && code <= 90) return "upper";
   if (code >= 97 && code <= 122) return "lower";
   return "special";
 }
 
-const categoryBadge: Record<
-  string,
-  { variant: "cyan" | "purple" | "default" | "danger"; label: string }
+const CATEGORY_BADGE: Record<
+  Exclude<PrintableCategory, "all">,
+  { variant: "success" | "purple" | "default" | "warning"; label: string }
 > = {
-  digit: { variant: "cyan", label: "0-9" },
-  upper: { variant: "purple", label: "A-Z" },
-  lower: { variant: "default", label: "a-z" },
-  special: { variant: "danger", label: "SYM" },
+  digit: { variant: "success", label: "0–9" },
+  upper: { variant: "purple", label: "A–Z" },
+  lower: { variant: "default", label: "a–z" },
+  special: { variant: "warning", label: "SYM" },
 };
 
-function PrintableCharacters({ list }: { list: number[] }) {
+function CopyCellButton({
+  value,
+  display,
+  className = "",
+  title,
+}: {
+  value: string;
+  display?: React.ReactNode;
+  className?: string;
+  title?: string;
+}) {
+  const tc = useTranslations("common");
+
+  async function handleClick() {
+    try {
+      await navigator.clipboard.writeText(value);
+      showToast(tc("copied"), "success", 2000);
+    } catch {
+      showToast(tc("copyFailed"), "danger", 2000);
+    }
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={() => void handleClick()}
+      title={title ?? `${tc("copy")} ${value}`}
+      className={`cursor-pointer rounded-[2px] px-1.5 py-0.5 font-mono transition-colors duration-100 hover:bg-bg-rail hover:text-signal-accent ${className}`}
+    >
+      {display ?? value}
+    </button>
+  );
+}
+
+function AsciiTableWorkbench() {
   const t = useTranslations("ascii");
+  const tc = useTranslations("common");
+  const [group, setGroup] = useState<AsciiGroup>("printable");
+  const [charFilter, setCharFilter] = useState<PrintableCategory>("all");
   const [search, setSearch] = useState("");
 
   const q = search.trim().toLowerCase();
-  const filtered = !q
-    ? list
-    : list.filter((code) => {
-        const dec = code.toString();
-        const hex = code.toString(16).toUpperCase();
-        const char = String.fromCharCode(code);
-        return dec.includes(q) || hex.toLowerCase().includes(q) || char.toLowerCase().includes(q);
-      });
+
+  const filteredPrintable = printableCharacters.filter((code) => {
+    if (charFilter !== "all" && getCharCategory(code) !== charFilter) return false;
+    if (!q) return true;
+    const dec = code.toString();
+    const hex = formatRadixPadded(code, 16, 2).toLowerCase();
+    const oct = formatRadixPadded(code, 8, 3);
+    const entity = `&#${code};`;
+    const char = String.fromCharCode(code);
+    return (
+      dec.includes(q) ||
+      hex.includes(q) ||
+      `0x${hex}`.includes(q) ||
+      oct.includes(q) ||
+      entity.includes(q) ||
+      char.toLowerCase().includes(q)
+    );
+  });
+
+  const filteredControl: ControlCode[] = controlCodes.filter((item) => {
+    if (!q) return true;
+    const dec = item.code.toString();
+    const hex = formatRadixPadded(item.code, 16, 2).toLowerCase();
+    return (
+      dec.includes(q) ||
+      hex.includes(q) ||
+      `0x${hex}`.includes(q) ||
+      item.abbr.toLowerCase().includes(q) ||
+      item.desc.toLowerCase().includes(q)
+    );
+  });
+
+  const shownCount =
+    group === "printable" ? filteredPrintable.length : filteredControl.length;
+  const totalCount =
+    group === "printable" ? printableCharacters.length : controlCodes.length;
 
   return (
-    <div>
-      <div className="relative mb-3">
-        <StyledInput
-          placeholder={t("searchPlaceholder")}
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="pl-9"
-        />
-        <Search
-          className="absolute left-3 top-1/2 -translate-y-1/2 text-fg-muted pointer-events-none"
-          size={16}
-        />
-      </div>
-      <div className="rounded-lg border border-border-default overflow-hidden">
-        <div className="overflow-x-auto overscroll-x-contain">
-          <table className="w-full text-center">
-            <thead className="bg-bg-elevated/40">
-              <tr className="border-b border-border-default">
-                <th className="py-2.5 px-3 text-fg-muted text-xs font-mono font-medium uppercase tracking-wider">
+    <WorkbenchFrame className="!overflow-clip">
+      <ControlDeck className="sticky top-12 z-10">
+        <div className="flex flex-wrap items-center gap-2">
+          <SwitchTrack
+            ariaLabel={t("printableCharacters")}
+            value={group}
+            onChange={setGroup}
+            options={[
+              { value: "printable", label: t("printableCharacters") },
+              { value: "control", label: t("controlCodeCharts") },
+            ]}
+          />
+
+          {group === "printable" && (
+            <SwitchTrack
+              ariaLabel="Character type"
+              value={charFilter}
+              onChange={setCharFilter}
+              options={[
+                { value: "all", label: "All" },
+                { value: "digit", label: "0–9" },
+                { value: "upper", label: "A–Z" },
+                { value: "lower", label: "a–z" },
+                { value: "special", label: "SYM" },
+              ]}
+            />
+          )}
+        </div>
+
+        <div className="flex flex-1 items-center justify-end gap-2 min-w-[14rem]">
+          <div className="relative flex-1 max-w-sm">
+            <Search
+              className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-fg-muted"
+              size={15}
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              aria-label={t("searchPlaceholder")}
+              placeholder={t("searchPlaceholder")}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="w-full rounded-[3px] border border-border-control bg-bg-readout py-1 pr-8 pl-8 text-[0.875rem] text-fg-primary placeholder:text-fg-muted buffer-well transition-[border-color,box-shadow] duration-100 focus:border-signal-accent focus:shadow-input-focus focus:outline-none"
+            />
+            {search && (
+              <button
+                type="button"
+                onClick={() => setSearch("")}
+                aria-label={tc("clear")}
+                className="absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer text-fg-muted hover:text-fg-primary"
+              >
+                <X size={14} aria-hidden="true" />
+              </button>
+            )}
+          </div>
+          <span className="font-mono text-[0.8125rem] text-fg-muted whitespace-nowrap">
+            {shownCount} / {totalCount}
+          </span>
+        </div>
+      </ControlDeck>
+
+      <div className="overflow-x-auto overscroll-x-contain bg-bg-readout">
+        {group === "printable" ? (
+          <table className="w-full border-collapse text-center">
+            <thead className="border-b border-border-grid bg-bg-plate">
+              <tr>
+                <th className="px-3 py-2 text-[0.8125rem] font-medium text-fg-muted">
+                  {t("tableHeaders.glyph")}
+                </th>
+                <th className="px-3 py-2 text-[0.8125rem] font-medium text-fg-muted">
                   {t("tableHeaders.decimal")}
                 </th>
-                <th className="py-2.5 px-3 text-fg-muted text-xs font-mono font-medium uppercase tracking-wider">
-                  {t("tableHeaders.binary")}
-                </th>
-                <th className="py-2.5 px-3 text-fg-muted text-xs font-mono font-medium uppercase tracking-wider">
-                  {t("tableHeaders.oct")}
-                </th>
-                <th className="py-2.5 px-3 text-fg-muted text-xs font-mono font-medium uppercase tracking-wider">
+                <th className="px-3 py-2 text-[0.8125rem] font-medium text-fg-muted">
                   {t("tableHeaders.hex")}
                 </th>
-                <th className="py-2.5 px-3 text-fg-muted text-xs font-mono font-medium uppercase tracking-wider">
+                <th className="px-3 py-2 text-[0.8125rem] font-medium text-fg-muted">
+                  {t("tableHeaders.oct")}
+                </th>
+                <th className="px-3 py-2 text-[0.8125rem] font-medium text-fg-muted">
+                  {t("tableHeaders.binary")}
+                </th>
+                <th className="px-3 py-2 text-[0.8125rem] font-medium text-fg-muted">
                   {t("tableHeaders.html")}
                 </th>
-                <th className="py-2.5 px-3 text-fg-muted text-xs font-mono font-medium uppercase tracking-wider">
+                <th className="px-3 py-2 text-[0.8125rem] font-medium text-fg-muted">
                   Type
-                </th>
-                <th className="py-2.5 px-3 text-fg-muted text-xs font-mono font-medium uppercase tracking-wider">
-                  {t("tableHeaders.glyph")}
                 </th>
               </tr>
             </thead>
-            <tbody>
-              {filtered.map((data, idx) => {
-                const isLast = idx === filtered.length - 1;
-                const cat = getCharCategory(data);
-                const char = String.fromCharCode(data);
-                const isSectionStart = [48, 65, 97].includes(data);
-                const badge = categoryBadge[cat];
+            <tbody className="divide-y divide-border-grid">
+              {filteredPrintable.map((code) => {
+                const cat = getCharCategory(code);
+                const char = String.fromCharCode(code);
+                const hex = formatRadixPadded(code, 16, 2);
+                const oct = formatRadixPadded(code, 8, 3);
+                const bin = formatBinaryGrouped(code);
+                const entity = `&#${code};`;
+                const badge = CATEGORY_BADGE[cat];
                 return (
                   <tr
-                    key={data}
-                    className={`border-b border-border-default transition-colors duration-150 hover:bg-bg-elevated/60 ${isLast ? "border-b-0" : ""} ${isSectionStart ? "bg-accent-purple-dim/10" : ""}`}
+                    key={code}
+                    className="transition-colors duration-100 hover:bg-bg-plate"
                   >
-                    <td className="py-2 px-3 text-sm text-fg-secondary">{data}</td>
-                    <td className="py-2 px-3 text-sm font-mono">
-                      {beautyPrint(data, 2, 4, 8, "0")}
+                    <td className="px-3 py-2 text-[1rem]">
+                      <CopyCellButton
+                        value={char}
+                        display={
+                          char === " " ? (
+                            <span className="text-fg-muted" title="Space (U+0020)">
+                              ␣
+                            </span>
+                          ) : (
+                            <span className="font-semibold text-fg-primary">{char}</span>
+                          )
+                        }
+                        title={char === " " ? `${tc("copy")} Space` : `${tc("copy")} ${char}`}
+                      />
                     </td>
-                    <td className="py-2 px-3 text-sm font-mono">
-                      {beautyPrint(data, 8, 3, 3, "0")}
+                    <td className="px-3 py-2 text-[0.875rem] text-fg-secondary tabular-nums">
+                      <CopyCellButton value={String(code)} />
                     </td>
-                    <td className="py-2 px-3 text-sm font-mono uppercase">
-                      {beautyPrint(data, 16, 2, 2, "0")}
+                    <td className="px-3 py-2 text-[0.875rem] text-fg-primary tabular-nums">
+                      <CopyCellButton value={`0x${hex}`} display={hex} />
                     </td>
-                    <td className="py-2 px-3 text-sm">
-                      <code className="text-accent-cyan">{"&#" + data + ";"}</code>
+                    <td className="px-3 py-2 text-[0.875rem] text-fg-secondary tabular-nums">
+                      <CopyCellButton value={oct} />
                     </td>
-                    <td className="py-2 px-3 text-sm">
+                    <td className="px-3 py-2 text-[0.875rem] text-fg-secondary tabular-nums whitespace-nowrap">
+                      <CopyCellButton value={code.toString(2).padStart(8, "0")} display={bin} />
+                    </td>
+                    <td className="px-3 py-2 text-[0.875rem]">
+                      <CopyCellButton
+                        value={entity}
+                        className="text-signal-accent"
+                      />
+                    </td>
+                    <td className="px-3 py-2">
                       <Badge variant={badge.variant}>{badge.label}</Badge>
-                    </td>
-                    <td className="py-2 px-3 text-lg font-mono">
-                      {char === " " ? (
-                        <span className="text-fg-muted text-xs" title="Space (U+0020)">
-                          ␣
-                        </span>
-                      ) : (
-                        <span
-                          className={
-                            cat === "digit"
-                              ? "text-accent-cyan"
-                              : cat === "special"
-                                ? "text-danger"
-                                : "text-fg-primary"
-                          }
-                        >
-                          {char}
-                        </span>
-                      )}
                     </td>
                   </tr>
                 );
               })}
-              {filtered.length === 0 && (
+              {filteredPrintable.length === 0 && (
                 <tr>
-                  <td colSpan={7} className="py-8 text-fg-muted text-sm">
-                    No results found
+                  <td colSpan={7} className="py-10 text-center text-[0.875rem] text-fg-muted">
+                    <div className="flex flex-col items-center gap-2">
+                      <span>{tc("noData")}</span>
+                      <MicroButton
+                        onClick={() => {
+                          setSearch("");
+                          setCharFilter("all");
+                        }}
+                      >
+                        {tc("reset")}
+                      </MicroButton>
+                    </div>
                   </td>
                 </tr>
               )}
             </tbody>
           </table>
-        </div>
+        ) : (
+          <table className="w-full border-collapse text-center">
+            <thead className="border-b border-border-grid bg-bg-plate">
+              <tr>
+                <th className="px-3 py-2 text-[0.8125rem] font-medium text-fg-muted">
+                  {t("tableHeaders.decimal")}
+                </th>
+                <th className="px-3 py-2 text-[0.8125rem] font-medium text-fg-muted">
+                  {t("tableHeaders.hex")}
+                </th>
+                <th className="px-3 py-2 text-[0.8125rem] font-medium text-fg-muted">
+                  {t("tableHeaders.oct")}
+                </th>
+                <th className="px-3 py-2 text-[0.8125rem] font-medium text-fg-muted">
+                  {t("tableHeaders.binary")}
+                </th>
+                <th className="px-3 py-2 text-[0.8125rem] font-medium text-fg-muted">
+                  {t("tableHeaders.abbr")}
+                </th>
+                <th className="px-3 py-2 text-left text-[0.8125rem] font-medium text-fg-muted">
+                  {t("tableHeaders.desc")}
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border-grid">
+              {filteredControl.map((item) => {
+                const hex = formatRadixPadded(item.code, 16, 2);
+                const oct = formatRadixPadded(item.code, 8, 3);
+                const bin = formatBinaryGrouped(item.code);
+                return (
+                  <tr
+                    key={item.code}
+                    className="transition-colors duration-100 hover:bg-bg-plate"
+                  >
+                    <td className="px-3 py-2 text-[0.875rem] text-fg-secondary tabular-nums">
+                      <CopyCellButton value={String(item.code)} />
+                    </td>
+                    <td className="px-3 py-2 text-[0.875rem] text-fg-primary tabular-nums">
+                      <CopyCellButton value={`0x${hex}`} display={hex} />
+                    </td>
+                    <td className="px-3 py-2 text-[0.875rem] text-fg-secondary tabular-nums">
+                      <CopyCellButton value={oct} />
+                    </td>
+                    <td className="px-3 py-2 text-[0.875rem] text-fg-secondary tabular-nums whitespace-nowrap">
+                      <CopyCellButton
+                        value={item.code.toString(2).padStart(8, "0")}
+                        display={bin}
+                      />
+                    </td>
+                    <td className="px-3 py-2 text-[0.875rem]">
+                      <CopyCellButton
+                        value={item.abbr}
+                        display={
+                          item.popular ? (
+                            <Badge variant="warning">{item.abbr}</Badge>
+                          ) : (
+                            <span className="font-medium text-fg-primary">{item.abbr}</span>
+                          )
+                        }
+                      />
+                    </td>
+                    <td className="px-3 py-2 text-left text-[0.875rem] text-fg-secondary">
+                      {item.desc}
+                    </td>
+                  </tr>
+                );
+              })}
+              {filteredControl.length === 0 && (
+                <tr>
+                  <td colSpan={6} className="py-10 text-center text-[0.875rem] text-fg-muted">
+                    <div className="flex flex-col items-center gap-2">
+                      <span>{tc("noData")}</span>
+                      <MicroButton onClick={() => setSearch("")}>{tc("reset")}</MicroButton>
+                    </div>
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        )}
       </div>
-      <div className="mt-2 text-xs text-fg-muted text-right">
-        {filtered.length} / {list.length} {t("printableCharacters").toLowerCase()}
-      </div>
-    </div>
-  );
-}
-
-function Description() {
-  const t = useTranslations("ascii");
-  const tc = useTranslations("common");
-
-  const faqItems = [1, 2, 3].map((i) => ({
-    title: t(`descriptions.faq${i}Q`),
-    content: <p>{t(`descriptions.faq${i}A`)}</p>,
-  }));
-  return (
-    <section id="description" className="mt-8">
-      <div className="border-l-2 border-accent-cyan/40 pl-4 py-2.5 mb-4">
-        <p className="text-fg-secondary text-sm leading-relaxed">
-          {t("descriptions.aeoDefinition")}
-        </p>
-      </div>
-      <div className="mb-4">
-        <h2 className="font-semibold text-fg-primary text-base">{t("descriptions.whatIsTitle")}</h2>
-        <div className="mt-1 space-y-1.5 text-fg-secondary text-sm leading-relaxed">
-          <p>{renderLinkedText(t("descriptions.whatIsP1"))}</p>
-          <p>{t("descriptions.whatIsP2")}</p>
-        </div>
-      </div>
-      <div className="mt-8">
-        <div className="flex items-center gap-2 mb-4">
-          <CircleHelp size={16} className="text-accent-cyan shrink-0" aria-hidden="true" />
-          <h2 className="font-semibold text-fg-primary text-base text-pretty">
-            {tc("descriptions.faqTitle")}
-          </h2>
-        </div>
-        <Accordion items={faqItems} />
-      </div>
-    </section>
+    </WorkbenchFrame>
   );
 }
 
 export default function AsciiPage() {
-  const ta = useTranslations("ascii");
-  const tc = useTranslations("common");
-  const [expanded, setExpanded] = useState(false);
   return (
-    <>
-      <Layout>
-        <div className="container mx-auto px-4 pt-3 pb-6">
-          <section>
-            <NeonTabs
-              tabs={[
-                {
-                  label: (
-                    <span className="font-mono text-sm font-bold">{ta("printableCharacters")}</span>
-                  ),
-                  content: <PrintableCharacters list={printableCharacters} />,
-                },
-                {
-                  label: (
-                    <span className="font-mono text-sm font-bold">{ta("controlCodeCharts")}</span>
-                  ),
-                  content: <ControlCodeChart list={controlCodes} />,
-                },
-              ]}
-            />
-          </section>
-          <section id="description" className="py-3">
-            <div className="relative">
-              <div
-                className={`overflow-hidden transition-all duration-300 ${
-                  expanded ? "max-h-[500px]" : "max-h-20"
-                }`}
-              >
-                <p className="text-fg-secondary text-sm leading-relaxed">
-                  {ta("descriptions.text")}
-                </p>
-              </div>
-              {!expanded && (
-                <div className="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-t from-bg-base to-transparent pointer-events-none" />
-              )}
-            </div>
-            <button
-              type="button"
-              onClick={() => setExpanded(!expanded)}
-              className="mt-1 flex items-center gap-1 text-xs text-accent-cyan hover:underline transition-colors"
-            >
-              {expanded ? (
-                <>
-                  <ChevronUp size={14} />
-                  {tc("showLess")}
-                </>
-              ) : (
-                <>
-                  <ChevronDown size={14} />
-                  {tc("showMore")}
-                </>
-              )}
-            </button>
-          </section>
-          <div className="flex items-start gap-2 border-l-2 border-accent-cyan bg-accent-cyan-dim/30 rounded-r-lg p-3 my-4">
-            <span className="text-sm text-fg-secondary leading-relaxed">{ta("tip")}</span>
-          </div>
-          <Description />
-          <RelatedTools currentTool="ascii" />
-        </div>
-      </Layout>
-    </>
+    <Layout>
+      <div className="mx-auto max-w-7xl px-4 pb-6">
+        <section>
+          <AsciiTableWorkbench />
+        </section>
+        <RelatedTools currentTool="ascii" />
+        <DescriptionSection namespace="ascii" />
+      </div>
+    </Layout>
   );
 }
