@@ -1,7 +1,8 @@
 import { useRef, useId, type ChangeEvent, type DragEvent } from "react";
 import { useTranslations } from "use-intl";
-import { Upload } from "lucide-react";
+import { Braces, Upload } from "lucide-react";
 import { LineNumberedTextarea } from "../../../components/ui/line-numbered-textarea";
+import { MicroButton, PaneFrame } from "../../../components/workbench";
 import { showToast } from "../../../libs/toast";
 import { isBinaryFile } from "../../../libs/file/binary-sniff";
 import { exceedsTextByteLimit, MAX_FILE_BYTES } from "../../../libs/file/limits";
@@ -12,7 +13,7 @@ export interface DiffInputProps {
   onChange: (next: string) => void;
   label: string;
   placeholder: string;
-  accent: "cyan" | "purple";
+  accent?: "cyan" | "purple";
   containerHeight?: string;
 }
 
@@ -21,7 +22,6 @@ export function DiffInput({
   onChange,
   label,
   placeholder,
-  accent,
   containerHeight = "35vh",
 }: DiffInputProps) {
   const t = useTranslations("diff");
@@ -29,13 +29,15 @@ export function DiffInput({
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const dropRef = useRef<HTMLDivElement | null>(null);
   const inputId = useId();
-
-  const dotClass = accent === "cyan" ? "bg-accent-cyan/60" : "bg-accent-purple/60";
-  const labelClass = accent === "cyan" ? "text-accent-cyan" : "text-accent-purple";
+  const textareaId = `${inputId}-textarea`;
 
   function changeText(text: string) {
     if (exceedsTextByteLimit(text, MAX_FILE_BYTES)) {
-      showToast(tc("textTooLarge", { limit: MAX_FILE_BYTES / (1024 * 1024) }), "danger", 3000);
+      showToast(
+        tc("textTooLarge", { limit: MAX_FILE_BYTES / (1024 * 1024) }),
+        "danger",
+        3000,
+      );
       return;
     }
     onChange(text);
@@ -74,30 +76,30 @@ export function DiffInput({
   function onFormatJson() {
     const result = formatJson(value);
     if (!result.ok) {
-      showToast(t("formatJsonInvalid", { message: result.message }), "danger", 4000);
+      showToast(
+        t("formatJsonInvalid", { message: result.message }),
+        "danger",
+        4000,
+      );
       return;
     }
     changeText(result.text);
   }
 
-  const showLineNumbers = value.length < 512 * 1024 && value.split("\n").length <= 5000;
+  const showLineNumbers =
+    value.length < 512 * 1024 && value.split("\n").length <= 5000;
 
   return (
-    <div className="flex flex-col">
-      <div className="flex flex-wrap justify-between items-center">
-        <div className="flex items-center gap-2">
-          <span className={`w-2.5 h-2.5 rounded-full ${dotClass}`} />
-          <span className={`font-mono text-sm font-semibold ${labelClass}`}>{label}</span>
-        </div>
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-1 text-xs text-fg-secondary hover:text-accent-cyan transition-colors cursor-pointer"
-          >
-            <Upload size={14} />
+    <PaneFrame
+      label={label}
+      htmlFor={textareaId}
+      variant="input"
+      actions={
+        <>
+          <MicroButton onClick={() => fileInputRef.current?.click()}>
+            <Upload size={13} aria-hidden="true" />
             {t("uploadFile")}
-          </button>
+          </MicroButton>
           <input
             ref={fileInputRef}
             id={`${inputId}-file`}
@@ -106,43 +108,41 @@ export function DiffInput({
             onChange={onPick}
             aria-label={t("uploadFile")}
           />
-          <button
-            type="button"
-            onClick={onFormatJson}
-            disabled={!value}
-            className="text-xs text-accent-purple hover:underline disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
-          >
+          <MicroButton onClick={onFormatJson} disabled={!value}>
+            <Braces size={13} aria-hidden="true" />
             {t("formatJson")}
-          </button>
-          <button
-            type="button"
-            className="text-danger text-xs hover:underline transition-colors cursor-pointer"
+          </MicroButton>
+          <MicroButton
+            danger
+            disabled={!value}
             onClick={() => {
               onChange("");
               showToast(tc("cleared"), "danger", 2000);
             }}
           >
             {tc("clear")}
-          </button>
-        </div>
-      </div>
+          </MicroButton>
+        </>
+      }
+    >
       {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions -- drag-and-drop zone */}
       <div
         ref={dropRef}
         onDrop={onDrop}
         onDragOver={onDragOver}
-        className="relative mt-1"
+        className="relative p-2"
         style={{ height: containerHeight }}
       >
         <LineNumberedTextarea
+          id={textareaId}
           placeholder={placeholder}
           rows={12}
           value={value}
           onChange={(e) => changeText(e.target.value)}
-          className="font-mono text-sm h-full"
+          className="h-full font-mono text-[0.875rem]"
           showLineNumbers={showLineNumbers}
         />
       </div>
-    </div>
+    </PaneFrame>
   );
 }

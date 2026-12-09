@@ -1,4 +1,10 @@
-import { forwardRef, useCallback, useEffect, useRef, type UIEvent } from "react";
+import {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useRef,
+  type UIEvent,
+} from "react";
 
 export interface PreviewViewProps {
   html: string;
@@ -36,7 +42,7 @@ export const PreviewView = forwardRef<HTMLDivElement, PreviewViewProps>(
           (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
         }
       },
-      [ref]
+      [ref],
     );
 
     // Detect and render mermaid diagrams after HTML is committed to DOM.
@@ -56,12 +62,15 @@ export const PreviewView = forwardRef<HTMLDivElement, PreviewViewProps>(
 
           // Re-check: the DOM may have changed while we were loading
           if (cancelled || !internalRef.current) return;
-          const currentBlocks = internalRef.current.querySelectorAll<HTMLPreElement>("pre.mermaid");
+          const currentBlocks =
+            internalRef.current.querySelectorAll<HTMLPreElement>("pre.mermaid");
           if (currentBlocks.length === 0) return;
 
           mermaid.default.initialize({
             startOnLoad: false,
-            theme: document.documentElement.classList.contains("dark") ? "dark" : "default",
+            theme: document.documentElement.classList.contains("dark")
+              ? "dark"
+              : "default",
             securityLevel: "strict",
           });
 
@@ -90,7 +99,7 @@ export const PreviewView = forwardRef<HTMLDivElement, PreviewViewProps>(
       return (
         <div
           ref={setRefs}
-          className={`flex items-center justify-center min-h-[50vh] bg-bg-input border border-border-default rounded-lg text-fg-muted text-sm ${className}`}
+          className={`flex min-h-[50vh] items-center justify-center bg-bg-plate px-4 text-[0.875rem] text-fg-muted ${className}`}
         >
           {emptyMessage}
         </div>
@@ -101,11 +110,11 @@ export const PreviewView = forwardRef<HTMLDivElement, PreviewViewProps>(
       <div
         ref={setRefs}
         onScroll={onScroll}
-        className={`prose-md min-h-[50vh] bg-bg-input border border-border-default rounded-lg p-4 overflow-x-auto ${className}`}
+        className={`prose-md min-h-[50vh] overflow-x-auto bg-bg-readout p-4 scrollbar-thin ${className}`}
         dangerouslySetInnerHTML={{ __html: html }}
       />
     );
-  }
+  },
 );
 
 PreviewView.displayName = "PreviewView";

@@ -39,7 +39,12 @@ export interface DiffInlineProps {
   jsonMode: boolean;
 }
 
-export function DiffInline({ blocks, expandedSet, onToggle, jsonMode }: DiffInlineProps) {
+export function DiffInline({
+  blocks,
+  expandedSet,
+  onToggle,
+  jsonMode,
+}: DiffInlineProps) {
   const items = flattenBlocks(blocks, expandedSet);
   const virtualize = items.length > VIRTUALIZATION_THRESHOLD;
 
@@ -54,7 +59,7 @@ export function DiffInline({ blocks, expandedSet, onToggle, jsonMode }: DiffInli
 
   if (!virtualize) {
     return (
-      <div className="overflow-x-auto border border-border-default rounded-lg bg-bg-elevated">
+      <div className="overflow-x-auto bg-bg-readout scrollbar-thin">
         {items.map((it, i) =>
           it.kind === "fold" ? (
             <FoldPlaceholder
@@ -65,7 +70,7 @@ export function DiffInline({ blocks, expandedSet, onToggle, jsonMode }: DiffInli
             />
           ) : (
             <DiffRow key={i} row={it.row} jsonMode={jsonMode} side="both" />
-          )
+          ),
         )}
       </div>
     );
@@ -75,9 +80,12 @@ export function DiffInline({ blocks, expandedSet, onToggle, jsonMode }: DiffInli
   return (
     <div
       ref={parentRef}
-      className="border border-border-default rounded-lg bg-bg-elevated h-[600px] overflow-auto"
+      className="h-[600px] overflow-auto bg-bg-readout scrollbar-thin"
     >
-      <div style={{ height: `${virtualizer.getTotalSize()}px` }} className="relative">
+      <div
+        style={{ height: `${virtualizer.getTotalSize()}px` }}
+        className="relative"
+      >
         {virtualItems.map((vi) => {
           const it = items[vi.index];
           return (

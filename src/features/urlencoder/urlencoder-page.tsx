@@ -1,14 +1,23 @@
 import { useState } from "react";
-import { CopyButton } from "../../components/ui/copy-btn";
-import Layout from "../../components/layout";
-import { showToast } from "../../libs/toast";
+import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { useTranslations } from "use-intl";
-import { renderLinkedText } from "../../utils/linked-text";
-import { StyledTextarea, StyledCheckbox } from "../../components/ui/input";
-import { Button } from "../../components/ui/button";
-import { ChevronsDown, ChevronsUp, X } from "lucide-react";
+import Layout from "../../components/layout";
 import RelatedTools from "../../components/related-tools";
-import PrivacyBanner from "../../components/privacy-banner";
+import { Button } from "../../components/ui/button";
+import { CopyButton } from "../../components/ui/copy-btn";
+import { StyledCheckbox } from "../../components/ui/input";
+import {
+  ControlDeck,
+  MicroButton,
+  PaneFrame,
+  SwitchTrack,
+  WorkbenchFrame,
+} from "../../components/workbench";
+import { showToast } from "../../libs/toast";
+import { renderLinkedText } from "../../utils/linked-text";
+
+const LIVE_MAX_CHARS = 256_000;
+
 function encodeComponent(input: string): string {
   return encodeURIComponent(input);
 }
@@ -83,8 +92,72 @@ function Conversion() {
   const [encodedContent, setEncodedContent] = useState<string>("");
   const [mode, setMode] = useState<Mode>("component");
   const [isTrimRaw, setIsTrimRaw] = useState<boolean>(true);
+  const [activeSource, setActiveSource] = useState<"plain" | "encoded">(
+    "plain",
+  );
+
+  function applyLiveFromPlain(
+    nextPlain: string,
+    nextMode: Mode,
+    trim: boolean,
+  ) {
+    if (nextPlain.length > LIVE_MAX_CHARS) return;
+    const raw = trim ? nextPlain.trim() : nextPlain;
+    if (!raw) {
+      setEncodedContent("");
+      return;
+    }
+    try {
+      setEncodedContent(encodeFor(nextMode, raw));
+    } catch {
+      // Ignore transient errors while typing
+    }
+  }
+
+  function applyLiveFromEncoded(nextEncoded: string, nextMode: Mode) {
+    if (nextEncoded.length > LIVE_MAX_CHARS) return;
+    const enc = nextEncoded.trim();
+    if (!enc) {
+      setRawContent("");
+      return;
+    }
+    try {
+      setRawContent(decodeFor(nextMode, enc));
+    } catch {
+      // Ignore incomplete/invalid percent sequences during live typing
+    }
+  }
+
+  function handlePlainChange(value: string) {
+    setActiveSource("plain");
+    setRawContent(value);
+    applyLiveFromPlain(value, mode, isTrimRaw);
+  }
+
+  function handleEncodedChange(value: string) {
+    setActiveSource("encoded");
+    setEncodedContent(value);
+    applyLiveFromEncoded(value, mode);
+  }
+
+  function handleModeChange(nextMode: Mode) {
+    setMode(nextMode);
+    if (activeSource === "plain") {
+      applyLiveFromPlain(rawContent, nextMode, isTrimRaw);
+    } else {
+      applyLiveFromEncoded(encodedContent, nextMode);
+    }
+  }
+
+  function handleTrimChange(nextTrim: boolean) {
+    setIsTrimRaw(nextTrim);
+    if (activeSource === "plain") {
+      applyLiveFromPlain(rawContent, mode, nextTrim);
+    }
+  }
 
   function doEncode() {
+    setActiveSource("plain");
     const raw = isTrimRaw ? rawContent.trim() : rawContent;
     try {
       setEncodedContent(encodeFor(mode, raw));
@@ -96,6 +169,7 @@ function Conversion() {
   }
 
   function doDecode() {
+    setActiveSource("encoded");
     const encoded = encodedContent.trim();
     try {
       const out = decodeFor(mode, encoded);
@@ -107,158 +181,139 @@ function Conversion() {
     }
   }
 
-  function isDisabledEncode(): boolean {
-    const raw = isTrimRaw ? rawContent.trim() : rawContent;
-    return !raw;
-  }
-
-  function isDisabledDecode(): boolean {
-    return !encodedContent.trim();
-  }
-
-  function isDisabledClear(): boolean {
-    const raw = isTrimRaw ? rawContent.trim() : rawContent;
-    return !raw && !encodedContent.trim();
-  }
-
-  const modeOptions: { value: Mode; labelKey: "mode.component" | "mode.url" | "mode.form" }[] = [
-    { value: "component", labelKey: "mode.component" },
-    { value: "url", labelKey: "mode.url" },
-    { value: "form", labelKey: "mode.form" },
-  ];
+  const isDisabledEncode = !(isTrimRaw ? rawContent.trim() : rawContent);
+  const isDisabledDecode = !encodedContent.trim();
+  const isDisabledClear = isDisabledEncode && isDisabledDecode;
 
   return (
-    <section id="conversion" className="grid min-w-0 items-start gap-x-6 lg:grid-cols-2">
-      <div className="min-w-0 lg:col-start-1">
-        <div className="flex flex-wrap justify-between items-center">
-          <div className="flex items-center gap-2">
-            <span className="text-sm font-semibold text-fg-primary">
-              {tc("plainText")}
-            </span>
-          </div>
-          <div className="flex items-center gap-3">
+    <section id="conversion">
+      <WorkbenchFrame>
+        <ControlDeck>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              variant="primary"
+              size="sm"
+              disabled={isDisabledEncode}
+              onClick={doEncode}
+            >
+              {tc("encode")}
+              <ArrowRight size={14} aria-hidden="true" />
+            </Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              disabled={isDisabledDecode}
+              onClick={doDecode}
+            >
+              <ArrowLeft size={14} aria-hidden="true" />
+              {tc("decode")}
+            </Button>
+
+            <span
+              className="hidden h-4 w-px bg-border-grid sm:inline-block"
+              aria-hidden="true"
+            />
+
+            <SwitchTrack
+              ariaLabel={t("mode.label")}
+              value={mode}
+              onChange={handleModeChange}
+              options={[
+                { value: "component", label: t("mode.component") },
+                { value: "url", label: t("mode.url") },
+                { value: "form", label: t("mode.form") },
+              ]}
+            />
+
             <StyledCheckbox
               label={tc("trimWhiteSpace")}
               id="isTrimCheck"
               checked={isTrimRaw}
-              onChange={(e) => setIsTrimRaw(e.target.checked)}
+              onChange={(e) => handleTrimChange(e.target.checked)}
             />
-            <button
-              type="button"
-              className="text-danger text-xs hover:underline transition-colors cursor-pointer"
-              onClick={() => {
-                setRawContent("");
-                showToast(tc("cleared"), "danger", 2000);
-              }}
-            >
-              {tc("clear")}
-            </button>
           </div>
-        </div>
-        <div className="relative mt-1">
-          <StyledTextarea
-            id="rawContentTextarea"
-            placeholder={t("plainTextPlaceholder")}
-            rows={8}
-            value={rawContent}
-            onChange={(e) => setRawContent(e.target.value)}
-            className="font-mono text-sm pe-9"
-          />
-          <CopyButton getContent={() => rawContent} className="absolute end-2 top-2" />
-        </div>
-      </div>
 
-      <div
-        role="radiogroup"
-        aria-label={t("mode.label")}
-        className="mt-4 inline-flex rounded-full border border-border-default overflow-hidden"
-      >
-        {modeOptions.map((opt) => (
-          <button
-            key={opt.value}
-            type="button"
-            role="radio"
-            aria-checked={mode === opt.value}
-            onClick={() => setMode(opt.value)}
-            className={
-              "px-4 py-1.5 text-sm font-semibold transition-colors cursor-pointer " +
-              (mode === opt.value
-                ? "bg-accent-cyan text-bg-base"
-                : "bg-transparent text-fg-secondary hover:bg-bg-elevated")
-            }
-          >
-            {t(opt.labelKey)}
-          </button>
-        ))}
-      </div>
-
-      <div className="lg:col-start-1 mt-4 grid grid-cols-3 gap-3 items-center">
-        <Button
-          variant="primary"
-          size="md"
-          disabled={isDisabledEncode()}
-          onClick={doEncode}
-          className="rounded-md font-medium"
-        >
-          {tc("encode")}
-          <ChevronsDown size={16} className="ms-1 lg:-rotate-90" />
-        </Button>
-        <Button
-          variant="primary"
-          size="md"
-          disabled={isDisabledDecode()}
-          onClick={doDecode}
-          className="rounded-md font-medium"
-        >
-          {tc("decode")}
-          <ChevronsUp size={16} className="ms-1 lg:-rotate-90" />
-        </Button>
-        <Button
-          variant="danger"
-          size="md"
-          disabled={isDisabledClear()}
-          onClick={() => {
-            setRawContent("");
-            setEncodedContent("");
-            showToast(tc("allCleared"), "danger", 2000);
-          }}
-          className="rounded-md font-medium"
-        >
-          {tc("clearAll")}
-          <X size={16} className="ms-1" />
-        </Button>
-      </div>
-
-      <div className="mt-4 min-w-0 lg:col-start-2 lg:row-start-1 lg:mt-0">
-        <div className="flex flex-wrap justify-between items-center">
-          <div className="flex items-center gap-2">
-            <span className="text-sm font-semibold text-fg-primary">
-              {tc("encodedText")}
-            </span>
-          </div>
-          <button
-            type="button"
-            className="text-danger text-xs hover:underline transition-colors cursor-pointer"
+          <Button
+            variant="danger"
+            size="sm"
+            disabled={isDisabledClear}
             onClick={() => {
+              setRawContent("");
               setEncodedContent("");
-              showToast(tc("cleared"), "danger", 2000);
+              showToast(tc("allCleared"), "danger", 2000);
             }}
           >
-            {tc("clear")}
-          </button>
+            <X size={14} aria-hidden="true" />
+            {tc("clearAll")}
+          </Button>
+        </ControlDeck>
+
+        <div className="grid grid-cols-1 gap-px bg-border-grid lg:grid-cols-2">
+          <PaneFrame
+            label={tc("plainText")}
+            htmlFor="rawContentTextarea"
+            active={activeSource === "plain"}
+            variant="input"
+            actions={
+              <>
+                <CopyButton getContent={() => rawContent} alwaysShow />
+                <MicroButton
+                  danger
+                  disabled={!rawContent}
+                  onClick={() => {
+                    handlePlainChange("");
+                    showToast(tc("cleared"), "danger", 2000);
+                  }}
+                >
+                  {tc("clear")}
+                </MicroButton>
+              </>
+            }
+          >
+            <textarea
+              id="rawContentTextarea"
+              placeholder={t("plainTextPlaceholder")}
+              rows={10}
+              value={rawContent}
+              onChange={(e) => handlePlainChange(e.target.value)}
+              spellCheck={false}
+              className="min-h-[18rem] lg:min-h-[24rem] w-full flex-1 resize-none border-0 bg-transparent px-3.5 py-3 font-mono text-[0.875rem] leading-6 text-fg-primary placeholder:text-fg-muted focus:outline-none scrollbar-thin"
+            />
+          </PaneFrame>
+
+          <PaneFrame
+            label={tc("encodedText")}
+            htmlFor="encodedContentTextarea"
+            active={activeSource === "encoded"}
+            variant="input"
+            actions={
+              <>
+                <CopyButton getContent={() => encodedContent} alwaysShow />
+                <MicroButton
+                  danger
+                  disabled={!encodedContent}
+                  onClick={() => {
+                    handleEncodedChange("");
+                    showToast(tc("cleared"), "danger", 2000);
+                  }}
+                >
+                  {tc("clear")}
+                </MicroButton>
+              </>
+            }
+          >
+            <textarea
+              id="encodedContentTextarea"
+              placeholder={t("encodedOutput")}
+              rows={10}
+              value={encodedContent}
+              onChange={(e) => handleEncodedChange(e.target.value)}
+              spellCheck={false}
+              className="min-h-[18rem] lg:min-h-[24rem] w-full flex-1 resize-none border-0 bg-transparent px-3.5 py-3 font-mono text-[0.875rem] leading-6 text-fg-primary placeholder:text-fg-muted focus:outline-none scrollbar-thin"
+            />
+          </PaneFrame>
         </div>
-        <div className="relative mt-1">
-          <StyledTextarea
-            id="encodedContentTextarea"
-            placeholder={t("encodedOutput")}
-            rows={8}
-            value={encodedContent}
-            onChange={(e) => setEncodedContent(e.target.value)}
-            className="font-mono text-sm pe-9"
-          />
-          <CopyButton getContent={() => encodedContent} className="absolute end-2 top-2" />
-        </div>
-      </div>
+      </WorkbenchFrame>
     </section>
   );
 }
@@ -268,86 +323,103 @@ function Description() {
   const tc = useTranslations("common");
 
   return (
-    <section id="description" className="mt-8">
-      <div className="border-l-2 border-accent-cyan/40 pl-4 py-2.5 mb-4">
-        <p className="text-fg-secondary text-sm leading-relaxed">
+    <section
+      id="description"
+      className="deferred-section mt-8 border-t border-border-grid pt-6"
+    >
+      <div className="max-w-[65ch] space-y-6">
+        <p className="border-l-2 border-signal-accent pl-3.5 text-[0.9375rem] leading-relaxed text-fg-secondary">
           {t("descriptions.aeoDefinition")}
         </p>
-      </div>
-      <div className="mb-4">
-        <h2 className="font-semibold text-fg-primary text-base">{t("descriptions.whatIsTitle")}</h2>
-        <div className="mt-1 space-y-1.5 text-fg-secondary text-sm leading-relaxed">
-          <p>{renderLinkedText(t("descriptions.whatIsP1"))}</p>
-          <p>{t("descriptions.whatIsP2")}</p>
-        </div>
-      </div>
 
-      <div className="mb-4">
-        <h2 className="font-semibold text-fg-primary text-base">{t("descriptions.howTitle")}</h2>
-        <div className="mt-1 space-y-1.5 text-fg-secondary text-sm leading-relaxed">
-          <p>{t("descriptions.howIntro")}</p>
-          <p>{t("descriptions.howComponent")}</p>
-          <p>{t("descriptions.howUrl")}</p>
-          <p>{t("descriptions.howForm")}</p>
+        <div>
+          <h2 className="text-[1rem] font-semibold tracking-[-0.015em] text-fg-primary">
+            {t("descriptions.whatIsTitle")}
+          </h2>
+          <div className="mt-2 space-y-2 text-[0.9375rem] leading-relaxed text-fg-secondary">
+            <p>{renderLinkedText(t("descriptions.whatIsP1"))}</p>
+            <p>{t("descriptions.whatIsP2")}</p>
+          </div>
         </div>
-      </div>
 
-      <div className="mb-4">
-        <h2 className="font-semibold text-fg-primary text-base">{t("descriptions.tableTitle")}</h2>
-        <div className="mt-3 rounded-lg border border-border-default bg-bg-elevated/50 p-3">
-          <table className="w-full table-fixed text-xs font-mono border-collapse">
-            <caption className="caption-top pb-2 font-semibold text-fg-primary text-sm">
-              {t("descriptions.tableCaption")}
-            </caption>
-            <thead>
-              <tr className="border-b border-border-default text-fg-muted">
-                <th className="px-2 py-1 text-start font-semibold">
-                  {t("descriptions.tableChar")}
-                </th>
-                <th className="px-2 py-1 text-start font-semibold">
-                  {t("descriptions.tableComponent")}
-                </th>
-                <th className="px-2 py-1 text-start font-semibold">{t("descriptions.tableUrl")}</th>
-                <th className="px-2 py-1 text-start font-semibold">
-                  {t("descriptions.tableForm")}
-                </th>
-              </tr>
-            </thead>
-            <tbody className="text-fg-secondary">
-              {RESERVED_TABLE.map(([char, comp, url, form]) => (
-                <tr key={char} className="odd:bg-bg-elevated/40">
-                  <td className="px-2 py-1 font-semibold text-accent-cyan">{char}</td>
-                  <td className="px-2 py-1">{comp}</td>
-                  <td className="px-2 py-1">{url}</td>
-                  <td className="px-2 py-1">{form}</td>
+        <div>
+          <h2 className="text-[1rem] font-semibold tracking-[-0.015em] text-fg-primary">
+            {t("descriptions.howTitle")}
+          </h2>
+          <div className="mt-2 space-y-2 text-[0.9375rem] leading-relaxed text-fg-secondary">
+            <p>{t("descriptions.howIntro")}</p>
+            <p>{t("descriptions.howComponent")}</p>
+            <p>{t("descriptions.howUrl")}</p>
+            <p>{t("descriptions.howForm")}</p>
+          </div>
+        </div>
+
+        <div>
+          <h2 className="text-[1rem] font-semibold tracking-[-0.015em] text-fg-primary">
+            {t("descriptions.tableTitle")}
+          </h2>
+          <div className="machined-frame mt-3 bg-bg-plate">
+            <table className="w-full table-fixed border-collapse font-mono text-[0.8125rem]">
+              <caption className="caption-top border-b border-border-grid bg-bg-rail px-3 py-2 text-left font-sans text-[0.875rem] font-semibold text-fg-primary">
+                {t("descriptions.tableCaption")}
+              </caption>
+              <thead>
+                <tr className="border-b border-border-grid bg-bg-plate text-fg-muted">
+                  <th className="px-3 py-1.5 text-start font-semibold">
+                    {t("descriptions.tableChar")}
+                  </th>
+                  <th className="px-3 py-1.5 text-start font-semibold">
+                    {t("descriptions.tableComponent")}
+                  </th>
+                  <th className="px-3 py-1.5 text-start font-semibold">
+                    {t("descriptions.tableUrl")}
+                  </th>
+                  <th className="px-3 py-1.5 text-start font-semibold">
+                    {t("descriptions.tableForm")}
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="mt-3 text-xs text-fg-muted leading-relaxed">
-            {t("descriptions.tableNote")}
-          </p>
+              </thead>
+              <tbody className="bg-bg-readout text-fg-secondary">
+                {RESERVED_TABLE.map(([char, comp, url, form]) => (
+                  <tr
+                    key={char}
+                    className="border-b border-border-grid last:border-b-0 odd:bg-bg-plate/50"
+                  >
+                    <td className="px-3 py-1 font-semibold text-signal-accent">
+                      {char}
+                    </td>
+                    <td className="px-3 py-1">{comp}</td>
+                    <td className="px-3 py-1">{url}</td>
+                    <td className="px-3 py-1">{form}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="border-t border-border-grid bg-bg-plate px-3 py-2 font-sans text-[0.8125rem] leading-relaxed text-fg-muted">
+              {t("descriptions.tableNote")}
+            </p>
+          </div>
         </div>
-      </div>
 
-      <div className="mb-4">
-        <h2 className="font-semibold text-fg-primary text-base">
-          {tc("descriptions.useCasesTitle")}
-        </h2>
-        <div className="mt-1 space-y-1.5 text-fg-secondary text-sm leading-relaxed">
-          <p>{t("descriptions.useCasesP1")}</p>
-          <p>{t("descriptions.useCasesP2")}</p>
-          <p>{t("descriptions.useCasesP3")}</p>
+        <div>
+          <h2 className="text-[1rem] font-semibold tracking-[-0.015em] text-fg-primary">
+            {tc("descriptions.useCasesTitle")}
+          </h2>
+          <div className="mt-2 space-y-2 text-[0.9375rem] leading-relaxed text-fg-secondary">
+            <p>{t("descriptions.useCasesP1")}</p>
+            <p>{t("descriptions.useCasesP2")}</p>
+            <p>{t("descriptions.useCasesP3")}</p>
+          </div>
         </div>
-      </div>
 
-      <div className="mb-4">
-        <h2 className="font-semibold text-fg-primary text-base">
-          {tc("descriptions.limitationsTitle")}
-        </h2>
-        <div className="mt-1 space-y-1.5 text-fg-secondary text-sm leading-relaxed">
-          <p>{t("descriptions.limitationsP1")}</p>
-          <p>{t("descriptions.limitationsP2")}</p>
+        <div>
+          <h2 className="text-[1rem] font-semibold tracking-[-0.015em] text-fg-primary">
+            {tc("descriptions.limitationsTitle")}
+          </h2>
+          <div className="mt-2 space-y-2 text-[0.9375rem] leading-relaxed text-fg-secondary">
+            <p>{t("descriptions.limitationsP1")}</p>
+            <p>{t("descriptions.limitationsP2")}</p>
+          </div>
         </div>
       </div>
     </section>
@@ -357,9 +429,7 @@ function Description() {
 export default function UrlencoderPage() {
   return (
     <Layout>
-      <div className="container mx-auto px-4 pt-3 pb-6">
-        <PrivacyBanner />
-
+      <div className="mx-auto max-w-7xl px-4 pb-8">
         <Conversion />
         <RelatedTools currentTool="urlencoder" />
         <Description />

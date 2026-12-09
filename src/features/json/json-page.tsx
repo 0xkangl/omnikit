@@ -1,4 +1,10 @@
-import { useState, useEffect, useRef, type DragEvent } from "react";
+import {
+  useState,
+  useEffect,
+  useRef,
+  type DragEvent,
+  type KeyboardEvent,
+} from "react";
 
 const parseJson5 = async (input: string) => {
   const { default: JSON5 } = await import("json5");
@@ -6,17 +12,31 @@ const parseJson5 = async (input: string) => {
 };
 
 import JsonView from "../../components/json-view";
-import { ListTree, FolderOpen, Upload } from "lucide-react";
+import {
+  ArrowLeft,
+  Download,
+  FolderOpen,
+  ListTree,
+  Minimize2,
+  Upload,
+  X,
+} from "lucide-react";
 import { useTranslations } from "use-intl";
 import DescriptionSection from "../../components/description-section";
-
 import Layout from "../../components/layout";
-import PrivacyBanner from "../../components/privacy-banner";
-import { CopyButton } from "../../components/ui/copy-btn";
-import { showToast } from "../../libs/toast";
-import { omniKitJsonTheme } from "../../libs/json-view-theme";
 import RelatedTools from "../../components/related-tools";
-import "./json-workspace.css";
+import { Button } from "../../components/ui/button";
+import { CopyButton } from "../../components/ui/copy-btn";
+import { StyledCheckbox } from "../../components/ui/input";
+import {
+  ControlDeck,
+  MicroButton,
+  PaneFrame,
+  WorkbenchFrame,
+} from "../../components/workbench";
+import { omniKitJsonTheme } from "../../libs/json-view-theme";
+import { showToast } from "../../libs/toast";
+
 type IndentSize = 2 | 4 | 8;
 
 type JsonError = {
@@ -132,6 +152,7 @@ function Conversion() {
       setOutputContent(JSON.stringify(target, undefined, indent));
       setOutputValue(target);
       setOutputMode("formatted");
+      setError(null);
       if (usedRelaxed && !json5Mode) {
         showToast(t("relaxedParse"), "info", 3000);
       } else {
@@ -155,6 +176,7 @@ function Conversion() {
       setOutputContent(out);
       setOutputValue(target);
       setOutputMode("compressed");
+      setError(null);
       if (usedRelaxed && !json5Mode) {
         showToast(t("relaxedParse"), "info", 3000);
       } else {
@@ -227,6 +249,21 @@ function Conversion() {
     showToast(t("filled"), "success", 2000);
   }
 
+  function doDownloadOutput() {
+    if (!outputContent.trim()) return;
+    const blob = new Blob([outputContent], {
+      type: "application/json;charset=utf-8",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "formatted.json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
   function handleJson5Toggle(checked: boolean) {
     setJson5Mode(checked);
     setOutputContent("");
@@ -234,231 +271,262 @@ function Conversion() {
     setOutputMode("none");
   }
 
+  function handleInputKeyDown(e: KeyboardEvent<HTMLTextAreaElement>) {
+    if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
+      e.preventDefault();
+      void doFormat();
+    } else if (e.key === "Escape" && rawContent) {
+      e.preventDefault();
+      setRawContent("");
+      setError(null);
+      showToast(tc("cleared"), "info", 2000);
+    }
+  }
+
   const isDisabledAction = !rawContent.trim();
   const isDisabledClear = !rawContent.trim() && !outputContent.trim();
   const isOutputEmpty = !outputContent.trim();
 
   return (
-    <div id="conversion" className="json-workspace">
-      <section
-        className="json-pane relative"
-        aria-labelledby="json-input-heading"
-        onDragOver={onDragOver}
-        onDragEnter={onDragEnter}
-        onDragLeave={onDragLeave}
-        onDrop={onDrop}
-      >
-        {isDragging && (
-          <div className="pointer-events-none absolute inset-0 z-10 grid place-content-center justify-items-center gap-2 rounded border-2 border-dashed border-accent-cyan bg-bg-surface/95 text-accent-cyan">
-            <Upload aria-hidden="true" size={32} />
-            <span>{t("dropZone")}</span>
-          </div>
-        )}
-        <header className="json-pane-heading">
-          <h2 id="json-input-heading">
-            <label htmlFor="rawContentTextarea">{t("input")}</label>
-          </h2>
-          <div className="json-inline-actions">
-            <input
-              type="file"
-              ref={filePicker}
-              accept=".json,.json5,.txt,application/json,text/plain"
-              hidden
-              onChange={(event) => {
-                const file = event.target.files?.[0];
-                event.target.value = "";
-                if (file) void handleFile(file);
-              }}
-            />
-            <button
-              type="button"
-              className="json-text-button"
-              onClick={() => filePicker.current?.click()}
+    <div id="conversion">
+      <WorkbenchFrame>
+        <ControlDeck>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              variant="primary"
+              size="sm"
+              disabled={isDisabledAction}
+              onClick={doFormat}
             >
-              <FolderOpen size={15} aria-hidden="true" />
-              {t("openFile")}
-            </button>
-            <CopyButton
-              getContent={() => rawContent}
-              label={t("copyInput")}
-              toast={false}
-              className="json-copy"
-              alwaysShow
-            />
-          </div>
-        </header>
-        <textarea
-          id="rawContentTextarea"
-          className="json-editor"
-          placeholder={t("inputPlaceholder")}
-          spellCheck={false}
-          autoCapitalize="off"
-          autoComplete="off"
-          value={rawContent}
-          aria-invalid={Boolean(error)}
-          aria-describedby={error ? "json-error" : undefined}
-          onChange={(e) => setRawContent(e.target.value)}
-        />
-        {error && (
-          <div
-            id="json-error"
-            role="alert"
-            className="mt-2 break-words text-sm text-danger"
-          >
-            {error.message}
-            {error.line != null &&
-              ` (line ${error.line}${error.column != null ? `, col ${error.column}` : ""})`}
-          </div>
-        )}
-        <div className="json-options">
-          <label>
-            <span>{tc("indent")}</span>
-            <select
-              value={useTab ? "tab" : indentSize}
-              onChange={(event) => {
-                const value = event.target.value;
-                setUseTab(value === "tab");
-                if (value !== "tab") setIndentSize(Number(value) as IndentSize);
-              }}
+              <ListTree size={14} aria-hidden="true" />
+              {t("format")}
+            </Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              disabled={isDisabledAction}
+              onClick={doCompress}
             >
-              {INDENT_SIZES.map((size) => (
-                <option key={size} value={size}>
-                  {t("spaces", { size })}
-                </option>
-              ))}
-              <option value="tab">{t("useTab")}</option>
-            </select>
-          </label>
-          <label>
-            <input
-              type="checkbox"
+              <Minimize2 size={14} aria-hidden="true" />
+              {t("compress")}
+            </Button>
+
+            <span
+              className="hidden h-4 w-px bg-border-grid sm:inline-block"
+              aria-hidden="true"
+            />
+
+            <label className="inline-flex items-center gap-1.5 text-[0.8125rem] text-fg-secondary">
+              <span>{tc("indent")}</span>
+              <select
+                value={useTab ? "tab" : indentSize}
+                onChange={(event) => {
+                  const value = event.target.value;
+                  setUseTab(value === "tab");
+                  if (value !== "tab")
+                    setIndentSize(Number(value) as IndentSize);
+                }}
+                className="min-h-[1.875rem] rounded-[3px] border border-border-control bg-bg-plate px-2 py-1 text-[0.8125rem] text-fg-primary bevel-cap focus:border-signal-accent focus:outline-none"
+              >
+                {INDENT_SIZES.map((size) => (
+                  <option key={size} value={size}>
+                    {t("spaces", { size })}
+                  </option>
+                ))}
+                <option value="tab">{t("useTab")}</option>
+              </select>
+            </label>
+
+            <StyledCheckbox
+              label={t("sortKeys")}
               checked={sortKeys}
               onChange={(e) => setSortKeys(e.target.checked)}
             />
-            {t("sortKeys")}
-          </label>
-          <label>
-            <input
-              type="checkbox"
+            <StyledCheckbox
+              label={t("json5")}
               checked={json5Mode}
               onChange={(e) => handleJson5Toggle(e.target.checked)}
             />
-            {t("json5")}
-          </label>
-        </div>
-        <div className="json-inline-actions json-command-row">
-          <button
-            className="json-command json-primary"
-            type="button"
-            disabled={isDisabledAction}
-            onClick={doFormat}
+          </div>
+
+          <Button
+            variant="danger"
+            size="sm"
+            disabled={isDisabledClear}
+            onClick={doClearAll}
           >
-            {t("format")}
-            <ListTree size={14} aria-hidden="true" />
-          </button>
-          <button
-            className="json-command"
-            type="button"
-            disabled={isDisabledAction}
-            onClick={doCompress}
+            <X size={14} aria-hidden="true" />
+            {tc("clearAll")}
+          </Button>
+        </ControlDeck>
+
+        <div className="grid grid-cols-1 gap-px bg-border-grid lg:grid-cols-2">
+          <div
+            className="relative flex min-w-0 flex-col"
+            onDragOver={onDragOver}
+            onDragEnter={onDragEnter}
+            onDragLeave={onDragLeave}
+            onDrop={onDrop}
           >
-            {t("compress")}
-          </button>
-          <button
-            className="json-text-button ms-auto"
-            type="button"
-            disabled={!rawContent}
-            onClick={() => {
-              setRawContent("");
-              setError(null);
-              showToast(tc("cleared"), "info", 2000);
-            }}
+            {isDragging && (
+              <div className="pointer-events-none absolute inset-0 z-10 grid place-content-center justify-items-center gap-2 border-2 border-dashed border-signal-accent bg-bg-plate/95 text-signal-accent">
+                <Upload aria-hidden="true" size={28} />
+                <span className="text-[0.875rem] font-medium">
+                  {t("dropZone")}
+                </span>
+              </div>
+            )}
+            <PaneFrame
+              label={t("input")}
+              labelId="json-input-heading"
+              htmlFor="rawContentTextarea"
+              variant="input"
+              className="flex-1"
+              actions={
+                <>
+                  <input
+                    type="file"
+                    ref={filePicker}
+                    accept=".json,.json5,.txt,application/json,text/plain"
+                    hidden
+                    onChange={(event) => {
+                      const file = event.target.files?.[0];
+                      event.target.value = "";
+                      if (file) void handleFile(file);
+                    }}
+                  />
+                  <MicroButton onClick={() => filePicker.current?.click()}>
+                    <FolderOpen size={14} aria-hidden="true" />
+                    {t("openFile")}
+                  </MicroButton>
+                  <CopyButton
+                    getContent={() => rawContent}
+                    label={t("copyInput")}
+                    toast={false}
+                    alwaysShow
+                  />
+                  <MicroButton
+                    danger
+                    disabled={!rawContent}
+                    onClick={() => {
+                      setRawContent("");
+                      setError(null);
+                      showToast(tc("cleared"), "info", 2000);
+                    }}
+                  >
+                    {t("clearInput")}
+                  </MicroButton>
+                </>
+              }
+              footer={
+                error ? (
+                  <div
+                    id="json-error"
+                    role="alert"
+                    className="break-words font-mono text-[0.8125rem] text-danger"
+                  >
+                    {error.message}
+                    {error.line != null &&
+                      ` (line ${error.line}${error.column != null ? `, col ${error.column}` : ""})`}
+                  </div>
+                ) : undefined
+              }
+            >
+              <textarea
+                id="rawContentTextarea"
+                placeholder={t("inputPlaceholder")}
+                spellCheck={false}
+                autoCapitalize="off"
+                autoComplete="off"
+                value={rawContent}
+                aria-invalid={Boolean(error)}
+                aria-describedby={error ? "json-error" : undefined}
+                onChange={(e) => setRawContent(e.target.value)}
+                onKeyDown={handleInputKeyDown}
+                className="min-h-[24rem] lg:min-h-[30rem] w-full flex-1 resize-none border-0 bg-transparent px-3.5 py-3 font-mono text-[0.875rem] leading-6 text-fg-primary placeholder:text-fg-muted focus:outline-none scrollbar-thin"
+              />
+            </PaneFrame>
+          </div>
+
+          <PaneFrame
+            label={t("output")}
+            labelId="json-output-heading"
+            variant="output"
+            actions={
+              <>
+                <MicroButton disabled={isOutputEmpty} onClick={doBackfill}>
+                  <ArrowLeft size={14} aria-hidden="true" />
+                  {t("backfill")}
+                </MicroButton>
+                <MicroButton
+                  disabled={isOutputEmpty}
+                  onClick={doDownloadOutput}
+                >
+                  <Download size={14} aria-hidden="true" />
+                  {tc("download")}
+                </MicroButton>
+                <CopyButton
+                  getContent={() => outputContent}
+                  label={t("copyOutput")}
+                  toast={false}
+                  alwaysShow
+                />
+                <MicroButton
+                  danger
+                  disabled={isOutputEmpty}
+                  onClick={() => {
+                    setOutputContent("");
+                    setOutputValue(undefined);
+                    setOutputMode("none");
+                    showToast(tc("cleared"), "info", 2000);
+                  }}
+                >
+                  {t("clearOutput")}
+                </MicroButton>
+              </>
+            }
           >
-            {t("clearInput")}
-          </button>
-        </div>
-      </section>
-      <section className="json-pane" aria-labelledby="json-output-heading">
-        <header className="json-pane-heading">
-          <h2 id="json-output-heading">{t("output")}</h2>
-          <CopyButton
-            getContent={() => outputContent}
-            label={t("copyOutput")}
-            toast={false}
-            className="json-copy"
-            alwaysShow
-          />
-        </header>
-        {outputMode === "compressed" ? (
-          <textarea
-            className="json-editor"
-            id="outputContentTextarea"
-            aria-label={t("output")}
-            value={outputContent}
-            readOnly
-            spellCheck={false}
-          />
-        ) : (
-          <div className="json-editor json-result">
-            {isOutputEmpty ? (
-              <p className="text-fg-muted">{t("emptyOutput")}</p>
-            ) : outputValue !== null && typeof outputValue === "object" ? (
-              <JsonView
-                value={outputValue}
-                style={omniKitJsonTheme}
-                displayDataTypes={false}
-                displayObjectSize
-                enableClipboard={false}
-                components={{
-                  value: ({ children, className, style }) => (
-                    <span className={className} style={style}>
-                      {children}
-                    </span>
-                  ),
-                }}
-                indentWidth={(useTab ? 4 : indentSize) * 4}
+            {outputMode === "compressed" ? (
+              <textarea
+                id="outputContentTextarea"
+                aria-label={t("output")}
+                value={outputContent}
+                readOnly
+                spellCheck={false}
+                className="min-h-[24rem] lg:min-h-[30rem] w-full flex-1 resize-none border-0 bg-transparent px-3.5 py-3 font-mono text-[0.875rem] leading-6 text-fg-primary focus:outline-none scrollbar-thin"
               />
             ) : (
-              <pre className="whitespace-pre-wrap break-all">
-                {outputContent}
-              </pre>
+              <div className="min-h-[24rem] lg:min-h-[30rem] max-h-[36rem] flex-1 overflow-auto px-3.5 py-3 font-mono text-[0.875rem] leading-6 scrollbar-thin">
+                {isOutputEmpty ? (
+                  <p className="font-sans text-[0.875rem] text-fg-muted">
+                    {t("emptyOutput")}
+                  </p>
+                ) : outputValue !== null && typeof outputValue === "object" ? (
+                  <JsonView
+                    value={outputValue}
+                    style={omniKitJsonTheme}
+                    displayDataTypes={false}
+                    displayObjectSize
+                    enableClipboard={false}
+                    components={{
+                      value: ({ children, className, style }) => (
+                        <span className={className} style={style}>
+                          {children}
+                        </span>
+                      ),
+                    }}
+                    indentWidth={(useTab ? 4 : indentSize) * 4}
+                  />
+                ) : (
+                  <pre className="whitespace-pre-wrap break-all text-fg-primary">
+                    {outputContent}
+                  </pre>
+                )}
+              </div>
             )}
-          </div>
-        )}
-        <div className="json-inline-actions json-secondary-row">
-          <button
-            className="json-text-button"
-            type="button"
-            disabled={isOutputEmpty}
-            onClick={doBackfill}
-          >
-            {t("backfill")}
-          </button>
-          <button
-            className="json-text-button ms-auto"
-            type="button"
-            disabled={isOutputEmpty}
-            onClick={() => {
-              setOutputContent("");
-              setOutputValue(undefined);
-              setOutputMode("none");
-              showToast(tc("cleared"), "info", 2000);
-            }}
-          >
-            {t("clearOutput")}
-          </button>
+          </PaneFrame>
         </div>
-      </section>
-      <div className="json-workspace-foot">
-        <button
-          type="button"
-          className="json-text-button"
-          disabled={isDisabledClear}
-          onClick={doClearAll}
-        >
-          {tc("clearAll")}
-        </button>
-      </div>
+      </WorkbenchFrame>
     </div>
   );
 }
@@ -469,20 +537,20 @@ function JsonExtraSections() {
 
   return (
     <>
-      <div className="mb-4">
-        <h2 className="font-semibold text-fg-primary text-base">
+      <div>
+        <h2 className="text-[1rem] font-semibold tracking-[-0.015em] text-fg-primary">
           {t("descriptions.json5Title")}
         </h2>
-        <div className="mt-1 space-y-1.5 text-fg-secondary text-sm leading-relaxed">
+        <div className="mt-2 space-y-2 text-[0.9375rem] leading-relaxed text-fg-secondary">
           <p>{t("descriptions.json5P1")}</p>
           <p>{t("descriptions.json5P2")}</p>
         </div>
       </div>
-      <div className="mb-4">
-        <h2 className="font-semibold text-fg-primary text-base">
+      <div>
+        <h2 className="text-[1rem] font-semibold tracking-[-0.015em] text-fg-primary">
           {tc("descriptions.limitationsTitle")}
         </h2>
-        <div className="mt-1 space-y-1.5 text-fg-secondary text-sm leading-relaxed">
+        <div className="mt-2 space-y-2 text-[0.9375rem] leading-relaxed text-fg-secondary">
           <p>{t("descriptions.limitationsP1")}</p>
           <p>{t("descriptions.limitationsP2")}</p>
           <p>{t("descriptions.limitationsP3")}</p>
@@ -503,18 +571,9 @@ function Description() {
 }
 
 export default function JsonPage() {
-  const t = useTranslations("json");
-  const masthead = (
-    <header className="container mx-auto px-4 json-page-heading">
-      <h1 className="font-display">{t("workspaceTitle")}</h1>
-      <p>{t("workspaceSummary")}</p>
-    </header>
-  );
-
   return (
-    <Layout masthead={masthead}>
-      <div className="container mx-auto px-4 pb-8">
-        <PrivacyBanner />
+    <Layout>
+      <div className="mx-auto max-w-7xl px-4 pb-8">
         <Conversion />
         <RelatedTools currentTool="json" />
         <Description />

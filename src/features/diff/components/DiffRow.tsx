@@ -1,5 +1,8 @@
 import type { DiffRowData, WordSeg } from "../../../libs/diff/types";
-import { tokenizeJsonLine, type JsonTokenKind } from "../../../libs/diff/json-tokenizer";
+import {
+  tokenizeJsonLine,
+  type JsonTokenKind,
+} from "../../../libs/diff/json-tokenizer";
 
 const lineBgByKind = {
   context: "",
@@ -13,15 +16,19 @@ const wordBgByKind = {
 } as const;
 
 const jsonTokenClass: Record<JsonTokenKind, string> = {
-  string: "text-accent-cyan",
-  key: "text-accent-purple",
-  number: "text-danger",
-  keyword: "text-accent-purple",
+  string: "text-success",
+  key: "text-fg-primary font-medium",
+  number: "text-warning",
+  keyword: "text-info",
   punct: "text-fg-muted",
   plain: "",
 };
 
-function renderSegments(segs: WordSeg[], kind: "del" | "add", jsonMode: boolean) {
+function renderSegments(
+  segs: WordSeg[],
+  kind: "del" | "add",
+  jsonMode: boolean,
+) {
   return segs.map((seg, idx) => {
     const emphasis = seg.changed ? wordBgByKind[kind] : "";
     if (!jsonMode) {
@@ -80,28 +87,36 @@ export function DiffRow({ row, jsonMode, side }: DiffRowProps) {
   const bg = lineBgByKind[row.kind];
   const aria = ariaLabelFor(row.kind);
 
-  const leftNo = row.kind === "context" ? row.oldNo : row.kind === "del" ? row.oldNo : null;
-  const rightNo = row.kind === "context" ? row.newNo : row.kind === "add" ? row.newNo : null;
+  const leftNo =
+    row.kind === "context" ? row.oldNo : row.kind === "del" ? row.oldNo : null;
+  const rightNo =
+    row.kind === "context" ? row.newNo : row.kind === "add" ? row.newNo : null;
 
   return (
-    <div role="row" aria-label={aria} className={`flex w-full font-mono text-xs leading-5 ${bg}`}>
+    <div
+      role="row"
+      aria-label={aria}
+      className={`flex w-full font-mono text-[0.8125rem] leading-5 ${bg}`}
+    >
       {(side === "left" || side === "both") && (
-        <span className="w-10 flex-shrink-0 select-none pr-2 text-end text-fg-muted">
+        <span className="w-10 shrink-0 select-none border-r border-border-grid/60 pr-2 text-end text-fg-muted">
           {leftNo ?? ""}
         </span>
       )}
       {side === "both" && (
-        <span className="w-10 flex-shrink-0 select-none pr-2 text-end text-fg-muted">
+        <span className="w-10 shrink-0 select-none border-r border-border-grid/60 pr-2 text-end text-fg-muted">
           {rightNo ?? ""}
         </span>
       )}
       {side === "right" && (
-        <span className="w-10 flex-shrink-0 select-none pr-2 text-end text-fg-muted">
+        <span className="w-10 shrink-0 select-none border-r border-border-grid/60 pr-2 text-end text-fg-muted">
           {rightNo ?? ""}
         </span>
       )}
-      <span className="w-4 flex-shrink-0 select-none text-fg-muted">{prefixFor(row.kind)}</span>
-      <span className="whitespace-pre-wrap break-all">
+      <span className="w-5 shrink-0 select-none text-center text-fg-muted">
+        {prefixFor(row.kind)}
+      </span>
+      <span className="whitespace-pre-wrap break-all text-fg-primary">
         {row.kind === "context"
           ? renderContext(row.text, jsonMode)
           : renderSegments(row.segments, row.kind, jsonMode)}
@@ -112,11 +127,21 @@ export function DiffRow({ row, jsonMode, side }: DiffRowProps) {
 
 export function EmptyRow({ side }: { side: "left" | "right" | "both" }) {
   return (
-    <div className="flex w-full font-mono text-xs leading-5" role="row" aria-hidden="true">
-      {(side === "left" || side === "both") && <span className="w-10 flex-shrink-0" />}
-      {side === "both" && <span className="w-10 flex-shrink-0" />}
-      {side === "right" && <span className="w-10 flex-shrink-0" />}
-      <span className="w-4 flex-shrink-0" />
+    <div
+      className="flex w-full bg-bg-plate/40 font-mono text-[0.8125rem] leading-5"
+      role="row"
+      aria-hidden="true"
+    >
+      {(side === "left" || side === "both") && (
+        <span className="w-10 shrink-0 border-r border-border-grid/60" />
+      )}
+      {side === "both" && (
+        <span className="w-10 shrink-0 border-r border-border-grid/60" />
+      )}
+      {side === "right" && (
+        <span className="w-10 shrink-0 border-r border-border-grid/60" />
+      )}
+      <span className="w-5 shrink-0" />
       <span>&nbsp;</span>
     </div>
   );

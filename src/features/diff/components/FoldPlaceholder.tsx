@@ -6,7 +6,11 @@ export interface FoldPlaceholderProps {
   onClick: () => void;
 }
 
-export function FoldPlaceholder({ hiddenCount, expanded, onClick }: FoldPlaceholderProps) {
+export function FoldPlaceholder({
+  hiddenCount,
+  expanded,
+  onClick,
+}: FoldPlaceholderProps) {
   const t = useTranslations("diff");
   return (
     <div
@@ -25,10 +29,10 @@ export function FoldPlaceholder({ hiddenCount, expanded, onClick }: FoldPlacehol
           onClick();
         }
       }}
-      className="flex items-center justify-center gap-3 w-full h-5 leading-5 text-xs font-mono bg-bg-elevated border-y border-border-default text-fg-muted hover:bg-bg-surface cursor-pointer transition-colors focus:outline-none focus:ring-1 focus:ring-accent-cyan"
+      className="flex h-6 w-full cursor-pointer items-center justify-center gap-3 border-y border-border-grid bg-bg-rail font-mono text-[0.8125rem] leading-5 text-fg-secondary transition-[background-color,color] duration-100 hover:bg-bg-plate hover:text-fg-primary focus:outline-none"
     >
       <span>{t("fold.hiddenLines", { count: hiddenCount })}</span>
-      <span className="px-2 rounded border border-border-default text-[10px] uppercase tracking-wider">
+      <span className="rounded-[2px] border border-border-control bg-bg-plate px-2 py-0.5 font-sans text-[0.8125rem] font-medium leading-none text-fg-primary">
         {expanded ? t("fold.collapse") : t("fold.expand")}
       </span>
     </div>

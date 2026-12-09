@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  Columns2,
   ArrowUpDown,
   ChevronDown,
+  Columns2,
   Download,
   FolderOpen,
   Table2,
@@ -13,18 +13,24 @@ import { useTranslations } from "use-intl";
 import { renderLinkedText } from "../../utils/linked-text";
 
 import Layout from "../../components/layout";
-import { CopyButton } from "../../components/ui/copy-btn";
+import RelatedTools from "../../components/related-tools";
+import { Accordion } from "../../components/ui/accordion";
 import { Button } from "../../components/ui/button";
-import { StyledTextarea, StyledCheckbox } from "../../components/ui/input";
-import { showToast } from "../../libs/toast";
+import { CopyButton } from "../../components/ui/copy-btn";
+import { StyledCheckbox } from "../../components/ui/input";
+import {
+  ControlDeck,
+  MicroButton,
+  PaneFrame,
+  SwitchTrack,
+  WorkbenchFrame,
+} from "../../components/workbench";
 import { useIsMobile } from "../../hooks/use-is-mobile";
 import { useDropZone } from "../../hooks/useDropZone";
 import { convert, formatRecords } from "../../libs/csv/convert";
 import { csvParse, type CsvParseResult } from "../../libs/csv/csv-parse";
-import RelatedTools from "../../components/related-tools";
-import PrivacyBanner from "../../components/privacy-banner";
-import { Accordion } from "../../components/ui/accordion";
-import { CircleHelp } from "lucide-react";
+import { showToast } from "../../libs/toast";
+
 // --- Types ---
 
 type ParseError = {
@@ -34,7 +40,12 @@ type ParseError = {
 type IndentSize = 2 | 4 | 8;
 type Delimiter = "," | "\t" | ";" | "|";
 
-const INDENT_SIZES: IndentSize[] = [2, 4, 8];
+const INDENT_OPTIONS: { value: IndentSize; label: string }[] = [
+  { value: 2, label: "2" },
+  { value: 4, label: "4" },
+  { value: 8, label: "8" },
+];
+
 const DELIMITERS: { value: Delimiter; labelKey: string }[] = [
   { value: ",", labelKey: "delimiterComma" },
   { value: "\t", labelKey: "delimiterTab" },
@@ -58,69 +69,71 @@ function CsvPreview({ result }: { result: CsvParseResult }) {
   const isTruncated = totalRows > MAX_ROWS;
 
   return (
-    <div className="mt-4">
+    <WorkbenchFrame className="mt-4">
       <button
         type="button"
+        aria-expanded={isExpanded}
         onClick={() => setIsExpanded(!isExpanded)}
-        className="flex items-center gap-2 w-full text-left py-2 cursor-pointer group"
+        className="flex w-full items-center gap-2 bg-bg-rail px-3 py-2 text-left transition-[background-color] duration-100 hover:bg-bg-plate cursor-pointer"
       >
-        <Table2 size={14} className="text-fg-secondary" />
-        <span className="text-sm font-semibold text-fg-secondary group-hover:text-fg-primary transition-colors">
+        <Table2 size={14} className="shrink-0 text-fg-secondary" aria-hidden="true" />
+        <span className="text-[0.875rem] font-semibold text-fg-primary">
           {t("preview")}
         </span>
-        <span className="text-xs text-fg-muted font-mono">
+        <span className="font-mono text-[0.8125rem] text-fg-muted">
           ({totalRows.toLocaleString()} {t("rows", { count: totalRows })})
         </span>
         <ChevronDown
           size={14}
-          className={`text-fg-muted ml-auto transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`}
+          aria-hidden="true"
+          className={`ms-auto text-fg-muted transition-transform duration-100 ${isExpanded ? "rotate-180" : ""}`}
         />
       </button>
 
-      <div
-        className={`transition-all duration-200 ${isExpanded ? "opacity-100" : "max-h-0 opacity-0 overflow-hidden"}`}
-      >
-        <div className="overflow-auto max-h-[50vh] rounded-lg border border-border-default">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="bg-bg-elevated sticky top-0 z-10">
-                {headers.map((header) => (
-                  <th
-                    key={header}
-                    className="px-3 py-2 text-left font-semibold text-fg-secondary border-b border-border-default whitespace-nowrap text-xs uppercase tracking-wider"
-                  >
-                    {header}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {displayData.map((row, i) => (
-                <tr
-                  key={i}
-                  className={`border-b border-border-default hover:bg-bg-input/50 transition-colors ${i % 2 === 1 ? "bg-bg-input/30" : ""}`}
-                >
+      {isExpanded && (
+        <div className="border-t border-border-grid bg-bg-readout">
+          <div className="max-h-[50vh] overflow-auto scrollbar-thin">
+            <table className="w-full border-collapse text-[0.875rem]">
+              <thead>
+                <tr className="sticky top-0 z-10 bg-bg-plate">
                   {headers.map((header) => (
-                    <td
+                    <th
                       key={header}
-                      className="px-3 py-2 font-mono text-sm max-w-[300px] truncate"
-                      title={row[header] == null ? "" : String(row[header])}
+                      className="whitespace-nowrap border-b border-r border-border-grid px-3 py-2 text-left text-[0.8125rem] font-semibold text-fg-primary last:border-r-0"
                     >
-                      {row[header] == null ? "" : String(row[header])}
-                    </td>
+                      {header}
+                    </th>
                   ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {displayData.map((row, i) => (
+                  <tr
+                    key={i}
+                    className={`border-b border-border-grid last:border-b-0 hover:bg-bg-rail/50 ${i % 2 === 1 ? "bg-bg-plate/60" : ""}`}
+                  >
+                    {headers.map((header) => (
+                      <td
+                        key={header}
+                        className="max-w-[300px] truncate border-r border-border-grid px-3 py-1.5 font-mono text-[0.8125rem] text-fg-primary last:border-r-0"
+                        title={row[header] == null ? "" : String(row[header])}
+                      >
+                        {row[header] == null ? "" : String(row[header])}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="border-t border-border-grid bg-bg-plate px-3 py-1.5 font-mono text-[0.8125rem] text-fg-muted">
+            {isTruncated
+              ? t("showingRows", { shown: MAX_ROWS, total: totalRows })
+              : `${totalRows.toLocaleString()} ${t("rows", { count: totalRows })}`}
+          </div>
         </div>
-        <div className="text-fg-muted text-xs py-2 px-1">
-          {isTruncated
-            ? t("showingRows", { shown: MAX_ROWS, total: totalRows })
-            : `${totalRows.toLocaleString()} ${t("rows", { count: totalRows })}`}
-        </div>
-      </div>
-    </div>
+      )}
+    </WorkbenchFrame>
   );
 }
 
@@ -133,8 +146,12 @@ function Conversion() {
   const [jsonContent, setJsonContent] = useState("");
   const [csvContent, setCsvContent] = useState("");
   const [jsonError, setJsonError] = useState<ParseError | null>(null);
-  const [conversionError, setConversionError] = useState<ParseError | null>(null);
-  const [layoutMode, setLayoutMode] = useState<"horizontal" | "vertical">("horizontal");
+  const [conversionError, setConversionError] = useState<ParseError | null>(
+    null,
+  );
+  const [layoutMode, setLayoutMode] = useState<"horizontal" | "vertical">(
+    "horizontal",
+  );
   const [indentSize, setIndentSize] = useState<IndentSize>(2);
   const [delimiter, setDelimiter] = useState<Delimiter>();
   const [nestedJson, setNestedJson] = useState(false);
@@ -158,19 +175,18 @@ function Conversion() {
     setConversionError(null);
     return result;
   }, [csvContent, delimiter, inferTypes]);
-  const csvError = currentCsv?.errors.length ? { message: currentCsv.errors.join("; ") } : conversionError;
+  const csvError = currentCsv?.errors.length
+    ? { message: currentCsv.errors.join("; ") }
+    : conversionError;
 
   const jsonFileRef = useRef<HTMLInputElement>(null);
   const csvFileRef = useRef<HTMLInputElement>(null);
   const isMobile = useIsMobile();
   const effectiveLayout = isMobile ? "vertical" : layoutMode;
 
-  // Derived state
   const isDisabledJsonToCsv = !jsonContent.trim();
   const isDisabledCsvToJson = !csvContent.trim();
   const isDisabledClear = !jsonContent.trim() && !csvContent.trim();
-
-  // --- Drop Zones ---
 
   const jsonDrop = useDropZone(async (file) => {
     const text = await file.text();
@@ -185,8 +201,6 @@ function Conversion() {
     setConversionError(null);
     showToast(tc("fileLoaded"), "success", 2000);
   });
-
-  // --- Validation: 500ms debounce, separate for each side ---
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -210,8 +224,6 @@ function Conversion() {
     const timer = setTimeout(parseCurrentCsv, 500);
     return () => clearTimeout(timer);
   }, [csvContent, currentCsv, parseCurrentCsv]);
-
-  // --- Conversion Functions ---
 
   function doJsonToCsv() {
     const input = jsonContent.trim();
@@ -249,8 +261,6 @@ function Conversion() {
     setConversionError(null);
     showToast(t("convertedToJson"), "success", 2000);
   }
-
-  // --- Handlers ---
 
   function doClearAll() {
     setJsonContent("");
@@ -292,356 +302,286 @@ function Conversion() {
     URL.revokeObjectURL(url);
   }
 
-  // --- Render ---
-
-  const jsonInputArea = (
-    // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- drag-and-drop zone
-    <div
-      className="relative"
-      onDragOver={jsonDrop.onDragOver}
-      onDragEnter={jsonDrop.onDragEnter}
-      onDragLeave={jsonDrop.onDragLeave}
-      onDrop={jsonDrop.onDrop}
-    >
-      {jsonDrop.isDragging && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center rounded-xl border-2 border-dashed border-accent-cyan bg-accent-cyan/5 backdrop-blur-sm pointer-events-none">
-          <div className="text-center">
-            <Upload size={40} className="mx-auto mb-3 text-accent-cyan" />
-            <p className="text-lg font-semibold text-accent-cyan">{tc("dropActive")}</p>
-            <p className="text-sm text-fg-muted mt-1">{t("dropZone")}</p>
-          </div>
-        </div>
-      )}
-      <div className="flex flex-wrap justify-between items-center">
-        <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-accent-cyan/60" />
-          <span className="font-mono text-sm font-semibold text-accent-cyan">JSON</span>
-        </div>
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            className="text-fg-secondary text-xs hover:text-fg-primary transition-colors cursor-pointer inline-flex items-center gap-1"
-            onClick={() => jsonFileRef.current?.click()}
-          >
-            <FolderOpen size={12} />
-            {tc("loadFile")}
-          </button>
-          <button
-            type="button"
-            className="text-fg-secondary text-xs hover:text-fg-primary transition-colors cursor-pointer inline-flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed"
-            disabled={!jsonContent.trim()}
-            onClick={() => downloadFile(jsonContent, "data.json")}
-          >
-            <Download size={12} />
-            {tc("download")}
-          </button>
-          <button
-            type="button"
-            className="text-danger text-xs hover:underline transition-colors cursor-pointer"
-            onClick={() => {
-              setJsonContent("");
-              setJsonError(null);
-              showToast(tc("cleared"), "danger", 2000);
-            }}
-          >
-            {tc("clear")}
-          </button>
-        </div>
-      </div>
-      <div className="relative mt-1">
-        <StyledTextarea
-          id="jsonContentTextarea"
-          placeholder={t("jsonPlaceholder")}
-          rows={effectiveLayout === "horizontal" ? 1 : 13}
-          value={jsonContent}
-          onChange={(e) => setJsonContent(e.target.value)}
-          className={`font-mono text-sm ${effectiveLayout === "horizontal" ? "h-[50vh]" : ""}`}
-        />
-        <CopyButton getContent={() => jsonContent} className="absolute end-2 top-2" />
-      </div>
-      <input
-        ref={jsonFileRef}
-        type="file"
-        accept=".json,.txt"
-        className="hidden"
-        onChange={handleJsonFileLoad}
-      />
-      {jsonError && (
-        <div role="alert" aria-live="polite" className="text-danger text-sm mt-2">
-          ⚠ {jsonError.message}
-        </div>
-      )}
-    </div>
-  );
-
-  const actionButtons = (
-    <div className="flex flex-col gap-3 items-center justify-center">
-      <Button
-        variant="primary"
-        size="md"
-        disabled={isDisabledJsonToCsv}
-        onClick={doJsonToCsv}
-        className="rounded-md font-medium w-full"
-      >
-        {t("jsonToCsv")}
-      </Button>
-      <Button
-        variant="secondary"
-        size="md"
-        disabled={isDisabledCsvToJson}
-        onClick={doCsvToJson}
-        className="rounded-md font-medium w-full"
-      >
-        {t("csvToJson")}
-      </Button>
-      <Button
-        variant="danger"
-        size="md"
-        disabled={isDisabledClear}
-        onClick={doClearAll}
-        className="rounded-md font-medium w-full"
-      >
-        {tc("clearAll")}
-        <X size={16} className="ms-1" />
-      </Button>
-    </div>
-  );
-
-  const actionButtonsRow = (
-    <div className="flex flex-wrap items-center gap-2">
-      <Button
-        variant="primary"
-        size="md"
-        disabled={isDisabledJsonToCsv}
-        onClick={doJsonToCsv}
-        className="rounded-md font-medium"
-      >
-        {t("jsonToCsv")}
-      </Button>
-      <Button
-        variant="secondary"
-        size="md"
-        disabled={isDisabledCsvToJson}
-        onClick={doCsvToJson}
-        className="rounded-md font-medium"
-      >
-        {t("csvToJson")}
-      </Button>
-      <Button
-        variant="danger"
-        size="md"
-        disabled={isDisabledClear}
-        onClick={doClearAll}
-        className="rounded-md font-medium"
-      >
-        {tc("clearAll")}
-        <X size={16} className="ms-1" />
-      </Button>
-    </div>
-  );
-
-  const csvInputArea = (
-    // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- drag-and-drop zone
-    <div
-      className="relative"
-      onDragOver={csvDrop.onDragOver}
-      onDragEnter={csvDrop.onDragEnter}
-      onDragLeave={csvDrop.onDragLeave}
-      onDrop={csvDrop.onDrop}
-    >
-      {csvDrop.isDragging && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center rounded-xl border-2 border-dashed border-accent-purple bg-accent-purple/5 backdrop-blur-sm pointer-events-none">
-          <div className="text-center">
-            <Upload size={40} className="mx-auto mb-3 text-accent-purple" />
-            <p className="text-lg font-semibold text-accent-purple">{tc("dropActive")}</p>
-            <p className="text-sm text-fg-muted mt-1">{t("dropZone")}</p>
-          </div>
-        </div>
-      )}
-      <div className="flex flex-wrap justify-between items-center">
-        <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-accent-purple/60" />
-          <span className="font-mono text-sm font-semibold text-accent-purple">CSV</span>
-        </div>
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            className="text-fg-secondary text-xs hover:text-fg-primary transition-colors cursor-pointer inline-flex items-center gap-1"
-            onClick={() => csvFileRef.current?.click()}
-          >
-            <FolderOpen size={12} />
-            {tc("loadFile")}
-          </button>
-          <button
-            type="button"
-            className="text-fg-secondary text-xs hover:text-fg-primary transition-colors cursor-pointer inline-flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed"
-            disabled={!csvContent.trim()}
-            onClick={() => downloadFile(csvContent, "data.csv")}
-          >
-            <Download size={12} />
-            {tc("download")}
-          </button>
-          <button
-            type="button"
-            className="text-danger text-xs hover:underline transition-colors cursor-pointer"
-            onClick={() => {
-              setCsvContent("");
-              setConversionError(null);
-              showToast(tc("cleared"), "danger", 2000);
-            }}
-          >
-            {tc("clear")}
-          </button>
-        </div>
-      </div>
-      <div className="relative mt-1">
-        <StyledTextarea
-          id="csvContentTextarea"
-          placeholder={t("csvPlaceholder")}
-          rows={effectiveLayout === "horizontal" ? 1 : 13}
-          value={csvContent}
-          onChange={(e) => setCsvContent(e.target.value)}
-          className={`font-mono text-sm ${effectiveLayout === "horizontal" ? "h-[50vh]" : ""}`}
-        />
-        <CopyButton getContent={() => csvContent} className="absolute end-2 top-2" />
-      </div>
-      <input
-        ref={csvFileRef}
-        type="file"
-        accept=".csv,.tsv,.txt"
-        className="hidden"
-        onChange={handleCsvFileLoad}
-      />
-      {csvError && (
-        <div role="alert" aria-live="polite" className="text-danger text-sm mt-2">
-          ⚠ {csvError.message}
-        </div>
-      )}
-    </div>
-  );
+  const textareaHeightClass =
+    effectiveLayout === "horizontal"
+      ? "min-h-[24rem] lg:min-h-[28rem]"
+      : "min-h-[16rem]";
 
   return (
     <section id="conversion">
-      {effectiveLayout === "horizontal" ? (
-        <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-4">
-          {jsonInputArea}
-          <div className="flex items-center">{actionButtons}</div>
-          {csvInputArea}
-        </div>
-      ) : (
-        <div className="flex flex-col gap-4">
-          {jsonInputArea}
-          {actionButtonsRow}
-          {csvInputArea}
-        </div>
-      )}
-
-      {/* Advanced Settings */}
-      <div className="mt-5 border-t border-border-default pt-4">
-        <div className="flex items-center justify-between mb-4">
-          <div className="flex items-center gap-2">
-            <span className="w-1.5 h-4 rounded-full bg-accent-purple" />
-            <span className="font-mono text-xs font-semibold text-fg-muted uppercase tracking-wider">
-              {tc("advancedSettings")}
-            </span>
-          </div>
-          {!isMobile && (
-            <div className="flex items-center rounded-full border border-border-default p-0.5 text-xs font-mono font-semibold">
-              {(["horizontal", "vertical"] as const).map((v) => (
-                <button
-                  key={v}
-                  type="button"
-                  className={`px-3 py-1 rounded-full transition-all duration-200 cursor-pointer ${
-                    layoutMode === v
-                      ? "bg-accent-purple text-bg-base shadow-glow"
-                      : "text-fg-muted hover:text-fg-secondary"
-                  }`}
-                  onClick={() => setLayoutMode(v)}
-                >
-                  <span className="flex items-center gap-1.5">
-                    {v === "horizontal" ? <Columns2 size={14} /> : <ArrowUpDown size={14} />}
-                    {t(v === "horizontal" ? "layoutHorizontal" : "layoutVertical")}
-                  </span>
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-        <div className="w-full h-px bg-border-default" />
-        <div className="flex flex-wrap items-center gap-6 px-3 mt-4">
-          {/* Indent size */}
-          <div className="flex items-center gap-2">
-            <span className="font-mono text-sm font-medium text-fg-secondary">{tc("indent")}</span>
-            <div
-              role="radiogroup"
-              aria-label={tc("indent")}
-              className="inline-flex rounded-full border border-border-default p-0.5 text-xs font-mono font-semibold"
+      <WorkbenchFrame>
+        <ControlDeck>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              variant="secondary"
+              size="sm"
+              disabled={isDisabledJsonToCsv}
+              onClick={doJsonToCsv}
             >
-              {INDENT_SIZES.map((n) => (
-                <button
-                  key={n}
-                  type="button"
-                  role="radio"
-                  aria-checked={indentSize === n}
-                  onClick={() => setIndentSize(n)}
-                  className={`px-3 py-1 rounded-full transition-all duration-200 cursor-pointer ${
-                    indentSize === n
-                      ? "bg-accent-cyan text-bg-base shadow-glow"
-                      : "text-fg-muted hover:text-fg-secondary"
-                  }`}
-                >
-                  {n}
-                </button>
-              ))}
-            </div>
+              {t("jsonToCsv")}
+            </Button>
+            <Button
+              variant="primary"
+              size="sm"
+              disabled={isDisabledCsvToJson}
+              onClick={doCsvToJson}
+            >
+              {t("csvToJson")}
+            </Button>
           </div>
 
-          {/* Delimiter */}
-          <div className="flex items-center gap-2">
-            <span className="font-mono text-sm font-medium text-fg-secondary">
+          <div className="flex flex-wrap items-center gap-2">
+            {!isMobile && (
+              <SwitchTrack
+                ariaLabel="Layout"
+                value={layoutMode}
+                onChange={setLayoutMode}
+                options={[
+                  {
+                    value: "horizontal",
+                    label: (
+                      <span className="inline-flex items-center gap-1">
+                        <Columns2 size={13} aria-hidden="true" />
+                        {t("layoutHorizontal")}
+                      </span>
+                    ),
+                  },
+                  {
+                    value: "vertical",
+                    label: (
+                      <span className="inline-flex items-center gap-1">
+                        <ArrowUpDown size={13} aria-hidden="true" />
+                        {t("layoutVertical")}
+                      </span>
+                    ),
+                  },
+                ]}
+              />
+            )}
+            <Button
+              variant="danger"
+              size="sm"
+              disabled={isDisabledClear}
+              onClick={doClearAll}
+            >
+              <X size={14} aria-hidden="true" />
+              {tc("clearAll")}
+            </Button>
+          </div>
+        </ControlDeck>
+
+        {/* Options strip */}
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-border-grid bg-bg-plate px-3 py-2">
+          <div className="inline-flex items-center gap-1.5">
+            <span className="text-[0.8125rem] font-medium text-fg-secondary">
+              {tc("indent")}
+            </span>
+            <SwitchTrack
+              ariaLabel={tc("indent")}
+              options={INDENT_OPTIONS}
+              value={indentSize}
+              onChange={setIndentSize}
+            />
+          </div>
+
+          <div className="inline-flex items-center gap-1.5">
+            <span className="text-[0.8125rem] font-medium text-fg-secondary">
               {t("delimiter")}
             </span>
-            <div
-              role="radiogroup"
-              aria-label={t("delimiter")}
-              className="inline-flex rounded-full border border-border-default p-0.5 text-xs font-mono font-semibold"
-            >
-              {DELIMITERS.map((d) => (
-                <button
-                  key={d.value}
-                  type="button"
-                  role="radio"
-                  aria-checked={(delimiter ?? ",") === d.value}
-                  onClick={() => setDelimiter(d.value)}
-                  className={`px-3 py-1 rounded-full transition-all duration-200 cursor-pointer ${
-                    (delimiter ?? ",") === d.value
-                      ? "bg-accent-cyan text-bg-base shadow-glow"
-                      : "text-fg-muted hover:text-fg-secondary"
-                  }`}
-                >
-                  {t(d.labelKey)}
-                </button>
-              ))}
-            </div>
+            <SwitchTrack
+              ariaLabel={t("delimiter")}
+              options={DELIMITERS.map((d) => ({
+                value: d.value,
+                label: t(d.labelKey),
+              }))}
+              value={delimiter ?? ","}
+              onChange={(val) => setDelimiter(val)}
+            />
           </div>
 
           <StyledCheckbox
             label={t("inferTypes")}
             checked={inferTypes}
             onChange={(e) => setInferTypes(e.target.checked)}
-            className="py-2"
           />
-          {/* Nested JSON */}
           <StyledCheckbox
             label={t("nestedJson")}
             checked={nestedJson}
             onChange={() => setNestedJson(!nestedJson)}
-            className="py-2"
           />
         </div>
-      </div>
 
-      {/* CSV table preview */}
+        <div
+          className={
+            effectiveLayout === "horizontal"
+              ? "grid grid-cols-1 gap-px bg-border-grid lg:grid-cols-2"
+              : "grid grid-cols-1 gap-px bg-border-grid"
+          }
+        >
+          {/* JSON Pane */}
+          <div
+            className="relative flex min-w-0 flex-col"
+            onDragOver={jsonDrop.onDragOver}
+            onDragEnter={jsonDrop.onDragEnter}
+            onDragLeave={jsonDrop.onDragLeave}
+            onDrop={jsonDrop.onDrop}
+          >
+            {jsonDrop.isDragging && (
+              <div className="pointer-events-none absolute inset-0 z-10 grid place-content-center justify-items-center gap-2 border-2 border-dashed border-signal-accent bg-bg-plate/95 text-signal-accent">
+                <Upload size={28} aria-hidden="true" />
+                <p className="text-[0.875rem] font-semibold">
+                  {tc("dropActive")}
+                </p>
+                <p className="text-[0.8125rem] text-fg-muted">
+                  {t("dropZone")}
+                </p>
+              </div>
+            )}
+            <PaneFrame
+              label="JSON"
+              htmlFor="jsonContentTextarea"
+              variant="input"
+              className="flex-1"
+              actions={
+                <>
+                  <input
+                    ref={jsonFileRef}
+                    type="file"
+                    accept=".json,.txt"
+                    className="hidden"
+                    onChange={handleJsonFileLoad}
+                  />
+                  <MicroButton onClick={() => jsonFileRef.current?.click()}>
+                    <FolderOpen size={14} aria-hidden="true" />
+                    {tc("loadFile")}
+                  </MicroButton>
+                  <MicroButton
+                    disabled={!jsonContent.trim()}
+                    onClick={() => downloadFile(jsonContent, "data.json")}
+                  >
+                    <Download size={14} aria-hidden="true" />
+                    {tc("download")}
+                  </MicroButton>
+                  <CopyButton getContent={() => jsonContent} alwaysShow />
+                  <MicroButton
+                    danger
+                    disabled={!jsonContent}
+                    onClick={() => {
+                      setJsonContent("");
+                      setJsonError(null);
+                      showToast(tc("cleared"), "danger", 2000);
+                    }}
+                  >
+                    {tc("clear")}
+                  </MicroButton>
+                </>
+              }
+              footer={
+                jsonError ? (
+                  <div
+                    role="alert"
+                    aria-live="polite"
+                    className="break-words font-mono text-[0.8125rem] text-danger"
+                  >
+                    {jsonError.message}
+                  </div>
+                ) : undefined
+              }
+            >
+              <textarea
+                id="jsonContentTextarea"
+                placeholder={t("jsonPlaceholder")}
+                value={jsonContent}
+                onChange={(e) => setJsonContent(e.target.value)}
+                spellCheck={false}
+                className={`${textareaHeightClass} w-full flex-1 resize-none border-0 bg-transparent px-3.5 py-3 font-mono text-[0.875rem] leading-6 text-fg-primary placeholder:text-fg-muted focus:outline-none scrollbar-thin`}
+              />
+            </PaneFrame>
+          </div>
+
+          {/* CSV Pane */}
+          <div
+            className="relative flex min-w-0 flex-col"
+            onDragOver={csvDrop.onDragOver}
+            onDragEnter={csvDrop.onDragEnter}
+            onDragLeave={csvDrop.onDragLeave}
+            onDrop={csvDrop.onDrop}
+          >
+            {csvDrop.isDragging && (
+              <div className="pointer-events-none absolute inset-0 z-10 grid place-content-center justify-items-center gap-2 border-2 border-dashed border-signal-accent bg-bg-plate/95 text-signal-accent">
+                <Upload size={28} aria-hidden="true" />
+                <p className="text-[0.875rem] font-semibold">
+                  {tc("dropActive")}
+                </p>
+                <p className="text-[0.8125rem] text-fg-muted">
+                  {t("dropZone")}
+                </p>
+              </div>
+            )}
+            <PaneFrame
+              label="CSV"
+              htmlFor="csvContentTextarea"
+              variant="input"
+              className="flex-1"
+              actions={
+                <>
+                  <input
+                    ref={csvFileRef}
+                    type="file"
+                    accept=".csv,.tsv,.txt"
+                    className="hidden"
+                    onChange={handleCsvFileLoad}
+                  />
+                  <MicroButton onClick={() => csvFileRef.current?.click()}>
+                    <FolderOpen size={14} aria-hidden="true" />
+                    {tc("loadFile")}
+                  </MicroButton>
+                  <MicroButton
+                    disabled={!csvContent.trim()}
+                    onClick={() => downloadFile(csvContent, "data.csv")}
+                  >
+                    <Download size={14} aria-hidden="true" />
+                    {tc("download")}
+                  </MicroButton>
+                  <CopyButton getContent={() => csvContent} alwaysShow />
+                  <MicroButton
+                    danger
+                    disabled={!csvContent}
+                    onClick={() => {
+                      setCsvContent("");
+                      setConversionError(null);
+                      showToast(tc("cleared"), "danger", 2000);
+                    }}
+                  >
+                    {tc("clear")}
+                  </MicroButton>
+                </>
+              }
+              footer={
+                csvError ? (
+                  <div
+                    role="alert"
+                    aria-live="polite"
+                    className="break-words font-mono text-[0.8125rem] text-danger"
+                  >
+                    {csvError.message}
+                  </div>
+                ) : undefined
+              }
+            >
+              <textarea
+                id="csvContentTextarea"
+                placeholder={t("csvPlaceholder")}
+                value={csvContent}
+                onChange={(e) => setCsvContent(e.target.value)}
+                spellCheck={false}
+                className={`${textareaHeightClass} w-full flex-1 resize-none border-0 bg-transparent px-3.5 py-3 font-mono text-[0.875rem] leading-6 text-fg-primary placeholder:text-fg-muted focus:outline-none scrollbar-thin`}
+              />
+            </PaneFrame>
+          </div>
+        </div>
+      </WorkbenchFrame>
+
       {currentCsv && <CsvPreview result={currentCsv} />}
     </section>
   );
@@ -655,67 +595,68 @@ function Description() {
     title: t(`descriptions.faq${i}Q`),
     content: <p>{t(`descriptions.faq${i}A`)}</p>,
   }));
+
   return (
-    <section id="description" className="mt-8">
-      <div className="border-l-2 border-accent-cyan/40 pl-4 py-2.5 mb-4">
-        <p className="text-fg-secondary text-sm leading-relaxed">
+    <section
+      id="description"
+      className="deferred-section mt-8 border-t border-border-grid pt-6"
+    >
+      <div className="max-w-[65ch] space-y-6">
+        <p className="border-l-2 border-signal-accent pl-3.5 text-[0.9375rem] leading-relaxed text-fg-secondary">
           {t("descriptions.aeoDefinition")}
         </p>
-      </div>
-      <div className="mb-4">
-        <h2 className="font-semibold text-fg-primary text-base">{t("descriptions.whatIsTitle")}</h2>
-        <div className="mt-1 space-y-1.5 text-fg-secondary text-sm leading-relaxed">
-          <p>{renderLinkedText(t("descriptions.whatIsP1"))}</p>
-        </div>
-      </div>
 
-      <div className="mb-4">
-        <h2 className="font-semibold text-fg-primary text-base">
-          {t("descriptions.csvVsJsonTitle")}
-        </h2>
-        <div className="mt-1 space-y-1.5 text-fg-secondary text-sm leading-relaxed">
-          <p>{t("descriptions.csvVsJsonP1")}</p>
+        <div>
+          <h2 className="text-[1rem] font-semibold tracking-[-0.015em] text-fg-primary">
+            {t("descriptions.whatIsTitle")}
+          </h2>
+          <div className="mt-2 space-y-2 text-[0.9375rem] leading-relaxed text-fg-secondary">
+            <p>{renderLinkedText(t("descriptions.whatIsP1"))}</p>
+          </div>
         </div>
-      </div>
 
-      <div className="mb-4">
-        <h2 className="font-semibold text-fg-primary text-base">
-          {tc("descriptions.useCasesTitle")}
-        </h2>
-        <div className="mt-1 space-y-1.5 text-fg-secondary text-sm leading-relaxed">
-          <p>{renderLinkedText(t("descriptions.useCasesP1"))}</p>
+        <div>
+          <h2 className="text-[1rem] font-semibold tracking-[-0.015em] text-fg-primary">
+            {t("descriptions.csvVsJsonTitle")}
+          </h2>
+          <div className="mt-2 space-y-2 text-[0.9375rem] leading-relaxed text-fg-secondary">
+            <p>{t("descriptions.csvVsJsonP1")}</p>
+          </div>
         </div>
-      </div>
 
-      <div className="mb-4">
-        <h2 className="font-semibold text-fg-primary text-base">
-          {tc("descriptions.limitationsTitle")}
-        </h2>
-        <div className="mt-1 space-y-1.5 text-fg-secondary text-sm leading-relaxed">
-          <p>{t("descriptions.limitationsP1")}</p>
+        <div>
+          <h2 className="text-[1rem] font-semibold tracking-[-0.015em] text-fg-primary">
+            {tc("descriptions.useCasesTitle")}
+          </h2>
+          <div className="mt-2 space-y-2 text-[0.9375rem] leading-relaxed text-fg-secondary">
+            <p>{renderLinkedText(t("descriptions.useCasesP1"))}</p>
+          </div>
         </div>
-      </div>
-      <div className="mt-8">
-        <div className="flex items-center gap-2 mb-4">
-          <CircleHelp size={16} className="text-accent-cyan shrink-0" aria-hidden="true" />
-          <h2 className="font-semibold text-fg-primary text-base text-pretty">
+
+        <div>
+          <h2 className="text-[1rem] font-semibold tracking-[-0.015em] text-fg-primary">
+            {tc("descriptions.limitationsTitle")}
+          </h2>
+          <div className="mt-2 space-y-2 text-[0.9375rem] leading-relaxed text-fg-secondary">
+            <p>{t("descriptions.limitationsP1")}</p>
+          </div>
+        </div>
+
+        <div className="pt-2">
+          <h2 className="mb-3 text-[1rem] font-semibold tracking-[-0.015em] text-fg-primary">
             {tc("descriptions.faqTitle")}
           </h2>
+          <Accordion items={faqItems} />
         </div>
-        <Accordion items={faqItems} />
       </div>
     </section>
   );
 }
 
-// --- Page Export ---
-
 export default function CsvPage() {
   return (
     <Layout>
-      <div className="container mx-auto px-4 pt-3 pb-6">
-        <PrivacyBanner />
-
+      <div className="mx-auto max-w-7xl px-4 pb-8">
         <Conversion />
         <RelatedTools currentTool="csv" />
         <Description />

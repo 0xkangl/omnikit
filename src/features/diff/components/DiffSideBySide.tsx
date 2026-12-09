@@ -107,7 +107,12 @@ export interface DiffSideBySideProps {
   jsonMode: boolean;
 }
 
-export function DiffSideBySide({ blocks, expandedSet, onToggle, jsonMode }: DiffSideBySideProps) {
+export function DiffSideBySide({
+  blocks,
+  expandedSet,
+  onToggle,
+  jsonMode,
+}: DiffSideBySideProps) {
   const items = pairBlocks(blocks, expandedSet);
   const virtualize = items.length > VIRTUALIZATION_THRESHOLD;
 
@@ -122,7 +127,7 @@ export function DiffSideBySide({ blocks, expandedSet, onToggle, jsonMode }: Diff
 
   if (!virtualize) {
     return (
-      <div className="overflow-x-auto border border-border-default rounded-lg bg-bg-elevated">
+      <div className="overflow-x-auto bg-bg-readout scrollbar-thin">
         {items.map((it, i) => {
           if (it.kind === "fold") {
             return (
@@ -135,7 +140,7 @@ export function DiffSideBySide({ blocks, expandedSet, onToggle, jsonMode }: Diff
             );
           }
           return (
-            <div key={i} className="grid grid-cols-2 divide-x divide-border-default">
+            <div key={i} className="grid grid-cols-2 divide-x divide-border-grid">
               {it.left ? (
                 <DiffRow row={it.left} jsonMode={jsonMode} side="left" />
               ) : (
@@ -157,9 +162,12 @@ export function DiffSideBySide({ blocks, expandedSet, onToggle, jsonMode }: Diff
   return (
     <div
       ref={parentRef}
-      className="border border-border-default rounded-lg bg-bg-elevated h-[600px] overflow-auto"
+      className="h-[600px] overflow-auto bg-bg-readout scrollbar-thin"
     >
-      <div style={{ height: `${virtualizer.getTotalSize()}px` }} className="relative">
+      <div
+        style={{ height: `${virtualizer.getTotalSize()}px` }}
+        className="relative"
+      >
         {virtualItems.map((vi) => {
           const it = items[vi.index];
           if (it.kind === "fold") {
@@ -180,7 +188,7 @@ export function DiffSideBySide({ blocks, expandedSet, onToggle, jsonMode }: Diff
           return (
             <div
               key={vi.key}
-              className="absolute inset-x-0 grid grid-cols-2 divide-x divide-border-default"
+              className="absolute inset-x-0 grid grid-cols-2 divide-x divide-border-grid"
               style={{ transform: `translateY(${vi.start}px)` }}
             >
               {it.left ? (

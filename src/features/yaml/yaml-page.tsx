@@ -1,19 +1,32 @@
 import { useState, useEffect, useRef, type DragEvent } from "react";
 import { stringify, parseAllDocuments } from "yaml";
-import { Columns2, ArrowUpDown, Download, FolderOpen, Upload, X } from "lucide-react";
+import {
+  Columns2,
+  ArrowUpDown,
+  Download,
+  FolderOpen,
+  Upload,
+  X,
+} from "lucide-react";
 import { useTranslations } from "use-intl";
 import { renderLinkedText } from "../../utils/linked-text";
 
 import Layout from "../../components/layout";
-import { CopyButton } from "../../components/ui/copy-btn";
+import { Accordion } from "../../components/ui/accordion";
 import { Button } from "../../components/ui/button";
-import { StyledTextarea, StyledCheckbox } from "../../components/ui/input";
+import { CopyButton } from "../../components/ui/copy-btn";
+import { StyledCheckbox } from "../../components/ui/input";
+import {
+  ControlDeck,
+  MicroButton,
+  PaneFrame,
+  SwitchTrack,
+  WorkbenchFrame,
+} from "../../components/workbench";
 import { showToast } from "../../libs/toast";
 import { useIsMobile } from "../../hooks/use-is-mobile";
 import RelatedTools from "../../components/related-tools";
-import PrivacyBanner from "../../components/privacy-banner";
-import { Accordion } from "../../components/ui/accordion";
-import { CircleHelp } from "lucide-react";
+
 const parseJson5 = async (input: string) => {
   const { default: JSON5 } = await import("json5");
   return JSON5.parse(input);
@@ -29,12 +42,18 @@ type ParseError = {
   column?: number;
 };
 
-const INDENT_SIZES: IndentSize[] = [2, 4, 8];
+const INDENT_OPTIONS: { value: IndentSize; label: string }[] = [
+  { value: 2, label: "2" },
+  { value: 4, label: "4" },
+  { value: 8, label: "8" },
+];
 
 // --- Core Logic ---
 
-// Try strict JSON first, fallback to JSON5 (matches JSON tool pattern)
-async function tryParseJson(input: string, json5Mode: boolean): Promise<unknown> {
+async function tryParseJson(
+  input: string,
+  json5Mode: boolean,
+): Promise<unknown> {
   if (json5Mode) return parseJson5(input);
   try {
     return JSON.parse(input);
@@ -51,7 +70,6 @@ function parseYaml(input: string) {
   return docs;
 }
 
-// Deep sort object keys recursively (same as JSON tool)
 function deepSortKeys(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(deepSortKeys);
   if (value !== null && typeof value === "object") {
@@ -64,13 +82,18 @@ function deepSortKeys(value: unknown): unknown {
   return value;
 }
 
-// Extract error info — works for both JSON and YAML parse errors
-// linePos is optional on YAMLError — only populated when prettyErrors=true (default)
 function extractError(e: unknown): ParseError {
   if (e && typeof e === "object" && "message" in e) {
-    const err = e as { message: string; linePos?: [{ line: number; col: number }] };
+    const err = e as {
+      message: string;
+      linePos?: [{ line: number; col: number }];
+    };
     if (err.linePos?.[0]) {
-      return { message: err.message, line: err.linePos[0].line, column: err.linePos[0].col };
+      return {
+        message: err.message,
+        line: err.linePos[0].line,
+        column: err.linePos[0].col,
+      };
     }
     return { message: err.message };
   }
@@ -132,19 +155,18 @@ function Conversion() {
   const [json5Mode, setJson5Mode] = useState(false);
   const [jsonError, setJsonError] = useState<ParseError | null>(null);
   const [yamlError, setYamlError] = useState<ParseError | null>(null);
-  const [layoutMode, setLayoutMode] = useState<"horizontal" | "vertical">("horizontal");
+  const [layoutMode, setLayoutMode] = useState<"horizontal" | "vertical">(
+    "horizontal",
+  );
 
   const jsonFileRef = useRef<HTMLInputElement>(null);
   const yamlFileRef = useRef<HTMLInputElement>(null);
   const isMobile = useIsMobile();
   const effectiveLayout = isMobile ? "vertical" : layoutMode;
 
-  // Derived state
   const isDisabledJsonToYaml = !jsonContent.trim();
   const isDisabledYamlToJson = !yamlContent.trim();
   const isDisabledClear = !jsonContent.trim() && !yamlContent.trim();
-
-  // --- Drop Zones ---
 
   const jsonDrop = useDropZone(async (file) => {
     const text = await file.text();
@@ -159,8 +181,6 @@ function Conversion() {
     setYamlError(null);
     showToast(tc("fileLoaded"), "success", 2000);
   });
-
-  // --- Validation: 500ms debounce, separate for each side ---
 
   useEffect(() => {
     const timer = setTimeout(async () => {
@@ -194,20 +214,25 @@ function Conversion() {
     return () => clearTimeout(timer);
   }, [yamlContent]);
 
-  // --- Conversion Functions ---
-
   async function doJsonToYaml() {
     const input = jsonContent.trim();
     if (!input) return;
     try {
       const parsed = await tryParseJson(input, json5Mode);
       const target = sortKeys ? deepSortKeys(parsed) : parsed;
-      const out = stringify(target, { indentSeq: true, lineWidth: 120, indent: indentSize });
+      const out = stringify(target, {
+        indentSeq: true,
+        lineWidth: 120,
+        indent: indentSize,
+      });
       setYamlContent(out);
       setYamlError(null);
       showToast(t("convertedToYaml"), "success", 2000);
     } catch (e) {
-      if (e instanceof SyntaxError || (e && typeof e === "object" && "message" in e)) {
+      if (
+        e instanceof SyntaxError ||
+        (e && typeof e === "object" && "message" in e)
+      ) {
         setJsonError(extractError(e));
         showToast(tc("invalidInput"), "danger", 3000);
       }
@@ -233,8 +258,6 @@ function Conversion() {
       }
     }
   }
-
-  // --- Handlers ---
 
   function doClearAll() {
     setJsonContent("");
@@ -276,336 +299,276 @@ function Conversion() {
     URL.revokeObjectURL(url);
   }
 
-  // --- Render ---
-
-  const jsonInputArea = (
-    // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- drag-and-drop zone
-    <div
-      className="relative"
-      onDragOver={jsonDrop.onDragOver}
-      onDragEnter={jsonDrop.onDragEnter}
-      onDragLeave={jsonDrop.onDragLeave}
-      onDrop={jsonDrop.onDrop}
-    >
-      {jsonDrop.isDragging && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center rounded-xl border-2 border-dashed border-accent-cyan bg-accent-cyan/5 backdrop-blur-sm pointer-events-none">
-          <div className="text-center">
-            <Upload size={40} className="mx-auto mb-3 text-accent-cyan" />
-            <p className="text-lg font-semibold text-accent-cyan">{tc("dropActive")}</p>
-            <p className="text-sm text-fg-muted mt-1">{t("dropZone")}</p>
-          </div>
-        </div>
-      )}
-      <div className="flex flex-wrap justify-between items-center">
-        <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-accent-cyan/60" />
-          <span className="font-mono text-sm font-semibold text-accent-cyan">JSON</span>
-          <span className="w-px h-4 bg-border-default mx-0.5" />
-          <button
-            type="button"
-            role="switch"
-            aria-checked={json5Mode}
-            aria-label={t("json5")}
-            onClick={() => setJson5Mode(!json5Mode)}
-            className={
-              "rounded-full px-2 py-0.5 text-xs font-semibold transition-colors cursor-pointer border " +
-              (json5Mode
-                ? "bg-accent-purple text-bg-base border-accent-purple"
-                : "bg-transparent text-fg-muted border-border-default hover:text-fg-secondary hover:bg-bg-elevated")
-            }
-          >
-            {t("json5")}
-          </button>
-        </div>
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            className="text-fg-secondary text-xs hover:text-fg-primary transition-colors cursor-pointer inline-flex items-center gap-1"
-            onClick={() => jsonFileRef.current?.click()}
-          >
-            <FolderOpen size={12} />
-            {tc("loadFile")}
-          </button>
-          <button
-            type="button"
-            className="text-fg-secondary text-xs hover:text-fg-primary transition-colors cursor-pointer inline-flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed"
-            disabled={!jsonContent.trim()}
-            onClick={() => downloadFile(jsonContent, "data.json")}
-          >
-            <Download size={12} />
-            {tc("download")}
-          </button>
-          <button
-            type="button"
-            className="text-danger text-xs hover:underline transition-colors cursor-pointer"
-            onClick={() => {
-              setJsonContent("");
-              setJsonError(null);
-              showToast(tc("cleared"), "danger", 2000);
-            }}
-          >
-            {tc("clear")}
-          </button>
-        </div>
-      </div>
-      <div className="relative mt-1">
-        <StyledTextarea
-          id="jsonContentTextarea"
-          placeholder={t("jsonPlaceholder")}
-          rows={effectiveLayout === "horizontal" ? 1 : 13}
-          value={jsonContent}
-          onChange={(e) => setJsonContent(e.target.value)}
-          className={`font-mono text-sm ${effectiveLayout === "horizontal" ? "h-[50vh]" : ""}`}
-        />
-        <CopyButton getContent={() => jsonContent} className="absolute end-2 top-2" />
-      </div>
-      <input
-        ref={jsonFileRef}
-        type="file"
-        accept=".json,.json5,.txt"
-        className="hidden"
-        onChange={handleJsonFileLoad}
-      />
-      {jsonError && (
-        <div role="alert" aria-live="polite" className="text-danger text-sm mt-2">
-          ⚠ {jsonError.message}
-          {jsonError.line != null &&
-            ` (line ${jsonError.line}${jsonError.column != null ? `, col ${jsonError.column}` : ""})`}
-        </div>
-      )}
-    </div>
-  );
-
-  const actionButtons = (
-    <div className="flex flex-col gap-3 items-center justify-center">
-      <Button
-        variant="primary"
-        size="md"
-        disabled={isDisabledJsonToYaml}
-        onClick={doJsonToYaml}
-        className="rounded-md font-medium w-full"
-      >
-        {t("jsonToYaml")}
-      </Button>
-      <Button
-        variant="secondary"
-        size="md"
-        disabled={isDisabledYamlToJson}
-        onClick={doYamlToJson}
-        className="rounded-md font-medium w-full"
-      >
-        {t("yamlToJson")}
-      </Button>
-      <Button
-        variant="danger"
-        size="md"
-        disabled={isDisabledClear}
-        onClick={doClearAll}
-        className="rounded-md font-medium w-full"
-      >
-        {tc("clearAll")}
-        <X size={16} className="ms-1" />
-      </Button>
-    </div>
-  );
-
-  const actionButtonsRow = (
-    <div className="flex flex-wrap items-center gap-2">
-      <Button
-        variant="primary"
-        size="md"
-        disabled={isDisabledJsonToYaml}
-        onClick={doJsonToYaml}
-        className="rounded-md font-medium"
-      >
-        {t("jsonToYaml")}
-      </Button>
-      <Button
-        variant="secondary"
-        size="md"
-        disabled={isDisabledYamlToJson}
-        onClick={doYamlToJson}
-        className="rounded-md font-medium"
-      >
-        {t("yamlToJson")}
-      </Button>
-      <Button
-        variant="danger"
-        size="md"
-        disabled={isDisabledClear}
-        onClick={doClearAll}
-        className="rounded-md font-medium"
-      >
-        {tc("clearAll")}
-        <X size={16} className="ms-1" />
-      </Button>
-    </div>
-  );
-
-  const yamlInputArea = (
-    // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- drag-and-drop zone
-    <div
-      className="relative"
-      onDragOver={yamlDrop.onDragOver}
-      onDragEnter={yamlDrop.onDragEnter}
-      onDragLeave={yamlDrop.onDragLeave}
-      onDrop={yamlDrop.onDrop}
-    >
-      {yamlDrop.isDragging && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center rounded-xl border-2 border-dashed border-accent-purple bg-accent-purple/5 backdrop-blur-sm pointer-events-none">
-          <div className="text-center">
-            <Upload size={40} className="mx-auto mb-3 text-accent-purple" />
-            <p className="text-lg font-semibold text-accent-purple">{tc("dropActive")}</p>
-            <p className="text-sm text-fg-muted mt-1">{t("dropZone")}</p>
-          </div>
-        </div>
-      )}
-      <div className="flex flex-wrap justify-between items-center">
-        <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-accent-purple/60" />
-          <span className="font-mono text-sm font-semibold text-accent-purple">YAML</span>
-        </div>
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            className="text-fg-secondary text-xs hover:text-fg-primary transition-colors cursor-pointer inline-flex items-center gap-1"
-            onClick={() => yamlFileRef.current?.click()}
-          >
-            <FolderOpen size={12} />
-            {tc("loadFile")}
-          </button>
-          <button
-            type="button"
-            className="text-fg-secondary text-xs hover:text-fg-primary transition-colors cursor-pointer inline-flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed"
-            disabled={!yamlContent.trim()}
-            onClick={() => downloadFile(yamlContent, "data.yaml")}
-          >
-            <Download size={12} />
-            {tc("download")}
-          </button>
-          <button
-            type="button"
-            className="text-danger text-xs hover:underline transition-colors cursor-pointer"
-            onClick={() => {
-              setYamlContent("");
-              setYamlError(null);
-              showToast(tc("cleared"), "danger", 2000);
-            }}
-          >
-            {tc("clear")}
-          </button>
-        </div>
-      </div>
-      <div className="relative mt-1">
-        <StyledTextarea
-          id="yamlContentTextarea"
-          placeholder={t("yamlPlaceholder")}
-          rows={effectiveLayout === "horizontal" ? 1 : 13}
-          value={yamlContent}
-          onChange={(e) => setYamlContent(e.target.value)}
-          className={`font-mono text-sm ${effectiveLayout === "horizontal" ? "h-[50vh]" : ""}`}
-        />
-        <CopyButton getContent={() => yamlContent} className="absolute end-2 top-2" />
-      </div>
-      <input
-        ref={yamlFileRef}
-        type="file"
-        accept=".yaml,.yml,.txt"
-        className="hidden"
-        onChange={handleYamlFileLoad}
-      />
-      {yamlError && (
-        <div role="alert" aria-live="polite" className="text-danger text-sm mt-2">
-          ⚠ {yamlError.message}
-          {yamlError.line != null &&
-            ` (line ${yamlError.line}${yamlError.column != null ? `, col ${yamlError.column}` : ""})`}
-        </div>
-      )}
-    </div>
-  );
+  const textareaHeightClass =
+    effectiveLayout === "horizontal"
+      ? "min-h-[24rem] lg:min-h-[30rem]"
+      : "min-h-[16rem]";
 
   return (
     <section id="conversion">
-      {effectiveLayout === "horizontal" ? (
-        <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-4">
-          {jsonInputArea}
-          <div className="flex items-center">{actionButtons}</div>
-          {yamlInputArea}
-        </div>
-      ) : (
-        <div className="flex flex-col gap-4">
-          {jsonInputArea}
-          {actionButtonsRow}
-          {yamlInputArea}
-        </div>
-      )}
-
-      {/* Advanced Settings */}
-      <div className="mt-5 border-t border-border-default pt-4">
-        <div className="flex items-center justify-between mb-4">
-          <div className="flex items-center gap-2">
-            <span className="w-1.5 h-4 rounded-full bg-accent-purple" />
-            <span className="font-mono text-xs font-semibold text-fg-muted uppercase tracking-wider">
-              {tc("advancedSettings")}
-            </span>
-          </div>
-          {!isMobile && (
-            <div className="flex items-center rounded-full border border-border-default p-0.5 text-xs font-mono font-semibold">
-              {(["horizontal", "vertical"] as const).map((v) => (
-                <button
-                  key={v}
-                  type="button"
-                  className={`px-3 py-1 rounded-full transition-all duration-200 cursor-pointer ${
-                    layoutMode === v
-                      ? "bg-accent-purple text-bg-base shadow-glow"
-                      : "text-fg-muted hover:text-fg-secondary"
-                  }`}
-                  onClick={() => setLayoutMode(v)}
-                >
-                  <span className="flex items-center gap-1.5">
-                    {v === "horizontal" ? <Columns2 size={14} /> : <ArrowUpDown size={14} />}
-                    {t(v === "horizontal" ? "layoutHorizontal" : "layoutVertical")}
-                  </span>
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-        <div className="w-full h-px bg-border-default" />
-        <div className="flex flex-wrap items-center gap-6 px-3 mt-4">
-          <div className="flex items-center gap-2">
-            <span className="font-mono text-sm font-medium text-fg-secondary">{tc("indent")}</span>
-            <div
-              role="radiogroup"
-              aria-label={tc("indent")}
-              className="inline-flex rounded-full border border-border-default p-0.5 text-xs font-mono font-semibold"
+      <WorkbenchFrame>
+        <ControlDeck>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              variant="primary"
+              size="sm"
+              disabled={isDisabledJsonToYaml}
+              onClick={doJsonToYaml}
             >
-              {INDENT_SIZES.map((n) => (
-                <button
-                  key={n}
-                  type="button"
-                  role="radio"
-                  aria-checked={indentSize === n}
-                  onClick={() => setIndentSize(n)}
-                  className={`px-3 py-1 rounded-full transition-all duration-200 cursor-pointer ${
-                    indentSize === n
-                      ? "bg-accent-cyan text-bg-base shadow-glow"
-                      : "text-fg-muted hover:text-fg-secondary"
-                  }`}
-                >
-                  {n}
-                </button>
-              ))}
+              {t("jsonToYaml")}
+            </Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              disabled={isDisabledYamlToJson}
+              onClick={doYamlToJson}
+            >
+              {t("yamlToJson")}
+            </Button>
+
+            <span
+              className="hidden h-4 w-px bg-border-grid sm:inline-block"
+              aria-hidden="true"
+            />
+
+            <div className="inline-flex items-center gap-1.5">
+              <span className="text-[0.8125rem] font-medium text-fg-secondary">
+                {tc("indent")}
+              </span>
+              <SwitchTrack
+                ariaLabel={tc("indent")}
+                options={INDENT_OPTIONS}
+                value={indentSize}
+                onChange={setIndentSize}
+              />
             </div>
+
+            <StyledCheckbox
+              label={t("sortKeys")}
+              checked={sortKeys}
+              onChange={() => setSortKeys(!sortKeys)}
+            />
+            <StyledCheckbox
+              label={t("json5")}
+              checked={json5Mode}
+              onChange={(e) => setJson5Mode(e.target.checked)}
+            />
           </div>
-          <StyledCheckbox
-            label={t("sortKeys")}
-            checked={sortKeys}
-            onChange={() => setSortKeys(!sortKeys)}
-            className="py-2"
-          />
+
+          <div className="flex flex-wrap items-center gap-2">
+            {!isMobile && (
+              <SwitchTrack
+                ariaLabel="Layout"
+                value={layoutMode}
+                onChange={setLayoutMode}
+                options={[
+                  {
+                    value: "horizontal",
+                    label: (
+                      <span className="inline-flex items-center gap-1">
+                        <Columns2 size={13} aria-hidden="true" />
+                        {t("layoutHorizontal")}
+                      </span>
+                    ),
+                  },
+                  {
+                    value: "vertical",
+                    label: (
+                      <span className="inline-flex items-center gap-1">
+                        <ArrowUpDown size={13} aria-hidden="true" />
+                        {t("layoutVertical")}
+                      </span>
+                    ),
+                  },
+                ]}
+              />
+            )}
+            <Button
+              variant="danger"
+              size="sm"
+              disabled={isDisabledClear}
+              onClick={doClearAll}
+            >
+              <X size={14} aria-hidden="true" />
+              {tc("clearAll")}
+            </Button>
+          </div>
+        </ControlDeck>
+
+        <div
+          className={
+            effectiveLayout === "horizontal"
+              ? "grid grid-cols-1 gap-px bg-border-grid lg:grid-cols-2"
+              : "grid grid-cols-1 gap-px bg-border-grid"
+          }
+        >
+          {/* JSON Pane */}
+          <div
+            className="relative flex min-w-0 flex-col"
+            onDragOver={jsonDrop.onDragOver}
+            onDragEnter={jsonDrop.onDragEnter}
+            onDragLeave={jsonDrop.onDragLeave}
+            onDrop={jsonDrop.onDrop}
+          >
+            {jsonDrop.isDragging && (
+              <div className="pointer-events-none absolute inset-0 z-10 grid place-content-center justify-items-center gap-2 border-2 border-dashed border-signal-accent bg-bg-plate/95 text-signal-accent">
+                <Upload size={28} aria-hidden="true" />
+                <p className="text-[0.875rem] font-semibold">
+                  {tc("dropActive")}
+                </p>
+                <p className="text-[0.8125rem] text-fg-muted">
+                  {t("dropZone")}
+                </p>
+              </div>
+            )}
+            <PaneFrame
+              label="JSON"
+              htmlFor="jsonContentTextarea"
+              variant="input"
+              className="flex-1"
+              actions={
+                <>
+                  <input
+                    ref={jsonFileRef}
+                    type="file"
+                    accept=".json,.json5,.txt"
+                    className="hidden"
+                    onChange={handleJsonFileLoad}
+                  />
+                  <MicroButton onClick={() => jsonFileRef.current?.click()}>
+                    <FolderOpen size={14} aria-hidden="true" />
+                    {tc("loadFile")}
+                  </MicroButton>
+                  <MicroButton
+                    disabled={!jsonContent.trim()}
+                    onClick={() => downloadFile(jsonContent, "data.json")}
+                  >
+                    <Download size={14} aria-hidden="true" />
+                    {tc("download")}
+                  </MicroButton>
+                  <CopyButton getContent={() => jsonContent} alwaysShow />
+                  <MicroButton
+                    danger
+                    disabled={!jsonContent}
+                    onClick={() => {
+                      setJsonContent("");
+                      setJsonError(null);
+                      showToast(tc("cleared"), "danger", 2000);
+                    }}
+                  >
+                    {tc("clear")}
+                  </MicroButton>
+                </>
+              }
+              footer={
+                jsonError ? (
+                  <div
+                    role="alert"
+                    aria-live="polite"
+                    className="break-words font-mono text-[0.8125rem] text-danger"
+                  >
+                    {jsonError.message}
+                    {jsonError.line != null &&
+                      ` (line ${jsonError.line}${jsonError.column != null ? `, col ${jsonError.column}` : ""})`}
+                  </div>
+                ) : undefined
+              }
+            >
+              <textarea
+                id="jsonContentTextarea"
+                placeholder={t("jsonPlaceholder")}
+                value={jsonContent}
+                onChange={(e) => setJsonContent(e.target.value)}
+                spellCheck={false}
+                className={`${textareaHeightClass} w-full flex-1 resize-none border-0 bg-transparent px-3.5 py-3 font-mono text-[0.875rem] leading-6 text-fg-primary placeholder:text-fg-muted focus:outline-none scrollbar-thin`}
+              />
+            </PaneFrame>
+          </div>
+
+          {/* YAML Pane */}
+          <div
+            className="relative flex min-w-0 flex-col"
+            onDragOver={yamlDrop.onDragOver}
+            onDragEnter={yamlDrop.onDragEnter}
+            onDragLeave={yamlDrop.onDragLeave}
+            onDrop={yamlDrop.onDrop}
+          >
+            {yamlDrop.isDragging && (
+              <div className="pointer-events-none absolute inset-0 z-10 grid place-content-center justify-items-center gap-2 border-2 border-dashed border-signal-accent bg-bg-plate/95 text-signal-accent">
+                <Upload size={28} aria-hidden="true" />
+                <p className="text-[0.875rem] font-semibold">
+                  {tc("dropActive")}
+                </p>
+                <p className="text-[0.8125rem] text-fg-muted">
+                  {t("dropZone")}
+                </p>
+              </div>
+            )}
+            <PaneFrame
+              label="YAML"
+              htmlFor="yamlContentTextarea"
+              variant="input"
+              className="flex-1"
+              actions={
+                <>
+                  <input
+                    ref={yamlFileRef}
+                    type="file"
+                    accept=".yaml,.yml,.txt"
+                    className="hidden"
+                    onChange={handleYamlFileLoad}
+                  />
+                  <MicroButton onClick={() => yamlFileRef.current?.click()}>
+                    <FolderOpen size={14} aria-hidden="true" />
+                    {tc("loadFile")}
+                  </MicroButton>
+                  <MicroButton
+                    disabled={!yamlContent.trim()}
+                    onClick={() => downloadFile(yamlContent, "data.yaml")}
+                  >
+                    <Download size={14} aria-hidden="true" />
+                    {tc("download")}
+                  </MicroButton>
+                  <CopyButton getContent={() => yamlContent} alwaysShow />
+                  <MicroButton
+                    danger
+                    disabled={!yamlContent}
+                    onClick={() => {
+                      setYamlContent("");
+                      setYamlError(null);
+                      showToast(tc("cleared"), "danger", 2000);
+                    }}
+                  >
+                    {tc("clear")}
+                  </MicroButton>
+                </>
+              }
+              footer={
+                yamlError ? (
+                  <div
+                    role="alert"
+                    aria-live="polite"
+                    className="break-words font-mono text-[0.8125rem] text-danger"
+                  >
+                    {yamlError.message}
+                    {yamlError.line != null &&
+                      ` (line ${yamlError.line}${yamlError.column != null ? `, col ${yamlError.column}` : ""})`}
+                  </div>
+                ) : undefined
+              }
+            >
+              <textarea
+                id="yamlContentTextarea"
+                placeholder={t("yamlPlaceholder")}
+                value={yamlContent}
+                onChange={(e) => setYamlContent(e.target.value)}
+                spellCheck={false}
+                className={`${textareaHeightClass} w-full flex-1 resize-none border-0 bg-transparent px-3.5 py-3 font-mono text-[0.875rem] leading-6 text-fg-primary placeholder:text-fg-muted focus:outline-none scrollbar-thin`}
+              />
+            </PaneFrame>
+          </div>
         </div>
-      </div>
+      </WorkbenchFrame>
     </section>
   );
 }
@@ -620,74 +583,77 @@ function Description() {
     title: t(`descriptions.faq${i}Q`),
     content: <p>{t(`descriptions.faq${i}A`)}</p>,
   }));
+
   return (
-    <section id="description" className="mt-8">
-      <div className="border-l-2 border-accent-cyan/40 pl-4 py-2.5 mb-4">
-        <p className="text-fg-secondary text-sm leading-relaxed">
+    <section
+      id="description"
+      className="deferred-section mt-8 border-t border-border-grid pt-6"
+    >
+      <div className="max-w-[65ch] space-y-6">
+        <p className="border-l-2 border-signal-accent pl-3.5 text-[0.9375rem] leading-relaxed text-fg-secondary">
           {t("descriptions.aeoDefinition")}
         </p>
-      </div>
-      <div className="mb-4">
-        <h2 className="font-semibold text-fg-primary text-base">{t("descriptions.whatIsTitle")}</h2>
-        <div className="mt-1 space-y-1.5 text-fg-secondary text-sm leading-relaxed">
-          <p>{renderLinkedText(t("descriptions.whatIsP1"))}</p>
-        </div>
-      </div>
 
-      <div className="mb-4">
-        <h2 className="font-semibold text-fg-primary text-base">
-          {t("descriptions.yamlVsJsonTitle")}
-        </h2>
-        <div className="mt-1 space-y-1.5 text-fg-secondary text-sm leading-relaxed">
-          <p>{t("descriptions.yamlVsJsonP1")}</p>
+        <div>
+          <h2 className="text-[1rem] font-semibold tracking-[-0.015em] text-fg-primary">
+            {t("descriptions.whatIsTitle")}
+          </h2>
+          <div className="mt-2 space-y-2 text-[0.9375rem] leading-relaxed text-fg-secondary">
+            <p>{renderLinkedText(t("descriptions.whatIsP1"))}</p>
+          </div>
         </div>
-      </div>
 
-      <div className="mb-4">
-        <h2 className="font-semibold text-fg-primary text-base">{t("descriptions.yaml12Title")}</h2>
-        <div className="mt-1 space-y-1.5 text-fg-secondary text-sm leading-relaxed">
-          <p>{t("descriptions.yaml12P1")}</p>
+        <div>
+          <h2 className="text-[1rem] font-semibold tracking-[-0.015em] text-fg-primary">
+            {t("descriptions.yamlVsJsonTitle")}
+          </h2>
+          <div className="mt-2 space-y-2 text-[0.9375rem] leading-relaxed text-fg-secondary">
+            <p>{t("descriptions.yamlVsJsonP1")}</p>
+          </div>
         </div>
-      </div>
 
-      <div className="mb-4">
-        <h2 className="font-semibold text-fg-primary text-base">
-          {tc("descriptions.useCasesTitle")}
-        </h2>
-        <div className="mt-1 space-y-1.5 text-fg-secondary text-sm leading-relaxed">
-          <p>{renderLinkedText(t("descriptions.useCasesP1"))}</p>
+        <div>
+          <h2 className="text-[1rem] font-semibold tracking-[-0.015em] text-fg-primary">
+            {t("descriptions.yaml12Title")}
+          </h2>
+          <div className="mt-2 space-y-2 text-[0.9375rem] leading-relaxed text-fg-secondary">
+            <p>{t("descriptions.yaml12P1")}</p>
+          </div>
         </div>
-      </div>
 
-      <div className="mb-4">
-        <h2 className="font-semibold text-fg-primary text-base">
-          {tc("descriptions.limitationsTitle")}
-        </h2>
-        <div className="mt-1 space-y-1.5 text-fg-secondary text-sm leading-relaxed">
-          <p>{t("descriptions.limitationsP1")}</p>
+        <div>
+          <h2 className="text-[1rem] font-semibold tracking-[-0.015em] text-fg-primary">
+            {tc("descriptions.useCasesTitle")}
+          </h2>
+          <div className="mt-2 space-y-2 text-[0.9375rem] leading-relaxed text-fg-secondary">
+            <p>{renderLinkedText(t("descriptions.useCasesP1"))}</p>
+          </div>
         </div>
-      </div>
-      <div className="mt-8">
-        <div className="flex items-center gap-2 mb-4">
-          <CircleHelp size={16} className="text-accent-cyan shrink-0" aria-hidden="true" />
-          <h2 className="font-semibold text-fg-primary text-base text-pretty">
+
+        <div>
+          <h2 className="text-[1rem] font-semibold tracking-[-0.015em] text-fg-primary">
+            {tc("descriptions.limitationsTitle")}
+          </h2>
+          <div className="mt-2 space-y-2 text-[0.9375rem] leading-relaxed text-fg-secondary">
+            <p>{t("descriptions.limitationsP1")}</p>
+          </div>
+        </div>
+
+        <div className="pt-2">
+          <h2 className="mb-3 text-[1rem] font-semibold tracking-[-0.015em] text-fg-primary">
             {tc("descriptions.faqTitle")}
           </h2>
+          <Accordion items={faqItems} />
         </div>
-        <Accordion items={faqItems} />
       </div>
     </section>
   );
 }
 
-// --- Page Export ---
-
 export default function YamlPage() {
   return (
     <Layout>
-      <div className="container mx-auto px-4 pt-3 pb-6">
-        <PrivacyBanner />
-
+      <div className="mx-auto max-w-7xl px-4 pb-8">
         <Conversion />
         <RelatedTools currentTool="yaml" />
         <Description />

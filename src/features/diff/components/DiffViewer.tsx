@@ -36,22 +36,28 @@ export function DiffViewer({ state, viewMode, jsonMode }: DiffViewerProps) {
 
   if (state.kind === "computing") {
     return (
-      <div className="flex items-center justify-center h-40 text-fg-muted">{t("computing")}</div>
+      <div className="flex h-32 items-center justify-center border-t border-border-grid bg-bg-plate text-[0.875rem] text-fg-muted">
+        {t("computing")}
+      </div>
     );
   }
 
   if (state.kind === "manualHint") {
     return (
-      <div className="flex flex-col items-center justify-center h-40 gap-3">
-        <span className="text-fg-muted text-sm">{t("manualHint")}</span>
-        <Button onClick={state.onCompare}>{t("compare")}</Button>
+      <div className="flex h-36 flex-col items-center justify-center gap-3 border-t border-border-grid bg-bg-plate px-4">
+        <span className="text-[0.875rem] text-fg-muted">{t("manualHint")}</span>
+        <Button size="sm" onClick={state.onCompare}>
+          {t("compare")}
+        </Button>
       </div>
     );
   }
 
   if (state.kind === "equal") {
     return (
-      <div className="flex items-center justify-center h-40 text-fg-muted">{t("noChanges")}</div>
+      <div className="flex h-28 items-center justify-center border-t border-border-grid bg-bg-plate text-[0.875rem] text-fg-muted">
+        {t("noChanges")}
+      </div>
     );
   }
 
@@ -64,14 +70,23 @@ export function DiffViewer({ state, viewMode, jsonMode }: DiffViewerProps) {
     setExpandedSet(next);
   }
 
-  return viewMode === "side" ? (
-    <DiffSideBySide
-      blocks={blocks}
-      expandedSet={expandedSet}
-      onToggle={onToggle}
-      jsonMode={jsonMode}
-    />
-  ) : (
-    <DiffInline blocks={blocks} expandedSet={expandedSet} onToggle={onToggle} jsonMode={jsonMode} />
+  return (
+    <div className="border-t border-border-grid bg-bg-readout">
+      {viewMode === "side" ? (
+        <DiffSideBySide
+          blocks={blocks}
+          expandedSet={expandedSet}
+          onToggle={onToggle}
+          jsonMode={jsonMode}
+        />
+      ) : (
+        <DiffInline
+          blocks={blocks}
+          expandedSet={expandedSet}
+          onToggle={onToggle}
+          jsonMode={jsonMode}
+        />
+      )}
+    </div>
   );
 }

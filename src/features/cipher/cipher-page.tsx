@@ -1,23 +1,34 @@
 import { useState } from "react";
+import CryptoJS from "crypto-js";
+import { ArrowLeft, ArrowRight, ChevronDown, SlidersHorizontal, X } from "lucide-react";
 import { useTranslations } from "use-intl";
-import { CopyButton } from "../../components/ui/copy-btn";
+import DescriptionSection from "../../components/description-section";
 import Layout from "../../components/layout";
-import { showToast } from "../../libs/toast";
+import RelatedTools from "../../components/related-tools";
+import { Button } from "../../components/ui/button";
+import { CopyButton } from "../../components/ui/copy-btn";
 import {
-  StyledTextarea,
+  StyledCheckbox,
   StyledInput,
   StyledSelect,
-  StyledCheckbox,
 } from "../../components/ui/input";
-import { Button } from "../../components/ui/button";
-import { ChevronsDown, ChevronsUp, X } from "lucide-react";
-import CryptoJS from "crypto-js";
-import RelatedTools from "../../components/related-tools";
-import PrivacyBanner from "../../components/privacy-banner";
-import DescriptionSection from "../../components/description-section";
+import {
+  ControlDeck,
+  MicroButton,
+  PaneFrame,
+  WorkbenchFrame,
+} from "../../components/workbench";
+import { showToast } from "../../libs/toast";
+
 type Algorithms = "AES" | "DES" | "Triple DES" | "Rabbit" | "RC4" | "RC4Drop";
 type BlockMode = "CBC" | "CFB" | "CTR" | "OFB" | "ECB";
-type PaddingScheme = "Pkcs7" | "Iso97971" | "AnsiX923" | "Iso10126" | "ZeroPadding" | "NoPadding";
+type PaddingScheme =
+  | "Pkcs7"
+  | "Iso97971"
+  | "AnsiX923"
+  | "Iso10126"
+  | "ZeroPadding"
+  | "NoPadding";
 
 function Conversion() {
   const t = useTranslations("cipher");
@@ -32,7 +43,11 @@ function Conversion() {
   const [mode, setMode] = useState<BlockMode>("CBC");
   const [paddingScheme, setPaddingScheme] = useState<PaddingScheme>("Pkcs7");
   const [droppedWords, setDroppedWords] = useState<number>(192);
-  const decryptionPassphrase = legacyPassphraseTrim ? passphrase.trim() : passphrase;
+  const [showAdvanced, setShowAdvanced] = useState<boolean>(false);
+
+  const decryptionPassphrase = legacyPassphraseTrim
+    ? passphrase.trim()
+    : passphrase;
 
   function getRawContent() {
     return isTrimRaw ? rawContent.trim() : rawContent;
@@ -168,145 +183,161 @@ function Conversion() {
       try {
         setRawContent(decrypted.toString(CryptoJS.enc.Utf8));
         showToast(tc("decrypted"), "success", 3000);
-      } catch (e) {
+      } catch {
         showToast(tc("alert.invalidCipher"), "danger", 3000);
       }
     }
   }
 
   return (
-    <section id="conversion" className="grid min-w-0 items-start gap-x-6 lg:grid-cols-2">
-      <div className="min-w-0 lg:col-start-1">
-        <div className="flex flex-wrap justify-between items-center">
-          <div className="flex items-center gap-2">
-            <span className="text-sm font-semibold text-fg-primary">
-              {t("plaintext")}
-            </span>
-          </div>
-          <div className="flex items-center gap-3">
-            <StyledCheckbox
-              label={tc("trimWhiteSpace")}
-              id="isTrimCheck"
-              checked={isTrimRaw}
-              onChange={(e) => {
-                setIsTrimRaw(e.target.checked);
-              }}
-            />
-            <button
-              type="button"
-              className="text-danger text-xs hover:underline transition-colors cursor-pointer"
-              onClick={() => {
-                setRawContent("");
-                showToast(tc("cleared"), "danger", 2000);
-              }}
+    <section id="conversion">
+      <WorkbenchFrame>
+        <ControlDeck>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              variant="primary"
+              size="sm"
+              disabled={!getRawContent() || !passphrase}
+              onClick={doEncrypt}
             >
-              {tc("clear")}
-            </button>
-          </div>
-        </div>
-        <div className="relative mt-1">
-          <StyledTextarea
-            id="rawContentTextarea"
-            placeholder={t("plaintextPlaceholder")}
-            rows={5}
-            value={rawContent}
-            onChange={(e) => {
-              setRawContent(e.target.value);
-            }}
-            className="font-mono text-sm pe-9"
-          />
-          <CopyButton getContent={() => rawContent} className="absolute end-2 top-2" />
-        </div>
-      </div>
+              {tc("encrypted")}
+              <ArrowRight size={14} aria-hidden="true" />
+            </Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              disabled={!encryptedContent.trim() || !decryptionPassphrase}
+              onClick={doDecrypt}
+            >
+              <ArrowLeft size={14} aria-hidden="true" />
+              {tc("decrypted")}
+            </Button>
 
-      <div className="lg:col-start-1 mt-4">
-        <div className="flex flex-wrap justify-between items-center">
-          <div className="flex items-center gap-2">
+            <span
+              className="hidden h-4 w-px bg-border-grid sm:inline-block"
+              aria-hidden="true"
+            />
+
+            <label className="inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-fg-secondary">
+              <span>{t("algorithms")}</span>
+              <select
+                aria-label="Cipher Algorithms"
+                value={algorithm}
+                onChange={(e) => {
+                  const next = e.target.value as Algorithms;
+                  setAlgorithm(next);
+                  if (next === "RC4Drop") {
+                    setDroppedWords(192);
+                  }
+                }}
+                className="min-h-[1.875rem] rounded-[3px] border border-border-control bg-bg-plate px-2.5 py-1 text-[0.8125rem] font-medium text-fg-primary bevel-cap focus:border-signal-accent focus:outline-none"
+              >
+                <option value="AES">AES</option>
+                <option value="DES">DES</option>
+                <option value="Triple DES">Triple DES</option>
+                <option value="Rabbit">Rabbit</option>
+                <option value="RC4">RC4</option>
+                <option value="RC4Drop">RC4Drop</option>
+              </select>
+            </label>
+
+            <Button
+              variant="secondary"
+              size="sm"
+              aria-expanded={showAdvanced}
+              onClick={() => setShowAdvanced(!showAdvanced)}
+            >
+              <SlidersHorizontal size={13} aria-hidden="true" />
+              {tc("advancedSettings")}
+              <ChevronDown
+                size={13}
+                aria-hidden="true"
+                className={`transition-transform duration-100 ${showAdvanced ? "rotate-180" : ""}`}
+              />
+            </Button>
+          </div>
+
+          <Button
+            variant="danger"
+            size="sm"
+            disabled={
+              !rawContent &&
+              !encryptedContent &&
+              !passphrase &&
+              !legacyPassphraseTrim
+            }
+            onClick={() => {
+              setRawContent("");
+              setEncryptedContent("");
+              setPassphrase("");
+              setLegacyPassphraseTrim(false);
+              showToast(tc("allCleared"), "danger", 2000);
+            }}
+          >
+            <X size={14} aria-hidden="true" />
+            {tc("clearAll")}
+          </Button>
+        </ControlDeck>
+
+        {/* Passphrase strip */}
+        <div className="border-b border-border-grid bg-bg-plate px-3 py-2.5">
+          <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
             <label
               htmlFor="passphraseTextarea"
-              className="text-sm font-semibold text-fg-primary"
+              className="text-[0.8125rem] font-semibold text-fg-primary"
             >
               {tc("secretPassphrase")}
             </label>
-          </div>
-          <button
-            type="button"
-            className="text-danger text-xs hover:underline transition-colors cursor-pointer"
-            onClick={() => {
-              setPassphrase("");
-              showToast(tc("cleared"), "danger", 2000);
-            }}
-          >
-            {tc("clear")}
-          </button>
-        </div>
-        <div className="relative mt-1">
-          <StyledTextarea
-            id="passphraseTextarea"
-            aria-describedby="cipherPassphraseHelp"
-            placeholder={t("passphrasePlaceholder")}
-            rows={3}
-            value={passphrase}
-            onChange={(e) => {
-              setPassphrase(e.target.value);
-            }}
-            className="font-mono text-sm pe-9"
-          />
-          <CopyButton getContent={() => passphrase} className="absolute end-2 top-2" />
-        </div>
-        <p id="cipherPassphraseHelp" className="mt-1 text-sm text-fg-muted">
-          {t("passphraseWhitespaceHelp")}
-        </p>
-        <StyledCheckbox
-          className="mt-2"
-          label={t("legacyPassphraseTrim")}
-          checked={legacyPassphraseTrim}
-          onChange={(event) => setLegacyPassphraseTrim(event.target.checked)}
-        />
-      </div>
-
-      <div className="lg:col-start-1 mt-4">
-        <div className="flex items-center gap-2 mb-3">
-          <span className="w-1.5 h-4 rounded-full bg-accent-cyan" />
-          <span className="font-mono text-xs font-semibold text-fg-muted uppercase tracking-wider">
-            Settings
-          </span>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div className="flex items-center gap-3 sm:flex-col sm:items-stretch sm:gap-0">
-            <label className="shrink-0 w-28 text-xs text-fg-muted font-mono uppercase tracking-wider sm:w-auto sm:mb-1.5">
-              {t("algorithms")}
-            </label>
-            <StyledSelect
-              aria-label="Cipher Algorithms"
-              value={algorithm}
-              onChange={(e) => {
-                setAlgorithm(e.target.value as Algorithms);
-                if ((e.target.value as Algorithms) == "RC4Drop") {
-                  setDroppedWords(192);
-                }
-              }}
-              className="appearance-none rounded-md font-medium text-center flex-1 sm:w-full"
+            <p
+              id="cipherPassphraseHelp"
+              className="text-[0.8125rem] text-fg-muted"
             >
-              <option value="AES">AES</option>
-              <option value="DES">DES</option>
-              <option value="Triple DES">Triple DES</option>
-              <option value="Rabbit">Rabbit</option>
-              <option value="RC4">RC4</option>
-              <option value="RC4Drop">RC4Drop</option>
-            </StyledSelect>
+              {t("passphraseWhitespaceHelp")}
+            </p>
           </div>
-          <div className="flex items-center gap-3 sm:flex-col sm:items-stretch sm:gap-0">
-            <label className="shrink-0 w-28 text-xs text-fg-muted font-mono uppercase tracking-wider sm:w-auto sm:mb-1.5">
-              {t("blockMode")}
-            </label>
+          <div className="flex items-start gap-2">
+            <div className="min-w-0 flex-1">
+              <textarea
+                id="passphraseTextarea"
+                aria-describedby="cipherPassphraseHelp"
+                placeholder={t("passphrasePlaceholder")}
+                rows={2}
+                value={passphrase}
+                onChange={(e) => setPassphrase(e.target.value)}
+                spellCheck={false}
+                className="w-full rounded-[3px] border border-border-control bg-bg-readout px-3 py-1.5 font-mono text-[0.875rem] leading-5 text-fg-primary placeholder:text-fg-muted buffer-well focus:border-signal-accent focus:shadow-input-focus focus:outline-none resize-y"
+              />
+            </div>
+            <div className="flex shrink-0 items-center gap-1 pt-0.5">
+              <CopyButton getContent={() => passphrase} alwaysShow />
+              <MicroButton
+                danger
+                disabled={!passphrase}
+                onClick={() => {
+                  setPassphrase("");
+                  showToast(tc("cleared"), "danger", 2000);
+                }}
+              >
+                {tc("clear")}
+              </MicroButton>
+            </div>
+          </div>
+          <StyledCheckbox
+            className="mt-2"
+            label={t("legacyPassphraseTrim")}
+            checked={legacyPassphraseTrim}
+            onChange={(event) => setLegacyPassphraseTrim(event.target.checked)}
+          />
+        </div>
+
+        {/* Collapsible advanced strip */}
+        {showAdvanced && (
+          <div className="grid grid-cols-1 gap-3 border-b border-border-grid bg-bg-rail/60 px-3 py-2.5 sm:grid-cols-3">
             <StyledSelect
+              label={t("blockMode")}
               aria-label="Block Mode"
               value={mode}
-              onChange={(e) => {
-                setMode(e.target.value as BlockMode);
-              }}
-              className="appearance-none rounded-md font-medium text-center flex-1 sm:w-full"
+              onChange={(e) => setMode(e.target.value as BlockMode)}
             >
               <option value="CBC">CBC</option>
               <option value="CFB">CFB</option>
@@ -314,18 +345,14 @@ function Conversion() {
               <option value="OFB">OFB</option>
               <option value="ECB">ECB</option>
             </StyledSelect>
-          </div>
-          <div className="flex items-center gap-3 sm:flex-col sm:items-stretch sm:gap-0">
-            <label className="shrink-0 w-28 text-xs text-fg-muted font-mono uppercase tracking-wider sm:w-auto sm:mb-1.5">
-              {t("paddingScheme")}
-            </label>
+
             <StyledSelect
+              label={t("paddingScheme")}
               aria-label="Padding Scheme"
               value={paddingScheme}
-              onChange={(e) => {
-                setPaddingScheme(e.target.value as PaddingScheme);
-              }}
-              className="appearance-none rounded-md font-medium text-center flex-1 sm:w-full"
+              onChange={(e) =>
+                setPaddingScheme(e.target.value as PaddingScheme)
+              }
             >
               <option value="Pkcs7">Pkcs7</option>
               <option value="Iso97971">Iso97971</option>
@@ -334,101 +361,95 @@ function Conversion() {
               <option value="ZeroPadding">ZeroPadding</option>
               <option value="NoPadding">NoPadding</option>
             </StyledSelect>
-          </div>
-          {algorithm == "RC4Drop" && (
-            <div className="flex items-center gap-3 sm:flex-col sm:items-stretch sm:gap-0">
-              <label
-                htmlFor="droppedWords"
-                className="shrink-0 w-28 text-xs text-fg-muted font-mono uppercase tracking-wider sm:w-auto sm:mb-1.5"
-              >
-                {t("droppedWords")}
-              </label>
+
+            {algorithm === "RC4Drop" && (
               <StyledInput
+                label={t("droppedWords")}
                 type="number"
                 id="droppedWords"
                 min={1}
                 value={droppedWords}
-                onChange={(e) => {
-                  setDroppedWords(parseInt(e.target.value));
-                }}
-                className="rounded-md font-medium text-center flex-1 sm:w-full"
+                onChange={(e) => setDroppedWords(parseInt(e.target.value, 10))}
+                className="font-mono"
               />
-            </div>
-          )}
-        </div>
-      </div>
-
-      <div className="lg:col-start-1 mt-4 grid grid-cols-2 gap-3 md:grid-cols-3">
-        <Button
-          variant="primary"
-          size="md"
-          disabled={!getRawContent() || !passphrase}
-          onClick={doEncrypt}
-          className="rounded-md font-medium"
-        >
-          {tc("encrypted")}
-          <ChevronsDown size={16} className="ms-1 lg:-rotate-90" />
-        </Button>
-        <Button
-          variant="primary"
-          size="md"
-          disabled={!encryptedContent.trim() || !decryptionPassphrase}
-          onClick={doDecrypt}
-          className="rounded-md font-medium"
-        >
-          {tc("decrypted")}
-          <ChevronsUp size={16} className="ms-1 lg:-rotate-90" />
-        </Button>
-        <Button
-          variant="danger"
-          size="md"
-          disabled={!rawContent && !encryptedContent && !passphrase && !legacyPassphraseTrim}
-          onClick={() => {
-            setRawContent("");
-            setEncryptedContent("");
-            setPassphrase("");
-            setLegacyPassphraseTrim(false);
-            showToast(tc("allCleared"), "danger", 2000);
-          }}
-          className="rounded-md font-medium col-span-2 md:col-span-1"
-        >
-          {tc("clearAll")}
-          <X size={16} className="ms-1" />
-        </Button>
-      </div>
-
-      <div className="mt-4 min-w-0 lg:col-start-2 lg:row-start-1 lg:mt-0">
-        <div className="flex flex-wrap justify-between items-center">
-          <div className="flex items-center gap-2">
-            <span className="text-sm font-semibold text-fg-primary">
-              {t("ciphertext")}
-            </span>
+            )}
           </div>
-          <button
-            type="button"
-            className="text-danger text-xs hover:underline transition-colors cursor-pointer"
-            onClick={() => {
-              setEncryptedContent("");
-              showToast(tc("cleared"), "danger", 2000);
-            }}
+        )}
+
+        {/* Dual Pane: Plaintext <-> Ciphertext */}
+        <div className="grid grid-cols-1 gap-px bg-border-grid lg:grid-cols-2">
+          <PaneFrame
+            label={t("plaintext")}
+            htmlFor="rawContentTextarea"
+            variant="input"
+            actions={
+              <>
+                <StyledCheckbox
+                  label={tc("trimWhiteSpace")}
+                  id="isTrimCheck"
+                  checked={isTrimRaw}
+                  onChange={(e) => setIsTrimRaw(e.target.checked)}
+                />
+                <CopyButton getContent={() => rawContent} alwaysShow />
+                <MicroButton
+                  danger
+                  disabled={!rawContent}
+                  onClick={() => {
+                    setRawContent("");
+                    showToast(tc("cleared"), "danger", 2000);
+                  }}
+                >
+                  {tc("clear")}
+                </MicroButton>
+              </>
+            }
           >
-            {tc("clear")}
-          </button>
+            <textarea
+              id="rawContentTextarea"
+              placeholder={t("plaintextPlaceholder")}
+              rows={9}
+              value={rawContent}
+              onChange={(e) => setRawContent(e.target.value)}
+              spellCheck={false}
+              className="min-h-[16rem] lg:min-h-[22rem] w-full flex-1 resize-none border-0 bg-transparent px-3.5 py-3 font-mono text-[0.875rem] leading-6 text-fg-primary placeholder:text-fg-muted focus:outline-none scrollbar-thin"
+            />
+          </PaneFrame>
+
+          <PaneFrame
+            label={t("ciphertext")}
+            htmlFor="encryptedContentTextarea"
+            variant="input"
+            actions={
+              <>
+                <CopyButton
+                  getContent={() => encryptedContent.trim()}
+                  alwaysShow
+                />
+                <MicroButton
+                  danger
+                  disabled={!encryptedContent}
+                  onClick={() => {
+                    setEncryptedContent("");
+                    showToast(tc("cleared"), "danger", 2000);
+                  }}
+                >
+                  {tc("clear")}
+                </MicroButton>
+              </>
+            }
+          >
+            <textarea
+              id="encryptedContentTextarea"
+              placeholder={t("ciphertextOutput")}
+              rows={9}
+              value={encryptedContent}
+              onChange={(e) => setEncryptedContent(e.target.value)}
+              spellCheck={false}
+              className="min-h-[16rem] lg:min-h-[22rem] w-full flex-1 resize-none border-0 bg-transparent px-3.5 py-3 font-mono text-[0.875rem] leading-6 text-fg-primary placeholder:text-fg-muted focus:outline-none scrollbar-thin"
+            />
+          </PaneFrame>
         </div>
-        <div className="relative mt-1">
-          <StyledTextarea
-            id="encryptedContentTextarea"
-            placeholder={t("ciphertextOutput")}
-            rows={5}
-            value={encryptedContent}
-            onChange={(e) => {
-              setEncryptedContent(e.target.value);
-            }}
-            className="font-mono text-sm pe-9"
-          />
-          <CopyButton getContent={() => encryptedContent.trim()} className="absolute end-2 top-2" />
-        </div>
-      </div>
+      </WorkbenchFrame>
     </section>
   );
 }
@@ -436,44 +457,56 @@ function Conversion() {
 function CipherExtras() {
   const t = useTranslations("cipher");
   return (
-    <section className="mt-6 space-y-4">
-      <div className="mb-4">
-        <h2 className="font-semibold text-fg-primary text-base">{t("descriptions.aesTitle")}</h2>
-        <p className="text-fg-secondary text-sm mt-1 leading-relaxed">{t("descriptions.aes")}</p>
-      </div>
-      <div className="mb-4">
-        <h2 className="font-semibold text-fg-primary text-base">{t("descriptions.desTitle")}</h2>
-        <p className="text-fg-secondary text-sm mt-1 leading-relaxed">{t("descriptions.des")}</p>
-        <p className="text-fg-secondary text-sm mt-1 leading-relaxed">
-          {t("descriptions.tripleDes")}
+    <div className="space-y-6">
+      <div>
+        <h2 className="text-[1rem] font-semibold tracking-[-0.015em] text-fg-primary">
+          {t("descriptions.aesTitle")}
+        </h2>
+        <p className="mt-2 text-[0.9375rem] leading-relaxed text-fg-secondary">
+          {t("descriptions.aes")}
         </p>
       </div>
-      <div className="mb-4">
-        <h2 className="font-semibold text-fg-primary text-base">{t("descriptions.rabbitTitle")}</h2>
-        <p className="text-fg-secondary text-sm mt-1 leading-relaxed">{t("descriptions.rabbit")}</p>
+      <div>
+        <h2 className="text-[1rem] font-semibold tracking-[-0.015em] text-fg-primary">
+          {t("descriptions.desTitle")}
+        </h2>
+        <div className="mt-2 space-y-2 text-[0.9375rem] leading-relaxed text-fg-secondary">
+          <p>{t("descriptions.des")}</p>
+          <p>{t("descriptions.tripleDes")}</p>
+        </div>
       </div>
-      <div className="mb-4">
-        <h2 className="font-semibold text-fg-primary text-base">{t("descriptions.rc4Title")}</h2>
-        <p className="text-fg-secondary text-sm mt-1 leading-relaxed">{t("descriptions.rc4")}</p>
-        <p className="text-fg-secondary text-sm mt-1 leading-relaxed">
-          {t("descriptions.rc4drop")}
-        </p>
-        <p className="text-fg-secondary text-sm mt-1 leading-relaxed">
-          {t("descriptions.rc4dropConfig")}
+      <div>
+        <h2 className="text-[1rem] font-semibold tracking-[-0.015em] text-fg-primary">
+          {t("descriptions.rabbitTitle")}
+        </h2>
+        <p className="mt-2 text-[0.9375rem] leading-relaxed text-fg-secondary">
+          {t("descriptions.rabbit")}
         </p>
       </div>
-    </section>
+      <div>
+        <h2 className="text-[1rem] font-semibold tracking-[-0.015em] text-fg-primary">
+          {t("descriptions.rc4Title")}
+        </h2>
+        <div className="mt-2 space-y-2 text-[0.9375rem] leading-relaxed text-fg-secondary">
+          <p>{t("descriptions.rc4")}</p>
+          <p>{t("descriptions.rc4drop")}</p>
+          <p>{t("descriptions.rc4dropConfig")}</p>
+        </div>
+      </div>
+    </div>
   );
 }
 
 export default function CipherPage() {
   return (
     <Layout>
-      <div className="container mx-auto px-4 pt-3 pb-6">
-        <PrivacyBanner />
+      <div className="mx-auto max-w-7xl px-4 pb-8">
         <Conversion />
         <RelatedTools currentTool="cipher" />
-        <DescriptionSection namespace="cipher" extraSections={<CipherExtras />} />
+        <DescriptionSection
+          namespace="cipher"
+          extraSections={<CipherExtras />}
+        />
       </div>
     </Layout>
   );

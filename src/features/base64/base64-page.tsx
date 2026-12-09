@@ -1,267 +1,361 @@
 import { useState } from "react";
 import { base64 } from "@scure/base";
-import { CopyButton } from "../../components/ui/copy-btn";
-import Layout from "../../components/layout";
-import { showToast } from "../../libs/toast";
+import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { useTranslations } from "use-intl";
 import DescriptionSection from "../../components/description-section";
-import {
-  StyledTextarea,
-  StyledInput,
-  StyledSelect,
-  StyledCheckbox,
-} from "../../components/ui/input";
-import { Button } from "../../components/ui/button";
-import { ChevronsDown, ChevronsUp, X } from "lucide-react";
+import Layout from "../../components/layout";
 import RelatedTools from "../../components/related-tools";
-import PrivacyBanner from "../../components/privacy-banner";
+import { Button } from "../../components/ui/button";
+import { CopyButton } from "../../components/ui/copy-btn";
+import { StyledCheckbox, StyledInput } from "../../components/ui/input";
+import {
+  ControlDeck,
+  MicroButton,
+  PaneFrame,
+  SwitchTrack,
+  WorkbenchFrame,
+} from "../../components/workbench";
+import { showToast } from "../../libs/toast";
 
-const BASE64_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+const BASE64_ALPHABET =
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+const LIVE_MAX_CHARS = 256_000;
+
+type Charset = "ascii" | "utf-8";
+
+function parse2BasicAuth(value: string): [string, string] {
+  const index = value.indexOf(":");
+  if (index > -1) {
+    return [value.substring(0, index), value.substring(index + 1)];
+  }
+  return [value, ""];
+}
+
+function buildBasicAuth(username: string, password: string): string {
+  return `${username}:${password}`;
+}
+
+function tryEncodeValue(
+  rawInput: string,
+  trim: boolean,
+  charset: Charset,
+): { ok: true; value: string; normalized: string } | { ok: false } {
+  const raw = trim ? rawInput.trim() : rawInput;
+  if (!raw) return { ok: true, value: "", normalized: "" };
+  const bytes = new TextEncoder().encode(raw);
+  if (charset === "ascii" && bytes.some((byte) => byte > 127)) {
+    return { ok: false };
+  }
+  return { ok: true, value: base64.encode(bytes), normalized: raw };
+}
+
+function tryDecodeValue(
+  encodedInput: string,
+  basicAuth: boolean,
+  charset: Charset,
+): { ok: true; value: string; normalized: string } | { ok: false } {
+  let encoded = encodedInput.trim();
+  if (basicAuth) encoded = encoded.replace(/^Basic[ \t]+/i, "");
+  if (!encoded) return { ok: true, value: "", normalized: "" };
+  try {
+    const binary = atob(encoded.replaceAll("-", "+").replaceAll("_", "/"));
+    const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+    if (charset === "ascii" && bytes.some((byte) => byte > 127)) {
+      return { ok: false };
+    }
+    const decoded = new TextDecoder("utf-8", {
+      fatal: true,
+      ignoreBOM: true,
+    }).decode(bytes);
+    return { ok: true, value: decoded, normalized: encoded };
+  } catch {
+    return { ok: false };
+  }
+}
 
 function Conversion() {
   const t = useTranslations("base64");
   const tc = useTranslations("common");
   const [rawContent, setRawContent] = useState<string>("");
   const [isTrimRaw, setIsTrimRaw] = useState<boolean>(true);
-  const [rawCharset, setRawCharset] = useState<"ascii" | "utf-8">("utf-8");
+  const [rawCharset, setRawCharset] = useState<Charset>("utf-8");
   const [encodedContent, setEncodedContent] = useState<string>("");
   const [basicAuthEnabled, setBasicAuthEnabled] = useState<boolean>(false);
   const [username, setUsername] = useState<string>("");
   const [password, setPassword] = useState<string>("");
+  const [activeSource, setActiveSource] = useState<"plain" | "encoded">(
+    "plain",
+  );
 
-  function updateRawContent(value: string) {
+  function setPlainOnly(value: string) {
     setRawContent(value);
-    const arr = parse2BasicAuth(value);
-    setUsername(arr[0]);
-    setPassword(arr[1]);
+    const [u, p] = parse2BasicAuth(value);
+    setUsername(u);
+    setPassword(p);
   }
 
-  function parse2BasicAuth(value: string): string[] {
-    const index = value.indexOf(":");
-    if (index > -1) {
-      return [value.substring(0, index), value.substring(index + 1)];
-    } else {
-      return [value, ""];
+  function applyLiveFromPlain(
+    nextPlain: string,
+    trim: boolean,
+    charset: Charset,
+  ) {
+    if (nextPlain.length > LIVE_MAX_CHARS) return;
+    const res = tryEncodeValue(nextPlain, trim, charset);
+    if (res.ok) {
+      setEncodedContent(res.value);
     }
   }
 
-  function buildBasicAuth(username: string, password: string) {
-    return username + ":" + password;
+  function applyLiveFromEncoded(
+    nextEncoded: string,
+    basicAuth: boolean,
+    charset: Charset,
+  ) {
+    if (nextEncoded.length > LIVE_MAX_CHARS) return;
+    if (!nextEncoded.trim()) {
+      setPlainOnly("");
+      return;
+    }
+    const res = tryDecodeValue(nextEncoded, basicAuth, charset);
+    if (res.ok) {
+      setPlainOnly(res.value);
+    }
   }
 
-  function updateEncodedContent(value: string) {
+  function handlePlainChange(value: string) {
+    setActiveSource("plain");
+    setPlainOnly(value);
+    applyLiveFromPlain(value, isTrimRaw, rawCharset);
+  }
+
+  function handleEncodedChange(value: string) {
+    setActiveSource("encoded");
     setEncodedContent(value);
+    applyLiveFromEncoded(value, basicAuthEnabled, rawCharset);
+  }
+
+  function handleTrimChange(nextTrim: boolean) {
+    setIsTrimRaw(nextTrim);
+    if (activeSource === "plain") {
+      applyLiveFromPlain(rawContent, nextTrim, rawCharset);
+    }
+  }
+
+  function handleCharsetChange(nextCharset: Charset) {
+    setRawCharset(nextCharset);
+    if (activeSource === "plain") {
+      applyLiveFromPlain(rawContent, isTrimRaw, nextCharset);
+    } else {
+      applyLiveFromEncoded(encodedContent, basicAuthEnabled, nextCharset);
+    }
+  }
+
+  function handleBasicAuthChange(nextBasicAuth: boolean) {
+    setBasicAuthEnabled(nextBasicAuth);
+    if (activeSource === "encoded") {
+      applyLiveFromEncoded(encodedContent, nextBasicAuth, rawCharset);
+    }
   }
 
   function doEncode() {
-    const raw = isTrimRaw ? rawContent.trim() : rawContent;
-    const bytes = new TextEncoder().encode(raw);
-    if (rawCharset === "ascii" && bytes.some((byte) => byte > 127)) {
+    setActiveSource("plain");
+    const res = tryEncodeValue(rawContent, isTrimRaw, rawCharset);
+    if (!res.ok) {
       showToast(tc("invalidInput"), "danger", 3000);
       return;
     }
-    const encoded = base64.encode(bytes);
-    updateEncodedContent(encoded);
-    updateRawContent(raw);
+    setEncodedContent(res.value);
+    setPlainOnly(res.normalized);
     showToast(tc("encoded"), "success", 2000);
   }
 
   function doDecode() {
-    let encoded = encodedContent.trim();
-    if (basicAuthEnabled) encoded = encoded.replace(/^Basic[ \t]+/i, "");
-    try {
-      const binary = atob(encoded.replaceAll("-", "+").replaceAll("_", "/"));
-      const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
-      if (rawCharset === "ascii" && bytes.some((byte) => byte > 127)) {
-        showToast(tc("invalidInput"), "danger", 3000);
-        return;
-      }
-      updateRawContent(new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes));
-      updateEncodedContent(encoded);
-      showToast(tc("decoded"), "success", 2000);
-    } catch {
+    setActiveSource("encoded");
+    const res = tryDecodeValue(encodedContent, basicAuthEnabled, rawCharset);
+    if (!res.ok) {
       showToast(tc("invalidInput"), "danger", 3000);
+      return;
     }
+    setPlainOnly(res.value);
+    setEncodedContent(res.normalized);
+    showToast(tc("decoded"), "success", 2000);
   }
 
-  function isDisabledEncode(): boolean {
-    const raw = isTrimRaw ? rawContent.trim() : rawContent;
-    return !raw;
-  }
-
-  function isDiabledDecode(): boolean {
-    return !encodedContent.trim();
-  }
-
-  function isDiabledClear(): boolean {
-    const raw = isTrimRaw ? rawContent.trim() : rawContent;
-    const encoded = encodedContent.trim();
-    return !raw && !encoded;
-  }
+  const isDisabledEncode = !(isTrimRaw ? rawContent.trim() : rawContent);
+  const isDisabledDecode = !encodedContent.trim();
+  const isDisabledClear = isDisabledEncode && isDisabledDecode;
 
   return (
-    <section id="conversion" className="grid min-w-0 items-start gap-x-6 lg:grid-cols-2">
-      <div className="min-w-0 lg:col-start-1">
-        <div className="flex flex-wrap justify-between items-center">
-          <div className="flex items-center gap-2">
-            <span className="text-sm font-semibold text-fg-primary">
-              {tc("plainText")}
-            </span>
-          </div>
-          <div className="flex items-center gap-3">
+    <section id="conversion">
+      <WorkbenchFrame>
+        <ControlDeck>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              variant="primary"
+              size="sm"
+              disabled={isDisabledEncode}
+              onClick={doEncode}
+            >
+              {tc("encode")}
+              <ArrowRight size={14} aria-hidden="true" />
+            </Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              disabled={isDisabledDecode}
+              onClick={doDecode}
+            >
+              <ArrowLeft size={14} aria-hidden="true" />
+              {tc("decode")}
+            </Button>
+
+            <span
+              className="hidden h-4 w-px bg-border-grid sm:inline-block"
+              aria-hidden="true"
+            />
+
+            <SwitchTrack
+              ariaLabel="Plain Content Charset"
+              value={rawCharset}
+              onChange={handleCharsetChange}
+              options={[
+                { value: "utf-8", label: "UTF-8" },
+                { value: "ascii", label: "ASCII" },
+              ]}
+            />
+
             <StyledCheckbox
               label={tc("trimWhiteSpace")}
               id="isTrimCheck"
               checked={isTrimRaw}
-              onChange={(e) => {
-                setIsTrimRaw(e.target.checked);
-              }}
+              onChange={(e) => handleTrimChange(e.target.checked)}
             />
-            <button
-              type="button"
-              className="text-danger text-xs hover:underline transition-colors cursor-pointer"
-              onClick={() => {
-                updateRawContent("");
-                showToast(tc("cleared"), "danger", 2000);
-              }}
-            >
-              {tc("clear")}
-            </button>
+            <StyledCheckbox
+              label={t("basicAuthentication")}
+              id="basicAuthFlag"
+              checked={basicAuthEnabled}
+              onChange={(e) => handleBasicAuthChange(e.target.checked)}
+            />
           </div>
-        </div>
-        <div className="relative mt-1">
-          <StyledTextarea
-            id="rawContentTextarea"
-            placeholder={t("plainTextPlaceholder")}
-            rows={8}
-            value={rawContent}
-            onChange={(e) => {
-              updateRawContent(e.target.value);
-            }}
-            className="font-mono text-sm pe-9"
-          />
-          <CopyButton getContent={() => rawContent} className="absolute end-2 top-2" />
-        </div>
-      </div>
 
-      <div className="lg:col-start-1 mt-4">
-        <StyledCheckbox
-          label={t("basicAuthentication")}
-          id="basicAuthFlag"
-          checked={basicAuthEnabled}
-          onChange={(e) => setBasicAuthEnabled(e.target.checked)}
-        />
+          <Button
+            variant="danger"
+            size="sm"
+            disabled={isDisabledClear}
+            onClick={() => {
+              setPlainOnly("");
+              setEncodedContent("");
+              showToast(tc("allCleared"), "danger", 2000);
+            }}
+          >
+            <X size={14} aria-hidden="true" />
+            {tc("clearAll")}
+          </Button>
+        </ControlDeck>
+
         {basicAuthEnabled && (
-          <div className="flex gap-0 mt-2">
-            <StyledInput
-              type="text"
-              placeholder={t("username")}
-              aria-label={t("username")}
-              value={username}
-              onChange={(e) => {
-                updateRawContent(buildBasicAuth(e.target.value, password));
-              }}
-              className="rounded-r-none"
-            />
-            <span className="flex items-center px-2 bg-bg-elevated border-y border-border-default text-fg-muted font-mono">
-              :
+          <div className="flex flex-wrap items-center gap-2 border-b border-border-grid bg-bg-plate px-3 py-2">
+            <span className="text-[0.8125rem] font-medium text-fg-secondary">
+              {t("basicAuthentication")}
             </span>
-            <StyledInput
-              type="text"
-              placeholder={t("password")}
-              aria-label={t("password")}
-              value={password}
-              onChange={(e) => {
-                updateRawContent(buildBasicAuth(username, e.target.value));
-              }}
-              className="rounded-l-none"
-            />
+            <div className="flex min-w-[16rem] max-w-xl flex-1 items-center">
+              <div className="min-w-0 flex-1">
+                <StyledInput
+                  type="text"
+                  placeholder={t("username")}
+                  aria-label={t("username")}
+                  value={username}
+                  onChange={(e) =>
+                    handlePlainChange(buildBasicAuth(e.target.value, password))
+                  }
+                  className="rounded-r-none font-mono"
+                />
+              </div>
+              <span className="flex min-h-[2.25rem] items-center border-y border-border-control bg-bg-rail px-2.5 font-mono text-[0.875rem] text-fg-muted">
+                :
+              </span>
+              <div className="min-w-0 flex-1">
+                <StyledInput
+                  type="text"
+                  placeholder={t("password")}
+                  aria-label={t("password")}
+                  value={password}
+                  onChange={(e) =>
+                    handlePlainChange(buildBasicAuth(username, e.target.value))
+                  }
+                  className="rounded-l-none font-mono"
+                />
+              </div>
+            </div>
           </div>
         )}
-      </div>
 
-      <div className="lg:col-start-1 mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3 items-center">
-        <StyledSelect
-          aria-label="Plain Content Charset"
-          value={rawCharset}
-          onChange={(e) => {
-            setRawCharset(e.target.value as "ascii" | "utf-8");
-          }}
-          className="appearance-none rounded-md font-medium text-center"
-        >
-          <option value="ascii">ASCII</option>
-          <option value="utf-8">UTF-8</option>
-        </StyledSelect>
-        <Button
-          variant="primary"
-          size="md"
-          disabled={isDisabledEncode()}
-          onClick={doEncode}
-          className="rounded-md font-medium"
-        >
-          {tc("encode")}
-          <ChevronsDown size={16} className="ms-1 lg:-rotate-90" />
-        </Button>
-        <Button
-          variant="primary"
-          size="md"
-          disabled={isDiabledDecode()}
-          onClick={doDecode}
-          className="rounded-md font-medium"
-        >
-          {tc("decode")}
-          <ChevronsUp size={16} className="ms-1 lg:-rotate-90" />
-        </Button>
-        <Button
-          variant="danger"
-          size="md"
-          disabled={isDiabledClear()}
-          onClick={() => {
-            updateRawContent("");
-            updateEncodedContent("");
-            showToast(tc("allCleared"), "danger", 2000);
-          }}
-          className="rounded-md font-medium"
-        >
-          {tc("clearAll")}
-          <X size={16} className="ms-1" />
-        </Button>
-      </div>
+        <div className="grid grid-cols-1 gap-px bg-border-grid lg:grid-cols-2">
+          <PaneFrame
+            label={tc("plainText")}
+            htmlFor="rawContentTextarea"
+            active={activeSource === "plain"}
+            variant="input"
+            actions={
+              <>
+                <CopyButton getContent={() => rawContent} alwaysShow />
+                <MicroButton
+                  danger
+                  disabled={!rawContent}
+                  onClick={() => {
+                    handlePlainChange("");
+                    showToast(tc("cleared"), "danger", 2000);
+                  }}
+                >
+                  {tc("clear")}
+                </MicroButton>
+              </>
+            }
+          >
+            <textarea
+              id="rawContentTextarea"
+              placeholder={t("plainTextPlaceholder")}
+              rows={10}
+              value={rawContent}
+              onChange={(e) => handlePlainChange(e.target.value)}
+              spellCheck={false}
+              className="min-h-[18rem] lg:min-h-[24rem] w-full flex-1 resize-none border-0 bg-transparent px-3.5 py-3 font-mono text-[0.875rem] leading-6 text-fg-primary placeholder:text-fg-muted focus:outline-none scrollbar-thin"
+            />
+          </PaneFrame>
 
-      <div className="mt-4 min-w-0 lg:col-start-2 lg:row-start-1 lg:mt-0">
-        <div className="flex flex-wrap justify-between items-center">
-          <div className="flex items-center gap-2">
-            <span className="text-sm font-semibold text-fg-primary">
-              {tc("encodedText")}
-            </span>
-          </div>
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              className="text-danger text-xs hover:underline transition-colors cursor-pointer"
-              onClick={() => {
-                setEncodedContent("");
-                showToast(tc("cleared"), "danger", 2000);
-              }}
-            >
-              {tc("clear")}
-            </button>
-          </div>
+          <PaneFrame
+            label={tc("encodedText")}
+            htmlFor="encodedContentTextarea"
+            active={activeSource === "encoded"}
+            variant="input"
+            actions={
+              <>
+                <CopyButton getContent={() => encodedContent} alwaysShow />
+                <MicroButton
+                  danger
+                  disabled={!encodedContent}
+                  onClick={() => {
+                    handleEncodedChange("");
+                    showToast(tc("cleared"), "danger", 2000);
+                  }}
+                >
+                  {tc("clear")}
+                </MicroButton>
+              </>
+            }
+          >
+            <textarea
+              id="encodedContentTextarea"
+              placeholder={t("encodedOutput")}
+              rows={10}
+              value={encodedContent}
+              onChange={(e) => handleEncodedChange(e.target.value)}
+              spellCheck={false}
+              className="min-h-[18rem] lg:min-h-[24rem] w-full flex-1 resize-none border-0 bg-transparent px-3.5 py-3 font-mono text-[0.875rem] leading-6 text-fg-primary placeholder:text-fg-muted focus:outline-none scrollbar-thin"
+            />
+          </PaneFrame>
         </div>
-        <div className="relative mt-1">
-          <StyledTextarea
-            id="encodedContentTextarea"
-            placeholder={t("encodedOutput")}
-            rows={8}
-            value={encodedContent}
-            onChange={(e) => {
-              updateEncodedContent(e.target.value);
-            }}
-            className="font-mono text-sm pe-9"
-          />
-          <CopyButton getContent={() => encodedContent} className="absolute end-2 top-2" />
-        </div>
-      </div>
+      </WorkbenchFrame>
     </section>
   );
 }
@@ -272,42 +366,61 @@ function Base64ExtraSections() {
 
   return (
     <>
-      <div className="mb-4">
-        <h2 className="font-semibold text-fg-primary text-base">{t("descriptions.howTitle")}</h2>
-        <p className="text-fg-secondary text-sm mt-1 leading-relaxed">{t("descriptions.howP1")}</p>
-        <ol className="list-decimal list-inside text-fg-secondary text-sm mt-1 space-y-1">
+      <div>
+        <h2 className="text-[1rem] font-semibold tracking-[-0.015em] text-fg-primary">
+          {t("descriptions.howTitle")}
+        </h2>
+        <p className="mt-2 text-[0.9375rem] leading-relaxed text-fg-secondary">
+          {t("descriptions.howP1")}
+        </p>
+        <ol className="mt-2 list-decimal list-inside space-y-1 text-[0.9375rem] leading-relaxed text-fg-secondary">
           <li>{t("descriptions.howStep1")}</li>
           <li>{t("descriptions.howStep2")}</li>
           <li>{t("descriptions.howStep3")}</li>
           <li>{t("descriptions.howStep4")}</li>
         </ol>
-        <div className="mt-3 rounded-lg border border-border-default bg-bg-elevated/50 p-3">
-          <table className="w-full table-fixed text-xs font-mono border-collapse">
-            <caption className="caption-top pb-2 font-semibold text-fg-primary text-sm">
+        <div className="machined-frame mt-4 bg-bg-plate">
+          <table className="w-full table-fixed border-collapse font-mono text-[0.8125rem]">
+            <caption className="caption-top border-b border-border-grid bg-bg-rail px-3 py-2 text-left font-sans text-[0.875rem] font-semibold text-fg-primary">
               {t("descriptions.tableCaption")}
             </caption>
             <thead>
-              <tr className="border-b border-border-default text-fg-muted">
+              <tr className="border-b border-border-grid bg-bg-plate text-fg-muted">
                 {[0, 1].flatMap((i) => [
-                  <th key={`v-${i}`} className="px-2 py-1 text-start font-semibold">
+                  <th
+                    key={`v-${i}`}
+                    className="px-3 py-1.5 text-start font-semibold"
+                  >
                     {t("descriptions.tableValue")}
                   </th>,
-                  <th key={`c-${i}`} className="px-2 py-1 text-start font-semibold">
+                  <th
+                    key={`c-${i}`}
+                    className="px-3 py-1.5 text-start font-semibold"
+                  >
                     {t("descriptions.tableChar")}
                   </th>,
                 ])}
               </tr>
             </thead>
-            <tbody className="text-fg-secondary">
+            <tbody className="bg-bg-readout text-fg-secondary">
               {Array.from({ length: 32 }, (_, row) => (
-                <tr key={row} className="odd:bg-bg-elevated/40">
+                <tr
+                  key={row}
+                  className="border-b border-border-grid last:border-b-0 odd:bg-bg-plate/50"
+                >
                   {[0, 32].flatMap((offset) => {
                     const value = row + offset;
                     return [
-                      <td key={`v-${offset}`} className="px-2 py-1 tabular-nums">
+                      <td
+                        key={`v-${offset}`}
+                        className="px-3 py-1 tabular-nums"
+                      >
                         {value}
                       </td>,
-                      <td key={`c-${offset}`} className="px-2 py-1 font-semibold text-accent-cyan">
+                      <td
+                        key={`c-${offset}`}
+                        className="px-3 py-1 font-semibold text-signal-accent"
+                      >
                         {BASE64_ALPHABET[value]}
                       </td>,
                     ];
@@ -319,19 +432,21 @@ function Base64ExtraSections() {
         </div>
       </div>
 
-      <div className="mb-4">
-        <h2 className="font-semibold text-fg-primary text-base">{t("descriptions.whyTitle")}</h2>
-        <div className="mt-1 space-y-1.5 text-fg-secondary text-sm leading-relaxed">
+      <div>
+        <h2 className="text-[1rem] font-semibold tracking-[-0.015em] text-fg-primary">
+          {t("descriptions.whyTitle")}
+        </h2>
+        <div className="mt-2 space-y-2 text-[0.9375rem] leading-relaxed text-fg-secondary">
           <p>{t("descriptions.whyP1")}</p>
           <p>{t("descriptions.whyP2")}</p>
         </div>
       </div>
 
-      <div className="mb-4">
-        <h2 className="font-semibold text-fg-primary text-base">
+      <div>
+        <h2 className="text-[1rem] font-semibold tracking-[-0.015em] text-fg-primary">
           {tc("descriptions.limitationsTitle")}
         </h2>
-        <div className="mt-1 space-y-1.5 text-fg-secondary text-sm leading-relaxed">
+        <div className="mt-2 space-y-2 text-[0.9375rem] leading-relaxed text-fg-secondary">
           <p>{t("descriptions.limitationsP1")}</p>
           <p>{t("descriptions.limitationsP2")}</p>
         </div>
@@ -341,15 +456,18 @@ function Base64ExtraSections() {
 }
 
 function Description() {
-  return <DescriptionSection namespace="base64" extraSections={<Base64ExtraSections />} />;
+  return (
+    <DescriptionSection
+      namespace="base64"
+      extraSections={<Base64ExtraSections />}
+    />
+  );
 }
 
 export default function Base64Page() {
   return (
     <Layout>
-      <div className="container mx-auto px-4 pt-3 pb-6">
-        <PrivacyBanner />
-
+      <div className="mx-auto max-w-7xl px-4 pb-8">
         <Conversion />
         <RelatedTools currentTool="base64" />
         <Description />

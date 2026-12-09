@@ -1,25 +1,33 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "use-intl";
-import Layout from "../../components/layout";
 import DescriptionSection from "../../components/description-section";
+import Layout from "../../components/layout";
+import RelatedTools from "../../components/related-tools";
+import { WorkbenchFrame } from "../../components/workbench";
 import { useIsMobile } from "../../hooks/use-is-mobile";
-import { showToast } from "../../libs/toast";
-import { STORAGE_KEYS } from "../../libs/storage-keys";
 import {
-  compute,
-  runDiffSync,
   AUTO_COMPUTE_MAX_BYTES,
-  WORKER_THRESHOLD,
+  compute,
   DEBOUNCE_MS,
+  runDiffSync,
+  WORKER_THRESHOLD,
 } from "../../libs/diff/compute";
 import { looksLikeJson } from "../../libs/diff/json-tokenizer";
-import { exceedsTextByteLimit } from "../../libs/file/limits";
 import type { DiffRowData } from "../../libs/diff/types";
+import { exceedsTextByteLimit } from "../../libs/file/limits";
+import { STORAGE_KEYS } from "../../libs/storage-keys";
+import { showToast } from "../../libs/toast";
 import { DiffInput } from "./components/DiffInput";
-import { DiffToolbar, type DiffOptions, type LayoutMode } from "./components/DiffToolbar";
-import { DiffViewer, type ViewMode, type ViewerState } from "./components/DiffViewer";
-import RelatedTools from "../../components/related-tools";
-import PrivacyBanner from "../../components/privacy-banner";
+import {
+  DiffToolbar,
+  type DiffOptions,
+  type LayoutMode,
+} from "./components/DiffToolbar";
+import {
+  DiffViewer,
+  type ViewerState,
+  type ViewMode,
+} from "./components/DiffViewer";
 
 const DEFAULT_OPTIONS: DiffOptions = {
   ignoreWhitespace: false,
@@ -105,8 +113,16 @@ function DiffPageBody() {
     }
     const totalSize = original.length + modified.length;
 
-    if (totalSize < WORKER_THRESHOLD && !exceedsTextByteLimit(original + modified, WORKER_THRESHOLD - 1)) {
-      const res = runDiffSync(original, modified, options.ignoreWhitespace, options.ignoreCase);
+    if (
+      totalSize < WORKER_THRESHOLD &&
+      !exceedsTextByteLimit(original + modified, WORKER_THRESHOLD - 1)
+    ) {
+      const res = runDiffSync(
+        original,
+        modified,
+        options.ignoreWhitespace,
+        options.ignoreCase,
+      );
       setRows(res.rows);
       setUnifiedPatch(res.unifiedPatch);
       setHasChanges(res.hasChanges);
@@ -179,7 +195,8 @@ function DiffPageBody() {
     viewerState = { kind: "idle" };
   }
 
-  const jsonMode = !!rows && hasChanges && looksLikeJson(original) && looksLikeJson(modified);
+  const jsonMode =
+    !!rows && hasChanges && looksLikeJson(original) && looksLikeJson(modified);
 
   function onSwap() {
     setOriginal(modified);
@@ -195,33 +212,13 @@ function DiffPageBody() {
     showToast(tc("allCleared"), "danger", 2000);
   }
 
-  return (
-    <>
-      <div
-        className={
-          effectiveLayoutMode === "horizontal"
-            ? "grid grid-cols-1 md:grid-cols-2 gap-4"
-            : "flex flex-col gap-4"
-        }
-      >
-        <DiffInput
-          value={original}
-          onChange={setOriginal}
-          label={t("textA")}
-          placeholder={t("textAPlaceholder")}
-          accent="cyan"
-          containerHeight={effectiveLayoutMode === "vertical" ? "clamp(8rem, 20dvh, 15rem)" : "clamp(12rem, 30dvh, 24rem)"}
-        />
-        <DiffInput
-          value={modified}
-          onChange={setModified}
-          label={t("textB")}
-          placeholder={t("textBPlaceholder")}
-          accent="purple"
-          containerHeight={effectiveLayoutMode === "vertical" ? "clamp(8rem, 20dvh, 15rem)" : "clamp(12rem, 30dvh, 24rem)"}
-        />
-      </div>
+  const paneHeight =
+    effectiveLayoutMode === "vertical"
+      ? "clamp(9rem, 22dvh, 16rem)"
+      : "clamp(13rem, 32dvh, 24rem)";
 
+  return (
+    <WorkbenchFrame>
       <DiffToolbar
         viewMode={effectiveViewMode}
         onViewModeChange={setViewMode}
@@ -238,17 +235,42 @@ function DiffPageBody() {
         canClearAll={original.length > 0 || modified.length > 0}
       />
 
-      <DiffViewer state={viewerState} viewMode={effectiveViewMode} jsonMode={jsonMode} />
-    </>
+      <div
+        className={
+          effectiveLayoutMode === "horizontal"
+            ? "grid grid-cols-1 gap-px bg-border-grid md:grid-cols-2"
+            : "grid grid-cols-1 gap-px bg-border-grid"
+        }
+      >
+        <DiffInput
+          value={original}
+          onChange={setOriginal}
+          label={t("textA")}
+          placeholder={t("textAPlaceholder")}
+          containerHeight={paneHeight}
+        />
+        <DiffInput
+          value={modified}
+          onChange={setModified}
+          label={t("textB")}
+          placeholder={t("textBPlaceholder")}
+          containerHeight={paneHeight}
+        />
+      </div>
+
+      <DiffViewer
+        state={viewerState}
+        viewMode={effectiveViewMode}
+        jsonMode={jsonMode}
+      />
+    </WorkbenchFrame>
   );
 }
 
 export default function DiffPage() {
   return (
     <Layout>
-      <div className="container mx-auto px-4 pt-3 pb-6">
-        <PrivacyBanner />
-
+      <div className="mx-auto max-w-7xl px-4 pb-8">
         <DiffPageBody />
         <RelatedTools currentTool="diff" />
         <DescriptionSection namespace="diff" />

@@ -1,6 +1,7 @@
 import { LineNumberedTextarea } from "../../../components/ui/line-numbered-textarea";
 
 export interface EditorViewProps {
+  id?: string;
   value: string;
   onChange: (next: string) => void;
   placeholder: string;
@@ -8,11 +9,20 @@ export interface EditorViewProps {
   onScroll?: (ev: React.UIEvent<HTMLTextAreaElement>) => void;
 }
 
-export function EditorView({ value, onChange, placeholder, scrollRef, onScroll }: EditorViewProps) {
-  const showLineNumbers = value.length < 512 * 1024 && value.split("\n").length <= 5000;
+export function EditorView({
+  id,
+  value,
+  onChange,
+  placeholder,
+  scrollRef,
+  onScroll,
+}: EditorViewProps) {
+  const showLineNumbers =
+    value.length < 512 * 1024 && value.split("\n").length <= 5000;
 
   return (
     <LineNumberedTextarea
+      id={id}
       ref={scrollRef}
       value={value}
       onChange={(e) => onChange(e.target.value)}
@@ -21,7 +31,7 @@ export function EditorView({ value, onChange, placeholder, scrollRef, onScroll }
       showLineNumbers={showLineNumbers}
       autoGrow
       spellCheck={false}
-      className="min-h-[50vh]"
+      className="min-h-[50vh] border-0 rounded-none"
     />
   );
 }
