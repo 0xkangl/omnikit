@@ -1,76 +1,231 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0b0f1a"/>
-      <stop offset="100%" stop-color="#111827"/>
-    </linearGradient>
-    <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#06d6a0"/>
-      <stop offset="35%" stop-color="#06d6a0"/>
-      <stop offset="50%" stop-color="#8b5cf6"/>
-      <stop offset="65%" stop-color="#8b5cf6"/>
-      <stop offset="100%" stop-color="#06d6a0"/>
-    </linearGradient>
-    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="18" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <filter id="ambient" x="-100%" y="-100%" width="300%" height="300%">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="100"/>
-    </filter>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <line x1="0" y1="40" x2="40" y2="40" stroke="#06d6a0" stroke-width=".5" opacity=".03"/>
-      <line x1="40" y1="0" x2="40" y2="40" stroke="#06d6a0" stroke-width=".5" opacity=".03"/>
+    <clipPath id="frame-clip">
+      <rect x="48" y="48" width="1104" height="534" rx="8"/>
+    </clipPath>
+    <pattern id="micro-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#282D34" stroke-width="1" opacity="0.45"/>
     </pattern>
   </defs>
 
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <rect width="1200" height="630" fill="url(#grid)"/>
+  <!-- PVD Tungsten Graphite Chassis -->
+  <rect width="1200" height="630" fill="#141619"/>
+  <rect width="1200" height="630" fill="url(#micro-grid)"/>
 
-  <ellipse cx="600" cy="200" rx="400" ry="200" fill="#06d6a0" opacity=".025" filter="url(#ambient)"/>
-  <ellipse cx="600" cy="400" rx="300" ry="150" fill="#8b5cf6" opacity=".015" filter="url(#ambient)"/>
+  <!-- Main Machined Instrument Frame -->
+  <g clip-path="url(#frame-clip)">
+    <rect x="48" y="48" width="1104" height="534" fill="#181B1F"/>
 
-  <g transform="translate(600,195)" filter="url(#glow)">
-    <path d="M0 55
-      C0 100 -44 138 -100 138
-      C-170 138 -220 88 -220 28
-      C-220 -32 -170 -82 -100 -82
-      C-44 -82 0 -44 0 0
-      C0 -44 44 -82 100 -82
-      C170 -82 220 -32 220 28
-      C220 88 170 138 100 138
-      C44 138 0 100 0 55Z"
-      fill="none" stroke="url(#ribbon)" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Top Instrument Status Rail -->
+    <rect x="48" y="48" width="1104" height="64" fill="#20242A"/>
+    <line x1="48" y1="112" x2="1152" y2="112" stroke="#282D34" stroke-width="1.5"/>
+
+    <!-- Brand Lockup in Header Rail -->
+    <g transform="translate(80, 67)">
+      <g transform="scale(0.875)">
+        <path
+          d="M 26.83 14.09 A 11 11 0 1 1 17.91 5.17"
+          fill="none"
+          stroke="#ECEEF2"
+          stroke-width="3.2"
+          stroke-linecap="butt"
+        />
+        <line
+          x1="21.8"
+          y1="10.2"
+          x2="25.62"
+          y2="6.38"
+          stroke="#ECEEF2"
+          stroke-width="3"
+          stroke-linecap="butt"
+        />
+        <circle cx="16" cy="16" r="4.4" fill="#FF7340"/>
+      </g>
+      <text
+        x="40"
+        y="21"
+        font-family="'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
+        font-size="22"
+        font-weight="700"
+        letter-spacing="-0.6"
+        fill="#ECEEF2"
+      >OmniKit</text>
+    </g>
+
+    <!-- Header Divider after Brand -->
+    <line x1="256" y1="48" x2="256" y2="112" stroke="#282D34" stroke-width="1.5"/>
+
+    <!-- Top Right Technical Readout -->
+    <text
+      x="1120"
+      y="86"
+      text-anchor="end"
+      font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+      font-size="14"
+      font-weight="500"
+      letter-spacing="0.4"
+      fill="#848D9A"
+    >21 UTILITIES · BROWSER LOCAL · 0 BYTES NETWORK I/O</text>
+
+    <!-- Subtle Technical Wireframe Blueprint Datum Dial (Left Pane) -->
+    <g transform="translate(565, 425)" opacity="0.045" fill="none" stroke="#ECEEF2">
+      <circle cx="0" cy="0" r="196" stroke-width="1.5" stroke-dasharray="6 8"/>
+      <circle cx="0" cy="0" r="150" stroke-width="1.5"/>
+      <circle cx="0" cy="0" r="120" stroke-width="1.5"/>
+      <circle cx="0" cy="0" r="48" stroke-width="1.5"/>
+      <line x1="-220" y1="0" x2="220" y2="0" stroke-width="1"/>
+      <line x1="0" y1="-220" x2="0" y2="220" stroke-width="1"/>
+      <line x1="68" y1="-68" x2="148" y2="-148" stroke-width="2"/>
+    </g>
+
+    <!-- Main Left Content Column -->
+    <g transform="translate(88, 174)">
+      <!-- Large Hero Brand Mark -->
+      <g transform="translate(0, 0)">
+        <rect x="0" y="0" width="76" height="76" rx="16" fill="#1C2026" stroke="#3A414B" stroke-width="1.5"/>
+        <g transform="translate(14, 14) scale(1.5)">
+          <path
+            d="M 26.83 14.09 A 11 11 0 1 1 17.91 5.17"
+            fill="none"
+            stroke="#ECEEF2"
+            stroke-width="3.2"
+            stroke-linecap="butt"
+          />
+          <line
+            x1="21.8"
+            y1="10.2"
+            x2="25.62"
+            y2="6.38"
+            stroke="#ECEEF2"
+            stroke-width="3"
+            stroke-linecap="butt"
+          />
+          <circle cx="16" cy="16" r="4.4" fill="#FF7340"/>
+        </g>
+      </g>
+
+      <!-- Headline -->
+      <text
+        x="0"
+        y="152"
+        font-family="'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
+        font-size="48"
+        font-weight="700"
+        letter-spacing="-1.6"
+        fill="#ECEEF2"
+      >Instant local</text>
+      <text
+        x="0"
+        y="208"
+        font-family="'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
+        font-size="48"
+        font-weight="700"
+        letter-spacing="-1.6"
+        fill="#ECEEF2"
+      >developer utilities.</text>
+
+      <!-- Subtitle -->
+      <text
+        x="0"
+        y="258"
+        font-family="'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
+        font-size="20"
+        font-weight="400"
+        fill="#A7AFBA"
+      >Format JSON, encode Base64, debug JWTs, diff text,</text>
+      <text
+        x="0"
+        y="288"
+        font-family="'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
+        font-size="20"
+        font-weight="400"
+        fill="#A7AFBA"
+      >and generate keys. Zero server requests.</text>
+
+      <!-- Bottom Datum Rule & Domain -->
+      <rect x="0" y="349" width="20" height="3" fill="#FF7340"/>
+      <text
+        x="30"
+        y="356"
+        font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+        font-size="18"
+        font-weight="600"
+        letter-spacing="-0.2"
+        fill="#ECEEF2"
+      >omnikit.run</text>
+    </g>
+
+    <!-- Vertical Split Divider -->
+    <line x1="744" y1="112" x2="744" y2="582" stroke="#282D34" stroke-width="1.5"/>
+
+    <!-- Right Column: Machined Tool Readout Matrix -->
+    <g transform="translate(744, 112)">
+      <!-- Matrix Sub-header -->
+      <rect x="0" y="0" width="408" height="44" fill="#1B1F25"/>
+      <line x1="0" y1="44" x2="408" y2="44" stroke="#282D34" stroke-width="1.5"/>
+      <text
+        x="24"
+        y="27"
+        font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+        font-size="13"
+        font-weight="600"
+        fill="#FF7340"
+      >&gt;_</text>
+      <text
+        x="52"
+        y="27"
+        font-family="'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
+        font-size="14"
+        font-weight="500"
+        fill="#848D9A"
+      >Quick launch</text>
+      <text
+        x="384"
+        y="27"
+        text-anchor="end"
+        font-family="'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+        font-size="13"
+        fill="#848D9A"
+      >6 / 21</text>
+
+      <!-- Row 1 (Active / Highlighted Datum Edge) -->
+      <rect x="0" y="44" width="408" height="71" fill="#0C0E10"/>
+      <rect x="0" y="44" width="4" height="71" fill="#FF7340"/>
+      <line x1="0" y1="115" x2="408" y2="115" stroke="#282D34" stroke-width="1"/>
+      <text x="24" y="85" font-family="'Inter Variable', Inter, system-ui, sans-serif" font-size="17" font-weight="600" fill="#ECEEF2">JSON Formatter</text>
+      <text x="384" y="85" text-anchor="end" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="15" fill="#FF7340">{"id":7}</text>
+
+      <!-- Row 2 -->
+      <rect x="0" y="115" width="408" height="71" fill="#181B1F"/>
+      <line x1="0" y1="186" x2="408" y2="186" stroke="#282D34" stroke-width="1"/>
+      <text x="24" y="156" font-family="'Inter Variable', Inter, system-ui, sans-serif" font-size="17" font-weight="500" fill="#ECEEF2">Base64</text>
+      <text x="384" y="156" text-anchor="end" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="15" fill="#848D9A">hi → aGk=</text>
+
+      <!-- Row 3 -->
+      <rect x="0" y="186" width="408" height="71" fill="#181B1F"/>
+      <line x1="0" y1="257" x2="408" y2="257" stroke="#282D34" stroke-width="1"/>
+      <text x="24" y="227" font-family="'Inter Variable', Inter, system-ui, sans-serif" font-size="17" font-weight="500" fill="#ECEEF2">JWT Debugger</text>
+      <text x="384" y="227" text-anchor="end" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="15" fill="#848D9A">eyJ… . … . …</text>
+
+      <!-- Row 4 -->
+      <rect x="0" y="257" width="408" height="71" fill="#181B1F"/>
+      <line x1="0" y1="328" x2="408" y2="328" stroke="#282D34" stroke-width="1"/>
+      <text x="24" y="298" font-family="'Inter Variable', Inter, system-ui, sans-serif" font-size="17" font-weight="500" fill="#ECEEF2">Text Diff</text>
+      <text x="384" y="298" text-anchor="end" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="15" fill="#848D9A">− old  + new</text>
+
+      <!-- Row 5 -->
+      <rect x="0" y="328" width="408" height="71" fill="#181B1F"/>
+      <line x1="0" y1="399" x2="408" y2="399" stroke="#282D34" stroke-width="1"/>
+      <text x="24" y="369" font-family="'Inter Variable', Inter, system-ui, sans-serif" font-size="17" font-weight="500" fill="#ECEEF2">Password</text>
+      <text x="384" y="369" text-anchor="end" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="15" fill="#848D9A">••••••••••</text>
+
+      <!-- Row 6 -->
+      <rect x="0" y="399" width="408" height="71" fill="#181B1F"/>
+      <text x="24" y="440" font-family="'Inter Variable', Inter, system-ui, sans-serif" font-size="17" font-weight="500" fill="#ECEEF2">UUID Generator</text>
+      <text x="384" y="440" text-anchor="end" font-family="'JetBrains Mono Variable', 'JetBrains Mono', monospace" font-size="15" fill="#848D9A">019…-7…</text>
+    </g>
   </g>
 
-  <text x="600" y="360" font-family="'JetBrains Mono',ui-monospace,monospace" font-size="56" font-weight="700" fill="#f1f5f9" text-anchor="middle" letter-spacing="-1.5">OmniKit</text>
-
-  <rect x="530" y="374" width="140" height="3" rx="1.5" fill="#06d6a0"/>
-
-  <text x="600" y="410" font-family="Inter,system-ui,sans-serif" font-size="22" fill="#94a3b8" text-anchor="middle">Free, browser-based developer tools.</text>
-  <text x="600" y="440" font-family="Inter,system-ui,sans-serif" font-size="22" fill="#94a3b8" text-anchor="middle">Format, encode, and hash.</text>
-
-  <g transform="translate(350,470)">
-    <rect width="90" height="28" rx="6" fill="#06d6a0" fill-opacity=".08" stroke="#06d6a0" stroke-width="1" stroke-opacity=".2"/>
-    <text x="45" y="19" font-family="'JetBrains Mono',monospace" font-size="12" fill="#06d6a0" text-anchor="middle">Hashing</text>
-
-    <rect x="100" width="76" height="28" rx="6" fill="#8b5cf6" fill-opacity=".08" stroke="#8b5cf6" stroke-width="1" stroke-opacity=".2"/>
-    <text x="138" y="19" font-family="'JetBrains Mono',monospace" font-size="12" fill="#8b5cf6" text-anchor="middle">Cipher</text>
-
-    <rect x="186" width="76" height="28" rx="6" fill="#06d6a0" fill-opacity=".08" stroke="#06d6a0" stroke-width="1" stroke-opacity=".2"/>
-    <text x="224" y="19" font-family="'JetBrains Mono',monospace" font-size="12" fill="#06d6a0" text-anchor="middle">Base64</text>
-
-    <rect x="272" width="90" height="28" rx="6" fill="#8b5cf6" fill-opacity=".08" stroke="#8b5cf6" stroke-width="1" stroke-opacity=".2"/>
-    <text x="317" y="19" font-family="'JetBrains Mono',monospace" font-size="12" fill="#8b5cf6" text-anchor="middle">Password</text>
-
-    <rect x="372" width="88" height="28" rx="6" fill="#06d6a0" fill-opacity=".08" stroke="#06d6a0" stroke-width="1" stroke-opacity=".2"/>
-    <text x="416" y="19" font-family="'JetBrains Mono',monospace" font-size="12" fill="#06d6a0" text-anchor="middle">Checksum</text>
-  </g>
-
-  <text x="600" y="610" font-family="'JetBrains Mono',monospace" font-size="13" fill="#06d6a0" opacity=".3" text-anchor="middle">omnikit.run</text>
-
-  <text x="30" y="620" font-family="'JetBrains Mono',monospace" font-size="10" fill="#06d6a0" opacity=".03">01001111 01101101 01101110 01101001 01001011 01101001 01110100</text>
+  <!-- Crisp Outer Frame Border -->
+  <rect x="48" y="48" width="1104" height="534" rx="8" fill="none" stroke="#3D444E" stroke-width="1.5"/>
 </svg>

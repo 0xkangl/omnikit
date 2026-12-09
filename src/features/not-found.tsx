@@ -1,3 +1,4 @@
+import BrandMark from "../components/brand-mark";
 import { CONTACT_EMAIL } from "../libs/site";
 
 type CommonMessages = {
@@ -27,10 +28,7 @@ export function NotFound({ common }: { common: CommonMessages }) {
             href="/"
             className="flex items-center gap-2 border-r border-border-grid px-4 text-[0.9375rem] font-bold tracking-[-0.03em] text-fg-primary"
           >
-            <span
-              className="inline-block h-2 w-2 bg-signal-accent"
-              aria-hidden="true"
-            />
+            <BrandMark size={18} className="shrink-0" />
             {common.nav.brand}
           </a>
         </div>

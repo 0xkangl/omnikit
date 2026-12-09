@@ -7,6 +7,7 @@ import { useTheme } from "../libs/theme";
 import { showToast } from "../libs/toast";
 import { QUICK_ACCESS_DEFAULT } from "../libs/tools";
 import { pathTrim } from "../utils/path";
+import BrandMark from "./brand-mark";
 import ToolsDrawer from "./tools-drawer";
 
 export type HeaderPosition = "sticky" | "hidden";
@@ -92,10 +93,7 @@ export default function Header({ position = "sticky" }: { position?: HeaderPosit
             href="/"
             className="flex shrink-0 items-center gap-2 border-r border-border-grid px-4 text-[0.9375rem] font-bold tracking-[-0.03em] text-fg-primary transition-colors duration-100 hover:bg-bg-readout"
           >
-            <span
-              className="inline-block h-2 w-2 shrink-0 bg-signal-accent"
-              aria-hidden="true"
-            />
+            <BrandMark size={18} className="shrink-0" />
             {t("nav.brand")}
           </a>
           <div className="flex items-stretch overflow-x-auto scrollbar-none">
