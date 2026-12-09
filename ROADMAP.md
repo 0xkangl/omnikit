@@ -1,10 +1,8 @@
 # OmniKit 进度
 
-## In Progress
-
-- 2026-12-09：全站“精密掌中仪器（Machined Pocket Instrument）”视觉与交互重构。统一设计令牌、工具抬头（RFC 规范与本地执行说明）、首页分组矩阵与原生 `<dialog>` 命令面板；为 Base64、URL Encoder 与 HTML Entities 增加实时双向编解码；移除全屏按钮、剪贴板首次引导、明文保存密码、冗余存储单位选择器及旧广告/语言 Cookie 条款文案；同步更新全部 26 份英文文案与项目文档，待各分支合并并通过完整 `make check` 及视觉验收后归档至 Done。
-
 ## Done
+
+- 2026-12-09：全站“精密掌中仪器（Machined Pocket Instrument）”视觉与交互重构通过 `make check`（`tsc6` 0 错误、44 个 Vitest 测试文件 335 项测试、4 项 IndexNow 测试及 10 项静态产物与 Light/Dark 对比度校验）和 1440 px / 390 px 真实浏览器 Light/Dark 渲染验收。统一设计令牌、工具抬头（RFC 规范与本地执行说明）、首页 3×2 分组矩阵与原生 `<dialog>` 命令面板；为 Base64、URL Encoder 与 HTML Entities 增加实时双向编解码与点击复制；移除全屏按钮、剪贴板首次引导、明文保存密码、冗余存储单位选择器、旧广告/语言 Cookie 条款及 `@fontsource-variable/space-grotesk`/`@headlessui/react`/`rc-slider` 依赖（字体资源精简为 Latin Inter + JetBrains Mono 共 86 KB）；同步更新全部 26 份英文文案与 README。
 
 - 2026-12-08：[前端审查修复](docs/plans/2026-12-08-frontend-regressions.md)通过 make check 和本地生产预览。覆盖剪贴板拒绝、存储禁用、CSV 前导零、过期 Markdown 导出、静态链接、键盘导航、主题对比度和联系邮箱。
 

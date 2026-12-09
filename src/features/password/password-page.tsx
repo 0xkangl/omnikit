@@ -413,10 +413,15 @@ function Generator({
 
         {/* Flush Split Settings Panel */}
         <div className="grid grid-cols-1 gap-px bg-border-grid lg:grid-cols-2">
-          <PaneFrame label={t("passwordLength")} variant="output">
+          <PaneFrame
+            label={t("passwordLength")}
+            meta={`${passwordLength.min}–${passwordLength.max}`}
+            variant="output"
+          >
             <div className="p-4 space-y-2.5">
               <RangeNumberInput
                 label={t("passwordLength")}
+                hideLabel
                 min={passwordLength.min}
                 max={passwordLength.max}
                 step={1}

@@ -287,6 +287,28 @@ export default function HomeClient() {
                     </section>
                   );
                 })}
+                <aside
+                  aria-label="Instrument specification"
+                  className="hidden lg:flex flex-col justify-between bg-bg-plate px-4 py-3.5 text-[0.8125rem] text-fg-muted"
+                >
+                  <div className="space-y-1.5 font-mono">
+                    <div className="flex items-center justify-between border-b border-border-grid pb-1.5">
+                      <span>Execution</span>
+                      <span className="text-fg-secondary">Browser local</span>
+                    </div>
+                    <div className="flex items-center justify-between border-b border-border-grid pb-1.5">
+                      <span>Network I/O</span>
+                      <span className="text-fg-secondary">0 bytes</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span>Shortcuts</span>
+                      <span className="text-fg-secondary">/ · {shortcut || "Ctrl K"}</span>
+                    </div>
+                  </div>
+                  <p className="font-mono text-fg-muted">
+                    {tools.length} utilities · Client-side only
+                  </p>
+                </aside>
               </div>
             </>
           )}

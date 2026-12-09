@@ -10,7 +10,6 @@ vi.mock("../../../components/layout", () => ({
   default: ({ children }: { children: ReactNode }) => children,
 }));
 vi.mock("../../../components/related-tools", () => ({ default: () => null }));
-vi.mock("../../../components/privacy-banner", () => ({ default: () => null }));
 vi.mock("../../../components/description-section", () => ({
   default: () => null,
 }));

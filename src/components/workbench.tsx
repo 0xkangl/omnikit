@@ -153,6 +153,7 @@ export function RangeNumberInput({
   value,
   onChange,
   unit,
+  hideLabel = false,
   className = "",
 }: {
   label: string;
@@ -162,6 +163,7 @@ export function RangeNumberInput({
   value: number;
   onChange: (next: number) => void;
   unit?: string;
+  hideLabel?: boolean;
   className?: string;
 }) {
   const sliderId = useId();
@@ -176,11 +178,11 @@ export function RangeNumberInput({
     <div className={`flex flex-wrap items-center justify-between gap-3 ${className}`}>
       <label
         htmlFor={sliderId}
-        className="text-[0.875rem] font-medium text-fg-secondary"
+        className={hideLabel ? "sr-only" : "text-[0.875rem] font-medium text-fg-secondary"}
       >
         {label}
       </label>
-      <div className="flex flex-1 min-w-[11rem] max-w-[18rem] items-center gap-2.5">
+      <div className={`flex flex-1 min-w-[11rem] ${hideLabel ? "max-w-none" : "max-w-[18rem]"} items-center gap-2.5`}>
         <input
           id={sliderId}
           type="range"

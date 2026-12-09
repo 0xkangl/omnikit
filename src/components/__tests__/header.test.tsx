@@ -51,7 +51,9 @@ afterAll(() => {
 function findCommandSwitcher(container: ReturnType<typeof within>) {
   return container
     .queryAllByRole("button")
-    .find((button) => button.getAttribute("aria-haspopup") === "dialog");
+    .find(
+      (button: HTMLElement) => button.getAttribute("aria-haspopup") === "dialog",
+    );
 }
 
 function renderHeader(path = "/json") {

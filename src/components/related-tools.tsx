@@ -17,12 +17,21 @@ export default function RelatedTools({ currentTool }: RelatedToolsProps) {
 
   if (relatedTools.length === 0) return null;
 
+  const gridCols =
+    relatedTools.length === 1
+      ? "grid-cols-1"
+      : relatedTools.length === 2
+        ? "grid-cols-1 sm:grid-cols-2"
+        : relatedTools.length === 3
+          ? "grid-cols-1 sm:grid-cols-3"
+          : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4";
+
   return (
     <section id="related-tools" className="deferred-section mt-8 border-t border-border-grid pt-5">
       <h2 className="mb-3 text-[0.875rem] font-semibold text-fg-secondary">
         {t("relatedTools")}
       </h2>
-      <div className="machined-frame grid grid-cols-1 gap-px sm:grid-cols-2 lg:grid-cols-4">
+      <div className={`machined-frame grid gap-px ${gridCols}`}>
         {relatedTools.map((tool) => {
           const Icon = tool.icon;
           return (

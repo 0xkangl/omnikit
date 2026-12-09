@@ -140,7 +140,7 @@ function EntityEncoderBar() {
             rows={2}
             value={encodedText}
             onChange={(e) => handleEncodedChange(e.target.value)}
-            placeholder="&lt;div class=&quot;a&quot;&gt;&amp;&lt;/div&gt;"
+            placeholder={'&lt;div class=&quot;a&quot;&gt;&amp;&lt;/div&gt;'}
             className="w-full flex-1 resize-y bg-transparent px-3 py-2 font-mono text-[0.875rem] text-fg-primary placeholder:text-fg-muted focus:outline-none"
           />
         </PaneFrame>
