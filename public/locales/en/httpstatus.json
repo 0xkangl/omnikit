@@ -1,6 +1,6 @@
 {
-  "tip": "Hover over any row on desktop or tap on mobile to see usage details and common causes.",
-  "searchPlaceholder": "Search by code, name, or description...",
+  "tip": "Select or focus any status row to inspect usage guidance and common causes.",
+  "searchPlaceholder": "Search by code, name, or description…",
   "noResults": "No results found",
   "categories": {
     "all": "All",
@@ -20,7 +20,7 @@
   },
   "detailLabels": {
     "usage": "Usage",
-    "commonCauses": "Common Causes"
+    "commonCauses": "Common causes"
   },
   "codes": {
     "100": {
@@ -448,27 +448,27 @@
     }
   },
   "descriptions": {
-    "text": "A complete reference of HTTP status codes with descriptions, categories, and RFC specification links. Covers all IANA-registered codes plus common unofficial codes. Encode URLs with the [URL Encoder](/urlencoder).",
-    "aeoDefinition": "HTTP Status Codes is a free online reference for all HTTP status codes with descriptions, categories, and RFC links. Covers official IANA codes and common unofficial codes.",
-    "whatIsTitle": "What are HTTP Status Codes?",
-    "whatIs": "HTTP status codes are three-digit numbers returned by a server in response to a client request. They indicate whether the request was successful, redirected, or encountered an error. Codes are grouped into five classes: 1xx (Informational), 2xx (Success), 3xx (Redirection), 4xx (Client Error), and 5xx (Server Error). This reference covers all IANA-registered codes plus common unofficial codes from Nginx and Cloudflare.",
-    "useCasesTitle": "Common Use Cases",
-    "useCasesDesc1": "API Debugging",
-    "useCasesP1": "Debug API responses by looking up unfamiliar status codes and understanding their meaning, common causes, and usage context.",
-    "useCasesDesc2": "Error Handling Design",
-    "useCasesP2": "Implement proper error handling in your application by understanding which codes to expect and how to respond to each.",
-    "stepsTitle": "How to Use the HTTP Status Code Reference",
-    "step1Title": "Search or filter",
-    "step1Text": "Search by code number, status name, or description. Filter by category using the buttons: 1xx through 5xx, or unofficial codes.",
-    "step2Title": "Review details",
-    "step2Text": "Hover over a row (desktop) or tap it (mobile) to expand usage notes and common causes for that status code.",
-    "step3Title": "Check the spec",
-    "step3Text": "Each code links to its RFC specification. Click the spec link to read the authoritative definition.",
+    "text": "Complete reference of HTTP status codes with descriptions, categories, and RFC specification links covering all IANA-registered codes plus common unofficial Nginx and Cloudflare codes. Encode URLs with [URL Encoder](/urlencoder).",
+    "aeoDefinition": "Searchable reference of all IANA-registered HTTP status codes (1xx–5xx) plus common unofficial Nginx and Cloudflare codes, with RFC links and usage notes.",
+    "whatIsTitle": "What are HTTP status codes?",
+    "whatIs": "HTTP status codes are three-digit numbers returned by a server to indicate how a client request was handled. They fall into five standard classes: 1xx (Informational), 2xx (Success), 3xx (Redirection), 4xx (Client Error), and 5xx (Server Error). This reference covers all IANA-registered codes alongside common unofficial Nginx and Cloudflare codes.",
+    "useCasesTitle": "Common use cases",
+    "useCasesDesc1": "API debugging",
+    "useCasesP1": "Look up unfamiliar response codes while inspecting network logs to understand their exact RFC meaning and common causes.",
+    "useCasesDesc2": "Designing HTTP APIs",
+    "useCasesP2": "Select semantically accurate status codes for success, redirects, validation failures, rate limiting, and upstream timeouts.",
+    "stepsTitle": "How to use the HTTP status code reference",
+    "step1Title": "Search or filter by class",
+    "step1Text": "Filter by code number, reason phrase, or description, or narrow by class (1xx through 5xx and Unofficial).",
+    "step2Title": "Inspect usage details",
+    "step2Text": "Select or focus a row to expand usage notes and common causes for that status code.",
+    "step3Title": "Open the RFC specification",
+    "step3Text": "Follow the RFC badge link on any standard status code to read its authoritative specification.",
     "faq1Q": "How many status codes are documented?",
-    "faq1A": "The tool covers all standard status codes across 5 categories: 1xx (Informational), 2xx (Success), 3xx (Redirection), 4xx (Client Error), and 5xx (Server Error).",
-    "faq2Q": "Can I search for specific codes?",
-    "faq2A": "Yes. Search by code number, phrase, or category to quickly find the status code you need.",
-    "faq3Q": "What is the most common HTTP status code?",
-    "faq3A": "200 OK is the most common — it means the request succeeded. 404 Not Found (resource doesn't exist) and 500 Internal Server Error (server-side failure) are also very common. Understanding these codes helps you diagnose issues faster."
+    "faq1A": "All IANA-registered HTTP status codes across 1xx through 5xx plus widely encountered unofficial codes from Nginx and Cloudflare.",
+    "faq2Q": "Can I search by keyword or number?",
+    "faq2A": "Yes. Type a numeric code (such as 429), phrase (such as Too Many Requests), or keyword from the description to filter instantly.",
+    "faq3Q": "What are the most common HTTP status codes?",
+    "faq3A": "200 OK (request succeeded), 204 No Content, 301/302 redirects, 400 Bad Request, 401/403 authentication and authorization errors, 404 Not Found, 429 Too Many Requests, and 500/502/503/504 server errors."
   }
 }
