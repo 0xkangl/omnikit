@@ -11,9 +11,6 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { useTranslations } from "use-intl";
-import "rc-slider/assets/index.css";
-
-import Slider from "rc-slider";
 import Layout from "../../components/layout";
 import { Button } from "../../components/ui/button";
 import {
@@ -24,6 +21,14 @@ import {
 } from "../../components/ui/input";
 import { showToast } from "../../libs/toast";
 import { NeonTabs } from "../../components/ui/tabs";
+import {
+  ControlDeck,
+  MicroButton,
+  PaneFrame,
+  RangeNumberInput,
+  SwitchTrack,
+  WorkbenchFrame,
+} from "../../components/workbench";
 import { STORAGE_KEYS } from "../../libs/storage-keys";
 import { buildContent } from "../../libs/qrcode/encode";
 import { checkCapacity } from "../../libs/qrcode/capacity";
@@ -44,8 +49,8 @@ import type {
   ErrorCorrection,
 } from "../../libs/qrcode/types";
 import RelatedTools from "../../components/related-tools";
-import PrivacyBanner from "../../components/privacy-banner";
 import DescriptionSection from "../../components/description-section";
+
 const CONTENT_TYPES: ContentType[] = ["text", "wifi", "vcard", "email", "sms", "whatsapp"];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_MIN_DIGITS = 3;
@@ -53,6 +58,7 @@ const ACCEPTED_LOGO_MIME = ["image/png", "image/jpeg", "image/svg+xml", "image/w
 const MAX_LOGO_BYTES = 2 * 1024 * 1024;
 const DOT_STYLES: DotStyle[] = ["square", "rounded", "dots", "classy", "classy-rounded"];
 const EC_LEVELS: ErrorCorrection[] = ["L", "M", "Q", "H"];
+const RESOLUTIONS = [300, 600, 1024] as const;
 const SCHEMA_VERSION = 1;
 
 function emptyPayload(type: ContentType): QrPayload {
@@ -154,16 +160,20 @@ function TextForm({
   capacityStatus?: "ok" | "near" | "over";
 }) {
   const t = useTranslations("qrcode");
-  const borderColor =
-    capacityStatus === "over" ? "var(--danger)" : capacityStatus === "near" ? "var(--signal)" : undefined;
+  const borderClass =
+    capacityStatus === "over"
+      ? "border-danger focus:border-danger"
+      : capacityStatus === "near"
+        ? "border-warning focus:border-warning"
+        : "";
   return (
     <StyledTextarea
       label={t("fields.content")}
       placeholder={t("fields.contentPlaceholder")}
-      rows={6}
+      rows={5}
       value={payload.content}
       onChange={(e) => onChange({ ...payload, content: e.target.value })}
-      style={borderColor ? { borderColor } : undefined}
+      className={`font-mono ${borderClass}`}
     />
   );
 }
@@ -213,11 +223,11 @@ function WifiForm({
         {!passwordDisabled && (
           <button
             type="button"
-            className="absolute right-3 top-[34px] text-fg-muted hover:text-accent-cyan"
+            className="absolute right-2.5 top-[31px] rounded-[2px] p-1 text-fg-muted hover:text-fg-primary transition-[color] duration-100 cursor-pointer"
             onClick={() => setShowPwd((v) => !v)}
             aria-label={showPwd ? t("styling.hidePassword") : t("styling.showPassword")}
           >
-            {showPwd ? <EyeOff size={16} /> : <Eye size={16} />}
+            {showPwd ? <EyeOff size={15} aria-hidden="true" /> : <Eye size={15} aria-hidden="true" />}
           </button>
         )}
       </div>
@@ -239,7 +249,7 @@ function VCardForm({
 }) {
   const t = useTranslations("qrcode");
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
       <StyledInput
         label={t("fields.firstName")}
         value={payload.firstName}
@@ -297,10 +307,12 @@ function EmailForm({
           label={t("fields.to")}
           value={payload.to}
           onChange={(e) => onChange({ ...payload, to: e.target.value })}
-          style={invalid ? { borderColor: "var(--danger)" } : undefined}
+          className={invalid ? "border-danger focus:border-danger" : ""}
         />
         {invalid && (
-          <span className="text-xs text-danger mt-1 block">{t("errors.invalidEmail")}</span>
+          <span className="mt-1 block text-[0.8125rem] text-danger">
+            {t("errors.invalidEmail")}
+          </span>
         )}
       </div>
       <StyledInput
@@ -411,7 +423,7 @@ function LogoControls({
 
   return (
     <div className="flex flex-col gap-3">
-      <label className="text-sm text-fg-secondary">{t("styling.logo")}</label>
+      <span className="text-[0.8125rem] font-medium text-fg-secondary">{t("styling.logo")}</span>
       {!styling.logo ? (
         // eslint-disable-next-line jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events -- file drop zone with click fallback
         <div
@@ -422,9 +434,9 @@ function LogoControls({
             const f = e.dataTransfer.files?.[0];
             if (f) handleFile(f);
           }}
-          className="border-2 border-dashed border-border-default rounded-lg p-4 text-center cursor-pointer hover:border-accent-cyan text-sm text-fg-muted flex flex-col items-center gap-2"
+          className="flex cursor-pointer flex-col items-center gap-2 rounded-[3px] border border-dashed border-border-control bg-bg-readout p-4 text-center text-[0.875rem] text-fg-muted hover:border-signal-accent hover:text-fg-primary transition-[border-color,color] duration-100"
         >
-          <Upload size={20} />
+          <Upload size={18} aria-hidden="true" />
           <span>{t("styling.logoUpload")}</span>
           <input
             ref={inputRef}
@@ -440,52 +452,32 @@ function LogoControls({
         </div>
       ) : (
         <div className="flex flex-col gap-3">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center justify-between gap-3 rounded-[3px] border border-border-grid bg-bg-readout px-3 py-2">
             <img
               src={styling.logo.dataUrl}
               alt="logo preview"
-              className="h-10 w-10 rounded border border-border-default object-contain bg-bg-input"
+              className="h-10 w-10 rounded-[2px] border border-border-grid bg-white object-contain"
             />
-            <button
-              type="button"
-              onClick={clearLogo}
-              className="flex items-center gap-1 text-sm text-fg-muted hover:text-danger"
-            >
-              <X size={14} /> {t("styling.logoRemove")}
-            </button>
+            <MicroButton onClick={clearLogo} danger>
+              <X size={14} aria-hidden="true" />
+              <span>{t("styling.logoRemove")}</span>
+            </MicroButton>
           </div>
-          <div>
-            <div className="flex items-center justify-between">
-              <span className="text-sm text-fg-secondary">{t("styling.logoSize")}</span>
-              <span className="font-mono text-sm font-bold text-accent-cyan">
-                {styling.logo.size.toFixed(2)}
-              </span>
-            </div>
-            <div className="px-2 mt-2">
-              <Slider
-                min={0.2}
-                max={0.5}
-                step={0.05}
-                value={styling.logo.size}
-                railStyle={{ backgroundColor: "var(--color-bg-elevated)", height: "6px" }}
-                trackStyle={{ backgroundColor: "var(--color-accent-cyan)", height: "6px" }}
-                handleStyle={{
-                  backgroundColor: "var(--color-accent-cyan)",
-                  height: "24px",
-                  width: "24px",
-                  marginTop: "-9px",
-                  border: "0",
-                  opacity: "100",
-                }}
-                onChange={(v) =>
-                  onChange({
-                    ...styling,
-                    logo: { ...styling.logo!, size: v as number },
-                  })
-                }
-              />
-            </div>
-          </div>
+
+          <RangeNumberInput
+            label={t("styling.logoSize")}
+            min={0.2}
+            max={0.5}
+            step={0.05}
+            value={styling.logo.size}
+            onChange={(v) =>
+              onChange({
+                ...styling,
+                logo: { ...styling.logo!, size: v },
+              })
+            }
+          />
+
           <StyledCheckbox
             label={t("styling.logoHideDots")}
             checked={styling.logo.hideBackgroundDots}
@@ -510,201 +502,176 @@ function StyleConfig({
   onChange: (s: StylingOptions) => void;
 }) {
   const t = useTranslations("qrcode");
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
 
-  const sliderStyle = {
-    railStyle: { backgroundColor: "var(--color-bg-elevated)", height: "6px" },
-    trackStyle: { backgroundColor: "var(--color-accent-cyan)", height: "6px" },
-    handleStyle: {
-      backgroundColor: "var(--color-accent-cyan)",
-      height: "24px",
-      width: "24px",
-      marginTop: "-9px",
-      border: "0",
-      opacity: "100",
-    },
-  };
+  function handleReset() {
+    const persisted = loadPersisted();
+    if (persisted) {
+      savePersisted(DEFAULT_STYLING, persisted.lastContentType);
+    } else {
+      localStorage.removeItem(STORAGE_KEYS.qrcode);
+    }
+    onChange(DEFAULT_STYLING);
+  }
 
   return (
-    <div className="border border-border-default rounded-lg p-4">
-      <button
-        type="button"
-        className="flex items-center justify-between w-full cursor-pointer"
-        onClick={() => setOpen(!open)}
-      >
-        <span className="flex items-center gap-2">
-          <h3 className="font-mono text-xs font-semibold text-fg-muted uppercase tracking-wider">
-            {t("styling.title")}
-          </h3>
-          <span
-            role="button"
-            tabIndex={0}
-            title={t("styling.reset")}
-            className="flex items-center gap-1 text-[10px] text-fg-muted hover:text-danger transition-colors cursor-pointer"
-            onClick={(e) => {
-              e.stopPropagation();
-              const persisted = loadPersisted();
-              if (persisted) {
-                savePersisted(DEFAULT_STYLING, persisted.lastContentType);
-              } else {
-                localStorage.removeItem(STORAGE_KEYS.qrcode);
-              }
-              onChange(DEFAULT_STYLING);
-            }}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                e.stopPropagation();
-                (e.target as HTMLElement).click();
-              }
-            }}
-          >
-            <RotateCcw size={11} />
+    <PaneFrame
+      label={t("styling.title")}
+      variant="output"
+      actions={
+        <>
+          <MicroButton onClick={handleReset} title={t("styling.reset")} danger>
+            <RotateCcw size={13} aria-hidden="true" />
             <span>{t("styling.resetLabel")}</span>
-          </span>
-        </span>
-        <ChevronDown
-          size={16}
-          className={`text-fg-muted transition-transform duration-200 ${open ? "rotate-180" : ""}`}
-        />
-      </button>
-
+          </MicroButton>
+          <MicroButton
+            onClick={() => setOpen((v) => !v)}
+            ariaLabel={t("styling.title")}
+          >
+            <ChevronDown
+              size={14}
+              aria-hidden="true"
+              className={`transition-transform duration-150 ${open ? "rotate-180" : ""}`}
+            />
+          </MicroButton>
+        </>
+      }
+    >
       {open && (
-        <NeonTabs
-          tabs={[
-            {
-              label: t("styling.tabAppearance"),
-              content: (
-                <div className="flex flex-col gap-4">
-                  <div className="flex items-center justify-between gap-4">
-                    <label className="text-sm text-fg-secondary">{t("styling.foreground")}</label>
-                    <input
-                      type="color"
-                      value={styling.foregroundColor}
-                      onChange={(e) => onChange({ ...styling, foregroundColor: e.target.value })}
-                      className="h-8 w-16 cursor-pointer rounded border border-border-default bg-bg-input"
-                    />
-                  </div>
-                  <div className="flex items-center justify-between gap-4">
-                    <label className="text-sm text-fg-secondary">{t("styling.background")}</label>
-                    <input
-                      type="color"
-                      value={styling.backgroundColor}
-                      onChange={(e) => onChange({ ...styling, backgroundColor: e.target.value })}
-                      className="h-8 w-16 cursor-pointer rounded border border-border-default bg-bg-input"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-sm text-fg-secondary block mb-2">
-                      {t("styling.dotStyle")}
-                    </label>
-                    <div className="flex flex-wrap items-center gap-2 text-xs font-mono font-semibold">
-                      {DOT_STYLES.map((d) => (
-                        <button
-                          key={d}
-                          type="button"
-                          className={`px-3 py-1 rounded-full transition-all duration-200 cursor-pointer ${
-                            styling.dotStyle === d
-                              ? "bg-accent-cyan text-bg-base shadow-glow"
-                              : "border border-border-default text-fg-muted hover:text-fg-secondary hover:border-fg-muted"
-                          }`}
-                          onClick={() => onChange({ ...styling, dotStyle: d })}
+        <div className="p-4">
+          <NeonTabs
+            tabs={[
+              {
+                label: t("styling.tabAppearance"),
+                content: (
+                  <div className="flex flex-col gap-4 pt-1">
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      <div className="flex items-center justify-between gap-3 rounded-[3px] border border-border-grid bg-bg-readout px-3 py-2">
+                        <label
+                          htmlFor="qr-fg-color"
+                          className="text-[0.875rem] font-medium text-fg-secondary"
                         >
-                          {t(`styling.dotStyle_${d}`)}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              ),
-            },
-            {
-              label: t("styling.tabSize"),
-              content: (
-                <div className="flex flex-col gap-4">
-                  <div>
-                    <label className="text-sm text-fg-secondary block mb-2">
-                      {t("styling.resolution")}
-                    </label>
-                    <div className="flex flex-wrap items-center gap-2 text-xs font-mono font-semibold">
-                      {([300, 600, 1024] as const).map((r) => (
-                        <button
-                          key={r}
-                          type="button"
-                          className={`px-3 py-1 rounded-full transition-all duration-200 cursor-pointer ${
-                            styling.size === r
-                              ? "bg-accent-cyan text-bg-base shadow-glow"
-                              : "border border-border-default text-fg-muted hover:text-fg-secondary hover:border-fg-muted"
-                          }`}
-                          onClick={() => onChange({ ...styling, size: r })}
+                          {t("styling.foreground")}
+                        </label>
+                        <div className="flex items-center gap-2">
+                          <span className="font-mono text-[0.8125rem] text-fg-muted">
+                            {styling.foregroundColor}
+                          </span>
+                          <input
+                            id="qr-fg-color"
+                            type="color"
+                            value={styling.foregroundColor}
+                            onChange={(e) =>
+                              onChange({ ...styling, foregroundColor: e.target.value })
+                            }
+                            className="h-7 w-10 cursor-pointer rounded-[2px] border border-border-control bg-bg-plate"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between gap-3 rounded-[3px] border border-border-grid bg-bg-readout px-3 py-2">
+                        <label
+                          htmlFor="qr-bg-color"
+                          className="text-[0.875rem] font-medium text-fg-secondary"
                         >
-                          {t(`styling.resolution${r}`)}
-                        </button>
-                      ))}
+                          {t("styling.background")}
+                        </label>
+                        <div className="flex items-center gap-2">
+                          <span className="font-mono text-[0.8125rem] text-fg-muted">
+                            {styling.backgroundColor}
+                          </span>
+                          <input
+                            id="qr-bg-color"
+                            type="color"
+                            value={styling.backgroundColor}
+                            onChange={(e) =>
+                              onChange({ ...styling, backgroundColor: e.target.value })
+                            }
+                            className="h-7 w-10 cursor-pointer rounded-[2px] border border-border-control bg-bg-plate"
+                          />
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <label className="text-sm text-fg-secondary">{t("styling.margin")}</label>
-                      <span className="font-mono text-sm font-bold text-accent-cyan">
-                        {styling.margin}
+
+                    <div className="space-y-1.5">
+                      <span className="block text-[0.8125rem] font-medium text-fg-secondary">
+                        {t("styling.dotStyle")}
                       </span>
-                    </div>
-                    <div className="px-2 mt-2">
-                      <Slider
-                        min={0}
-                        max={40}
-                        step={2}
-                        value={styling.margin}
-                        {...sliderStyle}
-                        onChange={(v) => onChange({ ...styling, margin: v as number })}
+                      <SwitchTrack<DotStyle>
+                        role="group"
+                        ariaLabel={t("styling.dotStyle")}
+                        value={styling.dotStyle}
+                        onChange={(d) => onChange({ ...styling, dotStyle: d })}
+                        options={DOT_STYLES.map((d) => ({
+                          value: d,
+                          label: t(`styling.dotStyle_${d}`),
+                        }))}
                       />
                     </div>
                   </div>
-                </div>
-              ),
-            },
-            {
-              label: t("styling.tabAdvanced"),
-              content: (
-                <div className="flex flex-col gap-4">
-                  <div>
-                    <label className="text-sm text-fg-secondary block mb-2">
-                      {t("styling.errorCorrection")}
-                    </label>
-                    <div className="flex flex-wrap items-center gap-2 text-xs font-mono font-semibold">
-                      {EC_LEVELS.map((ec) => {
-                        const hasLogo = !!styling.logo;
-                        const isActive = hasLogo ? ec === "H" : styling.errorCorrection === ec;
-                        const isDisabled = hasLogo && ec !== "H";
-                        return (
-                          <button
-                            key={ec}
-                            type="button"
-                            disabled={isDisabled}
-                            className={`px-3 py-1 rounded-full transition-all duration-200 ${
-                              isActive
-                                ? "bg-accent-cyan text-bg-base shadow-glow"
-                                : isDisabled
-                                  ? "border border-border-default text-fg-muted/40 cursor-not-allowed"
-                                  : "border border-border-default text-fg-muted hover:text-fg-secondary hover:border-fg-muted cursor-pointer"
-                            }`}
-                            onClick={() => onChange({ ...styling, errorCorrection: ec })}
-                          >
-                            {ec}
-                          </button>
-                        );
-                      })}
+                ),
+              },
+              {
+                label: t("styling.tabSize"),
+                content: (
+                  <div className="flex flex-col gap-4 pt-1">
+                    <div className="space-y-1.5">
+                      <span className="block text-[0.8125rem] font-medium text-fg-secondary">
+                        {t("styling.resolution")}
+                      </span>
+                      <SwitchTrack<number>
+                        role="group"
+                        ariaLabel={t("styling.resolution")}
+                        value={styling.size}
+                        onChange={(r) => onChange({ ...styling, size: r })}
+                        options={RESOLUTIONS.map((r) => ({
+                          value: r,
+                          label: t(`styling.resolution${r}`),
+                        }))}
+                      />
                     </div>
+
+                    <RangeNumberInput
+                      label={t("styling.margin")}
+                      min={0}
+                      max={40}
+                      step={2}
+                      unit="px"
+                      value={styling.margin}
+                      onChange={(v) => onChange({ ...styling, margin: v })}
+                    />
                   </div>
-                  <LogoControls styling={styling} onChange={onChange} />
-                </div>
-              ),
-            },
-          ]}
-        />
+                ),
+              },
+              {
+                label: t("styling.tabAdvanced"),
+                content: (
+                  <div className="flex flex-col gap-4 pt-1">
+                    <div className="space-y-1.5">
+                      <span className="block text-[0.8125rem] font-medium text-fg-secondary">
+                        {t("styling.errorCorrection")}
+                      </span>
+                      <SwitchTrack<ErrorCorrection>
+                        role="group"
+                        ariaLabel={t("styling.errorCorrection")}
+                        value={styling.logo ? "H" : styling.errorCorrection}
+                        onChange={(ec) => onChange({ ...styling, errorCorrection: ec })}
+                        options={EC_LEVELS.map((ec) => ({
+                          value: ec,
+                          label: ec,
+                          disabled: !!styling.logo && ec !== "H",
+                        }))}
+                      />
+                    </div>
+                    <LogoControls styling={styling} onChange={onChange} />
+                  </div>
+                ),
+              },
+            ]}
+          />
+        </div>
       )}
-    </div>
+    </PaneFrame>
   );
 }
 
@@ -772,7 +739,7 @@ export default function QrCodePage() {
         const QRCodeStyling = mod.default;
         if (cancelled || !containerRef.current) return;
         const qr = new QRCodeStyling(
-          buildOptions(SEED_DATA, DEFAULT_STYLING)
+          buildOptions(SEED_DATA, DEFAULT_STYLING),
         ) as unknown as QrInstance;
         qr.append(containerRef.current);
         qrRef.current = qr;
@@ -831,6 +798,7 @@ export default function QrCodePage() {
       showToast(t("errors.generateFailed"), "danger", 3000);
     }
   }
+
   async function copyPng() {
     try {
       const blob = await qrRef.current?.getRawData("png");
@@ -847,117 +815,136 @@ export default function QrCodePage() {
     setPayload(p);
   };
 
+  const activeEc = styling.logo ? "H" : styling.errorCorrection;
+
   return (
     <Layout>
-      <div className="container mx-auto px-4 pt-3 pb-6">
-        <PrivacyBanner />
+      <div className="mx-auto max-w-7xl px-4 pb-6">
+        <WorkbenchFrame>
+          {/* Top Control Deck */}
+          <ControlDeck>
+            <SwitchTrack<ContentType>
+              role="group"
+              value={contentType}
+              onChange={(tp) => {
+                setContentType(tp);
+                setPayload(emptyPayload(tp));
+                setUserHasInteracted(false);
+              }}
+              options={CONTENT_TYPES.map((tp) => ({
+                value: tp,
+                label: t(`contentTypes.${tp}`),
+              }))}
+            />
+            <span className="font-mono text-[0.8125rem] text-fg-muted tabular-nums">
+              {styling.size}×{styling.size} · EC {activeEc}
+            </span>
+          </ControlDeck>
 
-        <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(16rem,24rem)] gap-6 mt-4 items-start">
-          <div className="flex flex-col gap-4">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-mono font-semibold self-start">
-              {CONTENT_TYPES.map((tp) => (
-                <button
-                  key={tp}
-                  type="button"
-                  className={`px-3 py-1 rounded-full transition-all duration-200 cursor-pointer ${
-                    contentType === tp
-                      ? "bg-accent-cyan text-bg-base shadow-glow"
-                      : "border border-border-default text-fg-muted hover:text-fg-secondary hover:border-fg-muted"
-                  }`}
-                  onClick={() => {
-                    setContentType(tp);
-                    setPayload(emptyPayload(tp));
-                    setUserHasInteracted(false);
-                  }}
-                >
-                  {t(`contentTypes.${tp}`)}
-                </button>
-              ))}
-            </div>
-
-            {contentType === "text" && (
-              <TextForm
-                payload={payload as TextPayload}
-                onChange={(p) => handlePayloadChange(p)}
-                capacityStatus={capacity.status}
-              />
-            )}
-            {contentType === "wifi" && (
-              <WifiForm payload={payload as WifiPayload} onChange={(p) => handlePayloadChange(p)} />
-            )}
-            {contentType === "vcard" && (
-              <VCardForm
-                payload={payload as VCardPayload}
-                onChange={(p) => handlePayloadChange(p)}
-              />
-            )}
-            {contentType === "email" && (
-              <EmailForm
-                payload={payload as EmailPayload}
-                onChange={(p) => handlePayloadChange(p)}
-              />
-            )}
-            {contentType === "sms" && (
-              <SmsForm payload={payload as SmsPayload} onChange={(p) => handlePayloadChange(p)} />
-            )}
-            {contentType === "whatsapp" && (
-              <WhatsAppForm
-                payload={payload as WhatsAppPayload}
-                onChange={(p) => handlePayloadChange(p)}
-              />
-            )}
-
-
-          </div>
-
-          <div className="flex min-w-0 flex-col items-center gap-4 md:col-start-2 md:row-span-2 md:sticky md:top-20">
-            <div className="relative bg-bg-surface rounded-lg p-4 border border-border-default flex items-center justify-center h-[300px] w-full max-w-[360px] overflow-hidden">
-              <div
-                ref={containerRef}
-                className={`w-full h-full flex items-center justify-center [&_canvas]:max-w-full [&_canvas]:max-h-full [&_canvas]:object-contain ${invalidPreview ? "hidden" : ""}`}
-              />
-              {invalidPreview && (
-                <div className="flex flex-col items-center gap-2 text-fg-muted text-sm text-center px-4">
-                  <QrCode size={48} className="opacity-40" />
-                  <span>{overCapacity ? t("errors.contentTooLong") : t("preview.empty")}</span>
+          {/* 2-Column Flush Workbench */}
+          <div className="grid grid-cols-1 gap-px bg-border-grid md:grid-cols-[minmax(0,1fr)_minmax(19rem,24rem)]">
+            {/* Left Column: Inputs + Style Options */}
+            <div className="flex min-w-0 flex-col gap-px bg-border-grid">
+              <PaneFrame label={t(`contentTypes.${contentType}`)} variant="output">
+                <div className="p-4">
+                  {contentType === "text" && (
+                    <TextForm
+                      payload={payload as TextPayload}
+                      onChange={handlePayloadChange}
+                      capacityStatus={capacity.status}
+                    />
+                  )}
+                  {contentType === "wifi" && (
+                    <WifiForm payload={payload as WifiPayload} onChange={handlePayloadChange} />
+                  )}
+                  {contentType === "vcard" && (
+                    <VCardForm payload={payload as VCardPayload} onChange={handlePayloadChange} />
+                  )}
+                  {contentType === "email" && (
+                    <EmailForm payload={payload as EmailPayload} onChange={handlePayloadChange} />
+                  )}
+                  {contentType === "sms" && (
+                    <SmsForm payload={payload as SmsPayload} onChange={handlePayloadChange} />
+                  )}
+                  {contentType === "whatsapp" && (
+                    <WhatsAppForm
+                      payload={payload as WhatsAppPayload}
+                      onChange={handlePayloadChange}
+                    />
+                  )}
                 </div>
-              )}
+              </PaneFrame>
+
+              <StyleConfig styling={styling} onChange={setStyling} />
             </div>
 
-            <div className="grid grid-cols-3 gap-2 w-full max-w-[360px]">
-              <Button
-                variant="outline-cyan"
-                size="md"
-                onClick={() => download("svg")}
-                disabled={exportDisabled}
-              >
-                <Download size={14} />
-                {t("export.svg")}
-              </Button>
-              <Button
-                variant="outline-purple"
-                size="md"
-                onClick={() => download("png")}
-                disabled={exportDisabled}
-              >
-                <Download size={14} />
-                {t("export.png")}
-              </Button>
-              {clipboardSupported && (
-                <Button
-                  variant="outline-blue"
-                  size="md"
-                  onClick={copyPng}
-                  disabled={exportDisabled}
+            {/* Right Column: Sticky Optical Preview Readout */}
+            <div className="bg-bg-plate">
+              <div className="md:sticky md:top-16">
+                <PaneFrame
+                  label="QR"
+                  meta={`${styling.size}px`}
+                  variant="output"
                 >
-                  <Clipboard size={14} />
-                  {t("export.clipboard")}
-                </Button>
-              )}
+                  <div className="flex flex-col items-center gap-4 p-4">
+                    <div className="flex aspect-square w-full max-w-[300px] items-center justify-center overflow-hidden rounded-[3px] border border-border-control bg-white p-4">
+                      <div
+                        ref={containerRef}
+                        className={`flex h-full w-full items-center justify-center [&_canvas]:max-h-full [&_canvas]:max-w-full [&_canvas]:object-contain ${
+                          invalidPreview ? "hidden" : ""
+                        }`}
+                      />
+                      {invalidPreview && (
+                        <div className="flex flex-col items-center gap-2 px-4 text-center text-[0.875rem] text-neutral-600">
+                          <QrCode size={44} className="opacity-40" aria-hidden="true" />
+                          <span>
+                            {overCapacity ? t("errors.contentTooLong") : t("preview.empty")}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+
+                    <div
+                      className={`grid w-full max-w-[300px] gap-2 ${
+                        clipboardSupported ? "grid-cols-3" : "grid-cols-2"
+                      }`}
+                    >
+                      <Button
+                        variant="primary"
+                        size="md"
+                        onClick={() => download("png")}
+                        disabled={exportDisabled}
+                      >
+                        <Download size={14} aria-hidden="true" />
+                        {t("export.png")}
+                      </Button>
+                      <Button
+                        variant="secondary"
+                        size="md"
+                        onClick={() => download("svg")}
+                        disabled={exportDisabled}
+                      >
+                        <Download size={14} aria-hidden="true" />
+                        {t("export.svg")}
+                      </Button>
+                      {clipboardSupported && (
+                        <Button
+                          variant="secondary"
+                          size="md"
+                          onClick={copyPng}
+                          disabled={exportDisabled}
+                        >
+                          <Clipboard size={14} aria-hidden="true" />
+                          {t("export.clipboard")}
+                        </Button>
+                      )}
+                    </div>
+                  </div>
+                </PaneFrame>
+              </div>
             </div>
           </div>
-          <StyleConfig styling={styling} onChange={setStyling} />
-        </div>
+        </WorkbenchFrame>
 
         <DescriptionSection namespace="qrcode" />
         <RelatedTools currentTool="qrcode" />

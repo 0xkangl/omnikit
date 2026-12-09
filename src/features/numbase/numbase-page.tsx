@@ -1,8 +1,13 @@
 import { useState } from "react";
 import { useTranslations } from "use-intl";
 import Layout from "../../components/layout";
-import { StyledInput } from "../../components/ui/input";
 import { CopyButton } from "../../components/ui/copy-btn";
+import {
+  ControlDeck,
+  PaneFrame,
+  SwitchTrack,
+  WorkbenchFrame,
+} from "../../components/workbench";
 import {
   type Radix,
   type BitWidth,
@@ -27,45 +32,7 @@ const PANELS: Array<{ radix: Radix; labelKey: string; prefix: string }> = [
 ];
 
 const BIT_WIDTHS: BitWidth[] = [8, 16, 32, 64];
-
 const referenceData = getReferenceTable();
-
-function BitWidthSelector({
-  value,
-  onChange,
-}: {
-  value: BitWidth;
-  onChange: (w: BitWidth) => void;
-}) {
-  const t = useTranslations("numbase");
-  return (
-    <div className="flex items-center gap-2">
-      <span className="text-sm text-fg-secondary font-medium">{t("bitWidth")}</span>
-      <div
-        role="radiogroup"
-        className="inline-flex rounded-full border border-border-default overflow-hidden"
-      >
-        {BIT_WIDTHS.map((w) => (
-          <button
-            key={w}
-            type="button"
-            role="radio"
-            aria-checked={value === w}
-            onClick={() => onChange(w)}
-            className={
-              "px-3 py-1 text-xs font-mono font-medium transition-colors cursor-pointer " +
-              (value === w
-                ? "bg-accent-cyan text-bg-base"
-                : "bg-transparent text-fg-secondary hover:bg-bg-elevated")
-            }
-          >
-            {w}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 function ConversionPanel({
   label,
@@ -91,20 +58,34 @@ function ConversionPanel({
   const displayValue = formatValue(value, radix, bitWidth);
 
   return (
-    <div className="space-y-1.5">
-      <div className="flex items-center justify-between">
-        <span className="font-mono font-bold text-fg-secondary text-sm">{prefix}</span>
-        <CopyButton getContent={() => displayValue} />
+    <PaneFrame
+      label={label}
+      meta={prefix}
+      variant="input"
+      actions={<CopyButton getContent={() => displayValue} />}
+    >
+      <div
+        className={`flex flex-1 flex-col bg-bg-readout buffer-well focus-within:ring-1 focus-within:ring-inset ${
+          error ? "focus-within:ring-danger" : "focus-within:ring-signal-accent"
+        }`}
+      >
+        <input
+          type="text"
+          value={draft ?? displayValue}
+          aria-label={label}
+          onBlur={onBlur}
+          onChange={(e) => onInputChange(e.target.value)}
+          spellCheck={false}
+          autoComplete="off"
+          className="w-full bg-transparent px-4 py-3.5 font-mono text-[1rem] font-medium text-fg-primary tabular-nums focus:outline-none"
+        />
+        {error && (
+          <div className="border-t border-border-grid bg-bg-plate px-4 py-1.5 text-[0.8125rem] text-danger">
+            {error}
+          </div>
+        )}
       </div>
-      <StyledInput
-        value={draft ?? displayValue}
-        aria-label={label}
-        onBlur={onBlur}
-        onChange={(e) => onInputChange(e.target.value)}
-        className={`font-mono ${error ? "border-danger ring-danger/20" : ""}`}
-      />
-      {error && <p className="text-danger text-xs">{error}</p>}
-    </div>
+    </PaneFrame>
   );
 }
 
@@ -118,24 +99,48 @@ function BitVisualEditor({
   onBitToggle: (index: number) => void;
 }) {
   const bits = getBits(value, bitWidth);
+  const nibbleCount = bitWidth / 4;
 
   return (
-    <div className="grid grid-cols-8 sm:grid-cols-16 lg:grid-cols-32 gap-x-0.5 gap-y-2">
-      {bits.map((bit, i) => {
-        const isActive = bit === 1;
+    <div className="flex flex-wrap gap-x-4 gap-y-3 p-4">
+      {Array.from({ length: nibbleCount }, (_, nibbleIdx) => {
+        const start = nibbleIdx * 4;
+        const msb = bitWidth - 1 - start;
+        const lsb = msb - 3;
+
         return (
           <div
-            key={i}
-            className={`flex flex-col items-center gap-1 ${i % 4 === 0 && i > 0 ? "border-l border-border-subtle pl-1.5" : ""}`}
+            key={nibbleIdx}
+            className="flex flex-col gap-1 rounded-[3px] border border-border-grid bg-bg-chassis p-1.5"
           >
-            <span className="text-[10px] font-mono text-fg-muted">{bitWidth - 1 - i}</span>
-            <button
-              type="button"
-              onClick={() => onBitToggle(i)}
-              className={`w-7 h-8 rounded font-mono font-bold text-xs flex items-center justify-center cursor-pointer transition-colors duration-150 ${isActive ? "bg-accent-cyan/20 border border-accent-cyan/40 text-accent-cyan" : "bg-bg-input border border-border-default text-fg-muted"}`}
-            >
-              {bit}
-            </button>
+            <div className="flex items-center justify-between px-0.5 font-mono text-[0.8125rem] text-fg-muted tabular-nums select-none">
+              <span>{msb}</span>
+              <span>{lsb}</span>
+            </div>
+            <div className="flex items-center gap-1">
+              {[0, 1, 2, 3].map((offset) => {
+                const i = start + offset;
+                const bit = bits[i];
+                const bitPosition = bitWidth - 1 - i;
+                const isActive = bit === 1;
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    aria-pressed={isActive}
+                    title={`#${bitPosition}`}
+                    onClick={() => onBitToggle(i)}
+                    className={`flex h-8 w-8 items-center justify-center rounded-[2px] border font-mono text-[0.875rem] font-semibold tabular-nums transition-[background-color,border-color,color] duration-100 cursor-pointer ${
+                      isActive
+                        ? "border-signal-accent bg-cta-bg text-cta-fg bevel-cap"
+                        : "border-border-control bg-bg-readout text-fg-muted hover:border-fg-secondary hover:text-fg-primary"
+                    }`}
+                  >
+                    {bit}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         );
       })}
@@ -143,56 +148,49 @@ function BitVisualEditor({
   );
 }
 
-function AsciiMapping({ value }: { value: bigint }) {
+function ReferenceTable() {
   const t = useTranslations("numbase");
-  const info = getAsciiInfo(value);
-  const num = Number(value);
-
   return (
-    <div className="flex items-center gap-3 px-3 py-2 border border-border-default rounded-lg bg-bg-elevated/30">
-      <span className="text-xs text-fg-muted font-mono">{t("asciiChar")}</span>
-      <span className="font-mono font-bold text-accent-cyan">
-        {info.char || <span className="text-fg-muted">—</span>}
-      </span>
-      <span className="text-fg-muted">|</span>
-      <span className="font-mono text-fg-secondary text-sm">{info.codePoint}</span>
-      {num < 0 || num > 127 ? (
-        <>
-          <span className="text-fg-muted">|</span>
-          <span className="text-fg-muted text-xs">—</span>
-        </>
-      ) : null}
+    <div className="space-y-2.5">
+      <h2 className="text-[1rem] font-semibold tracking-[-0.015em] text-fg-primary">
+        {t("referenceTitle")}
+      </h2>
+      <div className="machined-frame overflow-x-auto">
+        <table className="w-full table-fixed border-collapse bg-bg-readout font-mono text-[0.875rem]">
+          <thead>
+            <tr className="border-b border-border-grid bg-bg-plate text-[0.8125rem] text-fg-secondary">
+              <th className="px-3 py-2 text-start font-semibold">{t("refDec")}</th>
+              <th className="px-3 py-2 text-start font-semibold">{t("refHex")}</th>
+              <th className="px-3 py-2 text-start font-semibold">{t("refOct")}</th>
+              <th className="px-3 py-2 text-start font-semibold">{t("refBin")}</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-border-grid text-fg-primary">
+            {referenceData.map((row, idx) => (
+              <tr key={idx} className="even:bg-bg-plate">
+                <td className="px-3 py-2 tabular-nums">{row.dec}</td>
+                <td className="px-3 py-2 font-semibold text-signal-accent">{row.hex}</td>
+                <td className="px-3 py-2 tabular-nums">{row.oct}</td>
+                <td className="px-3 py-2 tabular-nums">{row.bin}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
 
-function ReferenceTable() {
+function TwosComplementSection() {
   const t = useTranslations("numbase");
   return (
-    <div className="mt-3 rounded-lg border border-border-default bg-bg-elevated/50 p-3">
-      <table className="w-full table-fixed text-xs font-mono border-collapse">
-        <caption className="caption-top pb-2 font-semibold text-fg-primary text-sm">
-          {t("referenceTitle")}
-        </caption>
-        <thead>
-          <tr className="border-b border-border-default text-fg-muted">
-            <th className="px-2 py-1 text-start font-semibold">{t("refDec")}</th>
-            <th className="px-2 py-1 text-start font-semibold">{t("refHex")}</th>
-            <th className="px-2 py-1 text-start font-semibold">{t("refOct")}</th>
-            <th className="px-2 py-1 text-start font-semibold">{t("refBin")}</th>
-          </tr>
-        </thead>
-        <tbody className="text-fg-secondary">
-          {referenceData.map((row, idx) => (
-            <tr key={idx} className="border-b border-border-subtle even:bg-bg-surface">
-              <td className="px-3 py-2 tabular-nums">{row.dec}</td>
-              <td className="px-3 py-2 font-semibold text-accent-cyan">{row.hex}</td>
-              <td className="px-3 py-2 tabular-nums">{row.oct}</td>
-              <td className="px-3 py-2 tabular-nums">{row.bin}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <div>
+      <h2 className="text-[1rem] font-semibold tracking-[-0.015em] text-fg-primary">
+        {t("descriptions.twosComplementTitle")}
+      </h2>
+      <p className="mt-2 text-[0.9375rem] leading-relaxed text-fg-secondary">
+        {t("descriptions.twosComplement")}
+      </p>
     </div>
   );
 }
@@ -206,8 +204,10 @@ function Converter() {
     radix: Radix;
     message: string;
   } | null>(null);
-
   const [draft, setDraft] = useState<{ radix: Radix; text: string } | null>(null);
+
+  const asciiInfo = getAsciiInfo(value);
+  const numValue = Number(value);
 
   function handleInputChange(input: string, radix: Radix) {
     setDraft({ radix, text: input });
@@ -244,10 +244,31 @@ function Converter() {
   }
 
   return (
-    <div className="space-y-4">
-      <BitWidthSelector value={bitWidth} onChange={handleBitWidthChange} />
+    <WorkbenchFrame>
+      <ControlDeck>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <span className="text-[0.8125rem] font-medium text-fg-secondary">{t("bitWidth")}</span>
+          <SwitchTrack<BitWidth>
+            role="radiogroup"
+            ariaLabel={t("bitWidth")}
+            value={bitWidth}
+            onChange={handleBitWidthChange}
+            options={BIT_WIDTHS.map((w) => ({ value: w, label: String(w) }))}
+          />
+        </div>
 
-      <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+        <div className="flex flex-wrap items-center gap-2 font-mono text-[0.8125rem]">
+          <span className="text-fg-muted">{t("asciiChar")}</span>
+          <span className="rounded-[2px] border border-border-grid bg-bg-readout px-2 py-0.5 font-semibold text-signal-accent">
+            {asciiInfo.char || "—"}
+          </span>
+          <span className="text-fg-secondary tabular-nums">{asciiInfo.codePoint}</span>
+          {numValue < 0 || numValue > 127 ? <span className="text-fg-muted">—</span> : null}
+        </div>
+      </ControlDeck>
+
+      {/* 4-Base Synchronized Grid */}
+      <div className="grid grid-cols-1 gap-px bg-border-grid lg:grid-cols-2">
         {PANELS.map((panel) => (
           <ConversionPanel
             key={panel.radix}
@@ -267,36 +288,30 @@ function Converter() {
         ))}
       </div>
 
-      <div className="border border-border-default rounded-md bg-bg-surface p-3">
-        <BitVisualEditor value={value} bitWidth={bitWidth} onBitToggle={handleBitToggle} />
+      {/* Interactive Machined Bit Inspector */}
+      <div className="border-t border-border-grid">
+        <PaneFrame label={t("binary")} meta={`${bitWidth}-bit`} variant="output">
+          <BitVisualEditor value={value} bitWidth={bitWidth} onBitToggle={handleBitToggle} />
+        </PaneFrame>
       </div>
-
-      <AsciiMapping value={value} />
-    </div>
-  );
-}
-
-function TwosComplementSection() {
-  const t = useTranslations("numbase");
-  return (
-    <div className="py-3">
-      <h2 className="font-semibold text-fg-primary text-base">
-        {t("descriptions.twosComplementTitle")}
-      </h2>
-      <p className="text-fg-secondary text-sm leading-relaxed">
-        {t("descriptions.twosComplement")}
-      </p>
-    </div>
+    </WorkbenchFrame>
   );
 }
 
 export default function NumbasePage() {
   return (
     <Layout>
-      <div className="container mx-auto px-4 pt-3 pb-6">
+      <div className="mx-auto max-w-7xl px-4 pb-6">
         <Converter />
-        <TwosComplementSection />
-        <DescriptionSection namespace="numbase" extraSections={<ReferenceTable />} />
+        <DescriptionSection
+          namespace="numbase"
+          extraSections={
+            <>
+              <TwosComplementSection />
+              <ReferenceTable />
+            </>
+          }
+        />
         <RelatedTools currentTool="numbase" />
       </div>
     </Layout>
