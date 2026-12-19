@@ -327,6 +327,7 @@ export default function ConnectionStringPage() {
             </div>
             {engine === "mongodb" && (
               <StyledCheckbox
+                className="min-h-[2.1875rem] self-end"
                 label={t("srv")}
                 checked={!!form.srv}
                 onChange={(e) =>
