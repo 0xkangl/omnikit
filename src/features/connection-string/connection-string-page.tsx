@@ -57,6 +57,28 @@ function generate(form: Form) {
   }
 }
 
+function VisibilityButton({
+  visible,
+  label,
+  onToggle,
+}: {
+  visible: boolean;
+  label: string;
+  onToggle: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      className="absolute right-0 bottom-0 flex h-9 w-10 cursor-pointer items-center justify-center text-fg-muted hover:text-fg-primary"
+      aria-label={label}
+      title={label}
+      onClick={onToggle}
+    >
+      {visible ? <EyeOff size={16} /> : <Eye size={16} />}
+    </button>
+  );
+}
+
 function Parameters({
   rows,
   onChange,
@@ -169,6 +191,7 @@ export default function ConnectionStringPage() {
   const t = useTranslations("connection-string");
   const [form, setForm] = useState(() => defaults("postgresql"));
   const [visible, setVisible] = useState(false);
+  const [sourceVisible, setSourceVisible] = useState(false);
   const [source, setSource] = useState("");
   const [status, setStatus] = useState("");
   const nextId = useRef(0);
@@ -195,6 +218,7 @@ export default function ConnectionStringPage() {
     setForm(next);
     setVisible(false);
     setSource("");
+    setSourceVisible(false);
     setStatus("");
   }
 
@@ -247,13 +271,14 @@ export default function ConnectionStringPage() {
               >
                 {t("paste")}
               </label>
-              <div className="min-w-0">
+              <div className="relative min-w-0">
                 <StyledInput
                   id="connection-source"
                   placeholder={t("hint")}
                   autoComplete="off"
                   spellCheck={false}
-                  type="password"
+                  type={sourceVisible ? "text" : "password"}
+                  className="pr-10"
                   value={source}
                   onKeyDown={(e) => {
                     if (e.key !== "Enter" || !source) return;
@@ -263,8 +288,14 @@ export default function ConnectionStringPage() {
                   }}
                   onChange={(e) => {
                     setSource(e.target.value);
+                    if (!e.target.value) setSourceVisible(false);
                     setStatus("");
                   }}
+                />
+                <VisibilityButton
+                  visible={sourceVisible}
+                  label={t(sourceVisible ? "hideSource" : "showSource")}
+                  onToggle={() => setSourceVisible(!sourceVisible)}
                 />
               </div>
               <Button onClick={parse} disabled={!source}>
@@ -362,15 +393,11 @@ export default function ConnectionStringPage() {
               {field("username")}
               <div className="relative">
                 {field("password")}
-                <button
-                  type="button"
-                  className="absolute right-0 bottom-0 flex h-9 w-10 cursor-pointer items-center justify-center text-fg-muted hover:text-fg-primary"
-                  aria-label={t(visible ? "hide" : "show")}
-                  title={t(visible ? "hide" : "show")}
-                  onClick={() => setVisible(!visible)}
-                >
-                  {visible ? <EyeOff size={16} /> : <Eye size={16} />}
-                </button>
+                <VisibilityButton
+                  visible={visible}
+                  label={t(visible ? "hide" : "show")}
+                  onToggle={() => setVisible(!visible)}
+                />
               </div>
               <Parameters
                 rows={form.params}

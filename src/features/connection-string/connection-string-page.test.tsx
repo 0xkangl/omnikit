@@ -101,6 +101,62 @@ it("adds, edits and removes parameter rows, keeping the remaining pair intact", 
   expect(document.body).not.toHaveTextContent("connect_timeout=12");
 });
 
+it("toggles pasted credentials by keyboard independently of the password and output", async () => {
+  const user = renderBuilder();
+  const source = input("Paste connection string");
+  const uri = "postgresql://user:p%40ss@db.example:5432/app";
+  setInput("Username", "alice");
+  setInput("Password", "form/secret");
+  await user.click(source);
+  await user.paste(uri);
+  expect(source).toHaveAttribute("type", "password");
+  expect(source).toHaveValue(uri);
+
+  await user.tab();
+  expect(button("Show connection string")).toHaveFocus();
+  await user.keyboard("{Enter}");
+  expect(source).toHaveAttribute("type", "text");
+  expect(source).toHaveValue(uri);
+  expect(button("Hide connection string")).toHaveFocus();
+  expect(input("Password")).toHaveAttribute("type", "password");
+  expect(document.body).not.toHaveTextContent("form%2Fsecret");
+
+  await user.keyboard(" ");
+  expect(source).toHaveAttribute("type", "password");
+  expect(source).toHaveValue(uri);
+  await user.click(button("Show password"));
+  expect(source).toHaveAttribute("type", "password");
+  await user.click(button("Show connection string"));
+  expect(source).toHaveAttribute("type", "text");
+  expect(input("Password")).toHaveAttribute("type", "text");
+  expect(document.body).toHaveTextContent("form%2Fsecret");
+});
+
+it.each(["clear", "reset", "switch engine"])(
+  "clears and masks a revealed connection string on %s",
+  async (action) => {
+    const user = renderBuilder();
+    const source = input("Paste connection string");
+    setInput("Paste connection string", "postgresql://db.example:5432/app");
+    await user.click(button("Show connection string"));
+    expect(source).toHaveAttribute("type", "text");
+
+    if (action === "clear") {
+      await user.clear(source);
+    } else if (action === "reset") {
+      await user.click(button("Reset"));
+    } else {
+      await user.selectOptions(
+        screen.getByRole("combobox", { name: "Database type" }),
+        "redis",
+      );
+    }
+
+    expect(source).toHaveValue("");
+    expect(source).toHaveAttribute("type", "password");
+  },
+);
+
 it.each([
   { isComposing: true, keyCode: 13 },
   { isComposing: false, keyCode: 229 },
@@ -130,13 +186,15 @@ it("keeps the existing form after an invalid import, then decodes a valid URI", 
   const user = renderBuilder();
   await user.click(button("Show password"));
   setInput("Host", "kept.example");
-  setInput(
-    "Paste connection string",
-    "postgresql://broken:%ZZ@invalid.example:5432/app",
-  );
+  const source = input("Paste connection string");
+  const invalid = "postgresql://broken:%ZZ@invalid.example:5432/app";
+  setInput("Paste connection string", invalid);
+  await user.click(button("Show connection string"));
   await user.click(button("Parse"));
   expect(input("Host")).toHaveValue("kept.example");
   expect(screen.getByRole("alert")).toBeVisible();
+  expect(source).toHaveValue(invalid);
+  expect(source).toHaveAttribute("type", "text");
 
   setInput(
     "Paste connection string",
@@ -144,6 +202,7 @@ it("keeps the existing form after an invalid import, then decodes a valid URI", 
       "p%3A%2F%2B%2540" +
       "@db.example:27018/app?tls=true&authSource=admin",
   );
+  expect(source).toHaveAttribute("type", "text");
   await user.click(button("Parse"));
 
   expect(screen.getByRole("combobox", { name: "Database type" })).toHaveValue(
@@ -157,7 +216,8 @@ it("keeps the existing form after an invalid import, then decodes a valid URI", 
   expect(input("Password")).toHaveAttribute("type", "password");
   expect(input("Parameter key 1")).toHaveValue("authSource");
   expect(input("Parameter value 1")).toHaveValue("admin");
-  expect(input("Paste connection string")).toHaveValue("");
+  expect(source).toHaveValue("");
+  expect(source).toHaveAttribute("type", "password");
   expect(screen.queryByRole("alert")).not.toBeInTheDocument();
 });
 

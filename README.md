@@ -16,6 +16,6 @@ JSON 页支持并排或上下查看输入与结果，保留 JSON5、键排序、
 
 CSV ↔ JSON 默认保留原始字符串（包括邮编等字段的前导零），需要数字和布尔值时可启用类型推断。差异补丁沿用当前比较选项。Markdown 的 `Tab` 与 `Shift+Tab` 可直接移出编辑区，默认屏蔽远程图片，大文档需先渲染当前版本再复制 HTML 或导出 PNG。
 
-[Connection String Builder](docs/specs/connection-string.md)（`/connection-string`）支持 PostgreSQL、MySQL、MariaDB、MongoDB、Redis、SQL Server 和 ClickHouse。输入原始凭据并按数据库选择 SSL/TLS。选择器下方显示当前模式的含义与适用场景，展开 Compare SSL/TLS options 可对比并直接选择模式。可按行增删参数，或粘贴单主机 URI / JDBC URL 并点击 Parse 回填。页面提供转义对照表。完整复制包含凭据，脱敏复制遮盖密码和扩展参数值，保留用户名、地址及库名。仅做本地格式处理，不保存输入或尝试连接。
+[Connection String Builder](docs/specs/connection-string.md)（`/connection-string`）支持 PostgreSQL、MySQL、MariaDB、MongoDB、Redis、SQL Server 和 ClickHouse。输入原始凭据并按数据库选择 SSL/TLS。选择器下方显示当前模式的含义与适用场景，展开 Compare SSL/TLS options 可对比并直接选择模式。可按行增删参数，或粘贴单主机 URI / JDBC URL 并点击 Parse 回填。粘贴区默认遮盖整串原文，可用输入框右侧的眼睛按钮独立显示或隐藏。页面提供转义对照表。完整复制包含凭据，脱敏复制遮盖密码和扩展参数值，保留用户名、地址及库名。仅做本地格式处理，不保存输入或尝试连接。
 
 Password Generator 使用 Web Crypto CSPRNG 生成随机或易记密码并内置 zxcvbn 本地强度分析，不再提供明文浏览器持久化保存（`localStorage` 不写入任何密码）。隐私及条款问题可联系 [contact@omnikit.run](mailto:contact@omnikit.run)。

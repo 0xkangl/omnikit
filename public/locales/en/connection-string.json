@@ -171,6 +171,8 @@
   "full": "Copy full {format}",
   "redacted": "Copy redacted {format}",
   "paste": "Paste connection string",
+  "showSource": "Show connection string",
+  "hideSource": "Hide connection string",
   "hint": "URI or JDBC URL",
   "parse": "Parse",
   "parsed": "Fields updated.",
