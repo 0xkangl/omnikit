@@ -1,5 +1,5 @@
 import BrandMark from "../components/brand-mark";
-import { CONTACT_EMAIL } from "../libs/site";
+import { CONTACT_EMAIL, COPYRIGHT_URL } from "../libs/site";
 
 type CommonMessages = {
   nav: { brand: string };
@@ -75,15 +75,32 @@ export function NotFound({ common }: { common: CommonMessages }) {
 
       <footer className="border-t border-border-grid bg-bg-plate">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-3 text-[0.8125rem] text-fg-muted sm:flex-row">
-          <p>© {new Date().getFullYear()} {common.nav.brand}</p>
+          <p>
+            © {new Date().getFullYear()}{" "}
+            <a
+              href={COPYRIGHT_URL}
+              className="no-underline transition-colors duration-100 hover:text-signal-accent"
+            >
+              0xkangl
+            </a>
+          </p>
           <div className="flex items-center gap-4">
-            <a href="/tnc/terms" className="hover:text-signal-accent">
+            <a
+              href="/tnc/terms"
+              className="no-underline transition-colors duration-100 hover:text-signal-accent"
+            >
               {common.footer?.terms ?? "Terms"}
             </a>
-            <a href="/tnc/privacy" className="hover:text-signal-accent">
+            <a
+              href="/tnc/privacy"
+              className="no-underline transition-colors duration-100 hover:text-signal-accent"
+            >
               {common.footer?.privacy ?? "Privacy"}
             </a>
-            <a href={`mailto:${CONTACT_EMAIL}`} className="font-mono hover:text-signal-accent">
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="font-mono no-underline transition-colors duration-100 hover:text-signal-accent"
+            >
               {CONTACT_EMAIL}
             </a>
           </div>

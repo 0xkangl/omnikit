@@ -24,7 +24,7 @@
   "footer": {
     "terms": "Terms",
     "privacy": "Privacy",
-    "copyright": "{year} OmniKit. All rights reserved."
+    "copyright": "{year} <owner>0xkangl</owner>. All rights reserved."
   },
   "alert": {
     "notTransferred": "Local execution · 0 network I/O",
