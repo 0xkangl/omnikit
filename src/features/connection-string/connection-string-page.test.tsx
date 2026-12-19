@@ -101,6 +101,31 @@ it("adds, edits and removes parameter rows, keeping the remaining pair intact", 
   expect(document.body).not.toHaveTextContent("connect_timeout=12");
 });
 
+it.each([
+  { isComposing: true, keyCode: 13 },
+  { isComposing: false, keyCode: 229 },
+])(
+  "ignores IME Enter (isComposing=$isComposing, keyCode=$keyCode) and parses on ordinary Enter",
+  async (event) => {
+    const user = renderBuilder();
+    const source = input("Paste connection string");
+    const uri = "postgresql://db.example:5432/app";
+    setInput("Host", "kept.example");
+    setInput("Paste connection string", uri);
+    await user.click(source);
+
+    fireEvent.keyDown(source, { key: "Enter", ...event });
+
+    expect(input("Host")).toHaveValue("kept.example");
+    expect(source).toHaveValue(uri);
+
+    await user.keyboard("{Enter}");
+
+    expect(input("Host")).toHaveValue("db.example");
+    expect(source).toHaveValue("");
+  },
+);
+
 it("keeps the existing form after an invalid import, then decodes a valid URI", async () => {
   const user = renderBuilder();
   await user.click(button("Show password"));

@@ -256,7 +256,10 @@ export default function ConnectionStringPage() {
                   type="password"
                   value={source}
                   onKeyDown={(e) => {
-                    if (e.key === "Enter" && source) parse();
+                    if (e.key !== "Enter" || !source) return;
+                    const { isComposing, keyCode } = e.nativeEvent;
+                    if (isComposing || keyCode === 229) return;
+                    parse();
                   }}
                   onChange={(e) => {
                     setSource(e.target.value);
