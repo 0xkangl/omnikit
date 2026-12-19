@@ -18,7 +18,9 @@
 
 粘贴区默认遮盖整串原文。输入框右侧的显隐按钮支持键盘操作，切换时保留原文，与密码及生成结果的显隐相互独立。编辑和失焦保持当前显隐状态，手动清空、重置或切换数据库后粘贴区为空且恢复遮盖。显隐偏好不持久化。
 
-工作台下方的转义对照表随数据库切换，按支持的格式列出固定字符样例、编码写法与解析原文，不使用真实凭据。保留空格示例，用文字说明非 ASCII 字符的编码规则。一般 URI 按 RFC 3986 组件编码兜底，驱动专属拼接和转义优先。未知协议拒绝解析。
+工作台与相关工具之间的 Escaping reference 默认折叠，标题栏显示当前数据库，整行可展开或收起。切换数据库、编辑或重置表单时保留展开状态，重新加载页面时恢复折叠。静态 HTML 保留完整对照表。
+
+转义对照表随数据库切换，按支持的格式列出固定字符样例、编码写法与解析原文，不使用真实凭据。保留空格示例，用文字说明非 ASCII 字符的编码规则。一般 URI 按 RFC 3986 组件编码兜底，驱动专属拼接和转义优先。未知协议拒绝解析。
 
 兼容细节：PostgreSQL 的 `ssl=true` 按 [libpq](https://www.postgresql.org/docs/18/libpq-connect.html) 的 require 或 [pgJDBC](https://jdbc.postgresql.org/documentation/ssl/) 的 verify-full 解释。SQL Server 使用 serverName 和 portNumber 属性传 IPv6 地址。[ClickHouse JDBC](https://github.com/ClickHouse/clickhouse-java/blob/main/jdbc-v2/src/main/java/com/clickhouse/jdbc/internal/JdbcConfiguration.java) 不接受的空白属性值或单个等号只提供 HTTP(S) 结果，并提示原因。
 

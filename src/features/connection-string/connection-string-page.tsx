@@ -432,7 +432,7 @@ export default function ConnectionStringPage() {
           </p>
         </WorkbenchFrame>
         <EscapingReference engine={engine} />
-        <RelatedTools currentTool="connection-string" />
+        <RelatedTools currentTool="connection-string" compact />
         <DescriptionSection namespace="connection-string" />
       </div>
     </Layout>

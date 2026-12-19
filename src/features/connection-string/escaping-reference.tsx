@@ -43,16 +43,16 @@ export default function EscapingReference({ engine }: { engine: Engine }) {
   };
   const note = notes[engine] ?? "uriNote";
   return (
-    <section className="mt-6">
-      <div className="mb-2 flex items-baseline justify-between gap-2">
-        <h2 id="escape-heading" className="font-semibold tracking-tight">
-          {t("reference")}
+    <details className="machined-frame mt-4">
+      <summary className="min-h-11 cursor-pointer bg-bg-plate px-3 py-3 text-[0.875rem] leading-5 font-medium hover:text-signal-accent focus-visible:-outline-offset-2">
+        <h2 className="inline">
+          <span id="escape-heading">{t("reference")}</span>
+          <span className="float-right ml-2 font-mono text-[0.8125rem] font-normal text-fg-muted">
+            {engines[engine].name}
+          </span>
         </h2>
-        <span className="font-mono text-[0.8125rem] text-fg-muted">
-          {engines[engine].name}
-        </span>
-      </div>
-      <div className="machined-frame">
+      </summary>
+      <div className="border-t border-border-grid">
         <p className="border-b border-border-grid bg-bg-plate px-3 py-2 text-[0.875rem] text-fg-secondary">
           {t(note)} {t("unicodeNote")}
         </p>
@@ -108,6 +108,6 @@ export default function EscapingReference({ engine }: { engine: Engine }) {
           </tbody>
         </table>
       </div>
-    </section>
+    </details>
   );
 }

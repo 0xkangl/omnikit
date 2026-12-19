@@ -4,9 +4,10 @@ import { TOOLS, TOOL_RELATIONS } from "../libs/tools";
 
 interface RelatedToolsProps {
   currentTool: string;
+  compact?: boolean;
 }
 
-export default function RelatedTools({ currentTool }: RelatedToolsProps) {
+export default function RelatedTools({ currentTool, compact = false }: RelatedToolsProps) {
   const t = useTranslations("tools");
   const relatedKeys = TOOL_RELATIONS[currentTool];
   if (!relatedKeys || relatedKeys.length === 0) return null;
@@ -27,7 +28,10 @@ export default function RelatedTools({ currentTool }: RelatedToolsProps) {
           : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4";
 
   return (
-    <section id="related-tools" className="deferred-section mt-8 border-t border-border-grid pt-5">
+    <section
+      id="related-tools"
+      className={`deferred-section ${compact ? "mt-5" : "mt-8 border-t border-border-grid pt-5"}`}
+    >
       <h2 className="mb-3 text-[0.875rem] font-semibold text-fg-secondary">
         {t("relatedTools")}
       </h2>

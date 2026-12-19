@@ -248,8 +248,27 @@ it("copies full and redacted outputs independently of password visibility withou
   );
 });
 
+it("opens the escaping reference on demand and starts collapsed on each visit", async () => {
+  const user = renderBuilder();
+  const title = screen.getByText("Escaping reference");
+  const example = () => screen.getByText("Space", { selector: "th" });
+  expect(example()).not.toBeVisible();
+
+  await user.click(title);
+  expect(example()).toBeVisible();
+  await user.click(title);
+  expect(example()).not.toBeVisible();
+
+  await user.click(title);
+  expect(example()).toBeVisible();
+  cleanup();
+  renderBuilder();
+  expect(example()).not.toBeVisible();
+});
+
 it("switches the escaping reference with the driver without echoing credentials", async () => {
   const user = renderBuilder();
+  await user.click(screen.getByText("Escaping reference"));
   const reference = () =>
     screen.getByRole("table", { name: "Escaping reference" });
   setInput("Username", "test-person@db");
@@ -257,6 +276,7 @@ it("switches the escaping reference with the driver without echoing credentials"
   await user.click(button("Show password"));
 
   const uri = reference();
+  expect(uri).toBeVisible();
   for (const escaped of ["%40", "%2B", "%25", "%26"]) {
     expect(uri).toHaveTextContent(escaped);
   }
@@ -267,9 +287,13 @@ it("switches the escaping reference with the driver without echoing credentials"
     "sqlserver",
   );
   const jdbc = reference();
+  expect(jdbc).toBeVisible();
   expect(jdbc).toHaveTextContent("{}}}");
   expect(jdbc).not.toHaveTextContent("%40");
   expect(jdbc).not.toHaveTextContent(/test-person|demo-content/);
+
+  await user.click(button("Reset"));
+  expect(reference()).toBeVisible();
 });
 
 it("respects a custom ClickHouse port when switching transports", async () => {
