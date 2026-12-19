@@ -1,7 +1,7 @@
 {
   "title": "Terms of Service",
   "metaDescription": "Terms of Service for OmniKit. Read the terms and conditions for using our browser-native developer utilities.",
-  "lastUpdated": "Last updated: December 9, 2026",
+  "lastUpdated": "Last updated: December 19, 2026",
   "overviewTitle": "Overview",
   "overviewP1": "Welcome to OmniKit (\"we\", \"us\", or \"our\"), operating this website (the \"Site\"). OmniKit is a free collection of browser-native developer utilities designed for everyday engineering tasks.",
   "overviewP2": "These Terms of Service (\"Terms\") govern your access to and use of the Site and all tools, features, and services provided through it (collectively, the \"Services\"). By accessing or using the Site, you agree to be bound by these Terms.",
@@ -9,7 +9,7 @@
   "acceptanceP1": "By accessing or using any part of the Site, you acknowledge that you have read, understood, and agree to be bound by these Terms. If you do not agree to all of these Terms, you must not access or use the Site.",
   "acceptanceP2": "You represent that you are at least 13 years of age, or the age of legal majority in your jurisdiction, whichever is greater. If you are under the required age, you may only use the Site under the supervision of a parent or legal guardian who agrees to be bound by these Terms.",
   "servicesTitle": "Description of Services",
-  "servicesP1": "OmniKit provides 21 browser-native developer utilities. Formatting, encoding, diffing, hashing, encryption, and key generation execute locally in your browser with zero server requests for tool inputs. Our current utilities include:",
+  "servicesP1": "OmniKit provides 22 browser-native developer utilities. Formatting, encoding, diffing, hashing, encryption, and key generation execute locally in your browser with zero server requests for tool inputs. Our current utilities include:",
   "servicesList1": [
     "JSON Formatter — Format, validate, minify, sort keys, and inspect JSON or JSON5",
     "Text Diff — Compare two texts with line and word-level highlights and unified patch export",
@@ -29,6 +29,7 @@
     "UUID Generator — Generate RFC 4122 and RFC 9562 UUIDs (v1, v3, v4, v5, and v7) in bulk",
     "Unix Timestamp — Convert between Unix seconds or milliseconds and Local or UTC dates",
     "QR Code — Generate styled QR codes for text, URLs, WiFi, vCard, email, SMS, and WhatsApp",
+    "Connection String Builder — Build and parse database URIs and JDBC URLs locally",
     "HTTP Status — Searchable reference of IANA-registered and common unofficial HTTP status codes",
     "ASCII Table — Complete 7-bit ASCII reference with decimal, binary, octal, hex, and HTML codes",
     "HTML Entities — Live HTML entity encoder/decoder and searchable click-to-copy reference table"

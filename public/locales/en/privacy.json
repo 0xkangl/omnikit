@@ -1,7 +1,7 @@
 {
   "title": "Privacy Policy",
   "metaDescription": "How OmniKit handles tool inputs, cookies, and local browser storage.",
-  "lastUpdated": "Last updated: December 9, 2026",
+  "lastUpdated": "Last updated: December 19, 2026",
   "privacyStatementTitle": "Privacy Statement",
   "privacyStatementP1": "This Privacy Policy describes how OmniKit (\"we\", \"us\", or \"our\") handles information when you visit our website (the \"Site\"). We are committed to protecting your privacy and being transparent about our data practices.",
   "privacyStatementP2": "By using the Site, you consent to the data practices described in this policy.",
@@ -10,7 +10,7 @@
   "infoCollectList1": [
     "Cloudflare Workers hosts the Site and processes the HTTP requests needed to deliver static pages and assets."
   ],
-  "infoCollectP2": "All 21 tools run locally in your browser without sending tool inputs or files to any server. Markdown previews load remote images only when you explicitly enable them.",
+  "infoCollectP2": "All 22 tools run locally in your browser without sending tool inputs or files to any server. Markdown previews load remote images only when you explicitly enable them.",
   "infoUseTitle": "How We Use Your Information",
   "infoUseP1": "We use the operational data described above solely for the following purpose:",
   "infoUseList1": [

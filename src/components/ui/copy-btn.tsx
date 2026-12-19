@@ -11,6 +11,7 @@ interface CopyButtonProps extends Pick<ComponentProps<typeof Button>, "variant" 
   timeout?: number;
   alwaysShow?: boolean;
   label?: string;
+  ariaLabel?: string;
 }
 
 export function CopyButton({
@@ -20,6 +21,7 @@ export function CopyButton({
   timeout = 3000,
   alwaysShow = false,
   label,
+  ariaLabel,
   variant = "secondary",
   size = "sm",
 }: CopyButtonProps) {
@@ -68,6 +70,7 @@ export function CopyButton({
   if (label) {
     return (
       <Button
+        aria-label={copied ? undefined : ariaLabel}
         variant={variant}
         size={size}
         onClick={handleCopy}

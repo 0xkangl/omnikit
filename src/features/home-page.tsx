@@ -152,7 +152,7 @@ export default function HomeClient() {
           <p className="font-mono text-[0.8125rem] text-fg-muted">
             {home.has("lead")
               ? home("lead")
-              : "21 browser-native tools · Zero server requests"}
+              : `${tools.length} browser-native tools · Zero server requests`}
           </p>
         </header>
 

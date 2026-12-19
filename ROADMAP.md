@@ -2,6 +2,10 @@
 
 ## Done
 
+- 2026-12-19：[SSL/TLS 选项说明](docs/specs/connection-string.md) 覆盖七种数据库的 29 个选项，可在对照表直接选择。新增 11 项测试，`make check` 通过类型检查、433 项 Vitest、4 项 IndexNow、构建和 10 项产物检查。生产预览逐项验证选中状态与说明同步，并检查明暗主题、键盘、粘贴解析、SRV 默认值和 320–390 px 窄屏布局。
+
+- 2026-12-19：[Connection String Builder](docs/plans/2026-12-19-connection-string.md) 加入 Generators，支持七种数据库的本地生成和解析、SSL/TLS 选项、动态参数、脱敏复制及转义对照表。`make check` 通过类型检查、422 项 Vitest（含 71 项新测试）、4 项 IndexNow、构建和 10 项产物检查，核对 25 个规范页面。生产预览在 1440 px / 390 px 验证了明暗主题、编辑、错误恢复、参数增删与复制回填。
+
 - 2026-12-09：全站“精密掌中仪器（Machined Pocket Instrument）”视觉与交互重构通过 `make check`（`tsc6` 0 错误、44 个 Vitest 测试文件 335 项测试、4 项 IndexNow 测试及 10 项静态产物与 Light/Dark 对比度校验）和 1440 px / 390 px 真实浏览器 Light/Dark 渲染验收。统一设计令牌、工具抬头（RFC 规范与本地执行说明）、首页 3×2 分组矩阵与原生 `<dialog>` 命令面板；为 Base64、URL Encoder 与 HTML Entities 增加实时双向编解码与点击复制；移除全屏按钮、剪贴板首次引导、明文保存密码、冗余存储单位选择器、旧广告/语言 Cookie 条款及 `@fontsource-variable/space-grotesk`/`@headlessui/react`/`rc-slider` 依赖（字体资源精简为 Latin Inter + JetBrains Mono 共 86 KB）；同步更新全部 26 份英文文案与 README。
 
 - 2026-12-08：[前端审查修复](docs/plans/2026-12-08-frontend-regressions.md)通过 make check 和本地生产预览。覆盖剪贴板拒绝、存储禁用、CSV 前导零、过期 Markdown 导出、静态链接、键盘导航、主题对比度和联系邮箱。

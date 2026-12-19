@@ -54,6 +54,13 @@
     "description": "Generate RFC 4122 and RFC 9562 UUIDs (v1, v3, v4, v5, and v7) singly or in bulk with standard, compact, or braced formatting. Runs locally with Web Crypto.",
     "summary": "Generate v1–v7 UUIDs singly or in bulk."
   },
+  "connection-string": {
+    "title": "Database Connection String Builder & Parser",
+    "shortTitle": "Connection String Builder",
+    "description": "Build and parse database URIs and JDBC URLs for PostgreSQL, MySQL, MariaDB, MongoDB, Redis, SQL Server and ClickHouse. Escape credentials and configure TLS locally.",
+    "summary": "Build a database URL or parse one into editable fields.",
+    "searchTerms": "DSN JDBC database URL URI postgres pgsql postgresql mysql mariadb mongodb mongo redis rediss mssql sql server clickhouse connection string parser ssl tls"
+  },
   "urlencoder": {
     "title": "URL Encoder & Decoder",
     "shortTitle": "URL Encoder",

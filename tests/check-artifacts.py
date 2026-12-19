@@ -13,7 +13,7 @@ SITE = os.getenv("SITE_URL", "https://omnikit.run").rstrip("/")
 RETIRED_LOCALES = ("zh-hans", "zh-hant")
 ENGLISH_NAMESPACES = (
     "common", "tools", "home", "terms", "privacy",
-    "ascii", "base64", "checksum", "cipher", "csv", "diff", "folder-diff",
+    "ascii", "base64", "checksum", "cipher", "connection-string", "csv", "diff", "folder-diff",
     "hashing", "htmlcode", "httpstatus", "json", "jwt", "markdown", "numbase",
     "password", "qrcode", "sshkey", "unixtime", "urlencoder", "uuid", "yaml",
 )

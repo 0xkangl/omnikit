@@ -1,9 +1,9 @@
 {
   "title": "OmniKit — Local Developer Utilities for JSON, Base64 & JWT",
-  "metaDescription": "21 browser-native developer utilities for JSON formatting, Base64 encoding, JWT debugging, text and folder diffing, hashing, and reference tables. Zero server requests.",
+  "metaDescription": "22 browser-native developer utilities for JSON formatting, Base64 encoding, JWT debugging, text and folder diffing, hashing, and reference tables. Zero server requests.",
   "subtitle": "Instant local developer utilities",
-  "lead": "21 browser-native tools · Zero server requests",
-  "searchPlaceholder": "Search 21 utilities by name, format, or keyword…",
+  "lead": "22 browser-native tools · Zero server requests",
+  "searchPlaceholder": "Search 22 utilities by name, format, or keyword…",
   "noResults": "No tools found for “{query}”.",
   "resultsCount": "{count, plural, one {# matching tool} other {# matching tools}}",
   "allTools": "Tool index",
@@ -29,6 +29,7 @@
     "checksum": "Checksum",
     "unixtime": "Unix time",
     "qrcode": "QR code",
+    "connection-string": "DB connection",
     "httpstatus": "HTTP status",
     "ascii": "ASCII",
     "htmlcode": "HTML entities"
@@ -52,6 +53,7 @@
     "uuid": "019…-7…",
     "unixtime": "1704067200",
     "qrcode": "SVG · PNG",
+    "connection-string": "postgresql://",
     "httpstatus": "204 No Content",
     "ascii": "65 → A",
     "htmlcode": "&amp; → &"

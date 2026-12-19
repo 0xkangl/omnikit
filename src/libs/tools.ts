@@ -1,6 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import type { useTranslations } from "use-intl";
 import {
+  Database,
   FileJson,
   FileCode,
   FileBraces,
@@ -65,7 +66,7 @@ export const TOOL_CATEGORIES: CategoryGroup[] = [
     key: "security",
     tools: ["password", "jwt", "hashing", "sshkey", "cipher", "checksum"],
   },
-  { key: "generators", tools: ["uuid", "unixtime", "qrcode"] },
+  { key: "generators", tools: ["uuid", "unixtime", "qrcode", "connection-string"] },
   {
     key: "reference",
     tools: ["httpstatus", "ascii", "htmlcode"],
@@ -82,16 +83,17 @@ export const QUICK_ACCESS_DEFAULT: string[] = [
 ];
 
 export const TOOL_RELATIONS: Record<string, string[]> = {
+  "connection-string": ["urlencoder", "password", "jwt"],
   json: ["csv", "yaml", "diff"],
   base64: ["urlencoder", "hashing", "cipher"],
-  jwt: ["hashing", "password", "sshkey", "unixtime"],
+  jwt: ["hashing", "password", "sshkey", "unixtime", "connection-string"],
   uuid: ["password", "qrcode", "unixtime"],
   hashing: ["checksum", "cipher", "base64", "jwt", "folder-diff"],
-  urlencoder: ["base64", "numbase", "httpstatus", "qrcode"],
+  urlencoder: ["base64", "numbase", "httpstatus", "qrcode", "connection-string"],
   unixtime: ["uuid", "jwt"],
   diff: ["json", "folder-diff", "markdown"],
   "folder-diff": ["diff", "checksum", "hashing"],
-  password: ["jwt", "sshkey", "uuid"],
+  password: ["jwt", "sshkey", "uuid", "connection-string"],
   sshkey: ["password", "jwt"],
   markdown: ["diff", "htmlcode"],
   qrcode: ["uuid", "urlencoder"],
@@ -218,6 +220,22 @@ export const TOOLS: ToolEntry[] = [
     references: [
       "https://en.wikipedia.org/wiki/QR_code",
       "https://www.iso.org/standard/62021.html",
+    ],
+  },
+  {
+    key: "connection-string",
+    path: "/connection-string",
+    icon: Database,
+    spec: "URI / JDBC",
+    sample: "postgresql://",
+    references: [
+      "https://www.postgresql.org/docs/18/libpq-connect.html",
+      "https://dev.mysql.com/doc/connector-j/en/connector-j-reference-jdbc-url-format.html",
+      "https://mariadb.com/docs/connectors/mariadb-connector-j/using-tls-ssl-with-mariadb-java-connector",
+      "https://www.mongodb.com/docs/manual/reference/connection-string-formats/",
+      "https://redis.io/docs/latest/manual/cli/",
+      "https://learn.microsoft.com/en-us/sql/connect/jdbc/building-the-connection-url",
+      "https://clickhouse.com/docs/integrations/language-clients/java/jdbc",
     ],
   },
   {

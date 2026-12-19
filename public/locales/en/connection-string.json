@@ -1,0 +1,219 @@
+{
+  "engine": "Database type",
+  "tls": "SSL/TLS",
+  "guide": {
+    "compare": "Compare SSL/TLS options",
+    "title": "SSL/TLS options",
+    "option": "Mode",
+    "meaning": "How it works",
+    "scenario": "When to use it",
+    "note": "CA means certificate authority. These examples assume standard client settings. Extra parameters can change certificate checks.",
+    "postgresql": {
+      "default": {
+        "meaning": "Omits sslmode. PostgreSQL clients typically try TLS first but may fall back to plaintext.",
+        "scenario": "Use your client’s policy, or choose verify-full for production."
+      },
+      "disable": {
+        "meaning": "Connects without TLS.",
+        "scenario": "Use only for isolated local tests with disposable credentials."
+      },
+      "allow": {
+        "meaning": "Tries plaintext first, then TLS if the server refuses plaintext.",
+        "scenario": "Use to reproduce a legacy client during migration. Credentials may travel unencrypted."
+      },
+      "prefer": {
+        "meaning": "Tries TLS first and can fall back to plaintext.",
+        "scenario": "Use for compatibility tests when some servers lack TLS and plaintext is acceptable."
+      },
+      "require": {
+        "meaning": "Requires TLS without checking the hostname. With a root CA file, libpq also checks the certificate chain.",
+        "scenario": "Use to test mandatory encryption. Choose verify-full to confirm server identity."
+      },
+      "verify-ca": {
+        "meaning": "Requires TLS and checks the certificate chain, but skips the hostname check.",
+        "scenario": "Use with a dedicated private CA when hostname checks are temporarily impractical."
+      },
+      "verify-full": {
+        "meaning": "Requires TLS and checks both the certificate chain and the server hostname.",
+        "scenario": "Recommended for production. Use a trusted CA and a host listed on the certificate."
+      }
+    },
+    "mysql": {
+      "default": {
+        "meaning": "Omits the SSL mode. Connector/J defaults to PREFERRED, which permits plaintext fallback.",
+        "scenario": "Keep this for client-managed settings. For production, choose VERIFY_IDENTITY."
+      },
+      "DISABLED": {
+        "meaning": "Connects without TLS.",
+        "scenario": "Use only for isolated local tests without sensitive data."
+      },
+      "PREFERRED": {
+        "meaning": "Uses TLS when available and permits plaintext otherwise.",
+        "scenario": "Use for compatibility testing across servers with different TLS support."
+      },
+      "REQUIRED": {
+        "meaning": "Requires encryption but does not verify the server certificate or hostname.",
+        "scenario": "Use to test TLS availability before configuring certificate checks."
+      },
+      "VERIFY_CA": {
+        "meaning": "Requires TLS and verifies the certificate chain without checking the hostname.",
+        "scenario": "Use with a dedicated private CA while fixing certificate names."
+      },
+      "VERIFY_IDENTITY": {
+        "meaning": "Requires TLS and verifies the certificate chain and hostname.",
+        "scenario": "Recommended for production. Connect using a hostname covered by the certificate."
+      }
+    },
+    "mariadb": {
+      "default": {
+        "meaning": "Leaves TLS to the connector. Connector/J 3.x defaults to disable and 4.0 defaults to verify-full.",
+        "scenario": "Choose an explicit mode for consistent behavior across versions."
+      },
+      "disable": {
+        "meaning": "Connects without TLS.",
+        "scenario": "Use only with an isolated local database and test credentials."
+      },
+      "trust": {
+        "meaning": "Encrypts traffic but accepts the server certificate without verifying its identity.",
+        "scenario": "Use briefly to diagnose TLS in a test environment. Available here for JDBC only."
+      },
+      "verify-ca": {
+        "meaning": "Requires TLS and verifies the certificate chain but skips hostname checks.",
+        "scenario": "Use for JDBC with a dedicated private CA while resolving a hostname mismatch."
+      },
+      "verify-full": {
+        "meaning": "Requires TLS and verifies the certificate and hostname.",
+        "scenario": "Recommended for production. Use the server name on the certificate."
+      }
+    },
+    "mongodb": {
+      "default": {
+        "meaning": "Omits tls. Standard mongodb:// connections have TLS off by default.",
+        "scenario": "Use for local testing. Enable TLS explicitly for remote servers."
+      },
+      "srvDefault": {
+        "meaning": "Omits tls. A mongodb+srv:// address enables TLS by default.",
+        "scenario": "Keep this for managed clusters that use DNS discovery and trusted certificates."
+      },
+      "true": {
+        "meaning": "Requires TLS. The driver normally verifies the certificate and hostname.",
+        "scenario": "Use for production or to keep TLS enabled when switching address formats."
+      },
+      "false": {
+        "meaning": "Disables TLS, even with an SRV address.",
+        "scenario": "Use only for isolated testing against a server configured without TLS."
+      }
+    },
+    "redis": {
+      "true": {
+        "meaning": "Uses rediss:// for an encrypted connection.",
+        "scenario": "Choose the TLS endpoint for remote Redis. Check the port and CA settings in your client."
+      },
+      "false": {
+        "meaning": "Uses redis:// over plain TCP. Credentials and commands can be read in transit.",
+        "scenario": "Use only for isolated local tests. Choose Enabled for a TLS endpoint."
+      }
+    },
+    "sqlserver": {
+      "default": {
+        "meaning": "Omits encrypt. Microsoft JDBC 10.2 and later default to true. Version 9.4 and earlier default to false.",
+        "scenario": "Choose an explicit value when applications use different driver versions."
+      },
+      "true": {
+        "meaning": "Requires encryption and normally validates the server certificate and hostname.",
+        "scenario": "Use for production with a trusted certificate. Keep trustServerCertificate set to false."
+      },
+      "false": {
+        "meaning": "The client does not require full-session encryption. The server can still enforce it.",
+        "scenario": "Use only for isolated compatibility tests where plaintext is acceptable."
+      },
+      "strict": {
+        "meaning": "Encrypts the entire TDS 8.0 session and enforces certificate validation, ignoring trustServerCertificate.",
+        "scenario": "Use with Microsoft JDBC 11.2 or later and a server that supports TDS 8.0."
+      }
+    },
+    "clickhouse": {
+      "true": {
+        "meaning": "Uses HTTPS for both the URI and JDBC URL. The default HTTPS port is 8443.",
+        "scenario": "Choose this for ClickHouse Cloud or a remote HTTPS endpoint. Confirm the port and trusted CA."
+      },
+      "false": {
+        "meaning": "Uses plain HTTP for both formats, normally on port 8123.",
+        "scenario": "Use for isolated local development. Choose HTTPS for remote traffic."
+      }
+    }
+  },
+  "default": "Driver default",
+  "enabled": "Enabled",
+  "disabled": "Disabled",
+  "srvDefault": "Default (TLS on)",
+  "srv": "DNS seed list (SRV)",
+  "host": "Host",
+  "port": "Port",
+  "database": "Database",
+  "index": "Database index",
+  "username": "Username",
+  "password": "Password",
+  "optional": "Optional",
+  "show": "Show password",
+  "hide": "Hide password",
+  "reset": "Reset",
+  "params": "Extra parameters",
+  "key": "Key",
+  "value": "Value",
+  "keyLabel": "Parameter key {n}",
+  "valueLabel": "Parameter value {n}",
+  "add": "Add parameter",
+  "remove": "Remove parameter {n}",
+  "output": "Connection strings",
+  "fullButton": "Copy full",
+  "redactedButton": "Copy redacted",
+  "full": "Copy full {format}",
+  "redacted": "Copy redacted {format}",
+  "paste": "Paste connection string",
+  "hint": "URI or JDBC URL",
+  "parse": "Parse",
+  "parsed": "Fields updated.",
+  "copyNote": "Full copies include credentials. Redacted copies hide the password and all extra values, but keep the username, host and database.",
+  "local": "Processed locally. No connections or saved credentials.",
+  "jdbcOnly": "This TLS mode requires MariaDB Connector/J.",
+  "httpOnly": "ClickHouse JDBC rejects blank property values and a lone equals sign. Only the HTTP format is shown.",
+  "uriOnly": "MariaDB JDBC cannot represent this delimiter. Pass credentials or options separately to the driver.",
+  "errors": {
+    "syntax": "Check the protocol, delimiters and escapes. Use a single host.",
+    "host": "Enter one valid host. SRV requires a DNS name.",
+    "port": "Use a port from 1 to 65535. Omit it for MongoDB SRV.",
+    "index": "Use a non-negative integer for the Redis database index.",
+    "username": "Enter a MongoDB username for this password.",
+    "tls": "Choose an SSL/TLS mode supported by this driver.",
+    "parameter": "Use distinct parameter names with letters, numbers, dots, hyphens or underscores. Set credentials and TLS in their own fields.",
+    "character": "Remove line breaks or null characters from the fields.",
+    "maria": "This TLS mode requires JDBC. Pass values containing & separately to the driver, and avoid ? in the database name."
+  },
+  "reference": "Escaping reference",
+  "original": "Input",
+  "decoded": "Decoded",
+  "space": "Space",
+  "separate": "Pass separately",
+  "uriNote": "Enter plain text. A literal %40 becomes %2540 and decodes back to %40.",
+  "unicodeNote": "Where the format requires it, non-ASCII characters are percent-encoded using UTF-8.",
+  "clickNote": "Both formats use percent encoding. ClickHouse JDBC rejects a value that consists only of spaces or a single equals sign. Both can appear inside a longer value.",
+  "sqlNote": "Microsoft JDBC 8.4+ wraps special property values in braces and doubles closing braces inside them. Percent signs stay literal.",
+  "mariaNote": "MariaDB URI credentials use percent encoding. Connector/J reads literal values and splits properties at &.",
+  "descriptions": {
+    "aeoDefinition": "A database connection string tells a client which server, database and account to use. This builder formats single-host addresses in your browser without contacting the server.",
+    "stepsTitle": "How to build a connection string",
+    "step1Title": "Choose your database",
+    "step1Text": "Select a database type or paste an existing string and select Parse. For MongoDB SRV, use a DNS name without a port.",
+    "step2Title": "Set the connection options",
+    "step2Text": "Enter the original username and password. Choose a TLS mode and add any driver-specific parameters as separate rows.",
+    "step3Title": "Copy the format your client accepts",
+    "step3Text": "Use the full version for configuration. Before sharing a redacted copy, check that the remaining host, database, username and parameter names are safe to disclose.",
+    "faq1Q": "Which databases and formats are supported?",
+    "faq1A": "PostgreSQL, MySQL and MariaDB support URI and JDBC formats. MongoDB and Redis use URIs. SQL Server uses Microsoft JDBC. ClickHouse supports HTTP, HTTPS and JDBC.",
+    "faq2Q": "What does Driver default mean?",
+    "faq2A": "The builder omits the TLS option. The client decides how to connect. Redis and ClickHouse instead select the transport directly in the URL scheme.",
+    "faq3Q": "Does parsing test the connection?",
+    "faq3A": "No. Parsing checks the structure and supported settings. Check extra parameter names and values against your target driver. OmniKit neither sends the string to a server nor saves it."
+  }
+}

@@ -2,6 +2,7 @@ ascii
 base64
 checksum
 cipher
+connection-string
 csv
 diff
 folder-diff
