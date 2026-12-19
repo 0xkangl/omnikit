@@ -1,3 +1,4 @@
+import { ProductMenu } from "./products";
 import { useState, useEffect, useId, useSyncExternalStore } from "react";
 import { Search, Sun, Moon, ClipboardX } from "lucide-react";
 import { useTranslations } from "use-intl";
@@ -96,6 +97,7 @@ export default function Header({ position = "sticky" }: { position?: HeaderPosit
             <BrandMark size={18} className="shrink-0" />
             {t("nav.brand")}
           </a>
+          <ProductMenu />
           <div className="flex items-stretch overflow-x-auto scrollbar-none">
             {QUICK_ACCESS_DEFAULT.map((key) => {
               const href = `/${key}`;

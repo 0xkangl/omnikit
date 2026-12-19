@@ -1,4 +1,35 @@
 {
+  "products": {
+    "current": "Current",
+    "menu": "Products",
+    "accessible": "OmniKit products",
+    "heading": "OmniKit Products",
+    "tools": {
+      "name": "Developer Tools",
+      "label": "Browser local",
+      "description": "Format, convert and inspect data in your browser."
+    },
+    "sqlite": {
+      "name": "SQLite Lens",
+      "label": "Local web app",
+      "description": "Inspect SQLite databases and run read-only SQL locally."
+    },
+    "preflight": {
+      "name": "Preflight",
+      "label": "Online check",
+      "description": "Check your IP, DNS and network environment."
+    },
+    "tabs": {
+      "name": "Tab Station",
+      "label": "Chrome extension",
+      "description": "Find, group and save tabs across Chrome windows."
+    },
+    "more": "More from OmniKit",
+    "next": "You might also need",
+    "csv": "Query a local SQLite database and export rows as CSV or JSON.",
+    "httpstatus": "Trouble reaching a site? Check your IP and DNS online.",
+    "connection-string": "Working with a local SQLite file? Inspect its tables without a server."
+  },
   "notFound": {
     "title": "Page not found",
     "findTool": "Find a tool",
@@ -13,10 +44,11 @@
     "switchToLight": "Switch to light mode",
     "switchToDark": "Switch to dark mode",
     "tools": "Tools",
+    "directory": "Tools and products",
     "clearClipboard": "Clear clipboard",
-    "searchTools": "Switch tool…",
+    "searchTools": "Search tools and products…",
     "searchToolsHint": "Search 22 utilities",
-    "noMatchingTools": "No matching tools found",
+    "noMatchingTools": "No matching tools or products found",
     "quickAccess": "Quick access",
     "recentTools": "Recently used",
     "mainNavigation": "Main navigation"
@@ -96,5 +128,5 @@
   "indent": "Indent",
   "skipToMain": "Skip to main content",
   "removeItem": "Remove item",
-  "searchTools": "Search tools"
+  "searchTools": "Search tools and products"
 }

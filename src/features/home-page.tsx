@@ -2,6 +2,8 @@ import { startTransition, useEffect, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import { useTranslations } from "use-intl";
 import { CornerDownLeft, X } from "lucide-react";
+import { ProductLink } from "../components/products";
+import { OTHER_PRODUCTS, searchProducts } from "../libs/products";
 import Layout from "../components/layout";
 import { useRecentTools } from "../hooks/use-recent-tools";
 import { useSearchShortcut } from "../hooks/use-search-shortcut";
@@ -43,20 +45,16 @@ function MatrixToolRow({
     >
       <span className="flex min-w-0 items-center gap-2">
         <Icon size={14} aria-hidden="true" className="shrink-0 text-fg-muted" />
-        <span className="truncate text-[0.875rem] font-medium text-fg-primary">
-          {tool.title}
-        </span>
+        <span className="truncate text-[0.875rem] font-medium text-fg-primary">{tool.title}</span>
       </span>
       <span className="flex shrink-0 items-center gap-2">
         <code
           aria-hidden="true"
-          className="font-mono text-[0.8125rem] text-fg-muted whitespace-nowrap"
+          className={`font-mono text-[0.8125rem] text-fg-muted whitespace-nowrap ${option ? "hidden sm:inline" : ""}`}
         >
           {sample}
         </code>
-        {selected && (
-          <CornerDownLeft size={13} aria-hidden="true" className="text-signal-accent" />
-        )}
+        {selected && <CornerDownLeft size={13} aria-hidden="true" className="text-signal-accent" />}
       </span>
     </a>
   );
@@ -64,6 +62,7 @@ function MatrixToolRow({
 
 export default function HomeClient() {
   const t = useTranslations("tools");
+  const common = useTranslations("common");
   const home = useTranslations("home");
   const shortcut = useSearchShortcut();
   const { recentTools, trackUsage } = useRecentTools();
@@ -74,7 +73,9 @@ export default function HomeClient() {
   const cardMap = getToolCardMap(t);
   const tools = Array.from(cardMap.values());
   const searching = Boolean(query.trim());
-  const matches = searching ? searchTools(query, tools) : [];
+  const toolMatches = searching ? searchTools(query, tools) : [];
+  const products = searching ? searchProducts(query) : [];
+  const matches = [...toolMatches, ...products];
   const current = matches[activeIndex];
   const recentOrQuick = getToolCardsByKeys(
     recentTools.length ? recentTools.slice(0, 6) : QUICK_ACCESS_DEFAULT,
@@ -125,8 +126,7 @@ export default function HomeClient() {
     if (!current) return;
     if (event.key === "Enter") {
       event.preventDefault();
-      trackUsage(current.key);
-      window.location.assign(current.path);
+      document.getElementById(`home-option-${current.key}`)?.click();
     } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
       const direction = event.key === "ArrowDown" ? 1 : -1;
@@ -138,21 +138,17 @@ export default function HomeClient() {
     }
   }
 
-  const quickLabel = recentTools.length
-    ? home("recentlyUsed")
-    : home("quickAccess");
+  const quickLabel = recentTools.length ? home("recentlyUsed") : home("quickAccess");
 
   return (
-    <Layout masthead={null}>
+    <Layout masthead={null} footerPosition="compact">
       <div className="mx-auto max-w-7xl px-4 pt-5 pb-6">
         <header className="mb-3.5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
           <h1 className="text-[1.5rem] font-semibold leading-tight tracking-[-0.03em] text-fg-primary sm:text-[1.75rem]">
             {home("subtitle")}
           </h1>
           <p className="font-mono text-[0.8125rem] text-fg-muted">
-            {home.has("lead")
-              ? home("lead")
-              : `${tools.length} browser-native tools · Zero server requests`}
+            {home("lead", { count: tools.length })}
           </p>
         </header>
 
@@ -176,9 +172,7 @@ export default function HomeClient() {
               aria-autocomplete="list"
               aria-controls={searching ? "home-search-results" : undefined}
               aria-expanded={searching}
-              aria-activedescendant={
-                current ? `home-option-${current.key}` : undefined
-              }
+              aria-activedescendant={current ? `home-option-${current.key}` : undefined}
               onChange={(event) => changeQuery(event.target.value)}
               onKeyDown={handleSearchKey}
               className="min-w-0 flex-1 bg-transparent py-2.5 text-[0.9375rem] text-fg-primary placeholder:text-fg-muted outline-none"
@@ -213,20 +207,38 @@ export default function HomeClient() {
                   ? home("resultsCount", { count: matches.length })
                   : home("noResults", { query })}
               </p>
-              <div
-                role="listbox"
-                id="home-search-results"
-                aria-label={home("allTools")}
-              >
-                {matches.map((tool, index) => (
-                  <MatrixToolRow
-                    key={tool.key}
-                    tool={tool}
-                    sample={home.raw(`samples.${tool.key}`)}
-                    selected={activeIndex === index}
-                    onVisit={trackUsage}
-                  />
-                ))}
+              <div role="listbox" id="home-search-results" aria-label={home("allTools")}>
+                {toolMatches.length > 0 && (
+                  <div role="group" aria-label={common("nav.tools")}>
+                    <div className="border-b border-border-grid px-3.5 py-1.5 text-sm font-semibold text-fg-secondary">
+                      {common("nav.tools")}
+                    </div>
+                    {toolMatches.map((tool, index) => (
+                      <MatrixToolRow
+                        key={tool.key}
+                        tool={tool}
+                        sample={home.raw(`samples.${tool.key}`)}
+                        selected={activeIndex === index}
+                        onVisit={trackUsage}
+                      />
+                    ))}
+                  </div>
+                )}
+                {products.length > 0 && (
+                  <div role="group" aria-label={common("products.menu")}>
+                    <div className="border-y border-border-grid bg-bg-rail px-3.5 py-1.5 text-sm font-semibold text-fg-secondary">
+                      {common("products.menu")}
+                    </div>
+                    {products.map((product, i) => (
+                      <ProductLink
+                        key={product.key}
+                        product={product}
+                        id={`home-option-${product.key}`}
+                        selected={activeIndex === toolMatches.length + i}
+                      />
+                    ))}
+                  </div>
+                )}
               </div>
             </section>
           ) : (
@@ -260,13 +272,13 @@ export default function HomeClient() {
                 </section>
               )}
 
-              <div className="grid grid-cols-1 gap-px bg-border-grid md:grid-cols-2 lg:grid-cols-3">
+              <div className="flex flex-wrap gap-px bg-border-grid">
                 {TOOL_CATEGORIES.map((category) => {
                   const categoryTools = getToolCardsByKeys(category.tools, cardMap);
                   return (
                     <section
                       key={category.key}
-                      className="flex flex-col bg-bg-plate"
+                      className="flex grow basis-full flex-col bg-bg-plate md:basis-[49%] lg:basis-[33%]"
                     >
                       <h2 className="flex items-center justify-between border-b border-border-grid bg-bg-rail px-3.5 py-2 text-[0.8125rem] font-semibold text-fg-secondary">
                         <span>{t(`categories.${category.key}`)}</span>
@@ -287,29 +299,23 @@ export default function HomeClient() {
                     </section>
                   );
                 })}
-                <aside
-                  aria-label="Instrument specification"
-                  className="hidden lg:flex flex-col justify-between bg-bg-plate px-4 py-3.5 text-[0.8125rem] text-fg-muted"
-                >
-                  <div className="space-y-1.5 font-mono">
-                    <div className="flex items-center justify-between border-b border-border-grid pb-1.5">
-                      <span>Execution</span>
-                      <span className="text-fg-secondary">Browser local</span>
-                    </div>
-                    <div className="flex items-center justify-between border-b border-border-grid pb-1.5">
-                      <span>Network I/O</span>
-                      <span className="text-fg-secondary">0 bytes</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span>Shortcuts</span>
-                      <span className="text-fg-secondary">/ · {shortcut || "Ctrl K"}</span>
-                    </div>
-                  </div>
-                  <p className="font-mono text-fg-muted">
-                    {tools.length} utilities · Client-side only
-                  </p>
-                </aside>
               </div>
+              <section className="border-t border-border-grid">
+                <h2 className="bg-bg-rail px-3.5 py-2 text-[0.8125rem] font-semibold text-fg-secondary">
+                  {common("products.more")}
+                </h2>
+                <div className="grid gap-px border-t border-border-grid bg-border-grid md:grid-cols-3">
+                  {OTHER_PRODUCTS.map((product) => (
+                    <ProductLink key={product.key} product={product} />
+                  ))}
+                </div>
+              </section>
+              <aside className="flex flex-wrap justify-between gap-2 border-t border-border-grid bg-bg-rail px-3.5 py-2 font-mono text-[0.8125rem] text-fg-muted">
+                <span>{home("status", { count: tools.length })}</span>
+                <span>
+                  {home("shortcuts")} / · {shortcut || "Ctrl K"}
+                </span>
+              </aside>
             </>
           )}
         </div>

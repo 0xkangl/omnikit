@@ -51,6 +51,28 @@ it("offers a native link to every registered tool in the home directory", () => 
   expect(paths).toEqual(expect.arrayContaining([...TOOL_PATHS]));
 });
 
+it("keeps product cards on the homepage without repeating them in the footer", () => {
+  renderPage("/");
+  const section = screen.getByRole("heading", { name: common.products.more }).closest("section");
+  expect(section).not.toBeNull();
+  const cards = within(section!).getAllByRole("link");
+  expect(cards.map((link) => link.getAttribute("href"))).toEqual([
+    "https://sqlite.omnikit.run/",
+    "https://preflight.omnikit.run/",
+    "https://tabstation.omnikit.run/",
+  ]);
+
+  const footer = within(screen.getByRole("contentinfo"));
+  expect(footer.queryByRole("navigation", { name: "OmniKit Products" })).not.toBeInTheDocument();
+  expect(footer.getByRole("link", { name: "0xkangl" })).toHaveAttribute("href", "https://0xkangl.com");
+  expect(footer.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
+    "https://0xkangl.com",
+    "/tnc/terms",
+    "/tnc/privacy",
+    "mailto:contact@omnikit.run",
+  ]);
+});
+
 it("opens the first search result on Enter and leaves IME confirmation alone", async () => {
   const user = userEvent.setup();
   renderPage("/");

@@ -9,6 +9,8 @@ import {
   QUICK_ACCESS_DEFAULT,
   type ToolCard,
 } from "../libs/tools";
+import { ProductLink } from "./products";
+import { searchProducts } from "../libs/products";
 import { searchTools } from "../libs/tools-search";
 import { useRecentTools } from "../hooks/use-recent-tools";
 
@@ -36,7 +38,7 @@ export default function ToolsDrawer({
   const searching = !!query.trim();
   const results = searchTools(query, Array.from(cardMap.values()));
   const groups = searching
-    ? [{ name: "", tools: results }]
+    ? [{ name: t("nav.tools"), tools: results }]
     : [
         {
           name: t(recentTools.length ? "nav.recentTools" : "nav.quickAccess"),
@@ -50,7 +52,9 @@ export default function ToolsDrawer({
           tools: getToolCardsByKeys(category.tools, cardMap),
         })),
       ];
-  const items = groups.flatMap((group) => group.tools);
+  const products = searchProducts(query);
+  const tools = groups.flatMap((group) => group.tools);
+  const items = [...tools, ...products];
   const selected = items.length > 0 ? Math.min(index, items.length - 1) : -1;
   const activeId = selected >= 0 ? `${listId}-${selected}` : undefined;
 
@@ -105,19 +109,13 @@ export default function ToolsDrawer({
   }, [activeId]);
 
   function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
-    if (
-      event.nativeEvent.isComposing ||
-      event.nativeEvent.keyCode === 229 ||
-      !items.length
-    ) {
+    if (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229 || !items.length) {
       return;
     }
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
       const next =
-        event.key === "ArrowDown"
-          ? selected + 1
-          : (selected <= 0 ? items.length : selected) - 1;
+        event.key === "ArrowDown" ? selected + 1 : (selected <= 0 ? items.length : selected) - 1;
       setIndex((next + items.length) % items.length);
     } else if (event.key === "Enter" && activeId) {
       event.preventDefault();
@@ -148,7 +146,11 @@ export default function ToolsDrawer({
       >
         <Icon size={15} aria-hidden="true" className="shrink-0 text-fg-muted" />
         <span className="flex-1 truncate">{tool.title}</span>
-        <code className="shrink-0 font-mono text-[0.8125rem] text-fg-muted">{tool.sample}</code>
+        <code
+          className={`shrink-0 font-mono text-[0.8125rem] text-fg-muted ${searching ? "hidden sm:inline" : ""}`}
+        >
+          {tool.sample}
+        </code>
         {isSelected && (
           <CornerDownLeft size={13} aria-hidden="true" className="shrink-0 text-signal-accent" />
         )}
@@ -168,10 +170,12 @@ export default function ToolsDrawer({
     >
       <div className="flex items-center justify-between border-b border-border-grid bg-bg-rail px-3.5 py-2">
         <h1 id={titleId} className="text-[0.8125rem] font-semibold text-fg-secondary">
-          {t("nav.tools")}
+          {t("nav.directory")}
         </h1>
         <div className="flex items-center gap-2">
-          <kbd className="keycap" aria-hidden="true">Esc</kbd>
+          <kbd className="keycap" aria-hidden="true">
+            Esc
+          </kbd>
           <button
             type="button"
             className="grid h-7 w-7 place-items-center rounded-[2px] text-fg-secondary transition-colors duration-100 hover:bg-bg-plate hover:text-fg-primary cursor-pointer"
@@ -208,10 +212,11 @@ export default function ToolsDrawer({
       <div
         id={listId}
         role="listbox"
-        aria-label={t("nav.tools")}
+        aria-label={t("nav.directory")}
         className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-bg-plate scrollbar-thin"
       >
         {groups.map((group) => {
+          if (!group.tools.length) return null;
           const start = offset;
           offset += group.tools.length;
           return (
@@ -229,6 +234,22 @@ export default function ToolsDrawer({
             </div>
           );
         })}
+        {products.length > 0 && (
+          <div role="group" aria-label={t("products.menu")}>
+            <div className="border-b border-border-grid bg-bg-rail px-3.5 py-1.5 text-[0.8125rem] font-semibold text-fg-secondary">
+              {t("products.menu")}
+            </div>
+            {products.map((product, i) => (
+              <ProductLink
+                key={product.key}
+                product={product}
+                id={`${listId}-${tools.length + i}`}
+                selected={selected === tools.length + i}
+                onMouseEnter={() => setIndex(tools.length + i)}
+              />
+            ))}
+          </div>
+        )}
         {!items.length && (
           <p role="status" className="px-4 py-8 text-center text-[0.875rem] text-fg-muted">
             {t("nav.noMatchingTools")}

@@ -10,6 +10,8 @@ Vite 在构建时生成英文 HTML，客户端接管交互。页面沿用无语�
 
 [Cloudflare Workers 部署与回滚](docs/deployment.md) · [项目规范](AGENTS.md) · [迁移设计](docs/specs/static-pages.md)
 
+[产品导航](docs/specs/product-navigation.md)在菜单、首页卡片和其他页面的页脚列出产品。首页页脚只保留版权、条款、隐私和邮箱。首页搜索与命令面板将产品单独分组，跨站链接不传递输入。CSV、连接字符串和 HTTP 状态码页提供后续任务入口。
+
 首页支持按工具名、格式或关键词查找，并展示每个工具的示例预览。使用 `/` 或 `⌘K`（Windows/Linux 为 `Ctrl+K`）快速聚焦搜索或打开全站原生 `<dialog>` 命令面板，上下键选择，`Enter` 打开。工具页顶部工具栏提供常用工具直达、命令面板切换、清空系统剪贴板（按浏览器能力显示）与主题切换（通过 `okrun:th` Cookie 持久化，不再保留全屏按钮或首次访问剪贴板引导弹窗）。
 
 JSON 页支持并排或上下查看输入与结果，保留 JSON5、键排序、缩进、压缩和树形查看；Base64、URL Encoder 与 HTML Entities 均支持实时双向编解码（HTML Entities 同时提供可点击复制的 8 类字符实体参考表）。

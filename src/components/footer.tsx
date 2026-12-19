@@ -1,7 +1,10 @@
+import { ProductFooter } from "./products";
 import { useTranslations } from "use-intl";
+import { usePathname } from "../i18n/navigation";
+import { TOOL_PATHS } from "../libs/tools";
 import { CONTACT_EMAIL, COPYRIGHT_URL } from "../libs/site";
 
-export type FooterPosition = "none" | "hidden";
+export type FooterPosition = "none" | "compact" | "hidden";
 
 export default function Footer({
   position = "none",
@@ -9,11 +12,13 @@ export default function Footer({
   position?: FooterPosition;
 }) {
   const t = useTranslations("common");
+  const isTool = TOOL_PATHS.has(usePathname());
 
   if (position === "hidden") return null;
 
   return (
-    <footer className="border-t border-border-grid bg-bg-plate">
+    <footer className={isTool ? "bg-bg-plate" : "border-t border-border-grid bg-bg-plate"}>
+      {position !== "compact" && <ProductFooter />}
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-3 text-[0.8125rem] text-fg-muted sm:flex-row">
         <p>
           ©{" "}
@@ -31,7 +36,7 @@ export default function Footer({
         </p>
         <nav
           aria-label="Legal and contact"
-          className="flex flex-wrap items-center gap-4"
+          className="flex flex-wrap items-center justify-center gap-4"
         >
           <a
             href="/tnc/terms"

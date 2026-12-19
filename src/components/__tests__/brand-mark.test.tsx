@@ -138,10 +138,46 @@ describe("in-app brand link integration", () => {
     expect(brandLink.querySelector('span[aria-hidden="true"]')).toBeNull();
   });
 
+  it("offers product navigation and the original copyright link on the 404 page", () => {
+    render(<NotFound common={common} />);
+    const nav = screen.getByRole("navigation", {
+      name: common.nav.mainNavigation,
+    });
+    const trigger = within(nav).getByRole("button", { name: /products/i });
+    const menu = document.getElementById(
+      trigger.getAttribute("popovertarget") ?? "",
+    );
+    expect(menu).toHaveAttribute("popover");
+    const footer = within(screen.getByRole("contentinfo"));
+    const products = footer.getByRole("navigation", {
+      name: common.products.heading,
+    });
+    for (const group of [menu!, products]) {
+      expect(group.querySelector('[aria-current="true"]')).toHaveTextContent(
+        "Developer Tools",
+      );
+      expect(
+        Array.from(group.querySelectorAll('a[href^="https://"]'), (a) =>
+          a.getAttribute("href"),
+        ),
+      ).toEqual([
+        "https://sqlite.omnikit.run/",
+        "https://preflight.omnikit.run/",
+        "https://tabstation.omnikit.run/",
+      ]);
+    }
+    expect(footer.getByRole("link", { name: "0xkangl" })).toHaveAttribute(
+      "href",
+      "https://0xkangl.com",
+    );
+  });
+
   it("renders an aria-hidden SVG brand mark inside NotFound brand link while preserving accessible name", () => {
     render(<NotFound common={common} />);
 
-    const nav = within(screen.getByRole("navigation"));
+    const nav = within(
+      screen.getByRole("navigation", { name: common.nav.mainNavigation }),
+    );
     const brandLink = nav.getByRole("link", { name: common.nav.brand });
 
     expect(brandLink).toHaveAttribute("href", "/");
